@@ -32,12 +32,18 @@ import {
   MessageCircle,
   User,
   LogOut,
+  Cloud,
+  CloudRain,
+  CloudSnow,
+  CloudLightning,
+  CloudFog,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import logoImg from "@/assets/logo.png";
-import companionImg from "@/assets/hero-woman.jpg";
+import sidebarImg from "@/assets/sidebar_image.jpg";
 import avatar1 from "@/assets/avatar-1.jpg";
 import avatar2 from "@/assets/avatar-2.jpg";
+import { RideVerificationView } from "../components/dashboard/RideVerificationView";
 import avatar3 from "@/assets/avatar-3.jpg";
 
 export const Route = createFileRoute("/dashboard")({
@@ -54,6 +60,43 @@ export const Route = createFileRoute("/dashboard")({
   },
   component: DashboardPage,
 });
+
+interface GreetingData {
+  text: string;
+  subtitle: string;
+}
+
+function getGreetingData(date: Date): GreetingData {
+  const hour = date.getHours();
+  if (hour >= 5 && hour < 12) {
+    return {
+      text: "🌅 Good Morning",
+      subtitle: "You're in a safe area. Stay alert, stay confident.",
+    };
+  }
+  if (hour >= 12 && hour < 17) {
+    return {
+      text: "☀️ Good Afternoon",
+      subtitle: "Hope you're having a productive day. Stay safe wherever you go.",
+    };
+  }
+  if (hour >= 17 && hour < 20) {
+    return {
+      text: "🌇 Good Evening",
+      subtitle: "As the day winds down, let SHEield AI guide you safely home.",
+    };
+  }
+  return {
+    text: "🌙 Good Night",
+    subtitle: "Late-night journeys deserve extra care. Stay safe and travel confidently.",
+  };
+}
+
+function formatFirstName(fullName: string): string {
+  const firstWord = fullName.trim().split(/\s+/)[0] || "";
+  if (!firstWord) return "";
+  return firstWord.charAt(0).toUpperCase() + firstWord.slice(1).toLowerCase();
+}
 
 function DashboardPage() {
   const navigate = useNavigate();
@@ -106,6 +149,99 @@ function DashboardPage() {
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [intelFilter, setIntelFilter] = useState("All");
 
+  const [currentGreeting, setCurrentGreeting] = useState(() => getGreetingData(new Date()));
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const nextGreeting = getGreetingData(new Date());
+      setCurrentGreeting((prev) => {
+        if (prev.text !== nextGreeting.text) {
+          return nextGreeting;
+        }
+        return prev;
+      });
+    }, 60000); // Check every 60 seconds
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const [weather, setWeather] = useState<{
+    temp: number;
+    condition: string;
+    icon: any;
+    locationName: string;
+    loading: boolean;
+  }>({
+    temp: 28,
+    condition: "Partly Cloudy",
+    icon: Sun,
+    locationName: "Salt Lake, Kolkata",
+    loading: true,
+  });
+
+  useEffect(() => {
+    const API_KEY = "7c1a1ac3c39cc7838f76042deb720dd7";
+    const defaultLat = 22.5726;
+    const defaultLon = 88.3639;
+
+    const fetchWeather = async (lat: number, lon: number) => {
+      try {
+        const response = await fetch(
+          `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`
+        );
+        if (!response.ok) throw new Error("Failed to fetch weather data");
+        const data = await response.json();
+        
+        const temp = Math.round(data.main.temp);
+        const conditionText = data.weather[0]?.main || "Clear";
+        const desc = data.weather[0]?.description || "Clear sky";
+        const formattedDesc = desc.charAt(0).toUpperCase() + desc.slice(1);
+        const locationName = data.name || "Kolkata";
+
+        // Map condition to appropriate Lucide icon
+        let WeatherIcon = Sun;
+        const mainCond = conditionText.toLowerCase();
+        if (mainCond.includes("cloud")) {
+          WeatherIcon = Cloud;
+        } else if (mainCond.includes("rain") || mainCond.includes("drizzle")) {
+          WeatherIcon = CloudRain;
+        } else if (mainCond.includes("thunderstorm")) {
+          WeatherIcon = CloudLightning;
+        } else if (mainCond.includes("snow")) {
+          WeatherIcon = CloudSnow;
+        } else if (mainCond.includes("mist") || mainCond.includes("fog") || mainCond.includes("haze")) {
+          WeatherIcon = CloudFog;
+        }
+
+        setWeather({
+          temp,
+          condition: formattedDesc,
+          icon: WeatherIcon,
+          locationName,
+          loading: false,
+        });
+      } catch (error) {
+        console.error("Weather fetch failed:", error);
+        setWeather((prev) => ({ ...prev, loading: false }));
+      }
+    };
+
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          fetchWeather(position.coords.latitude, position.coords.longitude);
+        },
+        (error) => {
+          console.warn("Geolocation denied or failed, falling back to Kolkata:", error);
+          fetchWeather(defaultLat, defaultLon);
+        },
+        { timeout: 8000 }
+      );
+    } else {
+      fetchWeather(defaultLat, defaultLon);
+    }
+  }, []);
+
   // Dynamic state loaded from PostgreSQL
   const [safetyScore, setSafetyScore] = useState(dbUser.safety_score);
   const [preferences, setPreferences] = useState({
@@ -140,7 +276,7 @@ function DashboardPage() {
     try {
       await logoutUser();
       toast.success("Successfully logged out.");
-      navigate({ to: "/login" });
+      navigate({ to: "/" });
     } catch (e) {
       toast.error("Logout failed.");
     } finally {
@@ -189,8 +325,13 @@ function DashboardPage() {
   return (
     <div className="min-h-screen bg-[#FFF9F6] text-[#6D2E5B] flex font-sans antialiased overflow-x-hidden">
       {/* 1. Left Sidebar - Desktop View (Hidden on mobile) */}
-      <aside className="w-[280px] bg-white border-r border-[#6D2E5B]/10 p-6 flex-col justify-between hidden lg:flex shrink-0">
-        <div className="space-y-8">
+      <aside className="relative w-[280px] bg-white border-r border-[#6D2E5B]/10 p-6 flex flex-col justify-between hidden lg:flex shrink-0 overflow-hidden">
+        {/* Background Image covering the entire sidebar */}
+        <div className="absolute inset-0 z-0 pointer-events-none select-none">
+          <img src={sidebarImg} alt="Sidebar background" className="w-full h-full object-cover object-bottom" />
+        </div>
+
+        <div className="relative z-10 space-y-8">
           {/* Logo & Tagline */}
           <Link to="/" className="flex items-center gap-3">
             <img src={logoImg} alt="SHEield AI Logo" className="h-10 w-10 object-contain" />
@@ -208,6 +349,7 @@ function DashboardPage() {
           <nav className="space-y-1.5">
             {[
               { label: "Home", icon: Home },
+              { label: "Ride Verification", icon: CheckCircle2 },
               { label: "Safe Route", icon: Map },
               { label: "Journey Guardian", icon: ShieldCheck },
               { label: "SOS Emergency", icon: Siren, action: handleSosTrigger },
@@ -215,12 +357,15 @@ function DashboardPage() {
               { label: "Safety Intelligence", icon: Cpu },
               { label: "Community", icon: Users },
               { label: "My Reports", icon: FileText },
+              { label: "Log Out", icon: LogOut, action: handleLogout, isDanger: true },
             ].map((item) => (
               <button
                 key={item.label}
                 onClick={item.action ? item.action : () => setActiveTab(item.label)}
                 className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl text-[14px] font-semibold transition ${
-                  activeTab === item.label && !item.action
+                  item.isDanger
+                    ? "text-red-600 hover:bg-red-50 hover:text-red-700"
+                    : activeTab === item.label && !item.action
                     ? "bg-[#6D2E5B]/10 text-primary-deep"
                     : "text-muted-foreground hover:bg-[#6D2E5B]/5 hover:text-primary-deep"
                 }`}
@@ -238,22 +383,17 @@ function DashboardPage() {
         </div>
 
         {/* Companion Illustration Card */}
-        <div className="relative mt-8 overflow-hidden rounded-[26px] bg-gradient-to-br from-[#6D2E5B] to-[#C97A72] text-white p-5 border border-white/20 shadow-md">
-          {/* Illustration crop overlay */}
-          <div className="absolute inset-0 z-0 opacity-40 mix-blend-overlay">
-            <img src={companionImg} alt="Safety companion" className="w-full h-full object-cover" />
-          </div>
-
-          <div className="relative z-10 space-y-4">
-            <div className="text-xs uppercase font-extrabold tracking-wider bg-white/25 inline-block px-2.5 py-0.5 rounded-full">
+        <div className="relative z-10 mt-8 overflow-hidden rounded-[26px] bg-primary-deep/90 backdrop-blur-md text-white p-5 border border-white/10 shadow-lg">
+          <div className="space-y-4">
+            <div className="text-xs uppercase font-extrabold tracking-wider bg-white/20 inline-block px-2.5 py-0.5 rounded-full">
               AI Safety Companion
             </div>
             <p className="text-sm font-semibold leading-snug">Always here to keep you safe.</p>
             <button
               onClick={() => toast.info("Voice assistant conversation activated.")}
-              className="w-full bg-white text-primary-deep font-semibold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 hover:scale-[1.02] transition"
+              className="w-full bg-primary hover:bg-primary-hover text-white font-semibold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 hover:scale-[1.02] transition shadow-md"
             >
-              <MessageSquare className="h-3.5 w-3.5" />
+              <MessageCircle className="h-3.5 w-3.5" />
               <span>Chat with SHEI</span>
             </button>
           </div>
@@ -294,6 +434,7 @@ function DashboardPage() {
                 <nav className="space-y-1">
                   {[
                     { label: "Home", icon: Home },
+                    { label: "Ride Verification", icon: CheckCircle2 },
                     { label: "Safe Route", icon: Map },
                     { label: "Journey Guardian", icon: ShieldCheck },
                     { label: "SOS Emergency", icon: Siren, action: handleSosTrigger },
@@ -301,6 +442,7 @@ function DashboardPage() {
                     { label: "Safety Intelligence", icon: Cpu },
                     { label: "Community", icon: Users },
                     { label: "My Reports", icon: FileText },
+                    { label: "Log Out", icon: LogOut, action: handleLogout, isDanger: true },
                   ].map((item) => (
                     <button
                       key={item.label}
@@ -316,7 +458,9 @@ function DashboardPage() {
                             }
                       }
                       className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[14px] font-semibold transition ${
-                        activeTab === item.label && !item.action
+                        item.isDanger
+                          ? "text-red-600 hover:bg-red-50 hover:text-red-700"
+                          : activeTab === item.label && !item.action
                           ? "bg-[#6D2E5B]/10 text-primary-deep"
                           : "text-muted-foreground hover:bg-[#6D2E5B]/5 hover:text-primary-deep"
                       }`}
@@ -362,10 +506,10 @@ function DashboardPage() {
             </button>
             <div>
               <h1 className="font-serif text-2xl lg:text-3xl font-semibold text-primary-deep flex items-center gap-1.5">
-                Good Morning, {dbUser.full_name.split(" ")[0]} 👋
+                {currentGreeting.text}, {formatFirstName(dbUser.full_name)} 👋
               </h1>
               <p className="text-xs lg:text-sm text-muted-foreground mt-0.5">
-                You're in a safe area. Stay alert, stay confident.
+                {currentGreeting.subtitle}
               </p>
             </div>
           </div>
@@ -377,17 +521,17 @@ function DashboardPage() {
                 <MapPin className="h-4.5 w-4.5" />
               </div>
               <div className="text-left text-xs leading-none">
-                <span className="font-bold text-primary-deep block">Salt Lake, Kolkata</span>
+                <span className="font-bold text-primary-deep block">{weather.locationName}</span>
                 <span className="text-[10px] text-muted-foreground block mt-0.5">Current Location</span>
               </div>
             </div>
 
             {/* Weather widget */}
             <div className="hidden sm:flex items-center gap-2.5 bg-white/70 px-4 py-2.5 rounded-2xl border border-white/60 shadow-sm">
-              <Sun className="h-5 w-5 text-amber-500 animate-spin-slow" />
+              <weather.icon className={`h-5 w-5 ${weather.icon === Sun ? "text-amber-500 animate-spin-slow" : "text-sky-500"}`} />
               <div className="text-left text-xs leading-none">
-                <span className="font-bold text-primary-deep block">28°C</span>
-                <span className="text-[10px] text-muted-foreground block mt-0.5">Partly Cloudy</span>
+                <span className="font-bold text-primary-deep block">{weather.temp}°C</span>
+                <span className="text-[10px] text-muted-foreground block mt-0.5">{weather.condition}</span>
               </div>
             </div>
 
@@ -459,8 +603,11 @@ function DashboardPage() {
 
         {/* Dashboard Panels Grid layout */}
         <div className="p-6 lg:p-10 space-y-8 flex-1">
-          
-          <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+          {activeTab === "Ride Verification" ? (
+            <RideVerificationView dbUser={dbUser} />
+          ) : (
+            <>
+              <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
             
             {/* Left & Center Main Dashboard Area */}
             <div className="xl:col-span-2 space-y-8">
@@ -914,6 +1061,8 @@ function DashboardPage() {
             </div>
 
           </div>
+          </>
+          )}
 
         </div>
 

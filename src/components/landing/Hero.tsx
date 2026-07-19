@@ -41,7 +41,7 @@ export function Hero() {
     <section
       ref={heroRef}
       id="home"
-      className="relative w-full h-screen overflow-hidden bg-[#FFF9F6] flex flex-col justify-between pt-[90px] pb-6 px-6 lg:px-10"
+      className="relative w-full min-h-screen overflow-hidden bg-[#FFF9F6] flex flex-col justify-between pt-[90px] pb-8 lg:pb-6 px-6 lg:px-10"
     >
       {/* Background Image with Slow Zoom (Ken Burns) and Mouse Parallax */}
       <div className="absolute inset-0 z-0 select-none">
@@ -74,7 +74,7 @@ export function Hero() {
       />
 
       {/* Top spacing element for flex alignment */}
-      <div className="h-6" />
+      <div className="h-2 lg:h-4" />
 
       {/* Hero Content (Left, Center Aligned vertically) */}
       <div className="relative z-20 mx-auto w-full max-w-[1400px] flex-1 flex items-center">
@@ -95,7 +95,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
-            className="mt-6 font-display text-[44px] leading-[1.05] text-foreground sm:text-[58px] lg:text-[72px]"
+            className="mt-4 lg:mt-6 font-display text-[38px] sm:text-[50px] lg:text-[64px] xl:text-[72px] leading-[1.05] text-foreground"
           >
             Smart Technology.
             <br />
@@ -109,7 +109,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.25 }}
-            className="mt-6 text-lg leading-relaxed text-muted-foreground max-w-lg"
+            className="mt-4 lg:mt-6 text-base lg:text-lg leading-relaxed text-muted-foreground max-w-lg"
           >
             SHEield AI uses advanced AI to predict risks, provide real-time alerts,
             recommend safer routes, and empower women with intelligent safety tools for every journey.
@@ -120,7 +120,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.35 }}
-            className="mt-8 flex flex-wrap items-center gap-4"
+            className="mt-6 lg:mt-8 flex flex-wrap items-center gap-4"
           >
             <button className="relative overflow-hidden group inline-flex items-center gap-2 rounded-full bg-[#6D2E5B] px-8 py-4 text-[17px] font-semibold text-white shadow-[0_20px_40px_-12px_rgba(109,46,91,0.4)] transition hover:scale-[1.02] hover:bg-[#5C274D] duration-300">
               <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" style={{ transform: "skewX(-20deg)" }} />
@@ -144,8 +144,8 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Floating Statistics Bar & Scroll Indicator (Bottom) */}
-      <div className="relative z-20 mt-auto w-full flex flex-col gap-6 pt-4">
+      {/* Floating Statistics Bar (Bottom) */}
+      <div className="relative z-20 mt-auto w-full pt-4 pb-2">
         {/* Statistics Bar */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -172,19 +172,6 @@ export function Hero() {
               <StatItem label="Communities" target={500} suffix="+" />
             </div>
           </div>
-        </motion.div>
-
-        {/* Scroll Indicator */}
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          className="mx-auto flex flex-col items-center gap-1 cursor-pointer select-none pb-2"
-          onClick={() => {
-            document.getElementById("features")?.scrollIntoView({ behavior: "smooth" });
-          }}
-        >
-          <span className="text-sm font-bold text-[#6D2E5B]">↓</span>
-          <span className="text-[10px] font-bold tracking-widest text-[#6D2E5B] uppercase">Scroll to Explore</span>
         </motion.div>
       </div>
     </section>

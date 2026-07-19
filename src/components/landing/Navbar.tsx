@@ -28,6 +28,8 @@ export function Navbar() {
     getCurrentUser().then((res) => {
       if (res?.user) {
         setCurrentUser(res.user);
+      } else {
+        setCurrentUser(null);
       }
     });
 

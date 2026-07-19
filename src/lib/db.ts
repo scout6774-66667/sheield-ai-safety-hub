@@ -1,4 +1,5 @@
 import { createRequire } from "module";
+import type { PrismaClient } from "../generated/prisma";
 
 if (typeof globalThis.require === "undefined") {
   (globalThis as any).require = createRequire(import.meta.url);
@@ -11,7 +12,7 @@ if (typeof globalThis.module === "undefined") {
   (globalThis as any).module = { exports: {} };
 }
 
-const { PrismaClient } = require("../generated/prisma/index.js") as typeof import("../generated/prisma/index.js");
+const { PrismaClient: PrismaClientInstance } = require("../generated/prisma/index.js") as typeof import("../generated/prisma/index.js");
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
@@ -19,7 +20,7 @@ const globalForPrisma = globalThis as unknown as {
 
 function getPrismaClient(): PrismaClient {
   if (!globalForPrisma.prisma) {
-    globalForPrisma.prisma = new PrismaClient({
+    globalForPrisma.prisma = new PrismaClientInstance({
       datasources: {
         db: {
           url: process.env.DATABASE_URL,

@@ -9,22 +9,23 @@ generator client {
 }
 
 model User {
-  id                       String          @id @default(uuid())
+  id                       String             @id @default(uuid())
   full_name                String
-  email                    String          @unique
-  phone                    String          @unique
+  email                    String             @unique
+  phone                    String             @unique
   password_hash            String
   emergency_contact_name   String?
   emergency_contact_number String?
   profile_image            String?
-  safety_score             Int             @default(92)
-  created_at               DateTime        @default(now())
-  updated_at               DateTime        @updatedAt
+  safety_score             Int                @default(92)
+  created_at               DateTime           @default(now())
+  updated_at               DateTime           @updatedAt
   login_histories          LoginHistory[]
   journeys                 Journey[]
   reports                  Report[]
   notifications            Notification[]
   preferences              UserPreference?
+  ride_verifications       RideVerification[]
 }
 
 model Session {
@@ -96,4 +97,19 @@ model UserPreference {
   silent_guardian  Boolean @default(true)
   location_sharing Boolean @default(true)
   user             User    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+model RideVerification {
+  id                  String   @id @default(uuid())
+  user_id             String
+  vehicle_number      String
+  driver_name         String
+  ride_provider       String
+  verification_status String
+  safety_score        Int
+  verification_time   DateTime @default(now())
+  pickup_location     String?
+  destination         String?
+  created_at          DateTime @default(now())
+  user                User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
 }

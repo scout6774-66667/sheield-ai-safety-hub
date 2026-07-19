@@ -201,6 +201,20 @@ exports.Prisma.UserPreferenceScalarFieldEnum = {
   location_sharing: 'location_sharing'
 };
 
+exports.Prisma.RideVerificationScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  vehicle_number: 'vehicle_number',
+  driver_name: 'driver_name',
+  ride_provider: 'ride_provider',
+  verification_status: 'verification_status',
+  safety_score: 'safety_score',
+  verification_time: 'verification_time',
+  pickup_location: 'pickup_location',
+  destination: 'destination',
+  created_at: 'created_at'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -225,7 +239,8 @@ exports.Prisma.ModelName = {
   Journey: 'Journey',
   Report: 'Report',
   Notification: 'Notification',
-  UserPreference: 'UserPreference'
+  UserPreference: 'UserPreference',
+  RideVerification: 'RideVerification'
 };
 
 /**

@@ -279,3 +279,129 @@ export const triggerSosAlert = createServerFn({ method: "POST" }).handler(async 
 
   return { success: true, report: sosReport };
 });
+
+export const saveRideVerification = createServerFn({ method: "POST" })
+  .validator((data: unknown) => {
+    const payload = data && typeof data === "object" && "data" in data ? (data as any).data : data;
+    const parsed = z
+      .object({
+        vehicle_number: z.string(),
+        driver_name: z.string(),
+        ride_provider: z.string(),
+        verification_status: z.string(),
+        safety_score: z.number(),
+        pickup_location: z.string().optional(),
+        destination: z.string().optional(),
+      })
+      .safeParse(payload);
+    if (!parsed.success) {
+      throw new Error("Invalid ride verification data");
+    }
+    return parsed.data;
+  })
+  .handler(async ({ data }) => {
+    const { db } = await import("./db");
+    const token = getCookie(COOKIE_NAME);
+    if (!token) {
+      throw new Error("Unauthorized");
+    }
+
+    const payload = await verifyJWT(token);
+    if (!payload) {
+      throw new Error("Unauthorized");
+    }
+
+    const userId = payload.userId;
+
+    const newVerification = await db.rideVerification.create({
+      data: {
+        user_id: userId,
+        vehicle_number: data.vehicle_number,
+        driver_name: data.driver_name,
+        ride_provider: data.ride_provider,
+        verification_status: data.verification_status,
+        safety_score: data.safety_score,
+        pickup_location: data.pickup_location || "Kolkata",
+        destination: data.destination || "Destination",
+      },
+    });
+
+    return { success: true, verification: newVerification };
+  });
+
+export const getRideVerifications = createServerFn({ method: "GET" })
+  .handler(async () => {
+    const { db } = await import("./db");
+    const token = getCookie(COOKIE_NAME);
+    if (!token) {
+      throw new Error("Unauthorized");
+    }
+
+    const payload = await verifyJWT(token);
+    if (!payload) {
+      throw new Error("Unauthorized");
+    }
+
+    const userId = payload.userId;
+
+    let verifications = await db.rideVerification.findMany({
+      where: { user_id: userId },
+      orderBy: { created_at: "desc" },
+    });
+
+    if (verifications.length === 0) {
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+      
+      const twoDaysAgo = new Date();
+      twoDaysAgo.setDate(twoDaysAgo.getDate() - 2);
+
+      const threeDaysAgo = new Date();
+      threeDaysAgo.setDate(threeDaysAgo.getDate() - 3);
+
+      await db.rideVerification.createMany({
+        data: [
+          {
+            user_id: userId,
+            vehicle_number: "WB06AB1234",
+            driver_name: "Rahul Das",
+            ride_provider: "Uber",
+            verification_status: "Verified",
+            safety_score: 95,
+            pickup_location: "Salt Lake",
+            destination: "Park Street",
+            created_at: yesterday,
+          },
+          {
+            user_id: userId,
+            vehicle_number: "WB02BD5678",
+            driver_name: "Subodh Sen",
+            ride_provider: "Rapido",
+            verification_status: "Verified",
+            safety_score: 90,
+            pickup_location: "Gariahat",
+            destination: "Sector V",
+            created_at: twoDaysAgo,
+          },
+          {
+            user_id: userId,
+            vehicle_number: "WB04EF9012",
+            driver_name: "Madan Das",
+            ride_provider: "Taxi",
+            verification_status: "Completed Safely",
+            safety_score: 98,
+            pickup_location: "Howrah Station",
+            destination: "Salt Lake",
+            created_at: threeDaysAgo,
+          },
+        ],
+      });
+
+      verifications = await db.rideVerification.findMany({
+        where: { user_id: userId },
+        orderBy: { created_at: "desc" },
+      });
+    }
+
+    return { verifications };
+  });

@@ -25,6 +25,7 @@ model User {
   reports                  Report[]
   notifications            Notification[]
   preferences              UserPreference?
+  ride_verifications       RideVerification[]
 }
 
 model Session {
@@ -96,4 +97,19 @@ model UserPreference {
   silent_guardian  Boolean @default(true)
   location_sharing Boolean @default(true)
   user             User    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+model RideVerification {
+  id                  String   @id @default(uuid())
+  user_id             String
+  vehicle_number      String
+  driver_name         String
+  ride_provider       String
+  verification_status String
+  safety_score        Int
+  verification_time   DateTime @default(now())
+  pickup_location     String?
+  destination         String?
+  created_at          DateTime @default(now())
+  user                User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
 }

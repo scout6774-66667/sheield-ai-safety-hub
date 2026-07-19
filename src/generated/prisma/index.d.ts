@@ -53,6 +53,11 @@ export type Notification = $Result.DefaultSelection<Prisma.$NotificationPayload>
  * 
  */
 export type UserPreference = $Result.DefaultSelection<Prisma.$UserPreferencePayload>
+/**
+ * Model RideVerification
+ * 
+ */
+export type RideVerification = $Result.DefaultSelection<Prisma.$RideVerificationPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -251,6 +256,16 @@ export class PrismaClient<
     * ```
     */
   get userPreference(): Prisma.UserPreferenceDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.rideVerification`: Exposes CRUD operations for the **RideVerification** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RideVerifications
+    * const rideVerifications = await prisma.rideVerification.findMany()
+    * ```
+    */
+  get rideVerification(): Prisma.RideVerificationDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -699,7 +714,8 @@ export namespace Prisma {
     Journey: 'Journey',
     Report: 'Report',
     Notification: 'Notification',
-    UserPreference: 'UserPreference'
+    UserPreference: 'UserPreference',
+    RideVerification: 'RideVerification'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -718,7 +734,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "session" | "loginHistory" | "passwordReset" | "journey" | "report" | "notification" | "userPreference"
+      modelProps: "user" | "session" | "loginHistory" | "passwordReset" | "journey" | "report" | "notification" | "userPreference" | "rideVerification"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1314,6 +1330,80 @@ export namespace Prisma {
           }
         }
       }
+      RideVerification: {
+        payload: Prisma.$RideVerificationPayload<ExtArgs>
+        fields: Prisma.RideVerificationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RideVerificationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RideVerificationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RideVerificationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RideVerificationPayload>
+          }
+          findFirst: {
+            args: Prisma.RideVerificationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RideVerificationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RideVerificationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RideVerificationPayload>
+          }
+          findMany: {
+            args: Prisma.RideVerificationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RideVerificationPayload>[]
+          }
+          create: {
+            args: Prisma.RideVerificationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RideVerificationPayload>
+          }
+          createMany: {
+            args: Prisma.RideVerificationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RideVerificationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RideVerificationPayload>[]
+          }
+          delete: {
+            args: Prisma.RideVerificationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RideVerificationPayload>
+          }
+          update: {
+            args: Prisma.RideVerificationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RideVerificationPayload>
+          }
+          deleteMany: {
+            args: Prisma.RideVerificationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RideVerificationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.RideVerificationUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RideVerificationPayload>[]
+          }
+          upsert: {
+            args: Prisma.RideVerificationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RideVerificationPayload>
+          }
+          aggregate: {
+            args: Prisma.RideVerificationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRideVerification>
+          }
+          groupBy: {
+            args: Prisma.RideVerificationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RideVerificationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RideVerificationCountArgs<ExtArgs>
+            result: $Utils.Optional<RideVerificationCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1418,6 +1508,7 @@ export namespace Prisma {
     report?: ReportOmit
     notification?: NotificationOmit
     userPreference?: UserPreferenceOmit
+    rideVerification?: RideVerificationOmit
   }
 
   /* Types for Logging */
@@ -1502,6 +1593,7 @@ export namespace Prisma {
     journeys: number
     reports: number
     notifications: number
+    ride_verifications: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -1509,6 +1601,7 @@ export namespace Prisma {
     journeys?: boolean | UserCountOutputTypeCountJourneysArgs
     reports?: boolean | UserCountOutputTypeCountReportsArgs
     notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
+    ride_verifications?: boolean | UserCountOutputTypeCountRide_verificationsArgs
   }
 
   // Custom InputTypes
@@ -1548,6 +1641,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountNotificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: NotificationWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountRide_verificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RideVerificationWhereInput
   }
 
 
@@ -1806,6 +1906,7 @@ export namespace Prisma {
     reports?: boolean | User$reportsArgs<ExtArgs>
     notifications?: boolean | User$notificationsArgs<ExtArgs>
     preferences?: boolean | User$preferencesArgs<ExtArgs>
+    ride_verifications?: boolean | User$ride_verificationsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -1858,6 +1959,7 @@ export namespace Prisma {
     reports?: boolean | User$reportsArgs<ExtArgs>
     notifications?: boolean | User$notificationsArgs<ExtArgs>
     preferences?: boolean | User$preferencesArgs<ExtArgs>
+    ride_verifications?: boolean | User$ride_verificationsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -1871,6 +1973,7 @@ export namespace Prisma {
       reports: Prisma.$ReportPayload<ExtArgs>[]
       notifications: Prisma.$NotificationPayload<ExtArgs>[]
       preferences: Prisma.$UserPreferencePayload<ExtArgs> | null
+      ride_verifications: Prisma.$RideVerificationPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -2283,6 +2386,7 @@ export namespace Prisma {
     reports<T extends User$reportsArgs<ExtArgs> = {}>(args?: Subset<T, User$reportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     notifications<T extends User$notificationsArgs<ExtArgs> = {}>(args?: Subset<T, User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     preferences<T extends User$preferencesArgs<ExtArgs> = {}>(args?: Subset<T, User$preferencesArgs<ExtArgs>>): Prisma__UserPreferenceClient<$Result.GetResult<Prisma.$UserPreferencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    ride_verifications<T extends User$ride_verificationsArgs<ExtArgs> = {}>(args?: Subset<T, User$ride_verificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RideVerificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2823,6 +2927,30 @@ export namespace Prisma {
      */
     include?: UserPreferenceInclude<ExtArgs> | null
     where?: UserPreferenceWhereInput
+  }
+
+  /**
+   * User.ride_verifications
+   */
+  export type User$ride_verificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RideVerification
+     */
+    select?: RideVerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RideVerification
+     */
+    omit?: RideVerificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RideVerificationInclude<ExtArgs> | null
+    where?: RideVerificationWhereInput
+    orderBy?: RideVerificationOrderByWithRelationInput | RideVerificationOrderByWithRelationInput[]
+    cursor?: RideVerificationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RideVerificationScalarFieldEnum | RideVerificationScalarFieldEnum[]
   }
 
   /**
@@ -10293,6 +10421,1176 @@ export namespace Prisma {
 
 
   /**
+   * Model RideVerification
+   */
+
+  export type AggregateRideVerification = {
+    _count: RideVerificationCountAggregateOutputType | null
+    _avg: RideVerificationAvgAggregateOutputType | null
+    _sum: RideVerificationSumAggregateOutputType | null
+    _min: RideVerificationMinAggregateOutputType | null
+    _max: RideVerificationMaxAggregateOutputType | null
+  }
+
+  export type RideVerificationAvgAggregateOutputType = {
+    safety_score: number | null
+  }
+
+  export type RideVerificationSumAggregateOutputType = {
+    safety_score: number | null
+  }
+
+  export type RideVerificationMinAggregateOutputType = {
+    id: string | null
+    user_id: string | null
+    vehicle_number: string | null
+    driver_name: string | null
+    ride_provider: string | null
+    verification_status: string | null
+    safety_score: number | null
+    verification_time: Date | null
+    pickup_location: string | null
+    destination: string | null
+    created_at: Date | null
+  }
+
+  export type RideVerificationMaxAggregateOutputType = {
+    id: string | null
+    user_id: string | null
+    vehicle_number: string | null
+    driver_name: string | null
+    ride_provider: string | null
+    verification_status: string | null
+    safety_score: number | null
+    verification_time: Date | null
+    pickup_location: string | null
+    destination: string | null
+    created_at: Date | null
+  }
+
+  export type RideVerificationCountAggregateOutputType = {
+    id: number
+    user_id: number
+    vehicle_number: number
+    driver_name: number
+    ride_provider: number
+    verification_status: number
+    safety_score: number
+    verification_time: number
+    pickup_location: number
+    destination: number
+    created_at: number
+    _all: number
+  }
+
+
+  export type RideVerificationAvgAggregateInputType = {
+    safety_score?: true
+  }
+
+  export type RideVerificationSumAggregateInputType = {
+    safety_score?: true
+  }
+
+  export type RideVerificationMinAggregateInputType = {
+    id?: true
+    user_id?: true
+    vehicle_number?: true
+    driver_name?: true
+    ride_provider?: true
+    verification_status?: true
+    safety_score?: true
+    verification_time?: true
+    pickup_location?: true
+    destination?: true
+    created_at?: true
+  }
+
+  export type RideVerificationMaxAggregateInputType = {
+    id?: true
+    user_id?: true
+    vehicle_number?: true
+    driver_name?: true
+    ride_provider?: true
+    verification_status?: true
+    safety_score?: true
+    verification_time?: true
+    pickup_location?: true
+    destination?: true
+    created_at?: true
+  }
+
+  export type RideVerificationCountAggregateInputType = {
+    id?: true
+    user_id?: true
+    vehicle_number?: true
+    driver_name?: true
+    ride_provider?: true
+    verification_status?: true
+    safety_score?: true
+    verification_time?: true
+    pickup_location?: true
+    destination?: true
+    created_at?: true
+    _all?: true
+  }
+
+  export type RideVerificationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RideVerification to aggregate.
+     */
+    where?: RideVerificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RideVerifications to fetch.
+     */
+    orderBy?: RideVerificationOrderByWithRelationInput | RideVerificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RideVerificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RideVerifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RideVerifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RideVerifications
+    **/
+    _count?: true | RideVerificationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RideVerificationAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RideVerificationSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RideVerificationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RideVerificationMaxAggregateInputType
+  }
+
+  export type GetRideVerificationAggregateType<T extends RideVerificationAggregateArgs> = {
+        [P in keyof T & keyof AggregateRideVerification]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRideVerification[P]>
+      : GetScalarType<T[P], AggregateRideVerification[P]>
+  }
+
+
+
+
+  export type RideVerificationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RideVerificationWhereInput
+    orderBy?: RideVerificationOrderByWithAggregationInput | RideVerificationOrderByWithAggregationInput[]
+    by: RideVerificationScalarFieldEnum[] | RideVerificationScalarFieldEnum
+    having?: RideVerificationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RideVerificationCountAggregateInputType | true
+    _avg?: RideVerificationAvgAggregateInputType
+    _sum?: RideVerificationSumAggregateInputType
+    _min?: RideVerificationMinAggregateInputType
+    _max?: RideVerificationMaxAggregateInputType
+  }
+
+  export type RideVerificationGroupByOutputType = {
+    id: string
+    user_id: string
+    vehicle_number: string
+    driver_name: string
+    ride_provider: string
+    verification_status: string
+    safety_score: number
+    verification_time: Date
+    pickup_location: string | null
+    destination: string | null
+    created_at: Date
+    _count: RideVerificationCountAggregateOutputType | null
+    _avg: RideVerificationAvgAggregateOutputType | null
+    _sum: RideVerificationSumAggregateOutputType | null
+    _min: RideVerificationMinAggregateOutputType | null
+    _max: RideVerificationMaxAggregateOutputType | null
+  }
+
+  type GetRideVerificationGroupByPayload<T extends RideVerificationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RideVerificationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RideVerificationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RideVerificationGroupByOutputType[P]>
+            : GetScalarType<T[P], RideVerificationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RideVerificationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    user_id?: boolean
+    vehicle_number?: boolean
+    driver_name?: boolean
+    ride_provider?: boolean
+    verification_status?: boolean
+    safety_score?: boolean
+    verification_time?: boolean
+    pickup_location?: boolean
+    destination?: boolean
+    created_at?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["rideVerification"]>
+
+  export type RideVerificationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    user_id?: boolean
+    vehicle_number?: boolean
+    driver_name?: boolean
+    ride_provider?: boolean
+    verification_status?: boolean
+    safety_score?: boolean
+    verification_time?: boolean
+    pickup_location?: boolean
+    destination?: boolean
+    created_at?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["rideVerification"]>
+
+  export type RideVerificationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    user_id?: boolean
+    vehicle_number?: boolean
+    driver_name?: boolean
+    ride_provider?: boolean
+    verification_status?: boolean
+    safety_score?: boolean
+    verification_time?: boolean
+    pickup_location?: boolean
+    destination?: boolean
+    created_at?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["rideVerification"]>
+
+  export type RideVerificationSelectScalar = {
+    id?: boolean
+    user_id?: boolean
+    vehicle_number?: boolean
+    driver_name?: boolean
+    ride_provider?: boolean
+    verification_status?: boolean
+    safety_score?: boolean
+    verification_time?: boolean
+    pickup_location?: boolean
+    destination?: boolean
+    created_at?: boolean
+  }
+
+  export type RideVerificationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "user_id" | "vehicle_number" | "driver_name" | "ride_provider" | "verification_status" | "safety_score" | "verification_time" | "pickup_location" | "destination" | "created_at", ExtArgs["result"]["rideVerification"]>
+  export type RideVerificationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type RideVerificationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type RideVerificationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $RideVerificationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RideVerification"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      user_id: string
+      vehicle_number: string
+      driver_name: string
+      ride_provider: string
+      verification_status: string
+      safety_score: number
+      verification_time: Date
+      pickup_location: string | null
+      destination: string | null
+      created_at: Date
+    }, ExtArgs["result"]["rideVerification"]>
+    composites: {}
+  }
+
+  type RideVerificationGetPayload<S extends boolean | null | undefined | RideVerificationDefaultArgs> = $Result.GetResult<Prisma.$RideVerificationPayload, S>
+
+  type RideVerificationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RideVerificationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RideVerificationCountAggregateInputType | true
+    }
+
+  export interface RideVerificationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RideVerification'], meta: { name: 'RideVerification' } }
+    /**
+     * Find zero or one RideVerification that matches the filter.
+     * @param {RideVerificationFindUniqueArgs} args - Arguments to find a RideVerification
+     * @example
+     * // Get one RideVerification
+     * const rideVerification = await prisma.rideVerification.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RideVerificationFindUniqueArgs>(args: SelectSubset<T, RideVerificationFindUniqueArgs<ExtArgs>>): Prisma__RideVerificationClient<$Result.GetResult<Prisma.$RideVerificationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one RideVerification that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RideVerificationFindUniqueOrThrowArgs} args - Arguments to find a RideVerification
+     * @example
+     * // Get one RideVerification
+     * const rideVerification = await prisma.rideVerification.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RideVerificationFindUniqueOrThrowArgs>(args: SelectSubset<T, RideVerificationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RideVerificationClient<$Result.GetResult<Prisma.$RideVerificationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RideVerification that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RideVerificationFindFirstArgs} args - Arguments to find a RideVerification
+     * @example
+     * // Get one RideVerification
+     * const rideVerification = await prisma.rideVerification.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RideVerificationFindFirstArgs>(args?: SelectSubset<T, RideVerificationFindFirstArgs<ExtArgs>>): Prisma__RideVerificationClient<$Result.GetResult<Prisma.$RideVerificationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RideVerification that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RideVerificationFindFirstOrThrowArgs} args - Arguments to find a RideVerification
+     * @example
+     * // Get one RideVerification
+     * const rideVerification = await prisma.rideVerification.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RideVerificationFindFirstOrThrowArgs>(args?: SelectSubset<T, RideVerificationFindFirstOrThrowArgs<ExtArgs>>): Prisma__RideVerificationClient<$Result.GetResult<Prisma.$RideVerificationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more RideVerifications that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RideVerificationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RideVerifications
+     * const rideVerifications = await prisma.rideVerification.findMany()
+     * 
+     * // Get first 10 RideVerifications
+     * const rideVerifications = await prisma.rideVerification.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const rideVerificationWithIdOnly = await prisma.rideVerification.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RideVerificationFindManyArgs>(args?: SelectSubset<T, RideVerificationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RideVerificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a RideVerification.
+     * @param {RideVerificationCreateArgs} args - Arguments to create a RideVerification.
+     * @example
+     * // Create one RideVerification
+     * const RideVerification = await prisma.rideVerification.create({
+     *   data: {
+     *     // ... data to create a RideVerification
+     *   }
+     * })
+     * 
+     */
+    create<T extends RideVerificationCreateArgs>(args: SelectSubset<T, RideVerificationCreateArgs<ExtArgs>>): Prisma__RideVerificationClient<$Result.GetResult<Prisma.$RideVerificationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many RideVerifications.
+     * @param {RideVerificationCreateManyArgs} args - Arguments to create many RideVerifications.
+     * @example
+     * // Create many RideVerifications
+     * const rideVerification = await prisma.rideVerification.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RideVerificationCreateManyArgs>(args?: SelectSubset<T, RideVerificationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many RideVerifications and returns the data saved in the database.
+     * @param {RideVerificationCreateManyAndReturnArgs} args - Arguments to create many RideVerifications.
+     * @example
+     * // Create many RideVerifications
+     * const rideVerification = await prisma.rideVerification.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many RideVerifications and only return the `id`
+     * const rideVerificationWithIdOnly = await prisma.rideVerification.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RideVerificationCreateManyAndReturnArgs>(args?: SelectSubset<T, RideVerificationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RideVerificationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a RideVerification.
+     * @param {RideVerificationDeleteArgs} args - Arguments to delete one RideVerification.
+     * @example
+     * // Delete one RideVerification
+     * const RideVerification = await prisma.rideVerification.delete({
+     *   where: {
+     *     // ... filter to delete one RideVerification
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RideVerificationDeleteArgs>(args: SelectSubset<T, RideVerificationDeleteArgs<ExtArgs>>): Prisma__RideVerificationClient<$Result.GetResult<Prisma.$RideVerificationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one RideVerification.
+     * @param {RideVerificationUpdateArgs} args - Arguments to update one RideVerification.
+     * @example
+     * // Update one RideVerification
+     * const rideVerification = await prisma.rideVerification.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RideVerificationUpdateArgs>(args: SelectSubset<T, RideVerificationUpdateArgs<ExtArgs>>): Prisma__RideVerificationClient<$Result.GetResult<Prisma.$RideVerificationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more RideVerifications.
+     * @param {RideVerificationDeleteManyArgs} args - Arguments to filter RideVerifications to delete.
+     * @example
+     * // Delete a few RideVerifications
+     * const { count } = await prisma.rideVerification.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RideVerificationDeleteManyArgs>(args?: SelectSubset<T, RideVerificationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RideVerifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RideVerificationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RideVerifications
+     * const rideVerification = await prisma.rideVerification.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RideVerificationUpdateManyArgs>(args: SelectSubset<T, RideVerificationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RideVerifications and returns the data updated in the database.
+     * @param {RideVerificationUpdateManyAndReturnArgs} args - Arguments to update many RideVerifications.
+     * @example
+     * // Update many RideVerifications
+     * const rideVerification = await prisma.rideVerification.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more RideVerifications and only return the `id`
+     * const rideVerificationWithIdOnly = await prisma.rideVerification.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends RideVerificationUpdateManyAndReturnArgs>(args: SelectSubset<T, RideVerificationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RideVerificationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one RideVerification.
+     * @param {RideVerificationUpsertArgs} args - Arguments to update or create a RideVerification.
+     * @example
+     * // Update or create a RideVerification
+     * const rideVerification = await prisma.rideVerification.upsert({
+     *   create: {
+     *     // ... data to create a RideVerification
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RideVerification we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RideVerificationUpsertArgs>(args: SelectSubset<T, RideVerificationUpsertArgs<ExtArgs>>): Prisma__RideVerificationClient<$Result.GetResult<Prisma.$RideVerificationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of RideVerifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RideVerificationCountArgs} args - Arguments to filter RideVerifications to count.
+     * @example
+     * // Count the number of RideVerifications
+     * const count = await prisma.rideVerification.count({
+     *   where: {
+     *     // ... the filter for the RideVerifications we want to count
+     *   }
+     * })
+    **/
+    count<T extends RideVerificationCountArgs>(
+      args?: Subset<T, RideVerificationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RideVerificationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RideVerification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RideVerificationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RideVerificationAggregateArgs>(args: Subset<T, RideVerificationAggregateArgs>): Prisma.PrismaPromise<GetRideVerificationAggregateType<T>>
+
+    /**
+     * Group by RideVerification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RideVerificationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RideVerificationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RideVerificationGroupByArgs['orderBy'] }
+        : { orderBy?: RideVerificationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RideVerificationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRideVerificationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RideVerification model
+   */
+  readonly fields: RideVerificationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RideVerification.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RideVerificationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RideVerification model
+   */
+  interface RideVerificationFieldRefs {
+    readonly id: FieldRef<"RideVerification", 'String'>
+    readonly user_id: FieldRef<"RideVerification", 'String'>
+    readonly vehicle_number: FieldRef<"RideVerification", 'String'>
+    readonly driver_name: FieldRef<"RideVerification", 'String'>
+    readonly ride_provider: FieldRef<"RideVerification", 'String'>
+    readonly verification_status: FieldRef<"RideVerification", 'String'>
+    readonly safety_score: FieldRef<"RideVerification", 'Int'>
+    readonly verification_time: FieldRef<"RideVerification", 'DateTime'>
+    readonly pickup_location: FieldRef<"RideVerification", 'String'>
+    readonly destination: FieldRef<"RideVerification", 'String'>
+    readonly created_at: FieldRef<"RideVerification", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RideVerification findUnique
+   */
+  export type RideVerificationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RideVerification
+     */
+    select?: RideVerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RideVerification
+     */
+    omit?: RideVerificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RideVerificationInclude<ExtArgs> | null
+    /**
+     * Filter, which RideVerification to fetch.
+     */
+    where: RideVerificationWhereUniqueInput
+  }
+
+  /**
+   * RideVerification findUniqueOrThrow
+   */
+  export type RideVerificationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RideVerification
+     */
+    select?: RideVerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RideVerification
+     */
+    omit?: RideVerificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RideVerificationInclude<ExtArgs> | null
+    /**
+     * Filter, which RideVerification to fetch.
+     */
+    where: RideVerificationWhereUniqueInput
+  }
+
+  /**
+   * RideVerification findFirst
+   */
+  export type RideVerificationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RideVerification
+     */
+    select?: RideVerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RideVerification
+     */
+    omit?: RideVerificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RideVerificationInclude<ExtArgs> | null
+    /**
+     * Filter, which RideVerification to fetch.
+     */
+    where?: RideVerificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RideVerifications to fetch.
+     */
+    orderBy?: RideVerificationOrderByWithRelationInput | RideVerificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RideVerifications.
+     */
+    cursor?: RideVerificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RideVerifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RideVerifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RideVerifications.
+     */
+    distinct?: RideVerificationScalarFieldEnum | RideVerificationScalarFieldEnum[]
+  }
+
+  /**
+   * RideVerification findFirstOrThrow
+   */
+  export type RideVerificationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RideVerification
+     */
+    select?: RideVerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RideVerification
+     */
+    omit?: RideVerificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RideVerificationInclude<ExtArgs> | null
+    /**
+     * Filter, which RideVerification to fetch.
+     */
+    where?: RideVerificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RideVerifications to fetch.
+     */
+    orderBy?: RideVerificationOrderByWithRelationInput | RideVerificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RideVerifications.
+     */
+    cursor?: RideVerificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RideVerifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RideVerifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RideVerifications.
+     */
+    distinct?: RideVerificationScalarFieldEnum | RideVerificationScalarFieldEnum[]
+  }
+
+  /**
+   * RideVerification findMany
+   */
+  export type RideVerificationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RideVerification
+     */
+    select?: RideVerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RideVerification
+     */
+    omit?: RideVerificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RideVerificationInclude<ExtArgs> | null
+    /**
+     * Filter, which RideVerifications to fetch.
+     */
+    where?: RideVerificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RideVerifications to fetch.
+     */
+    orderBy?: RideVerificationOrderByWithRelationInput | RideVerificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RideVerifications.
+     */
+    cursor?: RideVerificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RideVerifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RideVerifications.
+     */
+    skip?: number
+    distinct?: RideVerificationScalarFieldEnum | RideVerificationScalarFieldEnum[]
+  }
+
+  /**
+   * RideVerification create
+   */
+  export type RideVerificationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RideVerification
+     */
+    select?: RideVerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RideVerification
+     */
+    omit?: RideVerificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RideVerificationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a RideVerification.
+     */
+    data: XOR<RideVerificationCreateInput, RideVerificationUncheckedCreateInput>
+  }
+
+  /**
+   * RideVerification createMany
+   */
+  export type RideVerificationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RideVerifications.
+     */
+    data: RideVerificationCreateManyInput | RideVerificationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RideVerification createManyAndReturn
+   */
+  export type RideVerificationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RideVerification
+     */
+    select?: RideVerificationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RideVerification
+     */
+    omit?: RideVerificationOmit<ExtArgs> | null
+    /**
+     * The data used to create many RideVerifications.
+     */
+    data: RideVerificationCreateManyInput | RideVerificationCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RideVerificationIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RideVerification update
+   */
+  export type RideVerificationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RideVerification
+     */
+    select?: RideVerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RideVerification
+     */
+    omit?: RideVerificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RideVerificationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a RideVerification.
+     */
+    data: XOR<RideVerificationUpdateInput, RideVerificationUncheckedUpdateInput>
+    /**
+     * Choose, which RideVerification to update.
+     */
+    where: RideVerificationWhereUniqueInput
+  }
+
+  /**
+   * RideVerification updateMany
+   */
+  export type RideVerificationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RideVerifications.
+     */
+    data: XOR<RideVerificationUpdateManyMutationInput, RideVerificationUncheckedUpdateManyInput>
+    /**
+     * Filter which RideVerifications to update
+     */
+    where?: RideVerificationWhereInput
+    /**
+     * Limit how many RideVerifications to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RideVerification updateManyAndReturn
+   */
+  export type RideVerificationUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RideVerification
+     */
+    select?: RideVerificationSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RideVerification
+     */
+    omit?: RideVerificationOmit<ExtArgs> | null
+    /**
+     * The data used to update RideVerifications.
+     */
+    data: XOR<RideVerificationUpdateManyMutationInput, RideVerificationUncheckedUpdateManyInput>
+    /**
+     * Filter which RideVerifications to update
+     */
+    where?: RideVerificationWhereInput
+    /**
+     * Limit how many RideVerifications to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RideVerificationIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RideVerification upsert
+   */
+  export type RideVerificationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RideVerification
+     */
+    select?: RideVerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RideVerification
+     */
+    omit?: RideVerificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RideVerificationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the RideVerification to update in case it exists.
+     */
+    where: RideVerificationWhereUniqueInput
+    /**
+     * In case the RideVerification found by the `where` argument doesn't exist, create a new RideVerification with this data.
+     */
+    create: XOR<RideVerificationCreateInput, RideVerificationUncheckedCreateInput>
+    /**
+     * In case the RideVerification was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RideVerificationUpdateInput, RideVerificationUncheckedUpdateInput>
+  }
+
+  /**
+   * RideVerification delete
+   */
+  export type RideVerificationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RideVerification
+     */
+    select?: RideVerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RideVerification
+     */
+    omit?: RideVerificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RideVerificationInclude<ExtArgs> | null
+    /**
+     * Filter which RideVerification to delete.
+     */
+    where: RideVerificationWhereUniqueInput
+  }
+
+  /**
+   * RideVerification deleteMany
+   */
+  export type RideVerificationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RideVerifications to delete
+     */
+    where?: RideVerificationWhereInput
+    /**
+     * Limit how many RideVerifications to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * RideVerification without action
+   */
+  export type RideVerificationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RideVerification
+     */
+    select?: RideVerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RideVerification
+     */
+    omit?: RideVerificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RideVerificationInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -10410,6 +11708,23 @@ export namespace Prisma {
   export type UserPreferenceScalarFieldEnum = (typeof UserPreferenceScalarFieldEnum)[keyof typeof UserPreferenceScalarFieldEnum]
 
 
+  export const RideVerificationScalarFieldEnum: {
+    id: 'id',
+    user_id: 'user_id',
+    vehicle_number: 'vehicle_number',
+    driver_name: 'driver_name',
+    ride_provider: 'ride_provider',
+    verification_status: 'verification_status',
+    safety_score: 'safety_score',
+    verification_time: 'verification_time',
+    pickup_location: 'pickup_location',
+    destination: 'destination',
+    created_at: 'created_at'
+  };
+
+  export type RideVerificationScalarFieldEnum = (typeof RideVerificationScalarFieldEnum)[keyof typeof RideVerificationScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -10525,6 +11840,7 @@ export namespace Prisma {
     reports?: ReportListRelationFilter
     notifications?: NotificationListRelationFilter
     preferences?: XOR<UserPreferenceNullableScalarRelationFilter, UserPreferenceWhereInput> | null
+    ride_verifications?: RideVerificationListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -10544,6 +11860,7 @@ export namespace Prisma {
     reports?: ReportOrderByRelationAggregateInput
     notifications?: NotificationOrderByRelationAggregateInput
     preferences?: UserPreferenceOrderByWithRelationInput
+    ride_verifications?: RideVerificationOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -10566,6 +11883,7 @@ export namespace Prisma {
     reports?: ReportListRelationFilter
     notifications?: NotificationListRelationFilter
     preferences?: XOR<UserPreferenceNullableScalarRelationFilter, UserPreferenceWhereInput> | null
+    ride_verifications?: RideVerificationListRelationFilter
   }, "id" | "email" | "phone">
 
   export type UserOrderByWithAggregationInput = {
@@ -11035,6 +12353,93 @@ export namespace Prisma {
     location_sharing?: BoolWithAggregatesFilter<"UserPreference"> | boolean
   }
 
+  export type RideVerificationWhereInput = {
+    AND?: RideVerificationWhereInput | RideVerificationWhereInput[]
+    OR?: RideVerificationWhereInput[]
+    NOT?: RideVerificationWhereInput | RideVerificationWhereInput[]
+    id?: StringFilter<"RideVerification"> | string
+    user_id?: StringFilter<"RideVerification"> | string
+    vehicle_number?: StringFilter<"RideVerification"> | string
+    driver_name?: StringFilter<"RideVerification"> | string
+    ride_provider?: StringFilter<"RideVerification"> | string
+    verification_status?: StringFilter<"RideVerification"> | string
+    safety_score?: IntFilter<"RideVerification"> | number
+    verification_time?: DateTimeFilter<"RideVerification"> | Date | string
+    pickup_location?: StringNullableFilter<"RideVerification"> | string | null
+    destination?: StringNullableFilter<"RideVerification"> | string | null
+    created_at?: DateTimeFilter<"RideVerification"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type RideVerificationOrderByWithRelationInput = {
+    id?: SortOrder
+    user_id?: SortOrder
+    vehicle_number?: SortOrder
+    driver_name?: SortOrder
+    ride_provider?: SortOrder
+    verification_status?: SortOrder
+    safety_score?: SortOrder
+    verification_time?: SortOrder
+    pickup_location?: SortOrderInput | SortOrder
+    destination?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type RideVerificationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: RideVerificationWhereInput | RideVerificationWhereInput[]
+    OR?: RideVerificationWhereInput[]
+    NOT?: RideVerificationWhereInput | RideVerificationWhereInput[]
+    user_id?: StringFilter<"RideVerification"> | string
+    vehicle_number?: StringFilter<"RideVerification"> | string
+    driver_name?: StringFilter<"RideVerification"> | string
+    ride_provider?: StringFilter<"RideVerification"> | string
+    verification_status?: StringFilter<"RideVerification"> | string
+    safety_score?: IntFilter<"RideVerification"> | number
+    verification_time?: DateTimeFilter<"RideVerification"> | Date | string
+    pickup_location?: StringNullableFilter<"RideVerification"> | string | null
+    destination?: StringNullableFilter<"RideVerification"> | string | null
+    created_at?: DateTimeFilter<"RideVerification"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type RideVerificationOrderByWithAggregationInput = {
+    id?: SortOrder
+    user_id?: SortOrder
+    vehicle_number?: SortOrder
+    driver_name?: SortOrder
+    ride_provider?: SortOrder
+    verification_status?: SortOrder
+    safety_score?: SortOrder
+    verification_time?: SortOrder
+    pickup_location?: SortOrderInput | SortOrder
+    destination?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    _count?: RideVerificationCountOrderByAggregateInput
+    _avg?: RideVerificationAvgOrderByAggregateInput
+    _max?: RideVerificationMaxOrderByAggregateInput
+    _min?: RideVerificationMinOrderByAggregateInput
+    _sum?: RideVerificationSumOrderByAggregateInput
+  }
+
+  export type RideVerificationScalarWhereWithAggregatesInput = {
+    AND?: RideVerificationScalarWhereWithAggregatesInput | RideVerificationScalarWhereWithAggregatesInput[]
+    OR?: RideVerificationScalarWhereWithAggregatesInput[]
+    NOT?: RideVerificationScalarWhereWithAggregatesInput | RideVerificationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"RideVerification"> | string
+    user_id?: StringWithAggregatesFilter<"RideVerification"> | string
+    vehicle_number?: StringWithAggregatesFilter<"RideVerification"> | string
+    driver_name?: StringWithAggregatesFilter<"RideVerification"> | string
+    ride_provider?: StringWithAggregatesFilter<"RideVerification"> | string
+    verification_status?: StringWithAggregatesFilter<"RideVerification"> | string
+    safety_score?: IntWithAggregatesFilter<"RideVerification"> | number
+    verification_time?: DateTimeWithAggregatesFilter<"RideVerification"> | Date | string
+    pickup_location?: StringNullableWithAggregatesFilter<"RideVerification"> | string | null
+    destination?: StringNullableWithAggregatesFilter<"RideVerification"> | string | null
+    created_at?: DateTimeWithAggregatesFilter<"RideVerification"> | Date | string
+  }
+
   export type UserCreateInput = {
     id?: string
     full_name: string
@@ -11052,6 +12457,7 @@ export namespace Prisma {
     reports?: ReportCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -11071,6 +12477,7 @@ export namespace Prisma {
     reports?: ReportUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -11090,6 +12497,7 @@ export namespace Prisma {
     reports?: ReportUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -11109,6 +12517,7 @@ export namespace Prisma {
     reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -11610,6 +13019,103 @@ export namespace Prisma {
     location_sharing?: BoolFieldUpdateOperationsInput | boolean
   }
 
+  export type RideVerificationCreateInput = {
+    id?: string
+    vehicle_number: string
+    driver_name: string
+    ride_provider: string
+    verification_status: string
+    safety_score: number
+    verification_time?: Date | string
+    pickup_location?: string | null
+    destination?: string | null
+    created_at?: Date | string
+    user: UserCreateNestedOneWithoutRide_verificationsInput
+  }
+
+  export type RideVerificationUncheckedCreateInput = {
+    id?: string
+    user_id: string
+    vehicle_number: string
+    driver_name: string
+    ride_provider: string
+    verification_status: string
+    safety_score: number
+    verification_time?: Date | string
+    pickup_location?: string | null
+    destination?: string | null
+    created_at?: Date | string
+  }
+
+  export type RideVerificationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    vehicle_number?: StringFieldUpdateOperationsInput | string
+    driver_name?: StringFieldUpdateOperationsInput | string
+    ride_provider?: StringFieldUpdateOperationsInput | string
+    verification_status?: StringFieldUpdateOperationsInput | string
+    safety_score?: IntFieldUpdateOperationsInput | number
+    verification_time?: DateTimeFieldUpdateOperationsInput | Date | string
+    pickup_location?: NullableStringFieldUpdateOperationsInput | string | null
+    destination?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutRide_verificationsNestedInput
+  }
+
+  export type RideVerificationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    vehicle_number?: StringFieldUpdateOperationsInput | string
+    driver_name?: StringFieldUpdateOperationsInput | string
+    ride_provider?: StringFieldUpdateOperationsInput | string
+    verification_status?: StringFieldUpdateOperationsInput | string
+    safety_score?: IntFieldUpdateOperationsInput | number
+    verification_time?: DateTimeFieldUpdateOperationsInput | Date | string
+    pickup_location?: NullableStringFieldUpdateOperationsInput | string | null
+    destination?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RideVerificationCreateManyInput = {
+    id?: string
+    user_id: string
+    vehicle_number: string
+    driver_name: string
+    ride_provider: string
+    verification_status: string
+    safety_score: number
+    verification_time?: Date | string
+    pickup_location?: string | null
+    destination?: string | null
+    created_at?: Date | string
+  }
+
+  export type RideVerificationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    vehicle_number?: StringFieldUpdateOperationsInput | string
+    driver_name?: StringFieldUpdateOperationsInput | string
+    ride_provider?: StringFieldUpdateOperationsInput | string
+    verification_status?: StringFieldUpdateOperationsInput | string
+    safety_score?: IntFieldUpdateOperationsInput | number
+    verification_time?: DateTimeFieldUpdateOperationsInput | Date | string
+    pickup_location?: NullableStringFieldUpdateOperationsInput | string | null
+    destination?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RideVerificationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    vehicle_number?: StringFieldUpdateOperationsInput | string
+    driver_name?: StringFieldUpdateOperationsInput | string
+    ride_provider?: StringFieldUpdateOperationsInput | string
+    verification_status?: StringFieldUpdateOperationsInput | string
+    safety_score?: IntFieldUpdateOperationsInput | number
+    verification_time?: DateTimeFieldUpdateOperationsInput | Date | string
+    pickup_location?: NullableStringFieldUpdateOperationsInput | string | null
+    destination?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -11691,6 +13197,12 @@ export namespace Prisma {
     isNot?: UserPreferenceWhereInput | null
   }
 
+  export type RideVerificationListRelationFilter = {
+    every?: RideVerificationWhereInput
+    some?: RideVerificationWhereInput
+    none?: RideVerificationWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -11709,6 +13221,10 @@ export namespace Prisma {
   }
 
   export type NotificationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type RideVerificationOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -12081,6 +13597,56 @@ export namespace Prisma {
     location_sharing?: SortOrder
   }
 
+  export type RideVerificationCountOrderByAggregateInput = {
+    id?: SortOrder
+    user_id?: SortOrder
+    vehicle_number?: SortOrder
+    driver_name?: SortOrder
+    ride_provider?: SortOrder
+    verification_status?: SortOrder
+    safety_score?: SortOrder
+    verification_time?: SortOrder
+    pickup_location?: SortOrder
+    destination?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type RideVerificationAvgOrderByAggregateInput = {
+    safety_score?: SortOrder
+  }
+
+  export type RideVerificationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    user_id?: SortOrder
+    vehicle_number?: SortOrder
+    driver_name?: SortOrder
+    ride_provider?: SortOrder
+    verification_status?: SortOrder
+    safety_score?: SortOrder
+    verification_time?: SortOrder
+    pickup_location?: SortOrder
+    destination?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type RideVerificationMinOrderByAggregateInput = {
+    id?: SortOrder
+    user_id?: SortOrder
+    vehicle_number?: SortOrder
+    driver_name?: SortOrder
+    ride_provider?: SortOrder
+    verification_status?: SortOrder
+    safety_score?: SortOrder
+    verification_time?: SortOrder
+    pickup_location?: SortOrder
+    destination?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type RideVerificationSumOrderByAggregateInput = {
+    safety_score?: SortOrder
+  }
+
   export type LoginHistoryCreateNestedManyWithoutUserInput = {
     create?: XOR<LoginHistoryCreateWithoutUserInput, LoginHistoryUncheckedCreateWithoutUserInput> | LoginHistoryCreateWithoutUserInput[] | LoginHistoryUncheckedCreateWithoutUserInput[]
     connectOrCreate?: LoginHistoryCreateOrConnectWithoutUserInput | LoginHistoryCreateOrConnectWithoutUserInput[]
@@ -12115,6 +13681,13 @@ export namespace Prisma {
     connect?: UserPreferenceWhereUniqueInput
   }
 
+  export type RideVerificationCreateNestedManyWithoutUserInput = {
+    create?: XOR<RideVerificationCreateWithoutUserInput, RideVerificationUncheckedCreateWithoutUserInput> | RideVerificationCreateWithoutUserInput[] | RideVerificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: RideVerificationCreateOrConnectWithoutUserInput | RideVerificationCreateOrConnectWithoutUserInput[]
+    createMany?: RideVerificationCreateManyUserInputEnvelope
+    connect?: RideVerificationWhereUniqueInput | RideVerificationWhereUniqueInput[]
+  }
+
   export type LoginHistoryUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<LoginHistoryCreateWithoutUserInput, LoginHistoryUncheckedCreateWithoutUserInput> | LoginHistoryCreateWithoutUserInput[] | LoginHistoryUncheckedCreateWithoutUserInput[]
     connectOrCreate?: LoginHistoryCreateOrConnectWithoutUserInput | LoginHistoryCreateOrConnectWithoutUserInput[]
@@ -12147,6 +13720,13 @@ export namespace Prisma {
     create?: XOR<UserPreferenceCreateWithoutUserInput, UserPreferenceUncheckedCreateWithoutUserInput>
     connectOrCreate?: UserPreferenceCreateOrConnectWithoutUserInput
     connect?: UserPreferenceWhereUniqueInput
+  }
+
+  export type RideVerificationUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<RideVerificationCreateWithoutUserInput, RideVerificationUncheckedCreateWithoutUserInput> | RideVerificationCreateWithoutUserInput[] | RideVerificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: RideVerificationCreateOrConnectWithoutUserInput | RideVerificationCreateOrConnectWithoutUserInput[]
+    createMany?: RideVerificationCreateManyUserInputEnvelope
+    connect?: RideVerificationWhereUniqueInput | RideVerificationWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -12235,6 +13815,20 @@ export namespace Prisma {
     update?: XOR<XOR<UserPreferenceUpdateToOneWithWhereWithoutUserInput, UserPreferenceUpdateWithoutUserInput>, UserPreferenceUncheckedUpdateWithoutUserInput>
   }
 
+  export type RideVerificationUpdateManyWithoutUserNestedInput = {
+    create?: XOR<RideVerificationCreateWithoutUserInput, RideVerificationUncheckedCreateWithoutUserInput> | RideVerificationCreateWithoutUserInput[] | RideVerificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: RideVerificationCreateOrConnectWithoutUserInput | RideVerificationCreateOrConnectWithoutUserInput[]
+    upsert?: RideVerificationUpsertWithWhereUniqueWithoutUserInput | RideVerificationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: RideVerificationCreateManyUserInputEnvelope
+    set?: RideVerificationWhereUniqueInput | RideVerificationWhereUniqueInput[]
+    disconnect?: RideVerificationWhereUniqueInput | RideVerificationWhereUniqueInput[]
+    delete?: RideVerificationWhereUniqueInput | RideVerificationWhereUniqueInput[]
+    connect?: RideVerificationWhereUniqueInput | RideVerificationWhereUniqueInput[]
+    update?: RideVerificationUpdateWithWhereUniqueWithoutUserInput | RideVerificationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: RideVerificationUpdateManyWithWhereWithoutUserInput | RideVerificationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: RideVerificationScalarWhereInput | RideVerificationScalarWhereInput[]
+  }
+
   export type LoginHistoryUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<LoginHistoryCreateWithoutUserInput, LoginHistoryUncheckedCreateWithoutUserInput> | LoginHistoryCreateWithoutUserInput[] | LoginHistoryUncheckedCreateWithoutUserInput[]
     connectOrCreate?: LoginHistoryCreateOrConnectWithoutUserInput | LoginHistoryCreateOrConnectWithoutUserInput[]
@@ -12299,6 +13893,20 @@ export namespace Prisma {
     delete?: UserPreferenceWhereInput | boolean
     connect?: UserPreferenceWhereUniqueInput
     update?: XOR<XOR<UserPreferenceUpdateToOneWithWhereWithoutUserInput, UserPreferenceUpdateWithoutUserInput>, UserPreferenceUncheckedUpdateWithoutUserInput>
+  }
+
+  export type RideVerificationUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<RideVerificationCreateWithoutUserInput, RideVerificationUncheckedCreateWithoutUserInput> | RideVerificationCreateWithoutUserInput[] | RideVerificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: RideVerificationCreateOrConnectWithoutUserInput | RideVerificationCreateOrConnectWithoutUserInput[]
+    upsert?: RideVerificationUpsertWithWhereUniqueWithoutUserInput | RideVerificationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: RideVerificationCreateManyUserInputEnvelope
+    set?: RideVerificationWhereUniqueInput | RideVerificationWhereUniqueInput[]
+    disconnect?: RideVerificationWhereUniqueInput | RideVerificationWhereUniqueInput[]
+    delete?: RideVerificationWhereUniqueInput | RideVerificationWhereUniqueInput[]
+    connect?: RideVerificationWhereUniqueInput | RideVerificationWhereUniqueInput[]
+    update?: RideVerificationUpdateWithWhereUniqueWithoutUserInput | RideVerificationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: RideVerificationUpdateManyWithWhereWithoutUserInput | RideVerificationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: RideVerificationScalarWhereInput | RideVerificationScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutLogin_historiesInput = {
@@ -12381,6 +13989,20 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutPreferencesInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPreferencesInput, UserUpdateWithoutPreferencesInput>, UserUncheckedUpdateWithoutPreferencesInput>
+  }
+
+  export type UserCreateNestedOneWithoutRide_verificationsInput = {
+    create?: XOR<UserCreateWithoutRide_verificationsInput, UserUncheckedCreateWithoutRide_verificationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutRide_verificationsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutRide_verificationsNestedInput = {
+    create?: XOR<UserCreateWithoutRide_verificationsInput, UserUncheckedCreateWithoutRide_verificationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutRide_verificationsInput
+    upsert?: UserUpsertWithoutRide_verificationsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutRide_verificationsInput, UserUpdateWithoutRide_verificationsInput>, UserUncheckedUpdateWithoutRide_verificationsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -12683,6 +14305,42 @@ export namespace Prisma {
     create: XOR<UserPreferenceCreateWithoutUserInput, UserPreferenceUncheckedCreateWithoutUserInput>
   }
 
+  export type RideVerificationCreateWithoutUserInput = {
+    id?: string
+    vehicle_number: string
+    driver_name: string
+    ride_provider: string
+    verification_status: string
+    safety_score: number
+    verification_time?: Date | string
+    pickup_location?: string | null
+    destination?: string | null
+    created_at?: Date | string
+  }
+
+  export type RideVerificationUncheckedCreateWithoutUserInput = {
+    id?: string
+    vehicle_number: string
+    driver_name: string
+    ride_provider: string
+    verification_status: string
+    safety_score: number
+    verification_time?: Date | string
+    pickup_location?: string | null
+    destination?: string | null
+    created_at?: Date | string
+  }
+
+  export type RideVerificationCreateOrConnectWithoutUserInput = {
+    where: RideVerificationWhereUniqueInput
+    create: XOR<RideVerificationCreateWithoutUserInput, RideVerificationUncheckedCreateWithoutUserInput>
+  }
+
+  export type RideVerificationCreateManyUserInputEnvelope = {
+    data: RideVerificationCreateManyUserInput | RideVerificationCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type LoginHistoryUpsertWithWhereUniqueWithoutUserInput = {
     where: LoginHistoryWhereUniqueInput
     update: XOR<LoginHistoryUpdateWithoutUserInput, LoginHistoryUncheckedUpdateWithoutUserInput>
@@ -12826,6 +14484,39 @@ export namespace Prisma {
     location_sharing?: BoolFieldUpdateOperationsInput | boolean
   }
 
+  export type RideVerificationUpsertWithWhereUniqueWithoutUserInput = {
+    where: RideVerificationWhereUniqueInput
+    update: XOR<RideVerificationUpdateWithoutUserInput, RideVerificationUncheckedUpdateWithoutUserInput>
+    create: XOR<RideVerificationCreateWithoutUserInput, RideVerificationUncheckedCreateWithoutUserInput>
+  }
+
+  export type RideVerificationUpdateWithWhereUniqueWithoutUserInput = {
+    where: RideVerificationWhereUniqueInput
+    data: XOR<RideVerificationUpdateWithoutUserInput, RideVerificationUncheckedUpdateWithoutUserInput>
+  }
+
+  export type RideVerificationUpdateManyWithWhereWithoutUserInput = {
+    where: RideVerificationScalarWhereInput
+    data: XOR<RideVerificationUpdateManyMutationInput, RideVerificationUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type RideVerificationScalarWhereInput = {
+    AND?: RideVerificationScalarWhereInput | RideVerificationScalarWhereInput[]
+    OR?: RideVerificationScalarWhereInput[]
+    NOT?: RideVerificationScalarWhereInput | RideVerificationScalarWhereInput[]
+    id?: StringFilter<"RideVerification"> | string
+    user_id?: StringFilter<"RideVerification"> | string
+    vehicle_number?: StringFilter<"RideVerification"> | string
+    driver_name?: StringFilter<"RideVerification"> | string
+    ride_provider?: StringFilter<"RideVerification"> | string
+    verification_status?: StringFilter<"RideVerification"> | string
+    safety_score?: IntFilter<"RideVerification"> | number
+    verification_time?: DateTimeFilter<"RideVerification"> | Date | string
+    pickup_location?: StringNullableFilter<"RideVerification"> | string | null
+    destination?: StringNullableFilter<"RideVerification"> | string | null
+    created_at?: DateTimeFilter<"RideVerification"> | Date | string
+  }
+
   export type UserCreateWithoutLogin_historiesInput = {
     id?: string
     full_name: string
@@ -12842,6 +14533,7 @@ export namespace Prisma {
     reports?: ReportCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutLogin_historiesInput = {
@@ -12860,6 +14552,7 @@ export namespace Prisma {
     reports?: ReportUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutLogin_historiesInput = {
@@ -12894,6 +14587,7 @@ export namespace Prisma {
     reports?: ReportUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLogin_historiesInput = {
@@ -12912,6 +14606,7 @@ export namespace Prisma {
     reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutJourneysInput = {
@@ -12930,6 +14625,7 @@ export namespace Prisma {
     reports?: ReportCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutJourneysInput = {
@@ -12948,6 +14644,7 @@ export namespace Prisma {
     reports?: ReportUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutJourneysInput = {
@@ -12982,6 +14679,7 @@ export namespace Prisma {
     reports?: ReportUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutJourneysInput = {
@@ -13000,6 +14698,7 @@ export namespace Prisma {
     reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutReportsInput = {
@@ -13018,6 +14717,7 @@ export namespace Prisma {
     journeys?: JourneyCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutReportsInput = {
@@ -13036,6 +14736,7 @@ export namespace Prisma {
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutReportsInput = {
@@ -13070,6 +14771,7 @@ export namespace Prisma {
     journeys?: JourneyUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReportsInput = {
@@ -13088,6 +14790,7 @@ export namespace Prisma {
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutNotificationsInput = {
@@ -13106,6 +14809,7 @@ export namespace Prisma {
     journeys?: JourneyCreateNestedManyWithoutUserInput
     reports?: ReportCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -13124,6 +14828,7 @@ export namespace Prisma {
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
     reports?: ReportUncheckedCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -13158,6 +14863,7 @@ export namespace Prisma {
     journeys?: JourneyUpdateManyWithoutUserNestedInput
     reports?: ReportUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -13176,6 +14882,7 @@ export namespace Prisma {
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
     reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutPreferencesInput = {
@@ -13194,6 +14901,7 @@ export namespace Prisma {
     journeys?: JourneyCreateNestedManyWithoutUserInput
     reports?: ReportCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutPreferencesInput = {
@@ -13212,6 +14920,7 @@ export namespace Prisma {
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
     reports?: ReportUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPreferencesInput = {
@@ -13246,6 +14955,7 @@ export namespace Prisma {
     journeys?: JourneyUpdateManyWithoutUserNestedInput
     reports?: ReportUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPreferencesInput = {
@@ -13264,6 +14974,99 @@ export namespace Prisma {
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
     reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutRide_verificationsInput = {
+    id?: string
+    full_name: string
+    email: string
+    phone: string
+    password_hash: string
+    emergency_contact_name?: string | null
+    emergency_contact_number?: string | null
+    profile_image?: string | null
+    safety_score?: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
+    journeys?: JourneyCreateNestedManyWithoutUserInput
+    reports?: ReportCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    preferences?: UserPreferenceCreateNestedOneWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutRide_verificationsInput = {
+    id?: string
+    full_name: string
+    email: string
+    phone: string
+    password_hash: string
+    emergency_contact_name?: string | null
+    emergency_contact_number?: string | null
+    profile_image?: string | null
+    safety_score?: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
+    journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
+    reports?: ReportUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutRide_verificationsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutRide_verificationsInput, UserUncheckedCreateWithoutRide_verificationsInput>
+  }
+
+  export type UserUpsertWithoutRide_verificationsInput = {
+    update: XOR<UserUpdateWithoutRide_verificationsInput, UserUncheckedUpdateWithoutRide_verificationsInput>
+    create: XOR<UserCreateWithoutRide_verificationsInput, UserUncheckedCreateWithoutRide_verificationsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutRide_verificationsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutRide_verificationsInput, UserUncheckedUpdateWithoutRide_verificationsInput>
+  }
+
+  export type UserUpdateWithoutRide_verificationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    full_name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    password_hash?: StringFieldUpdateOperationsInput | string
+    emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_image?: NullableStringFieldUpdateOperationsInput | string | null
+    safety_score?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
+    journeys?: JourneyUpdateManyWithoutUserNestedInput
+    reports?: ReportUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutRide_verificationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    full_name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    password_hash?: StringFieldUpdateOperationsInput | string
+    emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_image?: NullableStringFieldUpdateOperationsInput | string | null
+    safety_score?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
+    journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
+    reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
   }
 
   export type LoginHistoryCreateManyUserInput = {
@@ -13301,6 +15104,19 @@ export namespace Prisma {
     title: string
     message: string
     read?: boolean
+    created_at?: Date | string
+  }
+
+  export type RideVerificationCreateManyUserInput = {
+    id?: string
+    vehicle_number: string
+    driver_name: string
+    ride_provider: string
+    verification_status: string
+    safety_score: number
+    verification_time?: Date | string
+    pickup_location?: string | null
+    destination?: string | null
     created_at?: Date | string
   }
 
@@ -13415,6 +15231,45 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     message?: StringFieldUpdateOperationsInput | string
     read?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RideVerificationUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    vehicle_number?: StringFieldUpdateOperationsInput | string
+    driver_name?: StringFieldUpdateOperationsInput | string
+    ride_provider?: StringFieldUpdateOperationsInput | string
+    verification_status?: StringFieldUpdateOperationsInput | string
+    safety_score?: IntFieldUpdateOperationsInput | number
+    verification_time?: DateTimeFieldUpdateOperationsInput | Date | string
+    pickup_location?: NullableStringFieldUpdateOperationsInput | string | null
+    destination?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RideVerificationUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    vehicle_number?: StringFieldUpdateOperationsInput | string
+    driver_name?: StringFieldUpdateOperationsInput | string
+    ride_provider?: StringFieldUpdateOperationsInput | string
+    verification_status?: StringFieldUpdateOperationsInput | string
+    safety_score?: IntFieldUpdateOperationsInput | number
+    verification_time?: DateTimeFieldUpdateOperationsInput | Date | string
+    pickup_location?: NullableStringFieldUpdateOperationsInput | string | null
+    destination?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RideVerificationUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    vehicle_number?: StringFieldUpdateOperationsInput | string
+    driver_name?: StringFieldUpdateOperationsInput | string
+    ride_provider?: StringFieldUpdateOperationsInput | string
+    verification_status?: StringFieldUpdateOperationsInput | string
+    safety_score?: IntFieldUpdateOperationsInput | number
+    verification_time?: DateTimeFieldUpdateOperationsInput | Date | string
+    pickup_location?: NullableStringFieldUpdateOperationsInput | string | null
+    destination?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
