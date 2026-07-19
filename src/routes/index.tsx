@@ -2,14 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/landing/Navbar";
 import { Hero } from "@/components/landing/Hero";
 import {
-  Stats,
   Features,
   HowItWorks,
   AIIntelligence,
   Testimonials,
-  TrustStrip,
-  DownloadCTA,
-  EmergencyCTA,
   Newsletter,
   Footer,
 } from "@/components/landing/Sections";
@@ -40,14 +36,10 @@ function Landing() {
     <main className="min-h-screen bg-warm overflow-x-hidden">
       <Navbar />
       <Hero />
-      <Stats />
       <Features />
       <HowItWorks />
       <AIIntelligence />
       <Testimonials />
-      <TrustStrip />
-      <DownloadCTA />
-      <EmergencyCTA />
       <Newsletter />
       <Footer />
     </main>

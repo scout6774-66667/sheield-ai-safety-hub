@@ -1,0 +1,923 @@
+import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
+import { getCurrentUser, logoutUser } from "@/lib/auth.server";
+import { getDashboardData, updateUserPreferences, triggerSosAlert } from "@/lib/dashboard.server";
+import { motion, AnimatePresence } from "motion/react";
+import { toast } from "sonner";
+import {
+  Shield,
+  Home,
+  Map,
+  ShieldCheck,
+  Siren,
+  MapPin,
+  Cpu,
+  Users,
+  FileText,
+  MessageSquare,
+  Sun,
+  Bell,
+  ChevronDown,
+  Navigation,
+  Activity,
+  ArrowRight,
+  Phone,
+  Settings,
+  AlertTriangle,
+  Menu,
+  X,
+  Compass,
+  CheckCircle2,
+  Clock,
+  Mic,
+  MessageCircle,
+  User,
+  LogOut,
+} from "lucide-react";
+import { useEffect, useState } from "react";
+import logoImg from "@/assets/logo.png";
+import companionImg from "@/assets/hero-woman.jpg";
+import avatar1 from "@/assets/avatar-1.jpg";
+import avatar2 from "@/assets/avatar-2.jpg";
+import avatar3 from "@/assets/avatar-3.jpg";
+
+export const Route = createFileRoute("/dashboard")({
+  beforeLoad: async () => {
+    const res = await getCurrentUser();
+    if (!res.user) {
+      throw redirect({ to: "/login" });
+    }
+    return { authUser: res.user };
+  },
+  loader: async () => {
+    const res = await getDashboardData();
+    return { dashboardData: res.user };
+  },
+  component: DashboardPage,
+});
+
+function DashboardPage() {
+  const navigate = useNavigate();
+  const loaderData = Route.useLoaderData() as {
+    dashboardData: {
+      id: string;
+      full_name: string;
+      email: string;
+      phone: string;
+      safety_score: number;
+      emergency_contact_name?: string | null;
+      emergency_contact_number?: string | null;
+      profile_image?: string | null;
+      preferences?: {
+        risk_alerts: boolean;
+        silent_guardian: boolean;
+        location_sharing: boolean;
+      } | null;
+      journeys: Array<{
+        id: string;
+        from_name: string;
+        to_name: string;
+        duration: number;
+        distance: number;
+        risk_level: string;
+        status: string;
+      }>;
+      reports: Array<{
+        id: string;
+        title: string;
+        location: string;
+        time_ago: string;
+        distance_away: string;
+        risk_level: string;
+      }>;
+      notifications: Array<{
+        id: string;
+        title: string;
+        message: string;
+        read: boolean;
+      }>;
+    };
+  };
+
+  const dbUser = loaderData.dashboardData;
+
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState("Home");
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [intelFilter, setIntelFilter] = useState("All");
+
+  // Dynamic state loaded from PostgreSQL
+  const [safetyScore, setSafetyScore] = useState(dbUser.safety_score);
+  const [preferences, setPreferences] = useState({
+    risk_alerts: dbUser.preferences?.risk_alerts ?? true,
+    silent_guardian: dbUser.preferences?.silent_guardian ?? true,
+    location_sharing: dbUser.preferences?.location_sharing ?? true,
+  });
+
+  const [reportsList, setReportsList] = useState(dbUser.reports);
+  const [notificationsList, setNotificationsList] = useState(dbUser.notifications);
+  const [journeysList, setJourneysList] = useState(dbUser.journeys);
+
+  // Counter Values with state animations
+  const [journeysCount, setJourneysCount] = useState(0);
+  const [alertsCount, setAlertsCount] = useState(0);
+  const [reportsCount, setReportsCount] = useState(0);
+  const [checkinsCount, setCheckinsCount] = useState(0);
+
+  useEffect(() => {
+    // Animate statistics counters
+    const interval = setTimeout(() => {
+      setJourneysCount(12);
+      setAlertsCount(3);
+      setReportsCount(2);
+      setCheckinsCount(8);
+    }, 150);
+    return () => clearTimeout(interval);
+  }, []);
+
+  const handleLogout = async () => {
+    setIsLoggingOut(true);
+    try {
+      await logoutUser();
+      toast.success("Successfully logged out.");
+      navigate({ to: "/login" });
+    } catch (e) {
+      toast.error("Logout failed.");
+    } finally {
+      setIsLoggingOut(false);
+    }
+  };
+
+  const handlePreferenceToggle = async (key: keyof typeof preferences) => {
+    const nextPrefs = { ...preferences, [key]: !preferences[key] };
+    setPreferences(nextPrefs);
+    try {
+      await updateUserPreferences({ data: nextPrefs });
+      toast.success("Preferences updated in PostgreSQL.");
+    } catch (e) {
+      toast.error("Failed to update preferences.");
+    }
+  };
+
+  const handleSosTrigger = async () => {
+    toast.error("🚨 SILENT SOS INITIATED! Notifying trusted contacts Mom, Riya, Arjun.", {
+      duration: 5000,
+    });
+    try {
+      const res = await triggerSosAlert();
+      if (res.report) {
+        // Prepend new SOS report log and notify
+        setReportsList((prev) => [res.report, ...prev]);
+        setNotificationsList((prev) => [
+          {
+            id: Date.now().toString(),
+            title: "SOS Triggered",
+            message: "SOS alert has been logged.",
+            read: false,
+          },
+          ...prev,
+        ]);
+        setAlertsCount((c) => c + 1);
+      }
+    } catch (e) {
+      console.error("SOS Trigger failed", e);
+    }
+  };
+
+  const unreadNotificationsCount = notificationsList.filter((n) => !n.read).length;
+
+  return (
+    <div className="min-h-screen bg-[#FFF9F6] text-[#6D2E5B] flex font-sans antialiased overflow-x-hidden">
+      {/* 1. Left Sidebar - Desktop View (Hidden on mobile) */}
+      <aside className="w-[280px] bg-white border-r border-[#6D2E5B]/10 p-6 flex-col justify-between hidden lg:flex shrink-0">
+        <div className="space-y-8">
+          {/* Logo & Tagline */}
+          <Link to="/" className="flex items-center gap-3">
+            <img src={logoImg} alt="SHEield AI Logo" className="h-10 w-10 object-contain" />
+            <div className="leading-tight text-left">
+              <div className="font-display text-xl font-bold text-primary-deep tracking-tight">
+                SHEield <span className="text-secondary font-bold">AI</span>
+              </div>
+              <div className="text-[10px] tracking-wide text-muted-foreground uppercase font-semibold">
+                Your Safety, Our Priority
+              </div>
+            </div>
+          </Link>
+
+          {/* Navigation Links */}
+          <nav className="space-y-1.5">
+            {[
+              { label: "Home", icon: Home },
+              { label: "Safe Route", icon: Map },
+              { label: "Journey Guardian", icon: ShieldCheck },
+              { label: "SOS Emergency", icon: Siren, action: handleSosTrigger },
+              { label: "Safe Zones", icon: MapPin },
+              { label: "Safety Intelligence", icon: Cpu },
+              { label: "Community", icon: Users },
+              { label: "My Reports", icon: FileText },
+            ].map((item) => (
+              <button
+                key={item.label}
+                onClick={item.action ? item.action : () => setActiveTab(item.label)}
+                className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl text-[14px] font-semibold transition ${
+                  activeTab === item.label && !item.action
+                    ? "bg-[#6D2E5B]/10 text-primary-deep"
+                    : "text-muted-foreground hover:bg-[#6D2E5B]/5 hover:text-primary-deep"
+                }`}
+              >
+                <span className="flex items-center gap-3">
+                  <item.icon className="h-4.5 w-4.5" />
+                  <span>{item.label}</span>
+                </span>
+                {item.label === "SOS Emergency" && (
+                  <span className="h-2 w-2 rounded-full bg-red-500 animate-ping" />
+                )}
+              </button>
+            ))}
+          </nav>
+        </div>
+
+        {/* Companion Illustration Card */}
+        <div className="relative mt-8 overflow-hidden rounded-[26px] bg-gradient-to-br from-[#6D2E5B] to-[#C97A72] text-white p-5 border border-white/20 shadow-md">
+          {/* Illustration crop overlay */}
+          <div className="absolute inset-0 z-0 opacity-40 mix-blend-overlay">
+            <img src={companionImg} alt="Safety companion" className="w-full h-full object-cover" />
+          </div>
+
+          <div className="relative z-10 space-y-4">
+            <div className="text-xs uppercase font-extrabold tracking-wider bg-white/25 inline-block px-2.5 py-0.5 rounded-full">
+              AI Safety Companion
+            </div>
+            <p className="text-sm font-semibold leading-snug">Always here to keep you safe.</p>
+            <button
+              onClick={() => toast.info("Voice assistant conversation activated.")}
+              className="w-full bg-white text-primary-deep font-semibold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 hover:scale-[1.02] transition"
+            >
+              <MessageSquare className="h-3.5 w-3.5" />
+              <span>Chat with SHEI</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      {/* Mobile Drawer Navigation Sidebar */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <div className="fixed inset-0 z-50 flex lg:hidden">
+            {/* Overlay */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 0.4 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMobileMenuOpen(false)}
+              className="fixed inset-0 bg-black"
+            />
+            {/* Drawer */}
+            <motion.aside
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ type: "spring", bounce: 0.15, duration: 0.4 }}
+              className="relative w-[280px] bg-white p-6 flex flex-col justify-between shadow-2xl z-10"
+            >
+              <div className="space-y-6">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <img src={logoImg} alt="SHEield AI Logo" className="h-9 w-9 object-contain" />
+                    <span className="font-display text-lg font-bold text-primary-deep">SHEield AI</span>
+                  </div>
+                  <button onClick={() => setMobileMenuOpen(false)} className="p-1 rounded-full bg-gray-100">
+                    <X className="h-4.5 w-4.5" />
+                  </button>
+                </div>
+
+                <nav className="space-y-1">
+                  {[
+                    { label: "Home", icon: Home },
+                    { label: "Safe Route", icon: Map },
+                    { label: "Journey Guardian", icon: ShieldCheck },
+                    { label: "SOS Emergency", icon: Siren, action: handleSosTrigger },
+                    { label: "Safe Zones", icon: MapPin },
+                    { label: "Safety Intelligence", icon: Cpu },
+                    { label: "Community", icon: Users },
+                    { label: "My Reports", icon: FileText },
+                  ].map((item) => (
+                    <button
+                      key={item.label}
+                      onClick={
+                        item.action
+                          ? () => {
+                              item.action();
+                              setMobileMenuOpen(false);
+                            }
+                          : () => {
+                              setActiveTab(item.label);
+                              setMobileMenuOpen(false);
+                            }
+                      }
+                      className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[14px] font-semibold transition ${
+                        activeTab === item.label && !item.action
+                          ? "bg-[#6D2E5B]/10 text-primary-deep"
+                          : "text-muted-foreground hover:bg-[#6D2E5B]/5 hover:text-primary-deep"
+                      }`}
+                    >
+                      <item.icon className="h-4.5 w-4.5" />
+                      <span>{item.label}</span>
+                    </button>
+                  ))}
+                </nav>
+              </div>
+
+              {/* Mobile Companion widget */}
+              <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#6D2E5B] to-[#C97A72] text-white p-4">
+                <div className="relative z-10 space-y-3">
+                  <p className="text-xs font-semibold leading-snug">Always here to keep you safe.</p>
+                  <button
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      toast.info("Assistant conversation activated.");
+                    }}
+                    className="w-full bg-white text-primary-deep font-semibold py-2 px-4 rounded-lg text-xs flex items-center justify-center gap-2"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    <span>Chat with SHEI</span>
+                  </button>
+                </div>
+              </div>
+            </motion.aside>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* 2. Main Content Wrapper */}
+      <div className="flex-1 flex flex-col min-w-0 bg-[#FFF9F6]">
+        {/* Top Header / Navbar row */}
+        <header className="px-6 py-6 lg:px-10 flex items-center justify-between border-b border-[#6D2E5B]/5 bg-white/40">
+          <div className="flex items-center gap-3 lg:gap-0">
+            <button
+              onClick={() => setMobileMenuOpen(true)}
+              className="p-2 -ml-2 rounded-lg hover:bg-gray-100 lg:hidden"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+            <div>
+              <h1 className="font-serif text-2xl lg:text-3xl font-semibold text-primary-deep flex items-center gap-1.5">
+                Good Morning, {dbUser.full_name.split(" ")[0]} 👋
+              </h1>
+              <p className="text-xs lg:text-sm text-muted-foreground mt-0.5">
+                You're in a safe area. Stay alert, stay confident.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4">
+            {/* Location widget */}
+            <div className="hidden md:flex items-center gap-2.5 bg-white/70 px-4 py-2.5 rounded-2xl border border-white/60 shadow-sm">
+              <div className="h-8 w-8 rounded-lg bg-accent/20 flex items-center justify-center text-secondary">
+                <MapPin className="h-4.5 w-4.5" />
+              </div>
+              <div className="text-left text-xs leading-none">
+                <span className="font-bold text-primary-deep block">Salt Lake, Kolkata</span>
+                <span className="text-[10px] text-muted-foreground block mt-0.5">Current Location</span>
+              </div>
+            </div>
+
+            {/* Weather widget */}
+            <div className="hidden sm:flex items-center gap-2.5 bg-white/70 px-4 py-2.5 rounded-2xl border border-white/60 shadow-sm">
+              <Sun className="h-5 w-5 text-amber-500 animate-spin-slow" />
+              <div className="text-left text-xs leading-none">
+                <span className="font-bold text-primary-deep block">28°C</span>
+                <span className="text-[10px] text-muted-foreground block mt-0.5">Partly Cloudy</span>
+              </div>
+            </div>
+
+            {/* Notifications Alert Bell */}
+            <div className="relative">
+              <button
+                onClick={() => toast.info(`You have ${unreadNotificationsCount} unread safety alerts.`)}
+                className="relative h-10 w-10 bg-white/70 rounded-full border border-white/60 shadow-sm flex items-center justify-center text-primary-deep transition hover:scale-[1.02]"
+              >
+                <Bell className="h-5 w-5" />
+                {unreadNotificationsCount > 0 && (
+                  <span className="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[9px] font-extrabold h-5 w-5 rounded-full flex items-center justify-center border-2 border-[#FFF9F6] animate-bounce">
+                    {unreadNotificationsCount}
+                  </span>
+                )}
+              </button>
+            </div>
+
+            {/* Profile Dropdown Badge */}
+            <div className="relative">
+              <button
+                onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
+                className="flex items-center gap-2 bg-white/70 border border-white/60 pl-2 pr-3 py-1.5 rounded-full shadow-sm hover:scale-[1.01] transition"
+              >
+                <div className="h-8 w-8 rounded-full bg-gradient-to-br from-[#6D2E5B] to-[#C97A72] text-white flex items-center justify-center font-bold text-xs uppercase">
+                  {dbUser.full_name.charAt(0)}
+                </div>
+                <div className="hidden md:block text-left text-xs leading-none">
+                  <span className="font-bold text-primary-deep block">{dbUser.full_name}</span>
+                  <span className="text-[9px] text-muted-foreground block mt-0.5">Premium User</span>
+                </div>
+                <ChevronDown className="h-3 w-3 text-muted-foreground" />
+              </button>
+
+              <AnimatePresence>
+                {profileDropdownOpen && (
+                  <>
+                    <div className="fixed inset-0 z-40" onClick={() => setProfileDropdownOpen(false)} />
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 10 }}
+                      className="absolute right-0 mt-2 w-48 rounded-2xl bg-white border border-[#6D2E5B]/10 shadow-lg z-50 overflow-hidden"
+                    >
+                      <div className="px-4 py-3 border-b border-gray-100 text-xs">
+                        <span className="font-bold text-primary-deep block">{dbUser.full_name}</span>
+                        <span className="text-muted-foreground mt-0.5 block">{dbUser.email}</span>
+                      </div>
+                      <Link
+                        to="/dashboard"
+                        onClick={() => setProfileDropdownOpen(false)}
+                        className="w-full text-left px-4 py-2.5 text-xs text-primary-deep hover:bg-gray-50 flex items-center gap-2 font-medium"
+                      >
+                        <User className="h-3.5 w-3.5" /> Profile Dashboard
+                      </Link>
+                      <button
+                        onClick={handleLogout}
+                        className="w-full text-left px-4 py-2.5 text-xs text-red-600 hover:bg-red-50 flex items-center gap-2 font-semibold border-t border-gray-100"
+                      >
+                        <LogOut className="h-3.5 w-3.5" /> Log Out
+                      </button>
+                    </motion.div>
+                  </>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+        </header>
+
+        {/* Dashboard Panels Grid layout */}
+        <div className="p-6 lg:p-10 space-y-8 flex-1">
+          
+          <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+            
+            {/* Left & Center Main Dashboard Area */}
+            <div className="xl:col-span-2 space-y-8">
+              
+              {/* Row 1 cards: safety score, live tracking, sos, contacts */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                
+                {/* 1A. AI Safety Score Card */}
+                <motion.div
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="bg-white rounded-[30px] p-5 border border-white/50 shadow-sm flex flex-col justify-between"
+                >
+                  <span className="text-xs font-bold text-primary-deep uppercase tracking-wider block">AI Safety Score</span>
+                  <div className="my-3 flex items-center justify-center relative">
+                    {/* Ring score */}
+                    <div className="h-20 w-20 rounded-full border-4 border-green-500/20 flex items-center justify-center relative">
+                      <div className="text-center leading-none">
+                        <span className="text-2xl font-display font-extrabold text-[#6D2E5B]">{safetyScore}</span>
+                        <span className="text-[10px] text-muted-foreground block mt-0.5">/100</span>
+                      </div>
+                      <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-green-500 transform rotate-45" />
+                    </div>
+                  </div>
+                  <span className="text-xs font-bold text-green-600 text-center uppercase tracking-wide">Excellent</span>
+                </motion.div>
+
+                {/* 1B. Live Tracking Card */}
+                <motion.div
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.05 }}
+                  className="bg-white rounded-[30px] p-5 border border-white/50 shadow-sm flex flex-col justify-between"
+                >
+                  <span className="text-xs font-bold text-primary-deep uppercase tracking-wider block">Live Tracking</span>
+                  <div className="my-2 flex flex-col items-center">
+                    <span className="flex items-center gap-1.5 text-xs text-green-600 font-bold bg-green-50 px-2.5 py-1 rounded-full">
+                      <span className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
+                      Active
+                    </span>
+                    <span className="text-lg font-display font-extrabold text-primary-deep mt-2.5">01:25:36</span>
+                  </div>
+                  <span className="text-[10px] text-center text-muted-foreground uppercase tracking-wider font-semibold">Duration</span>
+                </motion.div>
+
+                {/* 1C. SOS Status Card */}
+                <motion.button
+                  onClick={handleSosTrigger}
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.1 }}
+                  className="bg-white hover:bg-red-50/50 transition rounded-[30px] p-5 border border-white/50 shadow-sm flex flex-col items-center justify-between text-center"
+                >
+                  <span className="text-xs font-bold text-primary-deep uppercase tracking-wider block">SOS Ready</span>
+                  <div className="h-12 w-12 rounded-full bg-red-100 flex items-center justify-center text-red-500 animate-pulse my-1">
+                    <Siren className="h-6 w-6" />
+                  </div>
+                  <span className="text-[11px] text-muted-foreground font-semibold">Press anytime for help</span>
+                </motion.button>
+
+                {/* 1D. Trusted Contacts Avatars Card */}
+                <motion.div
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.15 }}
+                  className="bg-white rounded-[30px] p-5 border border-white/50 shadow-sm flex flex-col justify-between"
+                >
+                  <span className="text-xs font-bold text-primary-deep uppercase tracking-wider block">Trusted Contacts</span>
+                  <div className="flex items-center justify-center my-3 relative">
+                    <div className="flex -space-x-2">
+                      <img src={avatar1} alt="Mom" className="h-9 w-9 rounded-full border-2 border-white object-cover" />
+                      <img src={avatar2} alt="Riya" className="h-9 w-9 rounded-full border-2 border-white object-cover" />
+                      <img src={avatar3} alt="Arjun" className="h-9 w-9 rounded-full border-2 border-white object-cover" />
+                      <div className="h-9 w-9 rounded-full border-2 border-white bg-gradient-to-r from-purple-100 to-pink-50 text-[10px] font-extrabold text-primary-deep flex items-center justify-center shadow-sm">
+                        +3
+                      </div>
+                    </div>
+                  </div>
+                  <span className="text-xs text-center text-muted-foreground font-semibold">3 Active Observers</span>
+                </motion.div>
+
+              </div>
+
+              {/* Row 2: AI Safe Route Card */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="bg-white rounded-[30px] border border-white/50 shadow-sm overflow-hidden flex flex-col"
+              >
+                <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1.9fr]">
+                  
+                  {/* Left info panel */}
+                  <div className="p-6 flex flex-col justify-between space-y-6">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <h4 className="font-serif text-lg font-bold text-primary-deep">AI Safe Route</h4>
+                        <span className="text-[10px] font-bold text-primary-deep bg-[#E4CFF0] px-2 py-0.5 rounded-full tracking-wider uppercase">Suggested</span>
+                      </div>
+
+                      {/* Path entries list */}
+                      <div className="mt-5 space-y-4 relative pl-5 border-l-2 border-dashed border-[#6D2E5B]/20">
+                        {/* Dot 1 */}
+                        <div className="absolute -left-[5px] top-1.5 h-2 w-2 rounded-full bg-green-500" />
+                        <div>
+                          <span className="text-[10px] font-bold text-muted-foreground uppercase block">From</span>
+                          <span className="text-sm font-bold text-primary-deep">Salt Lake, Sector V</span>
+                        </div>
+
+                        {/* Dot 2 */}
+                        <div className="absolute -left-[5.5px] bottom-2 h-2.5 w-2.5 rounded-full bg-red-500" />
+                        <div>
+                          <span className="text-[10px] font-bold text-muted-foreground uppercase block mt-1">To</span>
+                          <span className="text-sm font-bold text-primary-deep">Park Street, Kolkata</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      {/* Estimate row */}
+                      <div className="flex items-center gap-3 p-3.5 bg-[#FFF9F6] rounded-2xl border border-[#6D2E5B]/5">
+                        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#6D2E5B]/10 text-primary-deep">
+                          <Compass className="h-5 w-5" />
+                        </div>
+                        <div>
+                          <span className="text-sm font-display font-extrabold text-[#6D2E5B] block">24 min <span className="font-semibold text-muted-foreground text-xs">(6.2 km)</span></span>
+                          <span className="text-[10px] text-muted-foreground font-semibold">Safest Route • Avoids risk zones</span>
+                        </div>
+                      </div>
+
+                      <button
+                        onClick={() => toast.info("Opening full screen detailed map routes.")}
+                        className="w-full flex items-center justify-center gap-2 rounded-full bg-[#6D2E5B] py-3 text-sm font-semibold text-white transition hover:bg-[#5C274D]"
+                      >
+                        <span>View Full Route</span>
+                        <ArrowRight className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Right map panel (Crisp interactive mock vector map) */}
+                  <div className="relative min-h-[300px] bg-gray-50 border-t lg:border-t-0 lg:border-l border-gray-100 overflow-hidden">
+                    <svg className="absolute inset-0 h-full w-full select-none" viewBox="0 0 600 400" fill="none">
+                      {/* Background styled grid lines */}
+                      <rect width="100%" height="100%" fill="#FAF7F5" />
+                      
+                      {/* Roads grid representation */}
+                      <path d="M 0 50 Q 300 80, 600 50" stroke="#E6E0DD" strokeWidth="6" />
+                      <path d="M 0 180 Q 200 150, 600 180" stroke="#E6E0DD" strokeWidth="8" />
+                      <path d="M 0 320 Q 400 350, 600 310" stroke="#E6E0DD" strokeWidth="6" />
+                      
+                      <path d="M 120 0 Q 150 200, 100 400" stroke="#E6E0DD" strokeWidth="8" />
+                      <path d="M 320 0 Q 300 200, 340 400" stroke="#E6E0DD" strokeWidth="6" />
+                      <path d="M 480 0 Q 520 200, 490 400" stroke="#E6E0DD" strokeWidth="8" />
+                      
+                      {/* Sector V Block */}
+                      <text x="320" y="140" fill="#9C9592" fontSize="12" fontWeight="bold" letterSpacing="1">Sector V</text>
+                      <text x="240" y="220" fill="#9C9592" fontSize="13" fontWeight="bold">City Centre</text>
+                      <text x="360" y="270" fill="#9C9592" fontSize="12" fontWeight="bold">Salt Lake</text>
+                      <text x="500" y="360" fill="#9C9592" fontSize="11" fontWeight="bold">Entally</text>
+
+                      {/* Mock Purple Safety Route */}
+                      <path
+                        d="M 370 120 L 370 180 Q 350 240, 290 280 L 290 320"
+                        stroke="#6D2E5B"
+                        strokeWidth="5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="animate-pulse"
+                      />
+                      {/* Shadow for route line */}
+                      <path
+                        d="M 370 120 L 370 180 Q 350 240, 290 280 L 290 320"
+                        stroke="#6D2E5B"
+                        strokeWidth="10"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        opacity="0.12"
+                      />
+
+                      {/* Start Marker (Sector V) */}
+                      <circle cx="370" cy="120" r="10" fill="white" stroke="#22C55E" strokeWidth="3" shadow-sm="true" />
+                      <circle cx="370" cy="120" r="4" fill="#22C55E" />
+                      
+                      {/* End Marker (Park Street) */}
+                      <circle cx="290" cy="320" r="10" fill="white" stroke="#EF4444" strokeWidth="3" />
+                      <circle cx="290" cy="320" r="4" fill="#EF4444" />
+                      <text x="310" y="325" fill="#EF4444" fontSize="11" fontWeight="extrabold">Park Street</text>
+
+                      {/* Middle Location Guard Shield */}
+                      <circle cx="325" cy="235" r="14" fill="#6D2E5B" />
+                      <path d="M321 230 L325 228 L329 230 L329 235 C329 239 325 242 325 242 C325 242 321 239 321 235 Z" fill="white" />
+                    </svg>
+
+                    {/* Interactive Mock Map HUD Controls */}
+                    <div className="absolute right-4 bottom-4 flex flex-col gap-2">
+                      <button
+                        onClick={() => toast.success("Map zoom in.")}
+                        className="h-9 w-9 bg-white rounded-xl shadow border border-gray-100 flex items-center justify-center font-bold text-primary-deep text-lg hover:bg-gray-50"
+                      >
+                        +
+                      </button>
+                      <button
+                        onClick={() => toast.success("Map zoom out.")}
+                        className="h-9 w-9 bg-white rounded-xl shadow border border-gray-100 flex items-center justify-center font-bold text-primary-deep text-lg hover:bg-gray-50"
+                      >
+                        -
+                      </button>
+                      <button
+                        onClick={() => toast.success("Centering to GPS location coordinates...")}
+                        className="h-9 w-9 bg-white rounded-xl shadow border border-gray-100 flex items-center justify-center text-primary-deep hover:bg-gray-50"
+                      >
+                        <Navigation className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+
+                </div>
+
+                {/* Bottom map card banner info */}
+                <div className="bg-[#6D2E5B]/5 border-t border-[#6D2E5B]/10 px-6 py-3.5 flex items-center justify-between text-xs">
+                  <span className="text-primary-deep font-semibold flex items-center gap-1.5">
+                    ✨ This route has 80% safer streets and well-lit roads.
+                  </span>
+                  <a href="#" className="font-extrabold text-[#6D2E5B] hover:underline">Learn more</a>
+                </div>
+              </motion.div>
+
+            </div>
+
+            {/* Right Panel: Safety Intelligence Column */}
+            <div className="space-y-8">
+              
+              {/* Card 1: Safety Intelligence */}
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                className="bg-white rounded-[30px] p-6 border border-white/50 shadow-sm space-y-6"
+              >
+                <div className="flex items-center justify-between">
+                  <h4 className="font-serif text-lg font-bold text-primary-deep">Safety Intelligence</h4>
+                  <a href="#" className="text-xs font-bold text-[#6D2E5B] hover:underline">View All</a>
+                </div>
+
+                {/* Filter tags */}
+                <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
+                  {["All", "Nearby", "High Risk", "Police Advisory"].map((tag) => (
+                    <button
+                      key={tag}
+                      onClick={() => setIntelFilter(tag)}
+                      className={`text-[11px] font-bold px-3 py-1.5 rounded-full border transition shrink-0 uppercase tracking-wide ${
+                        intelFilter === tag
+                          ? "bg-[#6D2E5B] text-white border-transparent"
+                          : "bg-transparent text-muted-foreground border-gray-200 hover:bg-gray-50"
+                      }`}
+                    >
+                      {tag}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Live alerts list */}
+                <div className="space-y-4">
+                  {reportsList
+                    .filter((rep) => intelFilter === "All" || (intelFilter === "High Risk" && rep.risk_level === "High Risk"))
+                    .slice(0, 4)
+                    .map((item, idx) => (
+                      <div key={item.id} className="flex gap-3.5 items-start py-2">
+                        <div className="h-9 w-9 rounded-xl bg-red-100 text-red-500 flex items-center justify-center shrink-0">
+                          <AlertTriangle className="h-4.5 w-4.5" />
+                        </div>
+                        <div className="flex-1 min-w-0 text-left">
+                          <div className="flex items-start justify-between gap-2">
+                            <span className="text-sm font-serif font-bold text-primary-deep truncate">{item.title}</span>
+                            <span className={`text-[9px] font-extrabold px-2 py-0.5 rounded uppercase tracking-wider shrink-0 ${
+                              item.risk_level === "High Risk"
+                                ? "bg-red-50 text-red-600 border border-red-100"
+                                : item.risk_level === "Important"
+                                ? "bg-blue-50 text-blue-600 border border-blue-100"
+                                : "bg-amber-50 text-amber-600 border border-amber-100"
+                            }`}>
+                              {item.risk_level}
+                            </span>
+                          </div>
+                          <span className="text-xs text-muted-foreground block mt-0.5">{item.location}</span>
+                          <span className="text-[10px] text-muted-foreground font-semibold block mt-1">
+                            {item.time_ago} • {item.distance_away}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                </div>
+              </motion.div>
+
+            </div>
+
+          </div>
+
+          {/* Row 3: Your Safety at a Glance & Right Panel Quick Actions */}
+          <div className="grid grid-cols-1 xl:grid-cols-3 gap-8 mt-8">
+            
+            {/* Safety Glance counters (Left) */}
+            <div className="xl:col-span-2 space-y-6">
+              <h4 className="font-serif text-lg font-bold text-primary-deep">Your Safety at a Glance</h4>
+              
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                
+                {/* Counter 1 */}
+                <div className="bg-white rounded-[26px] p-5 border border-white/50 shadow-sm flex items-center justify-between">
+                  <div className="space-y-1">
+                    <span className="text-[11px] font-bold text-muted-foreground uppercase block">Journeys</span>
+                    <span className="text-3xl font-display font-extrabold text-primary-deep leading-none">
+                      {journeysCount}
+                    </span>
+                    <span className="text-[10px] text-green-600 font-bold block mt-1">↑ 20%</span>
+                  </div>
+                  <div className="h-10 w-10 bg-[#E4CFF0] text-primary-deep rounded-xl flex items-center justify-center">
+                    <Map className="h-5 w-5" />
+                  </div>
+                </div>
+
+                {/* Counter 2 */}
+                <div className="bg-white rounded-[26px] p-5 border border-white/50 shadow-sm flex items-center justify-between">
+                  <div className="space-y-1">
+                    <span className="text-[11px] font-bold text-muted-foreground uppercase block">Alerts</span>
+                    <span className="text-3xl font-display font-extrabold text-primary-deep leading-none">
+                      {alertsCount}
+                    </span>
+                    <span className="text-[10px] text-green-600 font-bold block mt-1">↑ 12%</span>
+                  </div>
+                  <div className="h-10 w-10 bg-red-100 text-red-500 rounded-xl flex items-center justify-center">
+                    <Bell className="h-5 w-5" />
+                  </div>
+                </div>
+
+                {/* Counter 3 */}
+                <div className="bg-white rounded-[26px] p-5 border border-white/50 shadow-sm flex items-center justify-between">
+                  <div className="space-y-1">
+                    <span className="text-[11px] font-bold text-muted-foreground uppercase block">Reports</span>
+                    <span className="text-3xl font-display font-extrabold text-primary-deep leading-none">
+                      {reportsCount}
+                    </span>
+                    <span className="text-[10px] text-muted-foreground font-semibold block mt-1">—</span>
+                  </div>
+                  <div className="h-10 w-10 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center">
+                    <FileText className="h-5 w-5" />
+                  </div>
+                </div>
+
+                {/* Counter 4 */}
+                <div className="bg-white rounded-[26px] p-5 border border-white/50 shadow-sm flex items-center justify-between">
+                  <div className="space-y-1">
+                    <span className="text-[11px] font-bold text-muted-foreground uppercase block">Check-ins</span>
+                    <span className="text-3xl font-display font-extrabold text-primary-deep leading-none">
+                      {checkinsCount}
+                    </span>
+                    <span className="text-[10px] text-green-600 font-bold block mt-1">↑ 50%</span>
+                  </div>
+                  <div className="h-10 w-10 bg-green-100 text-green-600 rounded-xl flex items-center justify-center">
+                    <CheckCircle2 className="h-5 w-5" />
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            {/* Quick Actions (Right) */}
+            <div className="space-y-6">
+              <h4 className="font-serif text-lg font-bold text-primary-deep">Quick Actions</h4>
+              
+              <div className="grid grid-cols-5 gap-3">
+                {[
+                  { label: "Emergency SOS", icon: Siren, bg: "bg-red-50 text-red-500 border-red-100", action: handleSosTrigger },
+                  { label: "Live Tracking", icon: Compass, bg: "bg-[#E4CFF0] text-primary-deep border-purple-100" },
+                  { label: "Safe Zones", icon: ShieldCheck, bg: "bg-green-50 text-green-600 border-green-100" },
+                  { label: "Report Incident", icon: FileText, bg: "bg-amber-50 text-amber-600 border-amber-100" },
+                  { label: "Voice Assistant", icon: Mic, bg: "bg-pink-50 text-pink-500 border-pink-100" },
+                ].map((act) => (
+                  <button
+                    key={act.label}
+                    onClick={act.action ? act.action : () => toast.success(`${act.label} action active.`)}
+                    className="flex flex-col items-center gap-1.5 group cursor-pointer"
+                  >
+                    <div className={`h-11 w-11 rounded-2xl flex items-center justify-center border shadow-sm transition hover:scale-[1.04] ${act.bg}`}>
+                      <act.icon className="h-5 w-5" />
+                    </div>
+                    <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-wide text-center leading-tight max-w-[56px]">
+                      {act.label.split(" ").join("\n")}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+          </div>
+
+          {/* Row 4: Stay Safe Aware Banner & Right Panel Trusted Contacts details */}
+          <div className="grid grid-cols-1 xl:grid-cols-3 gap-8 mt-8">
+            
+            {/* Bottom Alert Banner (Left) */}
+            <div className="xl:col-span-2">
+              <div className="relative overflow-hidden rounded-[30px] bg-gradient-to-r from-[#6D2E5B] to-[#C97A72] text-white p-8 flex flex-col sm:flex-row items-center justify-between gap-6 border border-white/20 shadow-md">
+                <div className="space-y-1.5 text-left relative z-10">
+                  <h4 className="font-serif text-xl font-bold">Stay Safe, Stay Aware</h4>
+                  <p className="text-xs text-white/80 max-w-md">
+                    Enable notifications to get real-time alerts about safety and security around you.
+                  </p>
+                </div>
+                <button
+                  onClick={() => toast.success("Real-time safety alerts enabled successfully.")}
+                  className="bg-white text-primary-deep font-bold text-xs px-6 py-3.5 rounded-full relative z-10 transition hover:scale-[1.02]"
+                >
+                  Enable Alerts
+                </button>
+              </div>
+            </div>
+
+            {/* Trusted Contacts Detail Row (Right) */}
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h4 className="font-serif text-lg font-bold text-primary-deep">Trusted Contacts</h4>
+                <a href="#" className="text-xs font-bold text-[#6D2E5B] hover:underline">Manage</a>
+              </div>
+
+              <div className="space-y-2">
+                {[
+                  { name: dbUser.emergency_contact_name || "Mom", phone: dbUser.emergency_contact_number || "+91 98765 43210", avatar: avatar1 },
+                  { name: "Riya", phone: "+91 91234 56789", avatar: avatar2 },
+                  { name: "Arjun", phone: "+91 99887 66554", avatar: avatar3 },
+                ].map((con) => (
+                  <div
+                    key={con.name}
+                    className="flex items-center justify-between p-3 bg-white rounded-2xl border border-white/50 shadow-sm"
+                  >
+                    <div className="flex items-center gap-3">
+                      <img src={con.avatar} alt={con.name} className="h-10 w-10 rounded-full object-cover border border-gray-100" />
+                      <div className="text-left">
+                        <span className="text-sm font-bold text-primary-deep block">{con.name}</span>
+                        <span className="text-xs text-muted-foreground font-semibold block mt-0.5">{con.phone}</span>
+                      </div>
+                    </div>
+                    <button
+                      onClick={() => toast.success(`Calling trusted contact ${con.name} at ${con.phone}...`)}
+                      className="h-8 w-8 bg-[#6D2E5B]/5 hover:bg-[#6D2E5B]/10 rounded-full flex items-center justify-center text-primary-deep transition"
+                    >
+                      <Phone className="h-4 w-4" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  );
+}

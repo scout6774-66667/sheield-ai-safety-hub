@@ -1,178 +1,191 @@
 import { motion } from "motion/react";
-import { ArrowRight, Play, Sparkles, Bell, Route, Shield, Siren } from "lucide-react";
+import { ArrowRight, Play, Sparkles } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { useCounter } from "@/hooks/use-counter";
 import heroImg from "@/assets/hero-woman.jpg";
 
-const float = (delay = 0) => ({
-  animate: { y: [0, -10, 0] },
-  transition: { duration: 6, repeat: Infinity, ease: "easeInOut" as const, delay },
-});
+function StatItem({ label, target, suffix }: { label: string; target: number; suffix: string }) {
+  const animatedValue = useCounter(target, 1600, true);
+  const displayVal = target >= 1000 ? Math.round(animatedValue / 1000) + suffix : animatedValue + suffix;
+
+  return (
+    <div className="text-center px-4 py-2">
+      <div className="font-display text-3xl font-bold text-[#6D2E5B] md:text-4xl">
+        {displayVal}
+      </div>
+      <div className="mt-1 text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+        {label}
+      </div>
+    </div>
+  );
+}
 
 export function Hero() {
-  return (
-    <section id="home" className="relative overflow-hidden pt-4 pb-20 lg:pb-32">
-      {/* Ambient blobs */}
-      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-[#F8D7E5] opacity-50 blur-3xl" />
-      <div className="pointer-events-none absolute -right-40 top-40 h-96 w-96 rounded-full bg-[#EBD8F5] opacity-50 blur-3xl" />
+  const heroRef = useRef<HTMLDivElement>(null);
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-10 px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:px-10">
-        {/* Left */}
-        <div className="relative z-10">
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      const { clientX, clientY } = e;
+      const { innerWidth, innerHeight } = window;
+      const x = (clientX / innerWidth) - 0.5;
+      const y = (clientY / innerHeight) - 0.5;
+      setMousePosition({ x, y });
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
+
+  return (
+    <section
+      ref={heroRef}
+      id="home"
+      className="relative w-full h-screen overflow-hidden bg-[#FFF9F6] flex flex-col justify-between pt-[90px] pb-6 px-6 lg:px-10"
+    >
+      {/* Background Image with Slow Zoom (Ken Burns) and Mouse Parallax */}
+      <div className="absolute inset-0 z-0 select-none">
+        <motion.img
+          src={heroImg}
+          alt="Woman with backpack facing sunset city protected by AI shield"
+          className="h-full w-full object-cover origin-center"
+          width={1280}
+          height={1280}
+          style={{
+            x: mousePosition.x * -12,
+            y: mousePosition.y * -12,
+          }}
+          animate={{ scale: 1.02 }}
+          transition={{
+            duration: 20,
+            repeat: Infinity,
+            repeatType: "reverse",
+            ease: "linear",
+          }}
+        />
+      </div>
+
+      {/* Subtle Premium Gradient Overlay */}
+      <div
+        className="absolute inset-0 z-10"
+        style={{
+          background: "linear-gradient(90deg, rgba(255,249,246,0.88) 0%, rgba(255,249,246,0.40) 50%, rgba(255,249,246,0.10) 100%)",
+        }}
+      />
+
+      {/* Top spacing element for flex alignment */}
+      <div className="h-6" />
+
+      {/* Hero Content (Left, Center Aligned vertically) */}
+      <div className="relative z-20 mx-auto w-full max-w-[1400px] flex-1 flex items-center">
+        <div className="max-w-xl text-left">
+          {/* Sparkle Badge */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full bg-accent/40 px-4 py-2 text-sm font-medium text-primary-deep ring-1 ring-white/60"
+            className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide text-[#6D2E5B] ring-1 ring-[#6D2E5B]/20 bg-[#FFF9F6]/80 backdrop-blur"
           >
-            <Sparkles className="h-4 w-4" />
-            AI-Powered Women Safety Companion
+            <Sparkles className="h-3.5 w-3.5 text-[#6D2E5B]" />
+            <span>AI-Powered Women's Safety Companion</span>
           </motion.div>
 
+          {/* Heading */}
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="mt-6 font-display text-[52px] leading-[1.02] text-foreground sm:text-[64px] lg:text-[78px]"
+            transition={{ duration: 0.8, delay: 0.1 }}
+            className="mt-6 font-display text-[44px] leading-[1.05] text-foreground sm:text-[58px] lg:text-[72px]"
           >
             Smart Technology.
             <br />
             Stronger Women.
             <br />
-            <span className="text-gradient inline-flex items-center gap-3">
-              Safer Tomorrow.
-              <svg width="46" height="42" viewBox="0 0 46 42" fill="none" className="inline-block">
-                <path
-                  d="M23 38 C 6 26, 4 10, 15 6 C 21 4, 23 10, 23 14 C 23 10, 25 4, 31 6 C 42 10, 40 26, 23 38 Z"
-                  stroke="#C97A72"
-                  strokeWidth="2"
-                  fill="none"
-                />
-              </svg>
-            </span>
+            <span className="text-gradient">Safer Tomorrow.</span>
           </motion.h1>
 
+          {/* Body Text */}
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.25 }}
-            className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground"
+            transition={{ duration: 0.7, delay: 0.25 }}
+            className="mt-6 text-lg leading-relaxed text-muted-foreground max-w-lg"
           >
-            SHEield AI uses advanced AI to predict risks, deliver real-time alerts, and
-            provide smart tools that keep you safe every step of the way.
+            SHEield AI uses advanced AI to predict risks, provide real-time alerts,
+            recommend safer routes, and empower women with intelligent safety tools for every journey.
           </motion.p>
 
+          {/* CTA Buttons */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.35 }}
-            className="mt-9 flex flex-wrap items-center gap-4"
+            className="mt-8 flex flex-wrap items-center gap-4"
           >
-            <button className="group inline-flex items-center gap-3 rounded-full bg-primary-deep px-7 py-4 text-[17px] font-medium text-white shadow-[0_20px_40px_-12px_rgba(92,33,74,0.55)] transition hover:bg-primary-hover hover:shadow-[0_25px_50px_-12px_rgba(92,33,74,0.7)]">
-              Get Started
-              <ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" />
+            <button className="relative overflow-hidden group inline-flex items-center gap-2 rounded-full bg-[#6D2E5B] px-8 py-4 text-[17px] font-semibold text-white shadow-[0_20px_40px_-12px_rgba(109,46,91,0.4)] transition hover:scale-[1.02] hover:bg-[#5C274D] duration-300">
+              <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" style={{ transform: "skewX(-20deg)" }} />
+              Get Started →
             </button>
-            <button className="glass group inline-flex items-center gap-3 rounded-full px-6 py-4 text-[17px] font-medium text-primary-deep transition hover:scale-[1.02]">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent/60">
-                <Play className="ml-0.5 h-3.5 w-3.5 fill-primary-deep text-primary-deep" />
+            <button
+              className="relative overflow-hidden group inline-flex items-center gap-3 rounded-full px-7 py-4 text-[17px] font-semibold text-[#6D2E5B] transition hover:scale-[1.02] duration-300"
+              style={{
+                background: "rgba(255,255,255,.45)",
+                backdropFilter: "blur(10px)",
+                border: "1px solid rgba(255,255,255,.5)",
+              }}
+            >
+              <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" style={{ transform: "skewX(-20deg)" }} />
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/80">
+                <Play className="ml-0.5 h-3.5 w-3.5 fill-[#6D2E5B] text-[#6D2E5B]" />
               </span>
               Watch Video
             </button>
           </motion.div>
         </div>
+      </div>
 
-        {/* Right — illustration with floating cards */}
-        <div className="relative">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.2 }}
-            className="relative aspect-square overflow-hidden rounded-[36px] shadow-[0_40px_100px_-30px_rgba(111,44,90,0.35)]"
-          >
-            <img
-              src={heroImg}
-              alt="Woman with backpack facing sunset city protected by AI shield"
-              className="h-full w-full object-cover"
-              width={1280}
-              height={1280}
-            />
-          </motion.div>
+      {/* Floating Statistics Bar & Scroll Indicator (Bottom) */}
+      <div className="relative z-20 mt-auto w-full flex flex-col gap-6 pt-4">
+        {/* Statistics Bar */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.5 }}
+          className="mx-auto w-full max-w-4xl rounded-3xl p-5 border border-white/40 shadow-sm"
+          style={{
+            background: "rgba(255, 255, 255, 0.45)",
+            backdropFilter: "blur(18px)",
+            boxShadow: "0 20px 50px rgba(80, 50, 70, 0.08)",
+          }}
+        >
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#6D2E5B]/10">
+            <div className="md:divide-x-0">
+              <StatItem label="Women Protected" target={10000} suffix="K+" />
+            </div>
+            <div className="pt-2 md:pt-0">
+              <StatItem label="Safe Journeys" target={25000} suffix="K+" />
+            </div>
+            <div className="pt-2 md:pt-0">
+              <StatItem label="Alerts Sent" target={15000} suffix="K+" />
+            </div>
+            <div className="pt-2 md:pt-0">
+              <StatItem label="Communities" target={500} suffix="+" />
+            </div>
+          </div>
+        </motion.div>
 
-          {/* Live Safety Alerts */}
-          <motion.div
-            {...float(0)}
-            className="glass absolute -top-2 right-0 flex w-[240px] items-center gap-3 rounded-2xl p-3.5 sm:right-[-10px] lg:right-[-30px]"
-          >
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F5A9A0]">
-              <Bell className="h-5 w-5 text-white" />
-            </div>
-            <div className="min-w-0">
-              <div className="text-[13px] font-semibold text-foreground">Live Safety Alerts</div>
-              <div className="text-[11px] text-muted-foreground">3 new alerts in your area</div>
-            </div>
-          </motion.div>
-
-          {/* AI Safe Route */}
-          <motion.div
-            {...float(1.5)}
-            className="glass absolute right-[-10px] top-[38%] flex w-[240px] items-center gap-3 rounded-2xl p-3.5 lg:right-[-40px]"
-          >
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#E4CFF0]">
-              <Route className="h-5 w-5 text-primary-deep" />
-            </div>
-            <div className="min-w-0">
-              <div className="text-[13px] font-semibold text-foreground">AI Safe Route</div>
-              <div className="text-[11px] text-muted-foreground">
-                Safer route <span className="text-secondary">12% more safe</span>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Emergency SOS */}
-          <motion.div
-            {...float(3)}
-            className="glass absolute right-2 top-[62%] flex w-[240px] items-center gap-3 rounded-2xl p-3.5 lg:right-[-20px]"
-          >
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F19A94] text-white">
-              <span className="text-[10px] font-bold">SOS</span>
-            </div>
-            <div className="min-w-0">
-              <div className="text-[13px] font-semibold text-foreground">Emergency SOS</div>
-              <div className="text-[11px] text-muted-foreground">Press to alert trusted contacts</div>
-            </div>
-          </motion.div>
-
-          {/* Safe Zone */}
-          <motion.div
-            {...float(0.8)}
-            className="glass absolute left-4 top-[36%] flex items-center gap-3 rounded-2xl p-3 lg:left-[-30px]"
-          >
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-accent/70">
-              <Shield className="h-4 w-4 text-primary-deep" />
-            </div>
-            <div className="pr-1">
-              <div className="text-[11px] text-muted-foreground">You are in</div>
-              <div className="text-[13px] font-semibold text-primary">Safe Zone</div>
-            </div>
-          </motion.div>
-
-          {/* AI Safety Score */}
-          <motion.div
-            {...float(2.2)}
-            className="glass absolute -bottom-4 left-2 w-[240px] rounded-2xl p-4 lg:left-[-30px]"
-          >
-            <div className="flex items-center justify-between">
-              <div className="text-[12px] font-medium text-muted-foreground">AI Safety Score</div>
-              <Siren className="h-4 w-4 text-muted-foreground" />
-            </div>
-            <div className="mt-1 flex items-baseline gap-1">
-              <span className="font-display text-3xl text-foreground">92</span>
-              <span className="text-sm text-muted-foreground">/100</span>
-            </div>
-            <div className="text-xs font-medium text-primary">Excellent</div>
-            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-accent/40">
-              <div className="h-full w-[92%] rounded-full bg-gradient-to-r from-secondary to-primary" />
-            </div>
-          </motion.div>
-        </div>
+        {/* Scroll Indicator */}
+        <motion.div
+          animate={{ y: [0, 6, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          className="mx-auto flex flex-col items-center gap-1 cursor-pointer select-none pb-2"
+          onClick={() => {
+            document.getElementById("features")?.scrollIntoView({ behavior: "smooth" });
+          }}
+        >
+          <span className="text-sm font-bold text-[#6D2E5B]">↓</span>
+          <span className="text-[10px] font-bold tracking-widest text-[#6D2E5B] uppercase">Scroll to Explore</span>
+        </motion.div>
       </div>
     </section>
   );

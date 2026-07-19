@@ -1,0 +1,99 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+model User {
+  id                       String            @id @default(uuid())
+  full_name                String
+  email                    String            @unique
+  phone                    String            @unique
+  password_hash            String
+  emergency_contact_name   String?
+  emergency_contact_number String?
+  profile_image            String?
+  safety_score             Int               @default(92)
+  created_at               DateTime          @default(now())
+  updated_at               DateTime          @updatedAt
+  login_histories          LoginHistory[]
+  journeys                 Journey[]
+  reports                  Report[]
+  notifications            Notification[]
+  preferences              UserPreference?
+}
+
+model Session {
+  id         String   @id @default(uuid())
+  user_id    String
+  token      String   @unique
+  expires    DateTime
+  created_at DateTime @default(now())
+}
+
+model LoginHistory {
+  id         String   @id @default(uuid())
+  user_id    String
+  ip_address String?
+  device     String?
+  browser    String?
+  location   String?
+  login_time DateTime @default(now())
+  user       User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+model PasswordReset {
+  id         String   @id @default(uuid())
+  email      String
+  token      String   @unique
+  expires    DateTime
+  created_at DateTime @default(now())
+}
+
+model Journey {
+  id         String   @id @default(uuid())
+  user_id    String
+  from_name  String
+  to_name    String
+  duration   Int      // in minutes
+  distance   Float    // in km
+  risk_level String   // Safe, Moderate, High Risk
+  status     String   // Active, Completed
+  created_at DateTime @default(now())
+  user       User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+model Report {
+  id            String   @id @default(uuid())
+  user_id       String
+  title         String
+  location      String
+  time_ago      String
+  distance_away String
+  risk_level    String   // High Risk, Important, Moderate
+  created_at    DateTime @default(now())
+  user          User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id         String   @id @default(uuid())
+  user_id    String
+  title      String
+  message    String
+  read       Boolean  @default(false)
+  created_at DateTime @default(now())
+  user       User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+model UserPreference {
+  id               String  @id @default(uuid())
+  user_id          String  @unique
+  risk_alerts      Boolean @default(true)
+  silent_guardian  Boolean @default(true)
+  location_sharing Boolean @default(true)
+  user             User    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}

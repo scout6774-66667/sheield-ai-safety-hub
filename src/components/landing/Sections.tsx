@@ -33,6 +33,8 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { useCounter } from "@/hooks/use-counter";
 import phoneImg from "@/assets/phone-mockup.png";
+import logoImg from "@/assets/logo.png";
+import aboutImg from "@/assets/about-illustration.png";
 import a1 from "@/assets/avatar-1.jpg";
 import a2 from "@/assets/avatar-2.jpg";
 import a3 from "@/assets/avatar-3.jpg";
@@ -264,173 +266,6 @@ export function Testimonials() {
   );
 }
 
-/* ---------------- Trust Strip (animated counters) ---------------- */
-const TRUST = [
-  { n: 25000, suffix: "K+", label: "Safe Journeys", divide: 1000 },
-  { n: 15000, suffix: "K+", label: "Alerts Sent", divide: 1000 },
-  { n: 10000, suffix: "K+", label: "Women Protected", divide: 1000 },
-  { n: 500, suffix: "+", label: "Communities" },
-  { n: 998, suffix: "%", label: "Uptime", format: (v: number) => (v / 10).toFixed(1) },
-];
-
-function TrustItem({ item, active }: { item: typeof TRUST[number]; active: boolean }) {
-  const v = useCounter(item.n, 1600, active);
-  const display = item.format ? item.format(v) : item.divide ? Math.round(v / item.divide) + item.suffix : v + item.suffix;
-  return (
-    <div className="text-center">
-      <div className="font-display text-4xl text-white lg:text-5xl">{display}</div>
-      <div className="mt-2 text-sm text-white/70">{item.label}</div>
-    </div>
-  );
-}
-
-export function TrustStrip() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(false);
-  useEffect(() => {
-    if (!ref.current) return;
-    const obs = new IntersectionObserver(
-      ([e]) => e.isIntersecting && setActive(true),
-      { threshold: 0.3 }
-    );
-    obs.observe(ref.current);
-    return () => obs.disconnect();
-  }, []);
-  return (
-    <section className="mx-auto max-w-[1300px] px-6 lg:px-10">
-      <div
-        ref={ref}
-        className="relative overflow-hidden rounded-[32px] p-10 shadow-[0_30px_80px_-20px_rgba(92,33,74,0.4)]"
-        style={{ background: "linear-gradient(135deg, #6F2C5A 0%, #5C214A 50%, #7B3763 100%)" }}
-      >
-        <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#C97A72] opacity-30 blur-3xl" />
-        <div className="absolute -left-20 -bottom-20 h-72 w-72 rounded-full bg-[#D9A4C8] opacity-30 blur-3xl" />
-        <div className="relative grid grid-cols-2 gap-8 md:grid-cols-5">
-          {TRUST.map((t) => (
-            <TrustItem key={t.label} item={t} active={active} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- Download App CTA ---------------- */
-export function DownloadCTA() {
-  return (
-    <section className="mx-auto max-w-[1300px] px-6 py-24 lg:px-10">
-      <div className="grid items-center gap-10 lg:grid-cols-2">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <div className="inline-flex items-center gap-2 rounded-full bg-accent/40 px-4 py-2 text-sm font-medium text-primary-deep ring-1 ring-white/60">
-            <BadgeCheck className="h-4 w-4" /> Available on iOS & Android
-          </div>
-          <h2 className="mt-5 font-display text-[42px] leading-[1.05] text-foreground lg:text-[54px]">
-            Ready to Experience
-            <br />
-            <span className="text-gradient">AI Powered Safety?</span>
-          </h2>
-          <p className="mt-4 max-w-lg text-lg text-muted-foreground">
-            Download SHEield AI free. Set up in minutes, protected for life.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <button className="group flex items-center gap-3 rounded-2xl bg-primary-deep px-6 py-3.5 text-white transition hover:bg-primary-hover">
-              <Apple className="h-7 w-7" />
-              <div className="text-left">
-                <div className="text-[11px] text-white/70">Download on the</div>
-                <div className="text-lg font-semibold leading-tight">App Store</div>
-              </div>
-            </button>
-            <button className="group flex items-center gap-3 rounded-2xl bg-primary-deep px-6 py-3.5 text-white transition hover:bg-primary-hover">
-              <PlayCircle className="h-7 w-7" />
-              <div className="text-left">
-                <div className="text-[11px] text-white/70">Get it on</div>
-                <div className="text-lg font-semibold leading-tight">Google Play</div>
-              </div>
-            </button>
-          </div>
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          className="relative flex justify-center"
-        >
-          <div className="absolute inset-0 -z-10 mx-auto my-auto h-80 w-80 rounded-full bg-gradient-to-br from-[#F5C4BC] to-[#D9A4C8] opacity-60 blur-3xl" />
-          <motion.img
-            animate={{ y: [0, -12, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            src={phoneImg}
-            alt="Phone with SHEield AI app"
-            className="max-h-[560px] w-auto -rotate-6 drop-shadow-[0_40px_60px_rgba(111,44,90,0.25)]"
-            loading="lazy"
-          />
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- Emergency CTA ---------------- */
-const EMERGENCY_FEATURES = [
-  { icon: Siren, label: "One-tap SOS" },
-  { icon: Navigation, label: "Live Location Sharing" },
-  { icon: UsersRound, label: "Trusted Contacts" },
-  { icon: Phone, label: "Nearby Police" },
-];
-
-export function EmergencyCTA() {
-  return (
-    <section id="contact" className="mx-auto max-w-[1300px] px-6 py-16 lg:px-10">
-      <div className="glass grid items-center gap-10 rounded-[32px] p-8 sm:p-12 lg:grid-cols-2">
-        <div className="flex justify-center">
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="group relative flex h-52 w-52 items-center justify-center rounded-full text-white shadow-[0_30px_80px_-10px_rgba(245,107,107,0.6)]"
-            style={{ background: "radial-gradient(circle at 30% 30%, #F5A9A0, #F56B6B 60%, #C94848)" }}
-          >
-            <motion.span
-              animate={{ scale: [1, 1.15, 1], opacity: [0.6, 0, 0.6] }}
-              transition={{ duration: 2.4, repeat: Infinity }}
-              className="absolute inset-0 rounded-full border-2 border-[#F56B6B]"
-            />
-            <div className="text-center">
-              <Siren className="mx-auto h-10 w-10" />
-              <div className="mt-2 font-display text-3xl">SOS</div>
-              <div className="text-xs opacity-90">Tap for help</div>
-            </div>
-          </motion.button>
-        </div>
-        <div>
-          <h2 className="font-display text-[38px] leading-tight text-foreground lg:text-[48px]">
-            When seconds matter,
-            <br />
-            <span className="text-gradient">SHEield AI acts.</span>
-          </h2>
-          <div className="mt-6 grid grid-cols-2 gap-3">
-            {EMERGENCY_FEATURES.map((f) => (
-              <div key={f.label} className="glass-soft flex items-center gap-3 rounded-2xl p-3.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F5A9A0] text-white">
-                  <f.icon className="h-4 w-4" />
-                </div>
-                <span className="text-sm font-medium text-primary-deep">{f.label}</span>
-              </div>
-            ))}
-          </div>
-          <button className="group mt-7 inline-flex items-center gap-3 rounded-full bg-[#F56B6B] px-7 py-4 text-[16px] font-medium text-white shadow-[0_20px_40px_-12px_rgba(245,107,107,0.6)] transition hover:bg-[#E85555]">
-            <Siren className="h-5 w-5" />
-            Emergency SOS
-          </button>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ---------------- Newsletter ---------------- */
 export function Newsletter() {
   return (
@@ -481,9 +316,7 @@ export function Footer() {
       <div className="grid gap-10 border-t border-primary/10 pt-12 md:grid-cols-2 lg:grid-cols-6">
         <div className="lg:col-span-2">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#D9A4C8] to-[#6F2C5A]">
-              <Shield className="h-6 w-6 text-white" strokeWidth={2.4} />
-            </div>
+            <img src={logoImg} alt="SHEield AI Logo" className="h-11 w-11 object-contain" />
             <div className="leading-tight">
               <div className="font-display text-xl text-primary-deep">
                 SHEield <span className="text-secondary">AI</span>
@@ -561,5 +394,199 @@ function SectionHeading({ eyebrow, title }: { eyebrow: string; title: React.Reac
         {title}
       </h2>
     </div>
+  );
+}
+
+/* ---------------- About Us Section ---------------- */
+export function AboutUs() {
+  return (
+    <section id="about" className="relative mx-auto max-w-[1300px] px-6 py-24 lg:px-10">
+      <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.1fr_1.4fr]">
+        
+        {/* Left Side: Sticky Visual Image (Desktop) */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="sticky top-28 hidden lg:block overflow-hidden rounded-[32px] shadow-lg border border-white/40"
+        >
+          <img
+            src={aboutImg}
+            alt="Intelligent Safety illustration"
+            className="w-full h-auto object-cover rounded-[32px]"
+          />
+        </motion.div>
+        
+        {/* Left Side Visual for Mobile (Not sticky) */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="block lg:hidden overflow-hidden rounded-[32px] shadow-lg border border-white/40 mb-6"
+        >
+          <img
+            src={aboutImg}
+            alt="Intelligent Safety illustration"
+            className="w-full h-auto object-cover rounded-[32px]"
+          />
+        </motion.div>
+        
+        {/* Right Side: Content */}
+        <div className="space-y-12">
+          
+          {/* Header */}
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full bg-accent/40 px-4 py-1.5 text-xs font-semibold tracking-wide text-primary-deep ring-1 ring-white/60">
+              ABOUT US
+            </div>
+            <h2 className="mt-4 font-display text-[40px] leading-[1.05] text-foreground lg:text-[54px]">
+              Empowering Women Through
+              <br />
+              <span className="text-gradient">Intelligent Safety.</span>
+            </h2>
+            <div className="mt-6 space-y-4 text-[16px] leading-relaxed text-muted-foreground">
+              <p>
+                <strong>SHEield AI</strong> is an AI-powered women's safety project designed to make everyday journeys safer, smarter, and more confident.
+              </p>
+              <p>
+                By combining Artificial Intelligence, real-time location intelligence, predictive risk analysis, and emergency response features, the project helps users stay aware of their surroundings and receive timely assistance whenever needed.
+              </p>
+              <p>
+                Rather than reacting only during emergencies, SHEield AI focuses on prevention, intelligent guidance, and proactive safety recommendations—creating a safer environment through technology.
+              </p>
+            </div>
+          </div>
+          
+          {/* Vision & Mission */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="glass-soft p-6 rounded-3xl border border-white/50">
+              <h3 className="font-display text-xl font-bold text-primary-deep">Project Vision</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                To leverage Artificial Intelligence to create a future where every woman can travel freely, confidently, and securely with intelligent digital protection.
+              </p>
+            </div>
+            <div className="glass-soft p-6 rounded-3xl border border-white/50">
+              <h3 className="font-display text-xl font-bold text-primary-deep">Project Mission</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Develop an intelligent safety platform that predicts potential risks, recommends safer routes, enables instant emergency communication, and promotes community-driven safety awareness.
+              </p>
+            </div>
+          </div>
+
+          {/* Key Objectives */}
+          <div>
+            <h3 className="font-display text-2xl font-bold text-primary-deep mb-6">Key Objectives</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {/* Card 1 */}
+              <div className="glass p-5 rounded-[26px] border border-white/50 flex flex-col gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E4CFF0] text-primary-deep">
+                  <Cpu className="h-5 w-5" />
+                </div>
+                <div>
+                  <h4 className="font-serif text-[17px] font-semibold text-primary-deep">AI Risk Prediction</h4>
+                  <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+                    Analyze real-time data to identify potential safety risks before they occur.
+                  </p>
+                </div>
+              </div>
+              
+              {/* Card 2 */}
+              <div className="glass p-5 rounded-[26px] border border-white/50 flex flex-col gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F5C4BC] text-secondary">
+                  <Route className="h-5 w-5" />
+                </div>
+                <div>
+                  <h4 className="font-serif text-[17px] font-semibold text-primary-deep">Smart Route Guidance</h4>
+                  <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+                    Recommend safer travel routes using intelligent location analysis.
+                  </p>
+                </div>
+              </div>
+
+              {/* Card 3 */}
+              <div className="glass p-5 rounded-[26px] border border-white/50 flex flex-col gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F5A9A0] text-white">
+                  <Siren className="h-5 w-5" />
+                </div>
+                <div>
+                  <h4 className="font-serif text-[17px] font-semibold text-primary-deep">Emergency Support</h4>
+                  <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+                    Instantly connect users with trusted contacts during emergencies.
+                  </p>
+                </div>
+              </div>
+
+              {/* Card 4 */}
+              <div className="glass p-5 rounded-[26px] border border-white/50 flex flex-col gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E4CFF0] text-primary-deep">
+                  <UsersRound className="h-5 w-5" />
+                </div>
+                <div>
+                  <h4 className="font-serif text-[17px] font-semibold text-primary-deep">Community Safety</h4>
+                  <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+                    Encourage collaborative reporting and awareness to build safer communities.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Technologies Used */}
+          <div>
+            <h3 className="font-display text-2xl font-bold text-primary-deep mb-4">Technologies Used</h3>
+            <div className="flex flex-wrap gap-2.5">
+              {[
+                "Artificial Intelligence",
+                "Machine Learning",
+                "Computer Vision",
+                "Location Intelligence",
+                "Google Maps API",
+                "Real-Time Notifications",
+                "Cloud Computing",
+                "Emergency Response System"
+              ].map((tech) => (
+                <span
+                  key={tech}
+                  className="glass-soft text-xs font-semibold px-4 py-2 rounded-full border border-white/40 text-primary-deep tracking-wide"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Quote Section */}
+          <div className="relative border-l-4 border-accent pl-6 py-2">
+            <p className="font-serif text-lg italic text-primary-deep leading-relaxed">
+              "Safety should never depend on chance. With intelligent technology, confidence becomes part of every journey."
+            </p>
+            <div className="mt-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              — SHEield AI Project Vision
+            </div>
+          </div>
+
+          {/* CTA Row */}
+          <div className="glass-soft p-8 rounded-3xl border border-white/50 flex flex-col sm:flex-row items-center justify-between gap-6 bg-gradient-to-r from-accent/10 to-transparent">
+            <div>
+              <h4 className="font-display text-lg font-bold text-primary-deep">
+                Building Safer Journeys with Artificial Intelligence.
+              </h4>
+            </div>
+            <button
+              onClick={() => {
+                document.getElementById("features")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="group inline-flex items-center gap-2 rounded-full bg-[#6D2E5B] px-6 py-3.5 text-sm font-semibold text-white shadow-md transition hover:scale-[1.02] hover:bg-[#5C274D] duration-300 animate-shimmer"
+            >
+              Explore Features
+              <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
   );
 }

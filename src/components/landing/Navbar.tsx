@@ -1,25 +1,46 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, Shield, UserRound, ArrowRight, X } from "lucide-react";
-import { useState } from "react";
+import { Menu, UserRound, ArrowRight, X } from "lucide-react";
+import { useState, useEffect } from "react";
+import logoImg from "@/assets/logo.png";
+import { getCurrentUser } from "@/lib/auth.server";
 
 const links = [
-  { label: "Home", href: "#home" },
-  { label: "Features", href: "#features" },
-  { label: "Safety Intelligence", href: "#intelligence" },
-  { label: "How It Works", href: "#how" },
-  { label: "About Us", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/#home" },
+  { label: "Features", href: "/#features" },
+  { label: "Safety Intelligence", href: "/#intelligence" },
+  { label: "How It Works", href: "/#how" },
+  { label: "About Us", href: "/about" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [currentUser, setCurrentUser] = useState<any>(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll);
+    
+    // Fetch active session to dynamically switch buttons
+    getCurrentUser().then((res) => {
+      if (res?.user) {
+        setCurrentUser(res.user);
+      }
+    });
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 w-full">
+    <header className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 ${
+      scrolled ? "bg-[#FFF9F6]/80 backdrop-blur-md border-b border-[#6D2E5B]/10 shadow-[0_4px_30px_rgba(0,0,0,0.02)]" : "bg-transparent"
+    }`}>
       <div className="mx-auto flex h-[90px] max-w-[1400px] items-center justify-between px-6 lg:px-10">
         <Link to="/" className="flex items-center gap-3">
-          <div className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#D9A4C8] to-[#6F2C5A] shadow-[0_10px_30px_-10px_rgba(111,44,90,0.5)]">
-            <Shield className="h-6 w-6 text-white" strokeWidth={2.4} />
-          </div>
+          <img src={logoImg} alt="SHEield AI Logo" className="h-11 w-11 object-contain" />
           <div className="leading-tight">
             <div className="font-display text-2xl text-primary-deep">
               SHEield <span className="text-secondary">AI</span>
@@ -48,13 +69,30 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <button className="glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-medium text-primary-deep transition hover:scale-[1.02]">
-            <UserRound className="h-4 w-4" /> Log In
-          </button>
-          <button className="group inline-flex items-center gap-2 rounded-full bg-primary-deep px-5 py-2.5 text-[15px] font-medium text-white shadow-[0_10px_30px_-10px_rgba(92,33,74,0.7)] transition hover:bg-primary-hover">
-            Sign Up
-            <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
-          </button>
+          {currentUser ? (
+            <Link
+              to="/dashboard"
+              className="glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-medium text-primary-deep transition hover:scale-[1.02]"
+            >
+              <UserRound className="h-4 w-4" /> Dashboard ({currentUser.full_name.split(" ")[0]})
+            </Link>
+          ) : (
+            <>
+              <Link
+                to="/login"
+                className="glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-medium text-primary-deep transition hover:scale-[1.02]"
+              >
+                <UserRound className="h-4 w-4" /> Log In
+              </Link>
+              <Link
+                to="/signup"
+                className="group inline-flex items-center gap-2 rounded-full bg-primary-deep px-5 py-2.5 text-[15px] font-medium text-white shadow-[0_10px_30px_-10px_rgba(92,33,74,0.7)] transition hover:bg-primary-hover"
+              >
+                Sign Up
+                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+              </Link>
+            </>
+          )}
         </div>
 
         <button
@@ -80,12 +118,32 @@ export function Navbar() {
               </a>
             ))}
             <div className="mt-2 flex gap-2 px-2">
-              <button className="flex-1 rounded-full border border-input py-2.5 text-sm font-medium">
-                Log In
-              </button>
-              <button className="flex-1 rounded-full bg-primary-deep py-2.5 text-sm font-medium text-white">
-                Sign Up
-              </button>
+              {currentUser ? (
+                <Link
+                  to="/dashboard"
+                  onClick={() => setOpen(false)}
+                  className="flex-1 rounded-full bg-primary-deep py-2.5 text-center text-sm font-medium text-white"
+                >
+                  Dashboard
+                </Link>
+              ) : (
+                <>
+                  <Link
+                    to="/login"
+                    onClick={() => setOpen(false)}
+                    className="flex-1 rounded-full border border-input py-2.5 text-center text-sm font-medium text-primary-deep"
+                  >
+                    Log In
+                  </Link>
+                  <Link
+                    to="/signup"
+                    onClick={() => setOpen(false)}
+                    className="flex-1 rounded-full bg-primary-deep py-2.5 text-center text-sm font-medium text-white"
+                  >
+                    Sign Up
+                  </Link>
+                </>
+              )}
             </div>
           </nav>
         </div>
