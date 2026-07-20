@@ -6,7 +6,7 @@ import { getCurrentUser } from "@/lib/auth.server";
 
 const links = [
   { label: "Home", href: "/#home" },
-  { label: "Features", href: "/#features" },
+  { label: "Features", href: "/features" },
   { label: "Safety Intelligence", href: "/#intelligence" },
   { label: "How It Works", href: "/#how" },
   { label: "About Us", href: "/about" },

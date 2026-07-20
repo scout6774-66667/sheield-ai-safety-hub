@@ -36,7 +36,6 @@ function Landing() {
     <main className="min-h-screen bg-warm overflow-x-hidden">
       <Navbar />
       <Hero />
-      <Features />
       <HowItWorks />
       <AIIntelligence />
       <Testimonials />
