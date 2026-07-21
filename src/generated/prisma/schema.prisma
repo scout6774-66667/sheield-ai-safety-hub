@@ -26,6 +26,46 @@ model User {
   notifications            Notification[]
   preferences              UserPreference?
   ride_verifications       RideVerification[]
+
+  // New Profile Fields
+  username String? @unique
+  dob      String?
+  gender   String?
+
+  // Address Details
+  address_location String?
+  address_city     String?
+  address_state    String?
+  address_country  String?
+  address_pincode  String?
+
+  // Emergency Contacts JSON List
+  emergency_contacts Json?
+
+  // Medical Information
+  medical_blood_group String?
+  medical_allergies   String?
+  medical_conditions  String?
+  medical_notes       String?
+
+  // Notification Preferences
+  notif_journey_alerts      Boolean @default(true)
+  notif_emergency_notifs    Boolean @default(true)
+  notif_community_updates   Boolean @default(true)
+  notif_email_notifications Boolean @default(true)
+  notif_sms_alerts          Boolean @default(true)
+  notif_push_notifications  Boolean @default(true)
+
+  // Privacy Settings
+  priv_location_sharing   Boolean @default(true)
+  priv_trusted_contacts   Boolean @default(true)
+  priv_journey_history    Boolean @default(true)
+  priv_anonymous_reports  Boolean @default(true)
+  priv_profile_visibility Boolean @default(true)
+
+  // Membership & Security Details
+  membership           String    @default("Premium User")
+  last_password_change DateTime? @default(now())
 }
 
 model Session {

@@ -132,7 +132,33 @@ exports.Prisma.UserScalarFieldEnum = {
   profile_image: 'profile_image',
   safety_score: 'safety_score',
   created_at: 'created_at',
-  updated_at: 'updated_at'
+  updated_at: 'updated_at',
+  username: 'username',
+  dob: 'dob',
+  gender: 'gender',
+  address_location: 'address_location',
+  address_city: 'address_city',
+  address_state: 'address_state',
+  address_country: 'address_country',
+  address_pincode: 'address_pincode',
+  emergency_contacts: 'emergency_contacts',
+  medical_blood_group: 'medical_blood_group',
+  medical_allergies: 'medical_allergies',
+  medical_conditions: 'medical_conditions',
+  medical_notes: 'medical_notes',
+  notif_journey_alerts: 'notif_journey_alerts',
+  notif_emergency_notifs: 'notif_emergency_notifs',
+  notif_community_updates: 'notif_community_updates',
+  notif_email_notifications: 'notif_email_notifications',
+  notif_sms_alerts: 'notif_sms_alerts',
+  notif_push_notifications: 'notif_push_notifications',
+  priv_location_sharing: 'priv_location_sharing',
+  priv_trusted_contacts: 'priv_trusted_contacts',
+  priv_journey_history: 'priv_journey_history',
+  priv_anonymous_reports: 'priv_anonymous_reports',
+  priv_profile_visibility: 'priv_profile_visibility',
+  membership: 'membership',
+  last_password_change: 'last_password_change'
 };
 
 exports.Prisma.SessionScalarFieldEnum = {
@@ -220,9 +246,20 @@ exports.Prisma.SortOrder = {
   desc: 'desc'
 };
 
+exports.Prisma.NullableJsonNullValueInput = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull
+};
+
 exports.Prisma.QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
+};
+
+exports.Prisma.JsonNullValueFilter = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull,
+  AnyNull: Prisma.AnyNull
 };
 
 exports.Prisma.NullsOrder = {

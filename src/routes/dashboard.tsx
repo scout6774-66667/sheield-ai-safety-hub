@@ -485,7 +485,6 @@ function DashboardPage() {
             {[
               { label: "Home", icon: House },
               { label: "Ride Verification", icon: BadgeCheck },
-              { label: "Features", icon: Activity },
               { label: "Safe Route", icon: Map },
               { label: "Journey Guardian", icon: ShieldCheck },
               { label: "SOS Emergency", icon: Siren, action: handleSosTrigger },
@@ -583,7 +582,6 @@ function DashboardPage() {
                   {[
                     { label: "Home", icon: House },
                     { label: "Ride Verification", icon: BadgeCheck },
-                    { label: "Features", icon: Activity },
                     { label: "Safe Route", icon: Map },
                     { label: "Journey Guardian", icon: ShieldCheck },
                     { label: "SOS Emergency", icon: Siren, action: handleSosTrigger },
@@ -701,11 +699,15 @@ function DashboardPage() {
             <div className="relative">
               <button
                 onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
-                className="flex items-center gap-2 bg-white/70 border border-white/60 pl-2 pr-3 py-1.5 rounded-full shadow-sm hover:scale-[1.01] transition"
+                className="flex items-center gap-2 bg-white/70 border border-white/60 pl-2 pr-3 py-1.5 rounded-full shadow-sm hover:scale-[1.01] transition cursor-pointer"
               >
-                <div className="h-8 w-8 rounded-full bg-gradient-to-br from-[#6D2E5B] to-[#C97A72] text-white flex items-center justify-center font-bold text-xs uppercase">
-                  {dbUser.full_name.charAt(0)}
-                </div>
+                {dbUser.profile_image ? (
+                  <img src={dbUser.profile_image} alt={dbUser.full_name} className="h-8 w-8 rounded-full object-cover object-center" />
+                ) : (
+                  <div className="h-8 w-8 rounded-full bg-gradient-to-br from-[#6D2E5B] to-[#C97A72] text-white flex items-center justify-center font-bold text-xs uppercase">
+                    {dbUser.full_name.charAt(0)}
+                  </div>
+                )}
                 <div className="hidden md:block text-left text-xs leading-none">
                   <span className="font-bold text-primary-deep block">{dbUser.full_name}</span>
                   <span className="text-[9px] text-muted-foreground block mt-0.5">Premium User</span>
@@ -728,7 +730,7 @@ function DashboardPage() {
                         <span className="text-muted-foreground mt-0.5 block">{dbUser.email}</span>
                       </div>
                       <Link
-                        to="/dashboard"
+                        to="/profile"
                         onClick={() => setProfileDropdownOpen(false)}
                         className="w-full text-left px-4 py-2.5 text-xs text-primary-deep hover:bg-gray-50 flex items-center gap-2 font-medium"
                       >
@@ -736,7 +738,7 @@ function DashboardPage() {
                       </Link>
                       <button
                         onClick={handleLogout}
-                        className="w-full text-left px-4 py-2.5 text-xs text-red-600 hover:bg-red-50 flex items-center gap-2 font-semibold border-t border-gray-100"
+                        className="w-full text-left px-4 py-2.5 text-xs text-red-600 hover:bg-red-50 flex items-center gap-2 font-semibold border-t border-gray-100 cursor-pointer"
                       >
                         <LogOut className="h-3.5 w-3.5" /> Log Out
                       </button>

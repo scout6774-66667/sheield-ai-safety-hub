@@ -1687,6 +1687,31 @@ export namespace Prisma {
     safety_score: number | null
     created_at: Date | null
     updated_at: Date | null
+    username: string | null
+    dob: string | null
+    gender: string | null
+    address_location: string | null
+    address_city: string | null
+    address_state: string | null
+    address_country: string | null
+    address_pincode: string | null
+    medical_blood_group: string | null
+    medical_allergies: string | null
+    medical_conditions: string | null
+    medical_notes: string | null
+    notif_journey_alerts: boolean | null
+    notif_emergency_notifs: boolean | null
+    notif_community_updates: boolean | null
+    notif_email_notifications: boolean | null
+    notif_sms_alerts: boolean | null
+    notif_push_notifications: boolean | null
+    priv_location_sharing: boolean | null
+    priv_trusted_contacts: boolean | null
+    priv_journey_history: boolean | null
+    priv_anonymous_reports: boolean | null
+    priv_profile_visibility: boolean | null
+    membership: string | null
+    last_password_change: Date | null
   }
 
   export type UserMaxAggregateOutputType = {
@@ -1701,6 +1726,31 @@ export namespace Prisma {
     safety_score: number | null
     created_at: Date | null
     updated_at: Date | null
+    username: string | null
+    dob: string | null
+    gender: string | null
+    address_location: string | null
+    address_city: string | null
+    address_state: string | null
+    address_country: string | null
+    address_pincode: string | null
+    medical_blood_group: string | null
+    medical_allergies: string | null
+    medical_conditions: string | null
+    medical_notes: string | null
+    notif_journey_alerts: boolean | null
+    notif_emergency_notifs: boolean | null
+    notif_community_updates: boolean | null
+    notif_email_notifications: boolean | null
+    notif_sms_alerts: boolean | null
+    notif_push_notifications: boolean | null
+    priv_location_sharing: boolean | null
+    priv_trusted_contacts: boolean | null
+    priv_journey_history: boolean | null
+    priv_anonymous_reports: boolean | null
+    priv_profile_visibility: boolean | null
+    membership: string | null
+    last_password_change: Date | null
   }
 
   export type UserCountAggregateOutputType = {
@@ -1715,6 +1765,32 @@ export namespace Prisma {
     safety_score: number
     created_at: number
     updated_at: number
+    username: number
+    dob: number
+    gender: number
+    address_location: number
+    address_city: number
+    address_state: number
+    address_country: number
+    address_pincode: number
+    emergency_contacts: number
+    medical_blood_group: number
+    medical_allergies: number
+    medical_conditions: number
+    medical_notes: number
+    notif_journey_alerts: number
+    notif_emergency_notifs: number
+    notif_community_updates: number
+    notif_email_notifications: number
+    notif_sms_alerts: number
+    notif_push_notifications: number
+    priv_location_sharing: number
+    priv_trusted_contacts: number
+    priv_journey_history: number
+    priv_anonymous_reports: number
+    priv_profile_visibility: number
+    membership: number
+    last_password_change: number
     _all: number
   }
 
@@ -1739,6 +1815,31 @@ export namespace Prisma {
     safety_score?: true
     created_at?: true
     updated_at?: true
+    username?: true
+    dob?: true
+    gender?: true
+    address_location?: true
+    address_city?: true
+    address_state?: true
+    address_country?: true
+    address_pincode?: true
+    medical_blood_group?: true
+    medical_allergies?: true
+    medical_conditions?: true
+    medical_notes?: true
+    notif_journey_alerts?: true
+    notif_emergency_notifs?: true
+    notif_community_updates?: true
+    notif_email_notifications?: true
+    notif_sms_alerts?: true
+    notif_push_notifications?: true
+    priv_location_sharing?: true
+    priv_trusted_contacts?: true
+    priv_journey_history?: true
+    priv_anonymous_reports?: true
+    priv_profile_visibility?: true
+    membership?: true
+    last_password_change?: true
   }
 
   export type UserMaxAggregateInputType = {
@@ -1753,6 +1854,31 @@ export namespace Prisma {
     safety_score?: true
     created_at?: true
     updated_at?: true
+    username?: true
+    dob?: true
+    gender?: true
+    address_location?: true
+    address_city?: true
+    address_state?: true
+    address_country?: true
+    address_pincode?: true
+    medical_blood_group?: true
+    medical_allergies?: true
+    medical_conditions?: true
+    medical_notes?: true
+    notif_journey_alerts?: true
+    notif_emergency_notifs?: true
+    notif_community_updates?: true
+    notif_email_notifications?: true
+    notif_sms_alerts?: true
+    notif_push_notifications?: true
+    priv_location_sharing?: true
+    priv_trusted_contacts?: true
+    priv_journey_history?: true
+    priv_anonymous_reports?: true
+    priv_profile_visibility?: true
+    membership?: true
+    last_password_change?: true
   }
 
   export type UserCountAggregateInputType = {
@@ -1767,6 +1893,32 @@ export namespace Prisma {
     safety_score?: true
     created_at?: true
     updated_at?: true
+    username?: true
+    dob?: true
+    gender?: true
+    address_location?: true
+    address_city?: true
+    address_state?: true
+    address_country?: true
+    address_pincode?: true
+    emergency_contacts?: true
+    medical_blood_group?: true
+    medical_allergies?: true
+    medical_conditions?: true
+    medical_notes?: true
+    notif_journey_alerts?: true
+    notif_emergency_notifs?: true
+    notif_community_updates?: true
+    notif_email_notifications?: true
+    notif_sms_alerts?: true
+    notif_push_notifications?: true
+    priv_location_sharing?: true
+    priv_trusted_contacts?: true
+    priv_journey_history?: true
+    priv_anonymous_reports?: true
+    priv_profile_visibility?: true
+    membership?: true
+    last_password_change?: true
     _all?: true
   }
 
@@ -1868,6 +2020,32 @@ export namespace Prisma {
     safety_score: number
     created_at: Date
     updated_at: Date
+    username: string | null
+    dob: string | null
+    gender: string | null
+    address_location: string | null
+    address_city: string | null
+    address_state: string | null
+    address_country: string | null
+    address_pincode: string | null
+    emergency_contacts: JsonValue | null
+    medical_blood_group: string | null
+    medical_allergies: string | null
+    medical_conditions: string | null
+    medical_notes: string | null
+    notif_journey_alerts: boolean
+    notif_emergency_notifs: boolean
+    notif_community_updates: boolean
+    notif_email_notifications: boolean
+    notif_sms_alerts: boolean
+    notif_push_notifications: boolean
+    priv_location_sharing: boolean
+    priv_trusted_contacts: boolean
+    priv_journey_history: boolean
+    priv_anonymous_reports: boolean
+    priv_profile_visibility: boolean
+    membership: string
+    last_password_change: Date | null
     _count: UserCountAggregateOutputType | null
     _avg: UserAvgAggregateOutputType | null
     _sum: UserSumAggregateOutputType | null
@@ -1901,6 +2079,32 @@ export namespace Prisma {
     safety_score?: boolean
     created_at?: boolean
     updated_at?: boolean
+    username?: boolean
+    dob?: boolean
+    gender?: boolean
+    address_location?: boolean
+    address_city?: boolean
+    address_state?: boolean
+    address_country?: boolean
+    address_pincode?: boolean
+    emergency_contacts?: boolean
+    medical_blood_group?: boolean
+    medical_allergies?: boolean
+    medical_conditions?: boolean
+    medical_notes?: boolean
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: boolean
+    last_password_change?: boolean
     login_histories?: boolean | User$login_historiesArgs<ExtArgs>
     journeys?: boolean | User$journeysArgs<ExtArgs>
     reports?: boolean | User$reportsArgs<ExtArgs>
@@ -1922,6 +2126,32 @@ export namespace Prisma {
     safety_score?: boolean
     created_at?: boolean
     updated_at?: boolean
+    username?: boolean
+    dob?: boolean
+    gender?: boolean
+    address_location?: boolean
+    address_city?: boolean
+    address_state?: boolean
+    address_country?: boolean
+    address_pincode?: boolean
+    emergency_contacts?: boolean
+    medical_blood_group?: boolean
+    medical_allergies?: boolean
+    medical_conditions?: boolean
+    medical_notes?: boolean
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: boolean
+    last_password_change?: boolean
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -1936,6 +2166,32 @@ export namespace Prisma {
     safety_score?: boolean
     created_at?: boolean
     updated_at?: boolean
+    username?: boolean
+    dob?: boolean
+    gender?: boolean
+    address_location?: boolean
+    address_city?: boolean
+    address_state?: boolean
+    address_country?: boolean
+    address_pincode?: boolean
+    emergency_contacts?: boolean
+    medical_blood_group?: boolean
+    medical_allergies?: boolean
+    medical_conditions?: boolean
+    medical_notes?: boolean
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: boolean
+    last_password_change?: boolean
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectScalar = {
@@ -1950,9 +2206,35 @@ export namespace Prisma {
     safety_score?: boolean
     created_at?: boolean
     updated_at?: boolean
+    username?: boolean
+    dob?: boolean
+    gender?: boolean
+    address_location?: boolean
+    address_city?: boolean
+    address_state?: boolean
+    address_country?: boolean
+    address_pincode?: boolean
+    emergency_contacts?: boolean
+    medical_blood_group?: boolean
+    medical_allergies?: boolean
+    medical_conditions?: boolean
+    medical_notes?: boolean
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: boolean
+    last_password_change?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "full_name" | "email" | "phone" | "password_hash" | "emergency_contact_name" | "emergency_contact_number" | "profile_image" | "safety_score" | "created_at" | "updated_at", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "full_name" | "email" | "phone" | "password_hash" | "emergency_contact_name" | "emergency_contact_number" | "profile_image" | "safety_score" | "created_at" | "updated_at" | "username" | "dob" | "gender" | "address_location" | "address_city" | "address_state" | "address_country" | "address_pincode" | "emergency_contacts" | "medical_blood_group" | "medical_allergies" | "medical_conditions" | "medical_notes" | "notif_journey_alerts" | "notif_emergency_notifs" | "notif_community_updates" | "notif_email_notifications" | "notif_sms_alerts" | "notif_push_notifications" | "priv_location_sharing" | "priv_trusted_contacts" | "priv_journey_history" | "priv_anonymous_reports" | "priv_profile_visibility" | "membership" | "last_password_change", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     login_histories?: boolean | User$login_historiesArgs<ExtArgs>
     journeys?: boolean | User$journeysArgs<ExtArgs>
@@ -1987,6 +2269,32 @@ export namespace Prisma {
       safety_score: number
       created_at: Date
       updated_at: Date
+      username: string | null
+      dob: string | null
+      gender: string | null
+      address_location: string | null
+      address_city: string | null
+      address_state: string | null
+      address_country: string | null
+      address_pincode: string | null
+      emergency_contacts: Prisma.JsonValue | null
+      medical_blood_group: string | null
+      medical_allergies: string | null
+      medical_conditions: string | null
+      medical_notes: string | null
+      notif_journey_alerts: boolean
+      notif_emergency_notifs: boolean
+      notif_community_updates: boolean
+      notif_email_notifications: boolean
+      notif_sms_alerts: boolean
+      notif_push_notifications: boolean
+      priv_location_sharing: boolean
+      priv_trusted_contacts: boolean
+      priv_journey_history: boolean
+      priv_anonymous_reports: boolean
+      priv_profile_visibility: boolean
+      membership: string
+      last_password_change: Date | null
     }, ExtArgs["result"]["user"]>
     composites: {}
   }
@@ -2427,6 +2735,32 @@ export namespace Prisma {
     readonly safety_score: FieldRef<"User", 'Int'>
     readonly created_at: FieldRef<"User", 'DateTime'>
     readonly updated_at: FieldRef<"User", 'DateTime'>
+    readonly username: FieldRef<"User", 'String'>
+    readonly dob: FieldRef<"User", 'String'>
+    readonly gender: FieldRef<"User", 'String'>
+    readonly address_location: FieldRef<"User", 'String'>
+    readonly address_city: FieldRef<"User", 'String'>
+    readonly address_state: FieldRef<"User", 'String'>
+    readonly address_country: FieldRef<"User", 'String'>
+    readonly address_pincode: FieldRef<"User", 'String'>
+    readonly emergency_contacts: FieldRef<"User", 'Json'>
+    readonly medical_blood_group: FieldRef<"User", 'String'>
+    readonly medical_allergies: FieldRef<"User", 'String'>
+    readonly medical_conditions: FieldRef<"User", 'String'>
+    readonly medical_notes: FieldRef<"User", 'String'>
+    readonly notif_journey_alerts: FieldRef<"User", 'Boolean'>
+    readonly notif_emergency_notifs: FieldRef<"User", 'Boolean'>
+    readonly notif_community_updates: FieldRef<"User", 'Boolean'>
+    readonly notif_email_notifications: FieldRef<"User", 'Boolean'>
+    readonly notif_sms_alerts: FieldRef<"User", 'Boolean'>
+    readonly notif_push_notifications: FieldRef<"User", 'Boolean'>
+    readonly priv_location_sharing: FieldRef<"User", 'Boolean'>
+    readonly priv_trusted_contacts: FieldRef<"User", 'Boolean'>
+    readonly priv_journey_history: FieldRef<"User", 'Boolean'>
+    readonly priv_anonymous_reports: FieldRef<"User", 'Boolean'>
+    readonly priv_profile_visibility: FieldRef<"User", 'Boolean'>
+    readonly membership: FieldRef<"User", 'String'>
+    readonly last_password_change: FieldRef<"User", 'DateTime'>
   }
     
 
@@ -11615,7 +11949,33 @@ export namespace Prisma {
     profile_image: 'profile_image',
     safety_score: 'safety_score',
     created_at: 'created_at',
-    updated_at: 'updated_at'
+    updated_at: 'updated_at',
+    username: 'username',
+    dob: 'dob',
+    gender: 'gender',
+    address_location: 'address_location',
+    address_city: 'address_city',
+    address_state: 'address_state',
+    address_country: 'address_country',
+    address_pincode: 'address_pincode',
+    emergency_contacts: 'emergency_contacts',
+    medical_blood_group: 'medical_blood_group',
+    medical_allergies: 'medical_allergies',
+    medical_conditions: 'medical_conditions',
+    medical_notes: 'medical_notes',
+    notif_journey_alerts: 'notif_journey_alerts',
+    notif_emergency_notifs: 'notif_emergency_notifs',
+    notif_community_updates: 'notif_community_updates',
+    notif_email_notifications: 'notif_email_notifications',
+    notif_sms_alerts: 'notif_sms_alerts',
+    notif_push_notifications: 'notif_push_notifications',
+    priv_location_sharing: 'priv_location_sharing',
+    priv_trusted_contacts: 'priv_trusted_contacts',
+    priv_journey_history: 'priv_journey_history',
+    priv_anonymous_reports: 'priv_anonymous_reports',
+    priv_profile_visibility: 'priv_profile_visibility',
+    membership: 'membership',
+    last_password_change: 'last_password_change'
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -11733,12 +12093,29 @@ export namespace Prisma {
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+  export const NullableJsonNullValueInput: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull
+  };
+
+  export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
   export const QueryMode: {
     default: 'default',
     insensitive: 'insensitive'
   };
 
   export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+  export const JsonNullValueFilter: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull,
+    AnyNull: typeof AnyNull
+  };
+
+  export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
   export const NullsOrder: {
@@ -11797,6 +12174,27 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Json'
+   */
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+  /**
+   * Reference to a field of type 'QueryMode'
+   */
+  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+  /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -11807,13 +12205,6 @@ export namespace Prisma {
    * Reference to a field of type 'Float[]'
    */
   export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Boolean'
-   */
-  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
   /**
    * Deep Input Types
@@ -11835,6 +12226,32 @@ export namespace Prisma {
     safety_score?: IntFilter<"User"> | number
     created_at?: DateTimeFilter<"User"> | Date | string
     updated_at?: DateTimeFilter<"User"> | Date | string
+    username?: StringNullableFilter<"User"> | string | null
+    dob?: StringNullableFilter<"User"> | string | null
+    gender?: StringNullableFilter<"User"> | string | null
+    address_location?: StringNullableFilter<"User"> | string | null
+    address_city?: StringNullableFilter<"User"> | string | null
+    address_state?: StringNullableFilter<"User"> | string | null
+    address_country?: StringNullableFilter<"User"> | string | null
+    address_pincode?: StringNullableFilter<"User"> | string | null
+    emergency_contacts?: JsonNullableFilter<"User">
+    medical_blood_group?: StringNullableFilter<"User"> | string | null
+    medical_allergies?: StringNullableFilter<"User"> | string | null
+    medical_conditions?: StringNullableFilter<"User"> | string | null
+    medical_notes?: StringNullableFilter<"User"> | string | null
+    notif_journey_alerts?: BoolFilter<"User"> | boolean
+    notif_emergency_notifs?: BoolFilter<"User"> | boolean
+    notif_community_updates?: BoolFilter<"User"> | boolean
+    notif_email_notifications?: BoolFilter<"User"> | boolean
+    notif_sms_alerts?: BoolFilter<"User"> | boolean
+    notif_push_notifications?: BoolFilter<"User"> | boolean
+    priv_location_sharing?: BoolFilter<"User"> | boolean
+    priv_trusted_contacts?: BoolFilter<"User"> | boolean
+    priv_journey_history?: BoolFilter<"User"> | boolean
+    priv_anonymous_reports?: BoolFilter<"User"> | boolean
+    priv_profile_visibility?: BoolFilter<"User"> | boolean
+    membership?: StringFilter<"User"> | string
+    last_password_change?: DateTimeNullableFilter<"User"> | Date | string | null
     login_histories?: LoginHistoryListRelationFilter
     journeys?: JourneyListRelationFilter
     reports?: ReportListRelationFilter
@@ -11855,6 +12272,32 @@ export namespace Prisma {
     safety_score?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
+    username?: SortOrderInput | SortOrder
+    dob?: SortOrderInput | SortOrder
+    gender?: SortOrderInput | SortOrder
+    address_location?: SortOrderInput | SortOrder
+    address_city?: SortOrderInput | SortOrder
+    address_state?: SortOrderInput | SortOrder
+    address_country?: SortOrderInput | SortOrder
+    address_pincode?: SortOrderInput | SortOrder
+    emergency_contacts?: SortOrderInput | SortOrder
+    medical_blood_group?: SortOrderInput | SortOrder
+    medical_allergies?: SortOrderInput | SortOrder
+    medical_conditions?: SortOrderInput | SortOrder
+    medical_notes?: SortOrderInput | SortOrder
+    notif_journey_alerts?: SortOrder
+    notif_emergency_notifs?: SortOrder
+    notif_community_updates?: SortOrder
+    notif_email_notifications?: SortOrder
+    notif_sms_alerts?: SortOrder
+    notif_push_notifications?: SortOrder
+    priv_location_sharing?: SortOrder
+    priv_trusted_contacts?: SortOrder
+    priv_journey_history?: SortOrder
+    priv_anonymous_reports?: SortOrder
+    priv_profile_visibility?: SortOrder
+    membership?: SortOrder
+    last_password_change?: SortOrderInput | SortOrder
     login_histories?: LoginHistoryOrderByRelationAggregateInput
     journeys?: JourneyOrderByRelationAggregateInput
     reports?: ReportOrderByRelationAggregateInput
@@ -11867,6 +12310,7 @@ export namespace Prisma {
     id?: string
     email?: string
     phone?: string
+    username?: string
     AND?: UserWhereInput | UserWhereInput[]
     OR?: UserWhereInput[]
     NOT?: UserWhereInput | UserWhereInput[]
@@ -11878,13 +12322,38 @@ export namespace Prisma {
     safety_score?: IntFilter<"User"> | number
     created_at?: DateTimeFilter<"User"> | Date | string
     updated_at?: DateTimeFilter<"User"> | Date | string
+    dob?: StringNullableFilter<"User"> | string | null
+    gender?: StringNullableFilter<"User"> | string | null
+    address_location?: StringNullableFilter<"User"> | string | null
+    address_city?: StringNullableFilter<"User"> | string | null
+    address_state?: StringNullableFilter<"User"> | string | null
+    address_country?: StringNullableFilter<"User"> | string | null
+    address_pincode?: StringNullableFilter<"User"> | string | null
+    emergency_contacts?: JsonNullableFilter<"User">
+    medical_blood_group?: StringNullableFilter<"User"> | string | null
+    medical_allergies?: StringNullableFilter<"User"> | string | null
+    medical_conditions?: StringNullableFilter<"User"> | string | null
+    medical_notes?: StringNullableFilter<"User"> | string | null
+    notif_journey_alerts?: BoolFilter<"User"> | boolean
+    notif_emergency_notifs?: BoolFilter<"User"> | boolean
+    notif_community_updates?: BoolFilter<"User"> | boolean
+    notif_email_notifications?: BoolFilter<"User"> | boolean
+    notif_sms_alerts?: BoolFilter<"User"> | boolean
+    notif_push_notifications?: BoolFilter<"User"> | boolean
+    priv_location_sharing?: BoolFilter<"User"> | boolean
+    priv_trusted_contacts?: BoolFilter<"User"> | boolean
+    priv_journey_history?: BoolFilter<"User"> | boolean
+    priv_anonymous_reports?: BoolFilter<"User"> | boolean
+    priv_profile_visibility?: BoolFilter<"User"> | boolean
+    membership?: StringFilter<"User"> | string
+    last_password_change?: DateTimeNullableFilter<"User"> | Date | string | null
     login_histories?: LoginHistoryListRelationFilter
     journeys?: JourneyListRelationFilter
     reports?: ReportListRelationFilter
     notifications?: NotificationListRelationFilter
     preferences?: XOR<UserPreferenceNullableScalarRelationFilter, UserPreferenceWhereInput> | null
     ride_verifications?: RideVerificationListRelationFilter
-  }, "id" | "email" | "phone">
+  }, "id" | "email" | "phone" | "username">
 
   export type UserOrderByWithAggregationInput = {
     id?: SortOrder
@@ -11898,6 +12367,32 @@ export namespace Prisma {
     safety_score?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
+    username?: SortOrderInput | SortOrder
+    dob?: SortOrderInput | SortOrder
+    gender?: SortOrderInput | SortOrder
+    address_location?: SortOrderInput | SortOrder
+    address_city?: SortOrderInput | SortOrder
+    address_state?: SortOrderInput | SortOrder
+    address_country?: SortOrderInput | SortOrder
+    address_pincode?: SortOrderInput | SortOrder
+    emergency_contacts?: SortOrderInput | SortOrder
+    medical_blood_group?: SortOrderInput | SortOrder
+    medical_allergies?: SortOrderInput | SortOrder
+    medical_conditions?: SortOrderInput | SortOrder
+    medical_notes?: SortOrderInput | SortOrder
+    notif_journey_alerts?: SortOrder
+    notif_emergency_notifs?: SortOrder
+    notif_community_updates?: SortOrder
+    notif_email_notifications?: SortOrder
+    notif_sms_alerts?: SortOrder
+    notif_push_notifications?: SortOrder
+    priv_location_sharing?: SortOrder
+    priv_trusted_contacts?: SortOrder
+    priv_journey_history?: SortOrder
+    priv_anonymous_reports?: SortOrder
+    priv_profile_visibility?: SortOrder
+    membership?: SortOrder
+    last_password_change?: SortOrderInput | SortOrder
     _count?: UserCountOrderByAggregateInput
     _avg?: UserAvgOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
@@ -11920,6 +12415,32 @@ export namespace Prisma {
     safety_score?: IntWithAggregatesFilter<"User"> | number
     created_at?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updated_at?: DateTimeWithAggregatesFilter<"User"> | Date | string
+    username?: StringNullableWithAggregatesFilter<"User"> | string | null
+    dob?: StringNullableWithAggregatesFilter<"User"> | string | null
+    gender?: StringNullableWithAggregatesFilter<"User"> | string | null
+    address_location?: StringNullableWithAggregatesFilter<"User"> | string | null
+    address_city?: StringNullableWithAggregatesFilter<"User"> | string | null
+    address_state?: StringNullableWithAggregatesFilter<"User"> | string | null
+    address_country?: StringNullableWithAggregatesFilter<"User"> | string | null
+    address_pincode?: StringNullableWithAggregatesFilter<"User"> | string | null
+    emergency_contacts?: JsonNullableWithAggregatesFilter<"User">
+    medical_blood_group?: StringNullableWithAggregatesFilter<"User"> | string | null
+    medical_allergies?: StringNullableWithAggregatesFilter<"User"> | string | null
+    medical_conditions?: StringNullableWithAggregatesFilter<"User"> | string | null
+    medical_notes?: StringNullableWithAggregatesFilter<"User"> | string | null
+    notif_journey_alerts?: BoolWithAggregatesFilter<"User"> | boolean
+    notif_emergency_notifs?: BoolWithAggregatesFilter<"User"> | boolean
+    notif_community_updates?: BoolWithAggregatesFilter<"User"> | boolean
+    notif_email_notifications?: BoolWithAggregatesFilter<"User"> | boolean
+    notif_sms_alerts?: BoolWithAggregatesFilter<"User"> | boolean
+    notif_push_notifications?: BoolWithAggregatesFilter<"User"> | boolean
+    priv_location_sharing?: BoolWithAggregatesFilter<"User"> | boolean
+    priv_trusted_contacts?: BoolWithAggregatesFilter<"User"> | boolean
+    priv_journey_history?: BoolWithAggregatesFilter<"User"> | boolean
+    priv_anonymous_reports?: BoolWithAggregatesFilter<"User"> | boolean
+    priv_profile_visibility?: BoolWithAggregatesFilter<"User"> | boolean
+    membership?: StringWithAggregatesFilter<"User"> | string
+    last_password_change?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   }
 
   export type SessionWhereInput = {
@@ -12452,6 +12973,32 @@ export namespace Prisma {
     safety_score?: number
     created_at?: Date | string
     updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
     reports?: ReportCreateNestedManyWithoutUserInput
@@ -12472,6 +13019,32 @@ export namespace Prisma {
     safety_score?: number
     created_at?: Date | string
     updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
     reports?: ReportUncheckedCreateNestedManyWithoutUserInput
@@ -12492,6 +13065,32 @@ export namespace Prisma {
     safety_score?: IntFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
     reports?: ReportUpdateManyWithoutUserNestedInput
@@ -12512,6 +13111,32 @@ export namespace Prisma {
     safety_score?: IntFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
     reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
@@ -12532,6 +13157,32 @@ export namespace Prisma {
     safety_score?: number
     created_at?: Date | string
     updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    last_password_change?: Date | string | null
   }
 
   export type UserUpdateManyMutationInput = {
@@ -12546,6 +13197,32 @@ export namespace Prisma {
     safety_score?: IntFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type UserUncheckedUpdateManyInput = {
@@ -12560,6 +13237,32 @@ export namespace Prisma {
     safety_score?: IntFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type SessionCreateInput = {
@@ -13167,6 +13870,45 @@ export namespace Prisma {
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
+  export type JsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
 
   export type LoginHistoryListRelationFilter = {
     every?: LoginHistoryWhereInput
@@ -13240,6 +13982,32 @@ export namespace Prisma {
     safety_score?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
+    username?: SortOrder
+    dob?: SortOrder
+    gender?: SortOrder
+    address_location?: SortOrder
+    address_city?: SortOrder
+    address_state?: SortOrder
+    address_country?: SortOrder
+    address_pincode?: SortOrder
+    emergency_contacts?: SortOrder
+    medical_blood_group?: SortOrder
+    medical_allergies?: SortOrder
+    medical_conditions?: SortOrder
+    medical_notes?: SortOrder
+    notif_journey_alerts?: SortOrder
+    notif_emergency_notifs?: SortOrder
+    notif_community_updates?: SortOrder
+    notif_email_notifications?: SortOrder
+    notif_sms_alerts?: SortOrder
+    notif_push_notifications?: SortOrder
+    priv_location_sharing?: SortOrder
+    priv_trusted_contacts?: SortOrder
+    priv_journey_history?: SortOrder
+    priv_anonymous_reports?: SortOrder
+    priv_profile_visibility?: SortOrder
+    membership?: SortOrder
+    last_password_change?: SortOrder
   }
 
   export type UserAvgOrderByAggregateInput = {
@@ -13258,6 +14026,31 @@ export namespace Prisma {
     safety_score?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
+    username?: SortOrder
+    dob?: SortOrder
+    gender?: SortOrder
+    address_location?: SortOrder
+    address_city?: SortOrder
+    address_state?: SortOrder
+    address_country?: SortOrder
+    address_pincode?: SortOrder
+    medical_blood_group?: SortOrder
+    medical_allergies?: SortOrder
+    medical_conditions?: SortOrder
+    medical_notes?: SortOrder
+    notif_journey_alerts?: SortOrder
+    notif_emergency_notifs?: SortOrder
+    notif_community_updates?: SortOrder
+    notif_email_notifications?: SortOrder
+    notif_sms_alerts?: SortOrder
+    notif_push_notifications?: SortOrder
+    priv_location_sharing?: SortOrder
+    priv_trusted_contacts?: SortOrder
+    priv_journey_history?: SortOrder
+    priv_anonymous_reports?: SortOrder
+    priv_profile_visibility?: SortOrder
+    membership?: SortOrder
+    last_password_change?: SortOrder
   }
 
   export type UserMinOrderByAggregateInput = {
@@ -13272,6 +14065,31 @@ export namespace Prisma {
     safety_score?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
+    username?: SortOrder
+    dob?: SortOrder
+    gender?: SortOrder
+    address_location?: SortOrder
+    address_city?: SortOrder
+    address_state?: SortOrder
+    address_country?: SortOrder
+    address_pincode?: SortOrder
+    medical_blood_group?: SortOrder
+    medical_allergies?: SortOrder
+    medical_conditions?: SortOrder
+    medical_notes?: SortOrder
+    notif_journey_alerts?: SortOrder
+    notif_emergency_notifs?: SortOrder
+    notif_community_updates?: SortOrder
+    notif_email_notifications?: SortOrder
+    notif_sms_alerts?: SortOrder
+    notif_push_notifications?: SortOrder
+    priv_location_sharing?: SortOrder
+    priv_trusted_contacts?: SortOrder
+    priv_journey_history?: SortOrder
+    priv_anonymous_reports?: SortOrder
+    priv_profile_visibility?: SortOrder
+    membership?: SortOrder
+    last_password_change?: SortOrder
   }
 
   export type UserSumOrderByAggregateInput = {
@@ -13342,6 +14160,54 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
+  }
+
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type SessionCountOrderByAggregateInput = {
@@ -13533,11 +14399,6 @@ export namespace Prisma {
     created_at?: SortOrder
   }
 
-  export type BoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
   export type NotificationCountOrderByAggregateInput = {
     id?: SortOrder
     user_id?: SortOrder
@@ -13563,14 +14424,6 @@ export namespace Prisma {
     message?: SortOrder
     read?: SortOrder
     created_at?: SortOrder
-  }
-
-  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type UserPreferenceCountOrderByAggregateInput = {
@@ -13747,6 +14600,14 @@ export namespace Prisma {
 
   export type DateTimeFieldUpdateOperationsInput = {
     set?: Date | string
+  }
+
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
   }
 
   export type LoginHistoryUpdateManyWithoutUserNestedInput = {
@@ -13965,10 +14826,6 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
-  export type BoolFieldUpdateOperationsInput = {
-    set?: boolean
-  }
-
   export type UserUpdateOneRequiredWithoutNotificationsNestedInput = {
     create?: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
     connectOrCreate?: UserCreateOrConnectWithoutNotificationsInput
@@ -14053,6 +14910,22 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  }
+
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
   export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
@@ -14140,6 +15013,51 @@ export namespace Prisma {
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
+  export type NestedJsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
 
   export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
@@ -14155,19 +15073,6 @@ export namespace Prisma {
     _sum?: NestedFloatFilter<$PrismaModel>
     _min?: NestedFloatFilter<$PrismaModel>
     _max?: NestedFloatFilter<$PrismaModel>
-  }
-
-  export type NestedBoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
-  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type LoginHistoryCreateWithoutUserInput = {
@@ -14529,6 +15434,32 @@ export namespace Prisma {
     safety_score?: number
     created_at?: Date | string
     updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    last_password_change?: Date | string | null
     journeys?: JourneyCreateNestedManyWithoutUserInput
     reports?: ReportCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
@@ -14548,6 +15479,32 @@ export namespace Prisma {
     safety_score?: number
     created_at?: Date | string
     updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    last_password_change?: Date | string | null
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
     reports?: ReportUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
@@ -14583,6 +15540,32 @@ export namespace Prisma {
     safety_score?: IntFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     journeys?: JourneyUpdateManyWithoutUserNestedInput
     reports?: ReportUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
@@ -14602,6 +15585,32 @@ export namespace Prisma {
     safety_score?: IntFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
     reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
@@ -14621,6 +15630,32 @@ export namespace Prisma {
     safety_score?: number
     created_at?: Date | string
     updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     reports?: ReportCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
@@ -14640,6 +15675,32 @@ export namespace Prisma {
     safety_score?: number
     created_at?: Date | string
     updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     reports?: ReportUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
@@ -14675,6 +15736,32 @@ export namespace Prisma {
     safety_score?: IntFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     reports?: ReportUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
@@ -14694,6 +15781,32 @@ export namespace Prisma {
     safety_score?: IntFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
@@ -14713,6 +15826,32 @@ export namespace Prisma {
     safety_score?: number
     created_at?: Date | string
     updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
@@ -14732,6 +15871,32 @@ export namespace Prisma {
     safety_score?: number
     created_at?: Date | string
     updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
@@ -14767,6 +15932,32 @@ export namespace Prisma {
     safety_score?: IntFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
@@ -14786,6 +15977,32 @@ export namespace Prisma {
     safety_score?: IntFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
@@ -14805,6 +16022,32 @@ export namespace Prisma {
     safety_score?: number
     created_at?: Date | string
     updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
     reports?: ReportCreateNestedManyWithoutUserInput
@@ -14824,6 +16067,32 @@ export namespace Prisma {
     safety_score?: number
     created_at?: Date | string
     updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
     reports?: ReportUncheckedCreateNestedManyWithoutUserInput
@@ -14859,6 +16128,32 @@ export namespace Prisma {
     safety_score?: IntFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
     reports?: ReportUpdateManyWithoutUserNestedInput
@@ -14878,6 +16173,32 @@ export namespace Prisma {
     safety_score?: IntFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
     reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
@@ -14897,6 +16218,32 @@ export namespace Prisma {
     safety_score?: number
     created_at?: Date | string
     updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
     reports?: ReportCreateNestedManyWithoutUserInput
@@ -14916,6 +16263,32 @@ export namespace Prisma {
     safety_score?: number
     created_at?: Date | string
     updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
     reports?: ReportUncheckedCreateNestedManyWithoutUserInput
@@ -14951,6 +16324,32 @@ export namespace Prisma {
     safety_score?: IntFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
     reports?: ReportUpdateManyWithoutUserNestedInput
@@ -14970,6 +16369,32 @@ export namespace Prisma {
     safety_score?: IntFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
     reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
@@ -14989,6 +16414,32 @@ export namespace Prisma {
     safety_score?: number
     created_at?: Date | string
     updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
     reports?: ReportCreateNestedManyWithoutUserInput
@@ -15008,6 +16459,32 @@ export namespace Prisma {
     safety_score?: number
     created_at?: Date | string
     updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
     reports?: ReportUncheckedCreateNestedManyWithoutUserInput
@@ -15043,6 +16520,32 @@ export namespace Prisma {
     safety_score?: IntFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
     reports?: ReportUpdateManyWithoutUserNestedInput
@@ -15062,6 +16565,32 @@ export namespace Prisma {
     safety_score?: IntFieldUpdateOperationsInput | number
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
     reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
