@@ -23,7 +23,7 @@ export function Navbar() {
       setScrolled(window.scrollY > 20);
     };
     window.addEventListener("scroll", handleScroll);
-    
+
     // Fetch active session to dynamically switch buttons
     getCurrentUser().then((res) => {
       if (res?.user) {
@@ -37,9 +37,13 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 ${
-      scrolled ? "bg-[#FFF9F6]/80 backdrop-blur-md border-b border-[#6D2E5B]/10 shadow-[0_4px_30px_rgba(0,0,0,0.02)]" : "bg-transparent"
-    }`}>
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 ${
+        scrolled
+          ? "bg-[#FFF9F6]/80 backdrop-blur-md border-b border-[#6D2E5B]/10 shadow-[0_4px_30px_rgba(0,0,0,0.02)]"
+          : "bg-transparent"
+      }`}
+    >
       <div className="mx-auto flex h-[90px] max-w-[1400px] items-center justify-between px-6 lg:px-10">
         <Link to="/" className="flex items-center gap-3">
           <img src={logoImg} alt="SHEield AI Logo" className="h-11 w-11 object-contain" />

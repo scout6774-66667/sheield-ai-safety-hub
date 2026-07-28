@@ -6,13 +6,12 @@ import heroImg from "@/assets/hero-woman.jpg";
 
 function StatItem({ label, target, suffix }: { label: string; target: number; suffix: string }) {
   const animatedValue = useCounter(target, 1600, true);
-  const displayVal = target >= 1000 ? Math.round(animatedValue / 1000) + suffix : animatedValue + suffix;
+  const displayVal =
+    target >= 1000 ? Math.round(animatedValue / 1000) + suffix : animatedValue + suffix;
 
   return (
     <div className="text-center px-4 py-2">
-      <div className="font-display text-3xl font-bold text-[#6D2E5B] md:text-4xl">
-        {displayVal}
-      </div>
+      <div className="font-display text-3xl font-bold text-[#6D2E5B] md:text-4xl">{displayVal}</div>
       <div className="mt-1 text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
         {label}
       </div>
@@ -28,8 +27,8 @@ export function Hero() {
     const handleMouseMove = (e: MouseEvent) => {
       const { clientX, clientY } = e;
       const { innerWidth, innerHeight } = window;
-      const x = (clientX / innerWidth) - 0.5;
-      const y = (clientY / innerHeight) - 0.5;
+      const x = clientX / innerWidth - 0.5;
+      const y = clientY / innerHeight - 0.5;
       setMousePosition({ x, y });
     };
 
@@ -69,7 +68,8 @@ export function Hero() {
       <div
         className="absolute inset-0 z-10"
         style={{
-          background: "linear-gradient(90deg, rgba(255,249,246,0.88) 0%, rgba(255,249,246,0.40) 50%, rgba(255,249,246,0.10) 100%)",
+          background:
+            "linear-gradient(90deg, rgba(255,249,246,0.88) 0%, rgba(255,249,246,0.40) 50%, rgba(255,249,246,0.10) 100%)",
         }}
       />
 
@@ -111,8 +111,8 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.25 }}
             className="mt-4 lg:mt-6 text-base lg:text-lg leading-relaxed text-muted-foreground max-w-lg"
           >
-            SHEield AI uses advanced AI to predict risks, provide real-time alerts,
-            recommend safer routes, and empower women with intelligent safety tools for every journey.
+            SHEield AI uses advanced AI to predict risks, provide real-time alerts, recommend safer
+            routes, and empower women with intelligent safety tools for every journey.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -123,7 +123,10 @@ export function Hero() {
             className="mt-6 lg:mt-8 flex flex-wrap items-center gap-4"
           >
             <button className="relative overflow-hidden group inline-flex items-center gap-2 rounded-full bg-[#6D2E5B] px-8 py-4 text-[17px] font-semibold text-white shadow-[0_20px_40px_-12px_rgba(109,46,91,0.4)] transition hover:scale-[1.02] hover:bg-[#5C274D] duration-300">
-              <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" style={{ transform: "skewX(-20deg)" }} />
+              <span
+                className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"
+                style={{ transform: "skewX(-20deg)" }}
+              />
               Get Started →
             </button>
             <button
@@ -134,7 +137,10 @@ export function Hero() {
                 border: "1px solid rgba(255,255,255,.5)",
               }}
             >
-              <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" style={{ transform: "skewX(-20deg)" }} />
+              <span
+                className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"
+                style={{ transform: "skewX(-20deg)" }}
+              />
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/80">
                 <Play className="ml-0.5 h-3.5 w-3.5 fill-[#6D2E5B] text-[#6D2E5B]" />
               </span>

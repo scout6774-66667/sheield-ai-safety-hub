@@ -7,22 +7,22 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 private val LightColorScheme = lightColorScheme(
-    primary = PrimaryPurple,
-    secondary = SecondaryLavender,
-    tertiary = RoseGold,
+    primary = PrimaryPlum,
+    secondary = SecondaryCoral,
+    tertiary = AccentBlush,
     background = WarmIvory,
     surface = CardWhite,
     onPrimary = Color.White,
-    onSecondary = TextDark,
+    onSecondary = Color.White,
     onTertiary = TextDark,
     onBackground = TextDark,
     onSurface = TextDark,
-    error = AccentCoral
+    error = DangerRed
 )
 
 @Composable
 fun SHEieldAITheme(
-    darkTheme: Boolean = false, // Keep elegant feminine light/ivory aesthetic as priority
+    darkTheme: Boolean = false,
     content: @Composable () -> Unit
 ) {
     MaterialTheme(
@@ -31,3 +31,4 @@ fun SHEieldAITheme(
         content = content
     )
 }
+

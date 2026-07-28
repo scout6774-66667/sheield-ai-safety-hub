@@ -45,10 +45,28 @@ import a3 from "@/assets/avatar-3.jpg";
 
 /* ---------------- Stats strip ---------------- */
 const STATS = [
-  { icon: Users, value: "10K+", label: "Women Protected", bg: "bg-[#E4CFF0]", fg: "text-primary-deep" },
-  { icon: ShieldCheck, value: "25K+", label: "Safe Journeys", bg: "bg-[#F5C4BC]", fg: "text-secondary" },
+  {
+    icon: Users,
+    value: "10K+",
+    label: "Women Protected",
+    bg: "bg-[#E4CFF0]",
+    fg: "text-primary-deep",
+  },
+  {
+    icon: ShieldCheck,
+    value: "25K+",
+    label: "Safe Journeys",
+    bg: "bg-[#F5C4BC]",
+    fg: "text-secondary",
+  },
   { icon: BellRing, value: "15K+", label: "Alerts Sent", bg: "bg-[#F5A9A0]", fg: "text-white" },
-  { icon: Building2, value: "500+", label: "Communities", bg: "bg-[#E4CFF0]", fg: "text-primary-deep" },
+  {
+    icon: Building2,
+    value: "500+",
+    label: "Communities",
+    bg: "bg-[#E4CFF0]",
+    fg: "text-primary-deep",
+  },
 ];
 
 export function Stats() {
@@ -64,7 +82,9 @@ export function Stats() {
             transition={{ duration: 0.5, delay: i * 0.08 }}
             className="flex items-center gap-4"
           >
-            <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${s.bg}`}>
+            <div
+              className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${s.bg}`}
+            >
               <s.icon className={`h-5 w-5 ${s.fg}`} />
             </div>
             <div>
@@ -105,7 +125,6 @@ function FeatureChapter({
       className={`rounded-[32px] p-8 lg:p-14 border border-white/60 shadow-xl overflow-hidden bg-gradient-to-br ${bgColor}`}
     >
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-        
         {/* Text details column */}
         <div className={`space-y-6 text-left ${alignLeft ? "lg:order-2" : "lg:order-1"}`}>
           <div className="flex items-center gap-3">
@@ -116,21 +135,18 @@ function FeatureChapter({
               {badge}
             </span>
           </div>
-          
+
           <h3 className="font-serif text-3xl lg:text-4xl font-bold text-primary-deep leading-tight">
             {title}
           </h3>
-          
+
           <p className="text-sm lg:text-base leading-relaxed text-muted-foreground font-medium">
             {desc}
           </p>
         </div>
 
         {/* Custom animated illustration column */}
-        <div className={`w-full ${alignLeft ? "lg:order-1" : "lg:order-2"}`}>
-          {children}
-        </div>
-
+        <div className={`w-full ${alignLeft ? "lg:order-1" : "lg:order-2"}`}>{children}</div>
       </div>
     </motion.div>
   );
@@ -147,9 +163,16 @@ function AISafeRouteIllustration() {
         <path d="M 0 250 L 400 250" stroke="#EBE4EC" strokeWidth="2" />
         <path d="M 100 0 L 100 300" stroke="#EBE4EC" strokeWidth="2" />
         <path d="M 250 0 L 250 300" stroke="#EBE4EC" strokeWidth="2" />
-        
-        <path d="M 0 50 L 100 50" stroke="#EF4444" strokeWidth="6" strokeLinecap="round" opacity="0.35" className="blur-[1px]" />
-        
+
+        <path
+          d="M 0 50 L 100 50"
+          stroke="#EF4444"
+          strokeWidth="6"
+          strokeLinecap="round"
+          opacity="0.35"
+          className="blur-[1px]"
+        />
+
         <motion.path
           d="M 100 250 L 100 150 L 250 150 L 250 50"
           stroke="#6D2E5B"
@@ -174,8 +197,26 @@ function AISafeRouteIllustration() {
           transition={{ duration: 2, ease: "easeInOut" }}
         />
 
-        <motion.circle cx="100" cy="250" r="8" fill="#22C55E" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 }} />
-        <motion.circle cx="250" cy="50" r="8" fill="#EF4444" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 1.8 }} />
+        <motion.circle
+          cx="100"
+          cy="250"
+          r="8"
+          fill="#22C55E"
+          initial={{ scale: 0 }}
+          whileInView={{ scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2 }}
+        />
+        <motion.circle
+          cx="250"
+          cy="50"
+          r="8"
+          fill="#EF4444"
+          initial={{ scale: 0 }}
+          whileInView={{ scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 1.8 }}
+        />
 
         <motion.g
           initial={{ opacity: 0, scale: 0.5, y: -10 }}
@@ -184,13 +225,22 @@ function AISafeRouteIllustration() {
           transition={{ delay: 2.2, duration: 0.5 }}
         >
           <circle cx="250" cy="50" r="24" fill="#6D2E5B" opacity="0.15" />
-          <path d="M 246 45 L 250 43 L 254 45 L 254 50 C 254 54 250 57 250 57 C 250 57 246 54 246 50 Z" fill="#6D2E5B" stroke="white" strokeWidth="1.5" />
+          <path
+            d="M 246 45 L 250 43 L 254 45 L 254 50 C 254 54 250 57 250 57 C 250 57 246 54 246 50 Z"
+            fill="#6D2E5B"
+            stroke="white"
+            strokeWidth="1.5"
+          />
         </motion.g>
       </svg>
-      
+
       <div className="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-md px-4 py-2.5 rounded-xl border border-[#6D2E5B]/15 shadow-sm text-left">
-        <div className="text-[10px] uppercase font-extrabold tracking-widest text-[#6D2E5B]">Optimal Safest Route</div>
-        <div className="text-xs font-bold text-slate-800 mt-0.5">85% Safety Score · Crowd Monitored</div>
+        <div className="text-[10px] uppercase font-extrabold tracking-widest text-[#6D2E5B]">
+          Optimal Safest Route
+        </div>
+        <div className="text-xs font-bold text-slate-800 mt-0.5">
+          85% Safety Score · Crowd Monitored
+        </div>
       </div>
     </div>
   );
@@ -204,9 +254,14 @@ function JourneyGuardianIllustration() {
         <path d="M 150 0 L 150 300" stroke="#F0EAEF" strokeWidth="1.5" />
         <path d="M 250 0 L 250 300" stroke="#F0EAEF" strokeWidth="1.5" />
         <path d="M 350 0 L 350 300" stroke="#F0EAEF" strokeWidth="1.5" />
-        
-        <path d="M 50 150 Q 200 80, 350 150" stroke="#E2D9E2" strokeWidth="4" strokeLinecap="round" />
-        
+
+        <path
+          d="M 50 150 Q 200 80, 350 150"
+          stroke="#E2D9E2"
+          strokeWidth="4"
+          strokeLinecap="round"
+        />
+
         <motion.path
           d="M 50 150 Q 200 80, 350 150"
           stroke="#6D2E5B"
@@ -251,9 +306,13 @@ function JourneyGuardianIllustration() {
           <span className="h-2 w-2 rounded-full bg-secondary animate-pulse" />
           Safety Check-in
         </div>
-        <p className="text-[10px] text-muted-foreground mt-1 leading-snug">Are you on track? Deviation detected.</p>
+        <p className="text-[10px] text-muted-foreground mt-1 leading-snug">
+          Are you on track? Deviation detected.
+        </p>
         <div className="mt-2.5 flex gap-1.5">
-          <button className="bg-secondary/15 text-secondary text-[9px] font-bold px-2.5 py-1 rounded-lg">Yes, I'm OK</button>
+          <button className="bg-secondary/15 text-secondary text-[9px] font-bold px-2.5 py-1 rounded-lg">
+            Yes, I'm OK
+          </button>
         </div>
       </motion.div>
 
@@ -265,7 +324,9 @@ function JourneyGuardianIllustration() {
         className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-md px-3.5 py-2.5 rounded-xl border border-white/50 shadow-sm flex items-center gap-2.5"
       >
         <div className="h-2.5 w-2.5 rounded-full bg-green-500" />
-        <span className="text-[10px] font-extrabold text-[#5A365F] uppercase tracking-wide">Contacts Connected</span>
+        <span className="text-[10px] font-extrabold text-[#5A365F] uppercase tracking-wide">
+          Contacts Connected
+        </span>
       </motion.div>
     </div>
   );
@@ -276,7 +337,7 @@ function SilentSOSIllustration() {
     <div className="relative w-full aspect-[4/3] bg-white/50 backdrop-blur-sm rounded-2xl border border-white/80 overflow-hidden shadow-inner flex items-center justify-center p-6">
       <div className="relative w-44 h-72 rounded-[36px] bg-slate-900 p-3 shadow-2xl border-4 border-slate-800 flex flex-col justify-between overflow-hidden">
         <div className="w-16 h-3.5 bg-black rounded-full mx-auto" />
-        
+
         <div className="flex-1 w-full flex flex-col items-center justify-center relative mt-3 space-y-4">
           <div className="relative flex items-center justify-center">
             <motion.div
@@ -295,8 +356,12 @@ function SilentSOSIllustration() {
           </div>
 
           <div className="text-center space-y-1 relative z-10">
-            <div className="text-[10px] font-extrabold text-white uppercase tracking-wider">Silent Mode</div>
-            <div className="text-[9px] text-red-400 font-bold animate-pulse">Alerting Contacts...</div>
+            <div className="text-[10px] font-extrabold text-white uppercase tracking-wider">
+              Silent Mode
+            </div>
+            <div className="text-[9px] text-red-400 font-bold animate-pulse">
+              Alerting Contacts...
+            </div>
           </div>
         </div>
 
@@ -314,7 +379,9 @@ function SilentSOSIllustration() {
           <Siren className="h-3 w-3" />
           Location Transmitted
         </div>
-        <p className="text-[9px] text-slate-700 mt-1 font-semibold leading-relaxed">"Help, I need assistance. My current location is..."</p>
+        <p className="text-[9px] text-slate-700 mt-1 font-semibold leading-relaxed">
+          "Help, I need assistance. My current location is..."
+        </p>
       </motion.div>
     </div>
   );
@@ -324,11 +391,48 @@ function RideVerificationIllustration() {
   return (
     <div className="relative w-full aspect-[4/3] bg-white/50 backdrop-blur-sm rounded-2xl border border-white/80 overflow-hidden shadow-inner flex items-center justify-center p-6">
       <svg className="w-full h-full" viewBox="0 0 400 300" fill="none">
-        <rect x="100" y="80" width="200" height="100" rx="16" fill="#F0EAEF" stroke="#D9A4C8" strokeWidth="2" />
-        <rect x="120" y="50" width="160" height="40" rx="12" fill="#FAF5FA" stroke="#D9A4C8" strokeWidth="2" />
-        
-        <rect x="160" y="140" width="80" height="24" rx="4" fill="white" stroke="#6D2E5B" strokeWidth="2" />
-        <text x="200" y="156" fill="#6D2E5B" fontSize="11" fontWeight="extrabold" textAnchor="middle" letterSpacing="1">WB02C4567</text>
+        <rect
+          x="100"
+          y="80"
+          width="200"
+          height="100"
+          rx="16"
+          fill="#F0EAEF"
+          stroke="#D9A4C8"
+          strokeWidth="2"
+        />
+        <rect
+          x="120"
+          y="50"
+          width="160"
+          height="40"
+          rx="12"
+          fill="#FAF5FA"
+          stroke="#D9A4C8"
+          strokeWidth="2"
+        />
+
+        <rect
+          x="160"
+          y="140"
+          width="80"
+          height="24"
+          rx="4"
+          fill="white"
+          stroke="#6D2E5B"
+          strokeWidth="2"
+        />
+        <text
+          x="200"
+          y="156"
+          fill="#6D2E5B"
+          fontSize="11"
+          fontWeight="extrabold"
+          textAnchor="middle"
+          letterSpacing="1"
+        >
+          WB02C4567
+        </text>
 
         <motion.line
           x1="80"
@@ -361,7 +465,13 @@ function RideVerificationIllustration() {
           transition={{ delay: 1.8, type: "spring", stiffness: 100 }}
         >
           <circle cx="200" cy="90" r="32" fill="#22C55E" />
-          <path d="M 188 90 L 196 98 L 212 82" stroke="white" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          <path
+            d="M 188 90 L 196 98 L 212 82"
+            stroke="white"
+            strokeWidth="4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </motion.g>
       </svg>
 
@@ -373,10 +483,16 @@ function RideVerificationIllustration() {
         className="absolute bottom-4 left-4 right-4 bg-white/95 border border-green-200 rounded-xl p-3 shadow-md flex items-center justify-between text-left"
       >
         <div>
-          <div className="text-[10px] uppercase font-extrabold text-green-600">Plate Matches Database</div>
-          <div className="text-xs font-bold text-slate-800 mt-0.5">Verified Driver · Trust Score: 98%</div>
+          <div className="text-[10px] uppercase font-extrabold text-green-600">
+            Plate Matches Database
+          </div>
+          <div className="text-xs font-bold text-slate-800 mt-0.5">
+            Verified Driver · Trust Score: 98%
+          </div>
         </div>
-        <div className="h-6 w-6 rounded-full bg-green-100 text-green-600 flex items-center justify-center font-extrabold text-xs">✓</div>
+        <div className="h-6 w-6 rounded-full bg-green-100 text-green-600 flex items-center justify-center font-extrabold text-xs">
+          ✓
+        </div>
       </motion.div>
     </div>
   );
@@ -395,7 +511,17 @@ function OfflineEmergencyIllustration() {
         <path d="M 45 40 L 85 80" stroke="#EF4444" strokeWidth="4.5" strokeLinecap="round" />
         <path d="M 85 40 L 45 80" stroke="#EF4444" strokeWidth="4.5" strokeLinecap="round" />
 
-        <text x="65" y="105" fill="#EF4444" fontSize="10" fontWeight="extrabold" textAnchor="middle" letterSpacing="1">NO NETWORK</text>
+        <text
+          x="65"
+          y="105"
+          fill="#EF4444"
+          fontSize="10"
+          fontWeight="extrabold"
+          textAnchor="middle"
+          letterSpacing="1"
+        >
+          NO NETWORK
+        </text>
 
         <motion.g
           initial={{ x: -20, y: 30, opacity: 0 }}
@@ -403,9 +529,18 @@ function OfflineEmergencyIllustration() {
           viewport={{ once: true }}
           transition={{ duration: 2.2, ease: "easeInOut" }}
         >
-          <rect x="120" y="100" width="50" height="34" rx="4" fill="#6D2E5B" stroke="white" strokeWidth="1.5" />
+          <rect
+            x="120"
+            y="100"
+            width="50"
+            height="34"
+            rx="4"
+            fill="#6D2E5B"
+            stroke="white"
+            strokeWidth="1.5"
+          />
           <path d="M 120 100 L 145 118 L 170 100" stroke="white" strokeWidth="1.5" />
-          
+
           <motion.circle
             cx="145"
             cy="117"
@@ -423,12 +558,25 @@ function OfflineEmergencyIllustration() {
           <path d="M 296 117 L 324 117" />
           <path d="M 310 103 L 310 131" />
         </g>
-        <text x="310" y="146" fill="#6D2E5B" fontSize="10" fontWeight="extrabold" textAnchor="middle">SATELLITE SOS</text>
+        <text
+          x="310"
+          y="146"
+          fill="#6D2E5B"
+          fontSize="10"
+          fontWeight="extrabold"
+          textAnchor="middle"
+        >
+          SATELLITE SOS
+        </text>
       </svg>
 
       <div className="absolute bottom-4 left-4 right-4 bg-white/95 border border-[#6D2E5B]/15 rounded-xl p-3 shadow-md text-left">
-        <div className="text-[10px] uppercase font-extrabold text-[#6D2E5B]">Offline Mode Active</div>
-        <div className="text-xs font-bold text-slate-800 mt-0.5">Alert Transmitting via SMS / Satellite</div>
+        <div className="text-[10px] uppercase font-extrabold text-[#6D2E5B]">
+          Offline Mode Active
+        </div>
+        <div className="text-xs font-bold text-slate-800 mt-0.5">
+          Alert Transmitting via SMS / Satellite
+        </div>
       </div>
     </div>
   );
@@ -445,7 +593,15 @@ function SafeZoneFinderIllustration() {
         <path d="M 280 0 L 280 300" stroke="#E6E0DD" strokeWidth="6" />
 
         <circle cx="200" cy="140" r="45" fill="#22C55E" opacity="0.08" />
-        <circle cx="200" cy="140" r="60" stroke="#22C55E" strokeWidth="1.5" strokeDasharray="6 6" opacity="0.3" />
+        <circle
+          cx="200"
+          cy="140"
+          r="60"
+          stroke="#22C55E"
+          strokeWidth="1.5"
+          strokeDasharray="6 6"
+          opacity="0.3"
+        />
 
         <motion.g
           initial={{ scale: 0, opacity: 0 }}
@@ -455,7 +611,9 @@ function SafeZoneFinderIllustration() {
         >
           <circle cx="120" cy="80" r="16" fill="#3B82F6" opacity="0.2" />
           <circle cx="120" cy="80" r="6" fill="#3B82F6" stroke="white" strokeWidth="1.5" />
-          <text x="120" y="60" fill="#3B82F6" fontSize="9" fontWeight="bold" textAnchor="middle">Police</text>
+          <text x="120" y="60" fill="#3B82F6" fontSize="9" fontWeight="bold" textAnchor="middle">
+            Police
+          </text>
         </motion.g>
 
         <motion.g
@@ -466,7 +624,9 @@ function SafeZoneFinderIllustration() {
         >
           <circle cx="280" cy="200" r="16" fill="#22C55E" opacity="0.2" />
           <circle cx="280" cy="200" r="6" fill="#22C55E" stroke="white" strokeWidth="1.5" />
-          <text x="280" y="180" fill="#22C55E" fontSize="9" fontWeight="bold" textAnchor="middle">Safe Haven</text>
+          <text x="280" y="180" fill="#22C55E" fontSize="9" fontWeight="bold" textAnchor="middle">
+            Safe Haven
+          </text>
         </motion.g>
 
         <motion.g
@@ -477,13 +637,19 @@ function SafeZoneFinderIllustration() {
         >
           <circle cx="200" cy="140" r="20" fill="#EF4444" opacity="0.2" />
           <circle cx="200" cy="140" r="6" fill="#EF4444" stroke="white" strokeWidth="1.5" />
-          <text x="200" y="115" fill="#EF4444" fontSize="9" fontWeight="bold" textAnchor="middle">Hospital</text>
+          <text x="200" y="115" fill="#EF4444" fontSize="9" fontWeight="bold" textAnchor="middle">
+            Hospital
+          </text>
         </motion.g>
       </svg>
 
       <div className="absolute bottom-4 left-4 right-4 bg-white/95 border border-[#6D2E5B]/15 rounded-xl p-3 shadow-md text-left">
-        <div className="text-[10px] uppercase font-extrabold text-[#6D2E5B]">Closest Safe Haven</div>
-        <div className="text-xs font-bold text-slate-800 mt-0.5">"Grace Women's Shelter" · 250m Away</div>
+        <div className="text-[10px] uppercase font-extrabold text-[#6D2E5B]">
+          Closest Safe Haven
+        </div>
+        <div className="text-xs font-bold text-slate-800 mt-0.5">
+          "Grace Women's Shelter" · 250m Away
+        </div>
       </div>
     </div>
   );
@@ -493,11 +659,20 @@ function AIIncidentReportingIllustration() {
   return (
     <div className="relative w-full aspect-[4/3] bg-white/50 backdrop-blur-sm rounded-2xl border border-white/80 overflow-hidden shadow-inner flex items-center justify-center p-6">
       <svg className="w-full h-full" viewBox="0 0 400 300" fill="none">
-        <rect x="120" y="60" width="160" height="150" rx="14" fill="white" stroke="#E2D9E2" strokeWidth="2" />
-        
+        <rect
+          x="120"
+          y="60"
+          width="160"
+          height="150"
+          rx="14"
+          fill="white"
+          stroke="#E2D9E2"
+          strokeWidth="2"
+        />
+
         <rect x="140" y="80" width="120" height="50" rx="6" fill="#FBF3ED" />
         <circle cx="200" cy="105" r="10" fill="#D9A4C8" opacity="0.4" />
-        
+
         <motion.line
           x1="140"
           y1="145"
@@ -521,7 +696,9 @@ function AIIncidentReportingIllustration() {
           transition={{ duration: 2.2, ease: "easeInOut" }}
         />
 
-        <text x="200" y="172" fill="#6D2E5B" fontSize="10" fontWeight="bold" textAnchor="middle">Uploading Incident Log...</text>
+        <text x="200" y="172" fill="#6D2E5B" fontSize="10" fontWeight="bold" textAnchor="middle">
+          Uploading Incident Log...
+        </text>
 
         <motion.g
           initial={{ scale: 0.5, opacity: 0 }}
@@ -530,7 +707,16 @@ function AIIncidentReportingIllustration() {
           transition={{ delay: 2.4, type: "spring" }}
         >
           <rect x="150" y="185" width="100" height="20" rx="10" fill="#22C55E" />
-          <text x="200" y="198" fill="white" fontSize="9" fontWeight="extrabold" textAnchor="middle">AI ANALYZED & REPORTED</text>
+          <text
+            x="200"
+            y="198"
+            fill="white"
+            fontSize="9"
+            fontWeight="extrabold"
+            textAnchor="middle"
+          >
+            AI ANALYZED & REPORTED
+          </text>
         </motion.g>
       </svg>
     </div>
@@ -565,7 +751,9 @@ function VoiceAssistantIllustration() {
         transition={{ delay: 1, duration: 0.5 }}
         className="absolute top-8 bg-white/95 border border-[#6D2E5B]/15 px-4 py-2.5 rounded-2xl shadow-md text-left"
       >
-        <span className="text-[10px] uppercase font-extrabold text-secondary tracking-wider block">Voice Trigger Received</span>
+        <span className="text-[10px] uppercase font-extrabold text-secondary tracking-wider block">
+          Voice Trigger Received
+        </span>
         <span className="text-xs font-bold text-slate-800 mt-0.5">"SHEI, trigger SOS now!"</span>
       </motion.div>
     </div>
@@ -577,12 +765,12 @@ function CommunitySafetyIllustration() {
     <div className="relative w-full aspect-[4/3] bg-white/50 backdrop-blur-sm rounded-2xl border border-white/80 overflow-hidden shadow-inner flex items-center justify-center p-6">
       <svg className="w-full h-full" viewBox="0 0 400 300" fill="none">
         <rect width="100%" height="100%" fill="#FAF7F5" />
-        
+
         <line x1="80" y1="120" x2="200" y2="80" stroke="#E6E0DD" strokeWidth="2" />
         <line x1="200" y1="80" x2="300" y2="160" stroke="#E6E0DD" strokeWidth="2" />
         <line x1="80" y1="120" x2="150" y2="220" stroke="#E6E0DD" strokeWidth="2" />
         <line x1="150" y1="220" x2="300" y2="160" stroke="#E6E0DD" strokeWidth="2" />
-        
+
         <motion.circle
           cx="200"
           cy="80"
@@ -604,27 +792,59 @@ function CommunitySafetyIllustration() {
           transition={{ delay: 0.8, duration: 1 }}
         />
 
-        <motion.g initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 }}>
+        <motion.g
+          initial={{ scale: 0 }}
+          whileInView={{ scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2 }}
+        >
           <circle cx="80" cy="120" r="8" fill="#6D2E5B" stroke="white" strokeWidth="2" />
-          <circle cx="80" cy="120" r="16" stroke="#6D2E5B" strokeWidth="1" opacity="0.3" className="animate-ping" />
+          <circle
+            cx="80"
+            cy="120"
+            r="16"
+            stroke="#6D2E5B"
+            strokeWidth="1"
+            opacity="0.3"
+            className="animate-ping"
+          />
         </motion.g>
 
-        <motion.g initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.5 }}>
+        <motion.g
+          initial={{ scale: 0 }}
+          whileInView={{ scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.5 }}
+        >
           <circle cx="200" cy="80" r="8" fill="#6D2E5B" stroke="white" strokeWidth="2" />
         </motion.g>
 
-        <motion.g initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.8 }}>
+        <motion.g
+          initial={{ scale: 0 }}
+          whileInView={{ scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.8 }}
+        >
           <circle cx="300" cy="160" r="8" fill="#6D2E5B" stroke="white" strokeWidth="2" />
         </motion.g>
 
-        <motion.g initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 1.1 }}>
+        <motion.g
+          initial={{ scale: 0 }}
+          whileInView={{ scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 1.1 }}
+        >
           <circle cx="150" cy="220" r="8" fill="#6D2E5B" stroke="white" strokeWidth="2" />
         </motion.g>
       </svg>
 
       <div className="absolute bottom-4 left-4 right-4 bg-white/95 border border-[#6D2E5B]/15 rounded-xl p-3 shadow-md text-left">
-        <div className="text-[10px] uppercase font-extrabold text-[#6D2E5B]">Community Feed Live</div>
-        <div className="text-xs font-bold text-slate-800 mt-0.5">3 Local Incident Reports Logged Nearby</div>
+        <div className="text-[10px] uppercase font-extrabold text-[#6D2E5B]">
+          Community Feed Live
+        </div>
+        <div className="text-xs font-bold text-slate-800 mt-0.5">
+          3 Local Incident Reports Logged Nearby
+        </div>
       </div>
     </div>
   );
@@ -632,7 +852,10 @@ function CommunitySafetyIllustration() {
 
 export function Features() {
   return (
-    <section id="features" className="mx-auto max-w-[1300px] px-6 pt-16 pb-24 lg:px-10 lg:pt-24 lg:pb-32 bg-[#FBF3ED]">
+    <section
+      id="features"
+      className="mx-auto max-w-[1300px] px-6 pt-16 pb-24 lg:px-10 lg:pt-24 lg:pb-32 bg-[#FBF3ED]"
+    >
       {/* Section Header */}
       <div className="mx-auto max-w-3xl text-center mb-20 lg:mb-32">
         <div className="inline-flex items-center gap-2 rounded-full bg-accent/30 px-4 py-1.5 text-xs font-bold tracking-widest text-[#6D2E5B] ring-1 ring-white/60 shadow-sm uppercase">
@@ -644,13 +867,14 @@ export function Features() {
           <span className="text-gradient">Designed Around Your Safety.</span>
         </h2>
         <p className="mt-6 text-[15px] leading-relaxed text-slate-700 max-w-2xl mx-auto font-medium">
-          SHEield AI combines Artificial Intelligence, intelligent guidance, and human-centered design to create a smarter and safer journey experience. Every feature has been thoughtfully designed to provide confidence before, during, and after every journey.
+          SHEield AI combines Artificial Intelligence, intelligent guidance, and human-centered
+          design to create a smarter and safer journey experience. Every feature has been
+          thoughtfully designed to provide confidence before, during, and after every journey.
         </p>
       </div>
 
       {/* alternating chapters grid */}
       <div className="space-y-20 lg:space-y-28">
-        
         {/* Feature 1 */}
         <FeatureChapter
           index="01"
@@ -758,7 +982,6 @@ export function Features() {
         >
           <CommunitySafetyIllustration />
         </FeatureChapter>
-
       </div>
     </section>
   );
@@ -766,19 +989,52 @@ export function Features() {
 
 /* ---------------- How it works ---------------- */
 const STEPS = [
-  { n: "01", icon: UserCircle2, title: "Create Your Profile", desc: "Set up your trusted contacts, safe zones, and personal preferences." },
-  { n: "02", icon: Cpu, title: "Activate AI Protection", desc: "SHEield AI learns your routines and monitors risk in real-time." },
-  { n: "03", icon: LifeBuoy, title: "Emergency Assistance", desc: "One tap sends live location and alerts to your contacts and police." },
+  {
+    n: "01",
+    icon: UserCircle2,
+    title: "Create Your Profile",
+    desc: "Set up your trusted contacts, safe zones, and personal preferences.",
+  },
+  {
+    n: "02",
+    icon: Cpu,
+    title: "Activate AI Protection",
+    desc: "SHEield AI learns your routines and monitors risk in real-time.",
+  },
+  {
+    n: "03",
+    icon: LifeBuoy,
+    title: "Emergency Assistance",
+    desc: "One tap sends live location and alerts to your contacts and police.",
+  },
 ];
 
 export function HowItWorks() {
   return (
     <section id="how" className="mx-auto max-w-[1300px] px-6 py-24 lg:px-10">
-      <SectionHeading eyebrow="How It Works" title={<>Your Safety in <span className="text-gradient">3 Simple Steps</span></>} />
+      <SectionHeading
+        eyebrow="How It Works"
+        title={
+          <>
+            Your Safety in <span className="text-gradient">3 Simple Steps</span>
+          </>
+        }
+      />
       <div className="relative mt-16 grid grid-cols-1 gap-8 md:grid-cols-3">
         {/* dotted curve */}
-        <svg className="pointer-events-none absolute inset-x-0 top-16 hidden h-24 w-full md:block" viewBox="0 0 1200 100" fill="none" preserveAspectRatio="none">
-          <path d="M 200 50 Q 400 -30, 600 50 T 1000 50" stroke="#D9A4C8" strokeWidth="2" strokeDasharray="6 8" fill="none" />
+        <svg
+          className="pointer-events-none absolute inset-x-0 top-16 hidden h-24 w-full md:block"
+          viewBox="0 0 1200 100"
+          fill="none"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M 200 50 Q 400 -30, 600 50 T 1000 50"
+            stroke="#D9A4C8"
+            strokeWidth="2"
+            strokeDasharray="6 8"
+            fill="none"
+          />
         </svg>
         {STEPS.map((s, i) => (
           <motion.div
@@ -830,8 +1086,8 @@ export function AIIntelligence() {
             for <span className="text-gradient">Real-Time Protection</span>
           </h2>
           <p className="mt-5 max-w-lg text-lg text-muted-foreground">
-            A network of intelligent models works quietly in the background to keep you a step
-            ahead — always aware, never intrusive.
+            A network of intelligent models works quietly in the background to keep you a step ahead
+            — always aware, never intrusive.
           </p>
           <ul className="mt-8 space-y-4">
             {CHECKS.map((c, i) => (
@@ -878,15 +1134,40 @@ export function AIIntelligence() {
 
 /* ---------------- Testimonials ---------------- */
 const TESTIMONIALS = [
-  { avatar: a1, name: "Aanya Sharma", role: "Software Engineer", quote: "I feel safer walking home late. The silent SOS gave me real peace of mind — my family gets alerted the moment I need help." },
-  { avatar: a2, name: "Amara Okafor", role: "University Student", quote: "The AI Safe Route is a game-changer. It rerouted me around an incident I didn't even know about. Genuinely brilliant." },
-  { avatar: a3, name: "Mei Tanaka", role: "Journalist", quote: "SHEield AI feels designed for women, by women. Elegant, quiet, and always looking out for me on late-night assignments." },
+  {
+    avatar: a1,
+    name: "Aanya Sharma",
+    role: "Software Engineer",
+    quote:
+      "I feel safer walking home late. The silent SOS gave me real peace of mind — my family gets alerted the moment I need help.",
+  },
+  {
+    avatar: a2,
+    name: "Amara Okafor",
+    role: "University Student",
+    quote:
+      "The AI Safe Route is a game-changer. It rerouted me around an incident I didn't even know about. Genuinely brilliant.",
+  },
+  {
+    avatar: a3,
+    name: "Mei Tanaka",
+    role: "Journalist",
+    quote:
+      "SHEield AI feels designed for women, by women. Elegant, quiet, and always looking out for me on late-night assignments.",
+  },
 ];
 
 export function Testimonials() {
   return (
     <section id="about" className="mx-auto max-w-[1300px] px-6 py-24 lg:px-10">
-      <SectionHeading eyebrow="Testimonials" title={<>Trusted by <span className="text-gradient">Thousands of Women</span></>} />
+      <SectionHeading
+        eyebrow="Testimonials"
+        title={
+          <>
+            Trusted by <span className="text-gradient">Thousands of Women</span>
+          </>
+        }
+      />
       <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
         {TESTIMONIALS.map((t, i) => (
           <motion.div
@@ -906,7 +1187,12 @@ export function Testimonials() {
             </div>
             <p className="mt-4 text-[15px] leading-relaxed text-foreground/80">"{t.quote}"</p>
             <div className="mt-6 flex items-center gap-3">
-              <img src={t.avatar} alt={t.name} className="h-12 w-12 rounded-full object-cover" loading="lazy" />
+              <img
+                src={t.avatar}
+                alt={t.name}
+                className="h-12 w-12 rounded-full object-cover"
+                loading="lazy"
+              />
               <div>
                 <div className="text-sm font-semibold text-primary-deep">{t.name}</div>
                 <div className="text-xs text-muted-foreground">{t.role}</div>
@@ -942,10 +1228,7 @@ export function Newsletter() {
               Monthly safety tips, product updates, and stories from the SHEield community.
             </p>
           </div>
-          <form
-            className="flex flex-col gap-3 sm:flex-row"
-            onSubmit={(e) => e.preventDefault()}
-          >
+          <form className="flex flex-col gap-3 sm:flex-row" onSubmit={(e) => e.preventDefault()}>
             <input
               type="email"
               required
@@ -994,19 +1277,33 @@ export function Footer() {
           </div>
         </div>
 
-        <FooterCol title="Product" items={["Features", "AI Safe Route", "Silent SOS", "Safe Zones", "Pricing"]} />
+        <FooterCol
+          title="Product"
+          items={["Features", "AI Safe Route", "Silent SOS", "Safe Zones", "Pricing"]}
+        />
         <FooterCol title="Company" items={["About Us", "Careers", "Press", "Partners", "Blog"]} />
-        <FooterCol title="Resources" items={["Help Center", "Safety Tips", "Guides", "Community", "API"]} />
+        <FooterCol
+          title="Resources"
+          items={["Help Center", "Safety Tips", "Guides", "Community", "API"]}
+        />
         <FooterCol
           title="Emergency"
-          items={["India · 112", "USA · 911", "UK · 999", "Women Helpline · 1091", "Report Incident"]}
+          items={[
+            "India · 112",
+            "USA · 911",
+            "UK · 999",
+            "Women Helpline · 1091",
+            "Report Incident",
+          ]}
         />
       </div>
 
       <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-primary/10 pt-6 text-xs text-muted-foreground sm:flex-row">
         <div className="flex flex-wrap gap-x-6 gap-y-2">
           {["Privacy", "Terms", "Cookies", "Accessibility", "Security", "Status"].map((l) => (
-            <a key={l} href="#" className="hover:text-primary">{l}</a>
+            <a key={l} href="#" className="hover:text-primary">
+              {l}
+            </a>
           ))}
         </div>
         <div className="flex items-center gap-1.5">
@@ -1056,17 +1353,15 @@ export function AboutUs() {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
-    <section 
-      id="about" 
-      ref={containerRef} 
+    <section
+      id="about"
+      ref={containerRef}
       className="relative mx-auto max-w-[1300px] px-6 py-20 lg:px-10 lg:py-32 overflow-visible bg-[#FFF9F6]"
     >
       {/* 50% / 50% Editorial Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
-        
         {/* Left Column (50%): Visuals, Purpose, Objectives, Vision, Values, Quote */}
         <div className="space-y-16 lg:space-y-20">
-          
           {/* Cinematic Project Visual */}
           <div className="space-y-6">
             <motion.div
@@ -1079,7 +1374,7 @@ export function AboutUs() {
               className="relative overflow-hidden rounded-[32px] shadow-2xl border border-white/60 bg-white/10 backdrop-blur-md aspect-[4/5] group"
             >
               {/* Parallax Image Container */}
-              <motion.div 
+              <motion.div
                 animate={{ scale: isHovered ? 1.03 : 1 }}
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 className="w-full h-full cursor-pointer"
@@ -1090,7 +1385,7 @@ export function AboutUs() {
                   className="w-full h-full object-cover rounded-[32px] transition duration-700"
                 />
               </motion.div>
-              
+
               {/* Glassmorphic decorative floating cards overlay to suggest intelligent protection */}
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
@@ -1100,7 +1395,9 @@ export function AboutUs() {
                 className="absolute top-8 left-8 bg-white/80 backdrop-blur-md px-4 py-2.5 rounded-2xl flex items-center gap-2 border border-white/40 shadow-md pointer-events-none"
               >
                 <div className="h-2.5 w-2.5 rounded-full bg-green-500 animate-pulse" />
-                <span className="text-xs font-bold text-primary-deep tracking-wide">AI Guardian Active</span>
+                <span className="text-xs font-bold text-primary-deep tracking-wide">
+                  AI Guardian Active
+                </span>
               </motion.div>
 
               <motion.div
@@ -1110,11 +1407,15 @@ export function AboutUs() {
                 transition={{ delay: 0.6, duration: 0.6 }}
                 className="absolute bottom-8 right-8 bg-white/80 backdrop-blur-md px-5 py-3.5 rounded-2xl border border-white/40 shadow-md text-left pointer-events-none"
               >
-                <div className="text-[10px] uppercase font-extrabold tracking-widest text-secondary">Path Optimizer</div>
-                <div className="text-sm font-bold text-primary-deep mt-0.5">Monitoring Surroundings...</div>
+                <div className="text-[10px] uppercase font-extrabold tracking-widest text-secondary">
+                  Path Optimizer
+                </div>
+                <div className="text-sm font-bold text-primary-deep mt-0.5">
+                  Monitoring Surroundings...
+                </div>
               </motion.div>
             </motion.div>
-            
+
             {/* Elegant visual caption */}
             <motion.p
               initial={{ opacity: 0 }}
@@ -1136,17 +1437,19 @@ export function AboutUs() {
             className="space-y-4 text-left text-muted-foreground leading-relaxed text-[15px]"
           >
             <h3 className="font-serif text-2xl font-bold text-primary-deep">Our Purpose</h3>
+            <p>Our purpose extends beyond building innovative software.</p>
             <p>
-              Our purpose extends beyond building innovative software.
+              We strive to create an environment where technology becomes a source of confidence
+              rather than complexity.
             </p>
             <p>
-              We strive to create an environment where technology becomes a source of confidence rather than complexity.
-            </p>
-            <p>
-              By combining intelligent systems with thoughtful design, SHEield AI seeks to help people make informed decisions, remain aware of their surroundings, and feel supported throughout their journeys.
+              By combining intelligent systems with thoughtful design, SHEield AI seeks to help
+              people make informed decisions, remain aware of their surroundings, and feel supported
+              throughout their journeys.
             </p>
             <p className="font-semibold text-primary-deep/90">
-              Every feature, every interaction, and every design decision is guided by one central objective:
+              Every feature, every interaction, and every design decision is guided by one central
+              objective:
             </p>
             <div className="p-6 rounded-[24px] bg-[#6D2E5B] text-white font-bold text-base text-center shadow-lg">
               To help make everyday journeys safer, more confident, and more empowering.
@@ -1155,29 +1458,31 @@ export function AboutUs() {
 
           {/* Core Objectives */}
           <div className="space-y-6">
-            <h3 className="font-serif text-2xl font-bold text-primary-deep text-left">Core Objectives</h3>
+            <h3 className="font-serif text-2xl font-bold text-primary-deep text-left">
+              Core Objectives
+            </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
                 {
                   icon: Cpu,
                   title: "AI Risk Prediction",
-                  desc: "Analyze real-time data to identify potential safety risks before they occur."
+                  desc: "Analyze real-time data to identify potential safety risks before they occur.",
                 },
                 {
                   icon: Route,
                   title: "Smart Route Guidance",
-                  desc: "Recommend safer travel routes using intelligent location analysis."
+                  desc: "Recommend safer travel routes using intelligent location analysis.",
                 },
                 {
                   icon: Siren,
                   title: "Emergency Support",
-                  desc: "Instantly connect users with trusted contacts during emergencies."
+                  desc: "Instantly connect users with trusted contacts during emergencies.",
                 },
                 {
                   icon: UsersRound,
                   title: "Community Safety",
-                  desc: "Encourage collaborative reporting and awareness to build safer communities."
-                }
+                  desc: "Encourage collaborative reporting and awareness to build safer communities.",
+                },
               ].map((obj, idx) => (
                 <motion.div
                   key={obj.title}
@@ -1191,10 +1496,10 @@ export function AboutUs() {
                     <obj.icon className="h-5 w-5" />
                   </div>
                   <div>
-                    <h4 className="font-serif text-[16px] font-semibold text-primary-deep">{obj.title}</h4>
-                    <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
-                      {obj.desc}
-                    </p>
+                    <h4 className="font-serif text-[16px] font-semibold text-primary-deep">
+                      {obj.title}
+                    </h4>
+                    <p className="mt-1 text-xs text-muted-foreground leading-relaxed">{obj.desc}</p>
                   </div>
                 </motion.div>
               ))}
@@ -1213,31 +1518,35 @@ export function AboutUs() {
               Vision
             </span>
             <p className="mt-6 text-lg font-serif italic text-primary-deep leading-relaxed">
-              "To create a future where every woman can travel freely, confidently, and independently with the support of intelligent digital protection that is always available when it matters most."
+              "To create a future where every woman can travel freely, confidently, and
+              independently with the support of intelligent digital protection that is always
+              available when it matters most."
             </p>
           </motion.div>
 
           {/* Our Values Grid */}
           <div className="space-y-6">
-            <h3 className="font-serif text-2xl font-bold text-primary-deep text-left">Our Values</h3>
+            <h3 className="font-serif text-2xl font-bold text-primary-deep text-left">
+              Our Values
+            </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
                 {
                   title: "Empowerment",
-                  desc: "Technology should inspire confidence and independence by helping people feel secure wherever they go."
+                  desc: "Technology should inspire confidence and independence by helping people feel secure wherever they go.",
                 },
                 {
                   title: "Prevention",
-                  desc: "The safest journey is the one where potential risks are identified before they become emergencies."
+                  desc: "The safest journey is the one where potential risks are identified before they become emergencies.",
                 },
                 {
                   title: "Compassion",
-                  desc: "Every design decision should prioritize the well-being, dignity, and experiences of the people we aim to support."
+                  desc: "Every design decision should prioritize the well-being, dignity, and experiences of the people we aim to support.",
                 },
                 {
                   title: "Innovation",
-                  desc: "Artificial Intelligence should solve meaningful human challenges and improve everyday life through responsible and thoughtful innovation."
-                }
+                  desc: "Artificial Intelligence should solve meaningful human challenges and improve everyday life through responsible and thoughtful innovation.",
+                },
               ].map((val, idx) => (
                 <motion.div
                   key={val.title}
@@ -1263,20 +1572,21 @@ export function AboutUs() {
             transition={{ duration: 0.8 }}
             className="p-8 rounded-[32px] bg-gradient-to-br from-[#6D2E5B] to-[#C97A72] text-white shadow-xl text-center relative overflow-hidden"
           >
-            <div className="absolute top-2 left-4 text-7xl font-serif text-white/10 pointer-events-none">“</div>
+            <div className="absolute top-2 left-4 text-7xl font-serif text-white/10 pointer-events-none">
+              “
+            </div>
             <p className="relative z-10 font-serif text-lg md:text-xl italic leading-relaxed">
-              "Every journey begins with hope. Every destination deserves peace of mind. Through intelligent innovation, SHEield AI exists to make both possible."
+              "Every journey begins with hope. Every destination deserves peace of mind. Through
+              intelligent innovation, SHEield AI exists to make both possible."
             </p>
             <div className="relative z-10 mt-4 text-xs font-semibold uppercase tracking-wider text-white/80">
               — The SHEield AI Project
             </div>
           </motion.div>
-
         </div>
 
         {/* Right Column (50%): Editorial Story & Text details */}
         <div className="space-y-16 lg:space-y-20">
-          
           {/* Section Badge & Main Heading */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -1294,7 +1604,8 @@ export function AboutUs() {
               <span className="text-gradient">A Commitment to Safer Journeys.</span>
             </h1>
             <p className="text-lg font-medium leading-relaxed text-primary-deep/90 border-l-2 border-secondary pl-4 italic">
-              "Creating a future where intelligence, compassion, and innovation come together to make every journey safer."
+              "Creating a future where intelligence, compassion, and innovation come together to
+              make every journey safer."
             </p>
           </motion.div>
 
@@ -1308,16 +1619,24 @@ export function AboutUs() {
           >
             <h3 className="font-serif text-2xl font-bold text-primary-deep">Who We Are</h3>
             <p>
-              <strong>SHEield AI</strong> is an Artificial Intelligence-powered women's safety project built with a simple yet powerful belief:
+              <strong>SHEield AI</strong> is an Artificial Intelligence-powered women's safety
+              project built with a simple yet powerful belief:
             </p>
             <p className="font-semibold text-primary-deep/90 text-base leading-relaxed bg-[#6D2E5B]/5 px-4 py-3 rounded-2xl border-l-4 border-secondary">
-              Every woman deserves the freedom to move through the world with confidence, independence, and peace of mind.
+              Every woman deserves the freedom to move through the world with confidence,
+              independence, and peace of mind.
             </p>
             <p>
-              Our identity is rooted in purpose rather than technology alone. While Artificial Intelligence is the foundation that powers the project, our true mission is to create experiences that inspire trust, reduce uncertainty, and support safer everyday journeys.
+              Our identity is rooted in purpose rather than technology alone. While Artificial
+              Intelligence is the foundation that powers the project, our true mission is to create
+              experiences that inspire trust, reduce uncertainty, and support safer everyday
+              journeys.
             </p>
             <p>
-              We believe that meaningful innovation is measured not only by what it can achieve technically, but by the positive impact it creates in people's lives. SHEield AI represents that philosophy—bringing together intelligent technology and human-centered design to make safety more proactive, accessible, and reliable.
+              We believe that meaningful innovation is measured not only by what it can achieve
+              technically, but by the positive impact it creates in people's lives. SHEield AI
+              represents that philosophy—bringing together intelligent technology and human-centered
+              design to make safety more proactive, accessible, and reliable.
             </p>
           </motion.div>
 
@@ -1331,16 +1650,23 @@ export function AboutUs() {
           >
             <h3 className="font-serif text-2xl font-bold text-primary-deep">What We Are</h3>
             <p>
-              SHEield AI is more than an application—it is a digital safety companion designed to stand beside women throughout their daily journeys.
+              SHEield AI is more than an application—it is a digital safety companion designed to
+              stand beside women throughout their daily journeys.
             </p>
             <p>
-              Whether travelling to work, returning home late, visiting unfamiliar places, or navigating everyday routines, the project aims to provide reassurance through intelligent assistance rather than waiting for emergencies to occur.
+              Whether travelling to work, returning home late, visiting unfamiliar places, or
+              navigating everyday routines, the project aims to provide reassurance through
+              intelligent assistance rather than waiting for emergencies to occur.
             </p>
             <p>
-              Instead of focusing only on reacting to danger, SHEield AI encourages prevention, awareness, preparedness, and informed decision-making. It supports users by helping them feel more confident about where they are going and how they get there.
+              Instead of focusing only on reacting to danger, SHEield AI encourages prevention,
+              awareness, preparedness, and informed decision-making. It supports users by helping
+              them feel more confident about where they are going and how they get there.
             </p>
             <p>
-              Our vision is to transform technology into a trusted companion that quietly works in the background, offering guidance when needed and helping users feel supported every step of the way.
+              Our vision is to transform technology into a trusted companion that quietly works in
+              the background, offering guidance when needed and helping users feel supported every
+              step of the way.
             </p>
           </motion.div>
 
@@ -1352,27 +1678,30 @@ export function AboutUs() {
             transition={{ duration: 0.6 }}
             className="space-y-4 text-left text-muted-foreground leading-relaxed text-[15px]"
           >
-            <h3 className="font-serif text-2xl font-bold text-primary-deep">Why We Created SHEield AI</h3>
+            <h3 className="font-serif text-2xl font-bold text-primary-deep">
+              Why We Created SHEield AI
+            </h3>
             <p>
               Across the world, countless women continue to experience uncertainty while travelling.
             </p>
             <p>
-              Simple everyday activities—walking home after work, commuting through unfamiliar areas, or travelling alone—can often bring unnecessary concern due to unpredictable surroundings, limited awareness, or delayed access to assistance.
+              Simple everyday activities—walking home after work, commuting through unfamiliar
+              areas, or travelling alone—can often bring unnecessary concern due to unpredictable
+              surroundings, limited awareness, or delayed access to assistance.
             </p>
             <p className="font-semibold text-primary-deep">
               These challenges inspired the creation of SHEield AI.
             </p>
-            <p>
-              We asked ourselves a simple question:
-            </p>
+            <p>We asked ourselves a simple question:</p>
             <p className="font-serif text-xl font-bold text-primary-deep italic text-center py-4 px-6 bg-white rounded-3xl border border-[#6D2E5B]/10 shadow-sm leading-relaxed">
-              "What if Artificial Intelligence could help people make safer decisions before situations became emergencies?"
+              "What if Artificial Intelligence could help people make safer decisions before
+              situations became emergencies?"
             </p>
+            <p>That question became the foundation of this project.</p>
             <p>
-              That question became the foundation of this project.
-            </p>
-            <p>
-              SHEield AI was born from the belief that technology should not simply react when something goes wrong—it should actively help reduce risk, provide reassurance, and empower individuals through intelligent support.
+              SHEield AI was born from the belief that technology should not simply react when
+              something goes wrong—it should actively help reduce risk, provide reassurance, and
+              empower individuals through intelligent support.
             </p>
           </motion.div>
 
@@ -1384,15 +1713,19 @@ export function AboutUs() {
             transition={{ duration: 0.6 }}
             className="space-y-4 text-left text-muted-foreground leading-relaxed text-[15px]"
           >
-            <h3 className="font-serif text-2xl font-bold text-primary-deep">Looking Towards the Future</h3>
+            <h3 className="font-serif text-2xl font-bold text-primary-deep">
+              Looking Towards the Future
+            </h3>
+            <p>SHEield AI represents only the beginning of a much larger vision.</p>
             <p>
-              SHEield AI represents only the beginning of a much larger vision.
+              As technology continues to evolve, we aspire to build intelligent systems that become
+              more aware, more supportive, and more capable of creating safer environments for
+              communities everywhere.
             </p>
             <p>
-              As technology continues to evolve, we aspire to build intelligent systems that become more aware, more supportive, and more capable of creating safer environments for communities everywhere.
-            </p>
-            <p>
-              Our goal is to continue exploring new ways in which Artificial Intelligence can contribute to a future where personal safety is proactive rather than reactive, where confidence replaces uncertainty, and where innovation serves humanity with purpose.
+              Our goal is to continue exploring new ways in which Artificial Intelligence can
+              contribute to a future where personal safety is proactive rather than reactive, where
+              confidence replaces uncertainty, and where innovation serves humanity with purpose.
             </p>
             <p className="font-semibold text-primary-deep/90">
               Every improvement we make brings us one step closer to that vision.
@@ -1412,7 +1745,8 @@ export function AboutUs() {
                 Together, Let's Build a Safer Tomorrow.
               </h4>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Discover how SHEield AI is redefining women's safety through intelligent innovation, thoughtful design, and a shared commitment to creating safer journeys for everyone.
+                Discover how SHEield AI is redefining women's safety through intelligent innovation,
+                thoughtful design, and a shared commitment to creating safer journeys for everyone.
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
@@ -1435,9 +1769,7 @@ export function AboutUs() {
               </button>
             </div>
           </motion.div>
-
         </div>
-
       </div>
     </section>
   );

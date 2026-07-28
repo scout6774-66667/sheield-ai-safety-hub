@@ -11,7 +11,7 @@ const COOKIE_NAME = "sheield_session";
 export const getDashboardData = createServerFn({ method: "GET" }).handler(async () => {
   const { db } = await import("./db");
   const token = getCookie(COOKIE_NAME);
-  
+
   if (!token) {
     throw new Error("Unauthorized");
   }
@@ -329,79 +329,78 @@ export const saveRideVerification = createServerFn({ method: "POST" })
     return { success: true, verification: newVerification };
   });
 
-export const getRideVerifications = createServerFn({ method: "GET" })
-  .handler(async () => {
-    const { db } = await import("./db");
-    const token = getCookie(COOKIE_NAME);
-    if (!token) {
-      throw new Error("Unauthorized");
-    }
+export const getRideVerifications = createServerFn({ method: "GET" }).handler(async () => {
+  const { db } = await import("./db");
+  const token = getCookie(COOKIE_NAME);
+  if (!token) {
+    throw new Error("Unauthorized");
+  }
 
-    const payload = await verifyJWT(token);
-    if (!payload) {
-      throw new Error("Unauthorized");
-    }
+  const payload = await verifyJWT(token);
+  if (!payload) {
+    throw new Error("Unauthorized");
+  }
 
-    const userId = payload.userId;
+  const userId = payload.userId;
 
-    let verifications = await db.rideVerification.findMany({
+  let verifications = await db.rideVerification.findMany({
+    where: { user_id: userId },
+    orderBy: { created_at: "desc" },
+  });
+
+  if (verifications.length === 0) {
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+
+    const twoDaysAgo = new Date();
+    twoDaysAgo.setDate(twoDaysAgo.getDate() - 2);
+
+    const threeDaysAgo = new Date();
+    threeDaysAgo.setDate(threeDaysAgo.getDate() - 3);
+
+    await db.rideVerification.createMany({
+      data: [
+        {
+          user_id: userId,
+          vehicle_number: "WB06AB1234",
+          driver_name: "Rahul Das",
+          ride_provider: "Uber",
+          verification_status: "Verified",
+          safety_score: 95,
+          pickup_location: "Salt Lake",
+          destination: "Park Street",
+          created_at: yesterday,
+        },
+        {
+          user_id: userId,
+          vehicle_number: "WB02BD5678",
+          driver_name: "Subodh Sen",
+          ride_provider: "Rapido",
+          verification_status: "Verified",
+          safety_score: 90,
+          pickup_location: "Gariahat",
+          destination: "Sector V",
+          created_at: twoDaysAgo,
+        },
+        {
+          user_id: userId,
+          vehicle_number: "WB04EF9012",
+          driver_name: "Madan Das",
+          ride_provider: "Taxi",
+          verification_status: "Completed Safely",
+          safety_score: 98,
+          pickup_location: "Howrah Station",
+          destination: "Salt Lake",
+          created_at: threeDaysAgo,
+        },
+      ],
+    });
+
+    verifications = await db.rideVerification.findMany({
       where: { user_id: userId },
       orderBy: { created_at: "desc" },
     });
+  }
 
-    if (verifications.length === 0) {
-      const yesterday = new Date();
-      yesterday.setDate(yesterday.getDate() - 1);
-      
-      const twoDaysAgo = new Date();
-      twoDaysAgo.setDate(twoDaysAgo.getDate() - 2);
-
-      const threeDaysAgo = new Date();
-      threeDaysAgo.setDate(threeDaysAgo.getDate() - 3);
-
-      await db.rideVerification.createMany({
-        data: [
-          {
-            user_id: userId,
-            vehicle_number: "WB06AB1234",
-            driver_name: "Rahul Das",
-            ride_provider: "Uber",
-            verification_status: "Verified",
-            safety_score: 95,
-            pickup_location: "Salt Lake",
-            destination: "Park Street",
-            created_at: yesterday,
-          },
-          {
-            user_id: userId,
-            vehicle_number: "WB02BD5678",
-            driver_name: "Subodh Sen",
-            ride_provider: "Rapido",
-            verification_status: "Verified",
-            safety_score: 90,
-            pickup_location: "Gariahat",
-            destination: "Sector V",
-            created_at: twoDaysAgo,
-          },
-          {
-            user_id: userId,
-            vehicle_number: "WB04EF9012",
-            driver_name: "Madan Das",
-            ride_provider: "Taxi",
-            verification_status: "Completed Safely",
-            safety_score: 98,
-            pickup_location: "Howrah Station",
-            destination: "Salt Lake",
-            created_at: threeDaysAgo,
-          },
-        ],
-      });
-
-      verifications = await db.rideVerification.findMany({
-        where: { user_id: userId },
-        orderBy: { created_at: "desc" },
-      });
-    }
-
-    return { verifications };
-  });
+  return { verifications };
+});

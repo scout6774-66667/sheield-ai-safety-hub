@@ -81,9 +81,9 @@
   --input: oklch(0.92 0.015 340);
   --ring: oklch(0.38 0.11 340 / 0.4);
 
-  --gradient-warm: linear-gradient(135deg, #FFF7F2 0%, #FFF3F7 50%, #FDF8FF 100%);
-  --gradient-primary: linear-gradient(135deg, #6F2C5A 0%, #C97A72 100%);
-  --gradient-heading: linear-gradient(135deg, #C97A72 0%, #6F2C5A 60%, #7B3763 100%);
+  --gradient-warm: linear-gradient(135deg, #fff7f2 0%, #fff3f7 50%, #fdf8ff 100%);
+  --gradient-primary: linear-gradient(135deg, #6f2c5a 0%, #c97a72 100%);
+  --gradient-heading: linear-gradient(135deg, #c97a72 0%, #6f2c5a 60%, #7b3763 100%);
   --shadow-soft: 0 20px 60px -20px rgba(80, 50, 70, 0.18);
   --shadow-glass: 0 20px 60px rgba(80, 50, 70, 0.12);
   --shadow-glow: 0 0 40px rgba(217, 164, 200, 0.5);
@@ -115,18 +115,33 @@
 }
 
 @keyframes float-y {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 @keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }
 
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @utility animate-float {
@@ -154,7 +169,10 @@
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
   }

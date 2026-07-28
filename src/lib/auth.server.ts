@@ -34,7 +34,7 @@ export async function hashPassword(password: string): Promise<string> {
     encoder.encode(password),
     { name: "PBKDF2" },
     false,
-    ["deriveBits"]
+    ["deriveBits"],
   );
   const salt = encoder.encode("sheield-ai-safety-salt-2026");
   const hashBuffer = await crypto.subtle.deriveBits(
@@ -42,14 +42,14 @@ export async function hashPassword(password: string): Promise<string> {
       name: "PBKDF2",
       salt: salt,
       iterations: 100000,
-      hash: "SHA-256"
+      hash: "SHA-256",
     },
     passwordKey,
-    256
+    256,
   );
   return Array.from(new Uint8Array(hashBuffer))
-    .map(b => b.toString(16).padStart(2, '0'))
-    .join('');
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
 }
 
 export async function comparePassword(password: string, hash: string): Promise<boolean> {
@@ -230,7 +230,8 @@ export const requestPasswordReset = createServerFn({ method: "POST" })
       return { success: true, message: "If an account exists, a reset link will be sent." };
     }
 
-    const token = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+    const token =
+      Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
     const expires = new Date(Date.now() + 1000 * 60 * 60);
 
     await db.passwordReset.create({

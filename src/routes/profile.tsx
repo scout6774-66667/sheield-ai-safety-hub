@@ -76,25 +76,34 @@ interface SidebarNavItemProps {
   isCompact: boolean;
 }
 
-function SidebarNavItem({ label, icon: Icon, action, isDanger, isActive, isCompact }: SidebarNavItemProps) {
+function SidebarNavItem({
+  label,
+  icon: Icon,
+  action,
+  isDanger,
+  isActive,
+  isCompact,
+}: SidebarNavItemProps) {
   const [isHovered, setIsHovered] = useState(false);
 
   const buttonClass = `group flex items-center transition-all duration-300 relative cursor-pointer ${
-    isCompact ? "h-12 w-12 rounded-2xl justify-center mx-auto" : "w-full justify-between px-4 py-3 rounded-2xl"
+    isCompact
+      ? "h-12 w-12 rounded-2xl justify-center mx-auto"
+      : "w-full justify-between px-4 py-3 rounded-2xl"
   } ${
     isDanger
       ? "text-red-600 hover:bg-red-50 hover:text-red-700"
       : isActive
-      ? "bg-gradient-to-r from-[#6D2E5B]/12 to-[#C97A72]/6 text-[#6D2D75]"
-      : "text-[#5A365F] hover:bg-[#6D2E5B]/5 hover:text-[#7B3F8C]"
+        ? "bg-gradient-to-r from-[#6D2E5B]/12 to-[#C97A72]/6 text-[#6D2D75]"
+        : "text-[#5A365F] hover:bg-[#6D2E5B]/5 hover:text-[#7B3F8C]"
   }`;
 
   const iconClass = `h-6 w-6 shrink-0 transition-colors duration-200 ${
     isDanger
       ? "text-red-600 group-hover:text-red-700"
       : isActive
-      ? "text-[#6D2D75]"
-      : "text-[#5A365F] group-hover:text-[#7B3F8C]"
+        ? "text-[#6D2D75]"
+        : "text-[#5A365F] group-hover:text-[#7B3F8C]"
   }`;
 
   return (
@@ -189,7 +198,11 @@ function ProfilePage() {
     newPassword: "",
     confirmPassword: "",
   });
-  const [showPasswords, setShowPasswords] = useState({ current: false, new: false, confirm: false });
+  const [showPasswords, setShowPasswords] = useState({
+    current: false,
+    new: false,
+    confirm: false,
+  });
   const [passwordUpdating, setPasswordUpdating] = useState(false);
 
   // Toggle Preferences states
@@ -293,14 +306,16 @@ function ProfilePage() {
         try {
           const { latitude, longitude } = position.coords;
           const response = await fetch(
-            `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`
+            `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`,
           );
           if (!response.ok) throw new Error();
           const data = await response.json();
 
           const address = data.address || {};
-          const locationName = data.display_name?.split(",").slice(0, 3).join(",") || "Current Location";
-          const city = address.city || address.town || address.village || address.suburb || "Kolkata";
+          const locationName =
+            data.display_name?.split(",").slice(0, 3).join(",") || "Current Location";
+          const city =
+            address.city || address.town || address.village || address.suburb || "Kolkata";
           const state = address.state || "West Bengal";
           const country = address.country || "India";
           const postcode = address.postcode || "700091";
@@ -329,7 +344,7 @@ function ProfilePage() {
       },
       (error) => {
         toast.error("Location permission denied. Please enter details manually.", { id: toastId });
-      }
+      },
     );
   };
 
@@ -509,7 +524,11 @@ function ProfilePage() {
     <div className="min-h-screen bg-[#FFF9F6] text-[#6D2E5B] flex font-sans antialiased overflow-x-hidden">
       {/* 1. Left Sidebar - Desktop View (Hidden on mobile) */}
       <motion.aside
-        animate={{ width: isCompact ? 80 : 320, paddingLeft: isCompact ? 14 : 24, paddingRight: isCompact ? 14 : 24 }}
+        animate={{
+          width: isCompact ? 80 : 320,
+          paddingLeft: isCompact ? 14 : 24,
+          paddingRight: isCompact ? 14 : 24,
+        }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
         className="relative bg-white border-r border-[#6D2E5B]/10 py-6 flex flex-col justify-between hidden md:flex shrink-0 overflow-visible z-30"
       >
@@ -518,12 +537,18 @@ function ProfilePage() {
           transition={{ duration: 0.3, ease: "easeInOut" }}
           className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden"
         >
-          <img src={sidebarImg} alt="Sidebar background" className="w-full h-full object-cover object-bottom" />
+          <img
+            src={sidebarImg}
+            alt="Sidebar background"
+            className="w-full h-full object-cover object-bottom"
+          />
         </motion.div>
 
         <div className="relative z-10 space-y-8">
           {/* Logo Title */}
-          <div className={`flex ${isCompact ? "flex-col items-center gap-4" : "flex-row items-center gap-3"}`}>
+          <div
+            className={`flex ${isCompact ? "flex-col items-center gap-4" : "flex-row items-center gap-3"}`}
+          >
             <motion.button
               onClick={() => setIsCompact(!isCompact)}
               whileHover={{
@@ -545,7 +570,11 @@ function ProfilePage() {
             </motion.button>
 
             <Link to="/" className="flex items-center gap-3 justify-center shrink-0">
-              <img src={logoImg} alt="SHEield AI Logo" className="h-10 w-10 object-contain shrink-0" />
+              <img
+                src={logoImg}
+                alt="SHEield AI Logo"
+                className="h-10 w-10 object-contain shrink-0"
+              />
               <AnimatePresence initial={false}>
                 {!isCompact && (
                   <motion.div
@@ -571,12 +600,24 @@ function ProfilePage() {
           <nav className="space-y-1.5">
             {[
               { label: "Home", icon: House, action: () => navigate({ to: "/dashboard" }) },
-              { label: "Ride Verification", icon: BadgeCheck, action: () => navigate({ to: "/dashboard" }) },
+              {
+                label: "Ride Verification",
+                icon: BadgeCheck,
+                action: () => navigate({ to: "/dashboard" }),
+              },
               { label: "Safe Route", icon: Map, action: () => navigate({ to: "/dashboard" }) },
-              { label: "Journey Guardian", icon: ShieldCheck, action: () => navigate({ to: "/dashboard" }) },
+              {
+                label: "Journey Guardian",
+                icon: ShieldCheck,
+                action: () => navigate({ to: "/dashboard" }),
+              },
               { label: "SOS Emergency", icon: Siren, action: handleSosTrigger },
               { label: "Safe Zones", icon: MapPin, action: () => navigate({ to: "/dashboard" }) },
-              { label: "Safety Intelligence", icon: Microchip, action: () => navigate({ to: "/dashboard" }) },
+              {
+                label: "Safety Intelligence",
+                icon: Microchip,
+                action: () => navigate({ to: "/dashboard" }),
+              },
               { label: "Community", icon: Users, action: () => navigate({ to: "/dashboard" }) },
               { label: "My Reports", icon: FileText, action: () => navigate({ to: "/dashboard" }) },
               { label: "Log Out", icon: LogOut, action: handleLogout, isDanger: true },
@@ -641,7 +682,11 @@ function ProfilePage() {
               className="relative w-[320px] bg-white p-6 flex flex-col justify-between shadow-2xl z-10 overflow-hidden"
             >
               <div className="absolute inset-0 z-0 pointer-events-none select-none">
-                <img src={sidebarImg} alt="Sidebar background" className="w-full h-full object-cover object-bottom" />
+                <img
+                  src={sidebarImg}
+                  alt="Sidebar background"
+                  className="w-full h-full object-cover object-bottom"
+                />
               </div>
 
               <div className="relative z-10 space-y-6">
@@ -657,23 +702,97 @@ function ProfilePage() {
                       </div>
                     </div>
                   </div>
-                  <button onClick={() => setMobileMenuOpen(false)} className="p-1.5 rounded-full bg-gray-100/80 hover:bg-gray-200 cursor-pointer transition">
+                  <button
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="p-1.5 rounded-full bg-gray-100/80 hover:bg-gray-200 cursor-pointer transition"
+                  >
                     <X className="h-5 w-5 text-primary-deep" />
                   </button>
                 </div>
 
                 <nav className="space-y-1.5">
                   {[
-                    { label: "Home", icon: House, action: () => { navigate({ to: "/dashboard" }); setMobileMenuOpen(false); } },
-                    { label: "Ride Verification", icon: BadgeCheck, action: () => { navigate({ to: "/dashboard" }); setMobileMenuOpen(false); } },
-                    { label: "Safe Route", icon: Map, action: () => { navigate({ to: "/dashboard" }); setMobileMenuOpen(false); } },
-                    { label: "Journey Guardian", icon: ShieldCheck, action: () => { navigate({ to: "/dashboard" }); setMobileMenuOpen(false); } },
-                    { label: "SOS Emergency", icon: Siren, action: () => { handleSosTrigger(); setMobileMenuOpen(false); } },
-                    { label: "Safe Zones", icon: MapPin, action: () => { navigate({ to: "/dashboard" }); setMobileMenuOpen(false); } },
-                    { label: "Safety Intelligence", icon: Microchip, action: () => { navigate({ to: "/dashboard" }); setMobileMenuOpen(false); } },
-                    { label: "Community", icon: Users, action: () => { navigate({ to: "/dashboard" }); setMobileMenuOpen(false); } },
-                    { label: "My Reports", icon: FileText, action: () => { navigate({ to: "/dashboard" }); setMobileMenuOpen(false); } },
-                    { label: "Log Out", icon: LogOut, action: () => { handleLogout(); setMobileMenuOpen(false); }, isDanger: true },
+                    {
+                      label: "Home",
+                      icon: House,
+                      action: () => {
+                        navigate({ to: "/dashboard" });
+                        setMobileMenuOpen(false);
+                      },
+                    },
+                    {
+                      label: "Ride Verification",
+                      icon: BadgeCheck,
+                      action: () => {
+                        navigate({ to: "/dashboard" });
+                        setMobileMenuOpen(false);
+                      },
+                    },
+                    {
+                      label: "Safe Route",
+                      icon: Map,
+                      action: () => {
+                        navigate({ to: "/dashboard" });
+                        setMobileMenuOpen(false);
+                      },
+                    },
+                    {
+                      label: "Journey Guardian",
+                      icon: ShieldCheck,
+                      action: () => {
+                        navigate({ to: "/dashboard" });
+                        setMobileMenuOpen(false);
+                      },
+                    },
+                    {
+                      label: "SOS Emergency",
+                      icon: Siren,
+                      action: () => {
+                        handleSosTrigger();
+                        setMobileMenuOpen(false);
+                      },
+                    },
+                    {
+                      label: "Safe Zones",
+                      icon: MapPin,
+                      action: () => {
+                        navigate({ to: "/dashboard" });
+                        setMobileMenuOpen(false);
+                      },
+                    },
+                    {
+                      label: "Safety Intelligence",
+                      icon: Microchip,
+                      action: () => {
+                        navigate({ to: "/dashboard" });
+                        setMobileMenuOpen(false);
+                      },
+                    },
+                    {
+                      label: "Community",
+                      icon: Users,
+                      action: () => {
+                        navigate({ to: "/dashboard" });
+                        setMobileMenuOpen(false);
+                      },
+                    },
+                    {
+                      label: "My Reports",
+                      icon: FileText,
+                      action: () => {
+                        navigate({ to: "/dashboard" });
+                        setMobileMenuOpen(false);
+                      },
+                    },
+                    {
+                      label: "Log Out",
+                      icon: LogOut,
+                      action: () => {
+                        handleLogout();
+                        setMobileMenuOpen(false);
+                      },
+                      isDanger: true,
+                    },
                   ].map((item) => (
                     <SidebarNavItem
                       key={item.label}
@@ -693,7 +812,9 @@ function ProfilePage() {
                   <div className="text-xs uppercase font-extrabold tracking-wider bg-white/20 inline-block px-2.5 py-0.5 rounded-full">
                     AI Safety Companion
                   </div>
-                  <p className="text-sm font-semibold leading-snug">Always here to keep you safe.</p>
+                  <p className="text-sm font-semibold leading-snug">
+                    Always here to keep you safe.
+                  </p>
                   <button
                     onClick={() => {
                       setMobileMenuOpen(false);
@@ -716,7 +837,10 @@ function ProfilePage() {
         {/* Top Header Row */}
         <header className="px-6 py-6 md:px-10 flex items-center justify-between border-b border-[#6D2E5B]/5 bg-white/40 z-20">
           <div className="flex items-center gap-3 md:gap-0">
-            <button onClick={() => setMobileMenuOpen(true)} className="p-2 -ml-2 rounded-lg hover:bg-gray-100 md:hidden cursor-pointer">
+            <button
+              onClick={() => setMobileMenuOpen(true)}
+              className="p-2 -ml-2 rounded-lg hover:bg-gray-100 md:hidden cursor-pointer"
+            >
               <Menu className="h-5 w-5" />
             </button>
             <div>
@@ -737,15 +861,23 @@ function ProfilePage() {
                 className="flex items-center gap-2 bg-white/70 border border-white/60 pl-2 pr-3 py-1.5 rounded-full shadow-sm hover:scale-[1.01] transition cursor-pointer"
               >
                 {avatarImage ? (
-                  <img src={avatarImage} alt={personalData.full_name} className="h-8 w-8 rounded-full object-cover object-center" />
+                  <img
+                    src={avatarImage}
+                    alt={personalData.full_name}
+                    className="h-8 w-8 rounded-full object-cover object-center"
+                  />
                 ) : (
                   <div className="h-8 w-8 rounded-full bg-gradient-to-br from-[#6D2E5B] to-[#C97A72] text-white flex items-center justify-center font-bold text-xs uppercase">
                     {personalData.full_name.charAt(0)}
                   </div>
                 )}
                 <div className="hidden md:block text-left text-xs leading-none">
-                  <span className="font-bold text-primary-deep block">{personalData.full_name}</span>
-                  <span className="text-[9px] text-muted-foreground block mt-0.5">Premium User</span>
+                  <span className="font-bold text-primary-deep block">
+                    {personalData.full_name}
+                  </span>
+                  <span className="text-[9px] text-muted-foreground block mt-0.5">
+                    Premium User
+                  </span>
                 </div>
                 <ChevronDown className="h-3 w-3 text-muted-foreground" />
               </button>
@@ -753,7 +885,10 @@ function ProfilePage() {
               <AnimatePresence>
                 {profileDropdownOpen && (
                   <>
-                    <div className="fixed inset-0 z-40" onClick={() => setProfileDropdownOpen(false)} />
+                    <div
+                      className="fixed inset-0 z-40"
+                      onClick={() => setProfileDropdownOpen(false)}
+                    />
                     <motion.div
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -761,8 +896,12 @@ function ProfilePage() {
                       className="absolute right-0 mt-2 w-48 rounded-2xl bg-white border border-[#6D2E5B]/10 shadow-lg z-50 overflow-hidden"
                     >
                       <div className="px-4 py-3 border-b border-gray-100 text-xs">
-                        <span className="font-bold text-primary-deep block">{personalData.full_name}</span>
-                        <span className="text-muted-foreground mt-0.5 block">{personalData.email}</span>
+                        <span className="font-bold text-primary-deep block">
+                          {personalData.full_name}
+                        </span>
+                        <span className="text-muted-foreground mt-0.5 block">
+                          {personalData.email}
+                        </span>
                       </div>
                       <Link
                         to="/dashboard"
@@ -788,7 +927,6 @@ function ProfilePage() {
         {/* Profile Content Grid */}
         <div className="p-6 lg:p-10 space-y-8 flex-1 overflow-y-auto max-h-[calc(100vh-90px)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
             {/* Left Profile Summary Card (30% equivalent / 4 columns) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -803,14 +941,18 @@ function ProfilePage() {
               <div className="relative group cursor-pointer">
                 <div className="h-28 w-28 md:h-32 md:w-32 rounded-full overflow-hidden border-4 border-white shadow-md transition-all duration-300 group-hover:scale-105 group-hover:shadow-glow flex items-center justify-center bg-gradient-to-br from-[#6D2E5B]/10 to-[#C97A72]/10">
                   {avatarImage ? (
-                    <img src={avatarImage} alt={personalData.full_name} className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-110" />
+                    <img
+                      src={avatarImage}
+                      alt={personalData.full_name}
+                      className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-110"
+                    />
                   ) : (
                     <span className="text-4xl font-serif font-bold text-[#6D2E5B]">
                       {personalData.full_name.charAt(0)}
                     </span>
                   )}
                 </div>
-                
+
                 {/* Upload Hover Overlay */}
                 <button
                   onClick={() => fileInputRef.current?.click()}
@@ -865,7 +1007,9 @@ function ProfilePage() {
               <div className="w-full border-t border-gray-100 pt-5 space-y-3.5 text-xs text-left">
                 <div className="flex justify-between items-center text-slate-500">
                   <span>Username</span>
-                  <span className="font-semibold text-slate-800">@{personalData.username || "sohamghosh"}</span>
+                  <span className="font-semibold text-slate-800">
+                    @{personalData.username || "sohamghosh"}
+                  </span>
                 </div>
                 <div className="flex justify-between items-center text-slate-500">
                   <span>Member Since</span>
@@ -882,7 +1026,9 @@ function ProfilePage() {
                 <button
                   onClick={() => {
                     setIsEditingPersonal(true);
-                    document.getElementById("personal-card")?.scrollIntoView({ behavior: "smooth" });
+                    document
+                      .getElementById("personal-card")
+                      ?.scrollIntoView({ behavior: "smooth" });
                   }}
                   className="w-full bg-[#6D2E5B]/5 hover:bg-[#6D2E5B]/10 text-[#6D2E5B] font-semibold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 cursor-pointer transition"
                 >
@@ -890,7 +1036,9 @@ function ProfilePage() {
                 </button>
                 <button
                   onClick={() => {
-                    document.getElementById("security-card")?.scrollIntoView({ behavior: "smooth" });
+                    document
+                      .getElementById("security-card")
+                      ?.scrollIntoView({ behavior: "smooth" });
                   }}
                   className="w-full border border-gray-200 hover:border-[#6D2E5B]/30 hover:bg-[#6D2E5B]/2 text-[#6D2E5B] font-semibold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 cursor-pointer transition"
                 >
@@ -901,7 +1049,6 @@ function ProfilePage() {
 
             {/* Right Cards Column (70% equivalent / 8 columns) */}
             <div className="lg:col-span-8 space-y-8">
-              
               {/* Card 1: Personal Information */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -916,8 +1063,12 @@ function ProfilePage() {
                       <User className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-serif font-bold text-primary-deep">Personal Information</h3>
-                      <p className="text-xs text-slate-500">Your profile specifics & contact keys</p>
+                      <h3 className="text-lg font-serif font-bold text-primary-deep">
+                        Personal Information
+                      </h3>
+                      <p className="text-xs text-slate-500">
+                        Your profile specifics & contact keys
+                      </p>
                     </div>
                   </div>
                   <button
@@ -946,7 +1097,9 @@ function ProfilePage() {
                       type="text"
                       disabled={!isEditingPersonal}
                       value={personalData.full_name}
-                      onChange={(e) => setPersonalData({ ...personalData, full_name: e.target.value })}
+                      onChange={(e) =>
+                        setPersonalData({ ...personalData, full_name: e.target.value })
+                      }
                       className="w-full bg-white/50 border border-gray-200 disabled:opacity-75 disabled:bg-gray-50/50 rounded-xl px-4 py-3 text-xs outline-none focus:border-[#6D2E5B]/50 transition"
                     />
                   </div>
@@ -956,7 +1109,9 @@ function ProfilePage() {
                       type="text"
                       disabled={!isEditingPersonal}
                       value={personalData.username}
-                      onChange={(e) => setPersonalData({ ...personalData, username: e.target.value })}
+                      onChange={(e) =>
+                        setPersonalData({ ...personalData, username: e.target.value })
+                      }
                       placeholder="e.g. sohamghosh"
                       className="w-full bg-white/50 border border-gray-200 disabled:opacity-75 disabled:bg-gray-50/50 rounded-xl px-4 py-3 text-xs outline-none focus:border-[#6D2E5B]/50 transition"
                     />
@@ -1021,8 +1176,12 @@ function ProfilePage() {
                       <MapPin className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-serif font-bold text-primary-deep">Address Information</h3>
-                      <p className="text-xs text-slate-500">Auto-filled location or manual settings</p>
+                      <h3 className="text-lg font-serif font-bold text-primary-deep">
+                        Address Information
+                      </h3>
+                      <p className="text-xs text-slate-500">
+                        Auto-filled location or manual settings
+                      </p>
                     </div>
                   </div>
                   <div className="flex gap-2">
@@ -1054,12 +1213,16 @@ function ProfilePage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-1 gap-5">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-500">Current Location / Street Address</label>
+                    <label className="text-xs font-bold text-slate-500">
+                      Current Location / Street Address
+                    </label>
                     <input
                       type="text"
                       disabled={!isEditingAddress}
                       value={addressData.address_location}
-                      onChange={(e) => setAddressData({ ...addressData, address_location: e.target.value })}
+                      onChange={(e) =>
+                        setAddressData({ ...addressData, address_location: e.target.value })
+                      }
                       placeholder="Flat, Road, Block details"
                       className="w-full bg-white/50 border border-gray-200 disabled:opacity-75 disabled:bg-gray-50/50 rounded-xl px-4 py-3 text-xs outline-none focus:border-[#6D2E5B]/50 transition"
                     />
@@ -1073,7 +1236,9 @@ function ProfilePage() {
                       type="text"
                       disabled={!isEditingAddress}
                       value={addressData.address_city}
-                      onChange={(e) => setAddressData({ ...addressData, address_city: e.target.value })}
+                      onChange={(e) =>
+                        setAddressData({ ...addressData, address_city: e.target.value })
+                      }
                       className="w-full bg-white/50 border border-gray-200 disabled:opacity-75 disabled:bg-gray-50/50 rounded-xl px-4 py-3 text-xs outline-none focus:border-[#6D2E5B]/50 transition"
                     />
                   </div>
@@ -1083,7 +1248,9 @@ function ProfilePage() {
                       type="text"
                       disabled={!isEditingAddress}
                       value={addressData.address_state}
-                      onChange={(e) => setAddressData({ ...addressData, address_state: e.target.value })}
+                      onChange={(e) =>
+                        setAddressData({ ...addressData, address_state: e.target.value })
+                      }
                       className="w-full bg-white/50 border border-gray-200 disabled:opacity-75 disabled:bg-gray-50/50 rounded-xl px-4 py-3 text-xs outline-none focus:border-[#6D2E5B]/50 transition"
                     />
                   </div>
@@ -1093,7 +1260,9 @@ function ProfilePage() {
                       type="text"
                       disabled={!isEditingAddress}
                       value={addressData.address_pincode}
-                      onChange={(e) => setAddressData({ ...addressData, address_pincode: e.target.value })}
+                      onChange={(e) =>
+                        setAddressData({ ...addressData, address_pincode: e.target.value })
+                      }
                       className="w-full bg-white/50 border border-gray-200 disabled:opacity-75 disabled:bg-gray-50/50 rounded-xl px-4 py-3 text-xs outline-none focus:border-[#6D2E5B]/50 transition"
                     />
                   </div>
@@ -1113,8 +1282,12 @@ function ProfilePage() {
                       <Users className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-serif font-bold text-primary-deep">Emergency Contacts</h3>
-                      <p className="text-xs text-slate-500">Trusted guardians notified during SOS (1-5 contacts)</p>
+                      <h3 className="text-lg font-serif font-bold text-primary-deep">
+                        Emergency Contacts
+                      </h3>
+                      <p className="text-xs text-slate-500">
+                        Trusted guardians notified during SOS (1-5 contacts)
+                      </p>
                     </div>
                   </div>
                   {!isAddingContact && contacts.length < 5 && (
@@ -1136,10 +1309,14 @@ function ProfilePage() {
                       exit={{ opacity: 0, height: 0 }}
                       className="bg-[#FFF9F6]/60 border border-[#D9A4C8]/30 rounded-2xl p-4.5 space-y-4"
                     >
-                      <h4 className="text-xs font-bold text-primary-deep uppercase">New Guardian Contact</h4>
+                      <h4 className="text-xs font-bold text-primary-deep uppercase">
+                        New Guardian Contact
+                      </h4>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div className="space-y-1">
-                          <label className="text-[10px] font-bold text-slate-500">Contact Name</label>
+                          <label className="text-[10px] font-bold text-slate-500">
+                            Contact Name
+                          </label>
                           <input
                             type="text"
                             value={newContact.name}
@@ -1149,10 +1326,14 @@ function ProfilePage() {
                           />
                         </div>
                         <div className="space-y-1">
-                          <label className="text-[10px] font-bold text-slate-500">Relationship</label>
+                          <label className="text-[10px] font-bold text-slate-500">
+                            Relationship
+                          </label>
                           <select
                             value={newContact.relationship}
-                            onChange={(e) => setNewContact({ ...newContact, relationship: e.target.value })}
+                            onChange={(e) =>
+                              setNewContact({ ...newContact, relationship: e.target.value })
+                            }
                             className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#6D2E5B]/40"
                           >
                             <option value="Mother">Mother</option>
@@ -1166,11 +1347,15 @@ function ProfilePage() {
                           </select>
                         </div>
                         <div className="space-y-1">
-                          <label className="text-[10px] font-bold text-slate-500">Mobile Number</label>
+                          <label className="text-[10px] font-bold text-slate-500">
+                            Mobile Number
+                          </label>
                           <input
                             type="tel"
                             value={newContact.phone}
-                            onChange={(e) => setNewContact({ ...newContact, phone: e.target.value })}
+                            onChange={(e) =>
+                              setNewContact({ ...newContact, phone: e.target.value })
+                            }
                             placeholder="e.g. +91 98300 12345"
                             className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs outline-none focus:border-[#6D2E5B]/40"
                           />
@@ -1206,14 +1391,18 @@ function ProfilePage() {
                           {c.avatar || c.name.charAt(0).toUpperCase()}
                         </div>
                         <div className="text-left">
-                          <span className="font-bold text-primary-deep text-sm block">{c.name}</span>
+                          <span className="font-bold text-primary-deep text-sm block">
+                            {c.name}
+                          </span>
                           <span className="text-[10px] text-slate-500 font-semibold px-2 py-0.5 bg-gray-100/70 rounded-full inline-block mt-0.5">
                             {c.relationship}
                           </span>
                         </div>
                       </div>
                       <div className="flex items-center gap-4">
-                        <span className="text-xs text-slate-700 font-medium hidden sm:inline">{c.phone}</span>
+                        <span className="text-xs text-slate-700 font-medium hidden sm:inline">
+                          {c.phone}
+                        </span>
                         <button
                           onClick={() => handleDeleteContact(c.id)}
                           className="p-2 rounded-full hover:bg-red-50 text-red-500 transition cursor-pointer"
@@ -1240,8 +1429,12 @@ function ProfilePage() {
                       <Heart className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-serif font-bold text-primary-deep">Medical Information</h3>
-                      <p className="text-xs text-slate-500">Shared with first responders in extreme emergencies</p>
+                      <h3 className="text-lg font-serif font-bold text-primary-deep">
+                        Medical Information
+                      </h3>
+                      <p className="text-xs text-slate-500">
+                        Shared with first responders in extreme emergencies
+                      </p>
                     </div>
                   </div>
                   <button
@@ -1269,7 +1462,9 @@ function ProfilePage() {
                     <select
                       disabled={!isEditingMedical}
                       value={medicalData.medical_blood_group}
-                      onChange={(e) => setMedicalData({ ...medicalData, medical_blood_group: e.target.value })}
+                      onChange={(e) =>
+                        setMedicalData({ ...medicalData, medical_blood_group: e.target.value })
+                      }
                       className="w-full bg-white/50 border border-gray-200 disabled:opacity-75 disabled:bg-gray-50/50 rounded-xl px-4 py-3 text-xs outline-none focus:border-[#6D2E5B]/50 transition"
                     >
                       <option value="">Unknown</option>
@@ -1289,7 +1484,9 @@ function ProfilePage() {
                       type="text"
                       disabled={!isEditingMedical}
                       value={medicalData.medical_allergies}
-                      onChange={(e) => setMedicalData({ ...medicalData, medical_allergies: e.target.value })}
+                      onChange={(e) =>
+                        setMedicalData({ ...medicalData, medical_allergies: e.target.value })
+                      }
                       placeholder="e.g. Penicillin, Peanuts (or None)"
                       className="w-full bg-white/50 border border-gray-200 disabled:opacity-75 disabled:bg-gray-50/50 rounded-xl px-4 py-3 text-xs outline-none focus:border-[#6D2E5B]/50 transition"
                     />
@@ -1302,7 +1499,9 @@ function ProfilePage() {
                     type="text"
                     disabled={!isEditingMedical}
                     value={medicalData.medical_conditions}
-                    onChange={(e) => setMedicalData({ ...medicalData, medical_conditions: e.target.value })}
+                    onChange={(e) =>
+                      setMedicalData({ ...medicalData, medical_conditions: e.target.value })
+                    }
                     placeholder="e.g. Asthma, Diabetes"
                     className="w-full bg-white/50 border border-gray-200 disabled:opacity-75 disabled:bg-gray-50/50 rounded-xl px-4 py-3 text-xs outline-none focus:border-[#6D2E5B]/50 transition"
                   />
@@ -1313,7 +1512,9 @@ function ProfilePage() {
                   <textarea
                     disabled={!isEditingMedical}
                     value={medicalData.medical_notes}
-                    onChange={(e) => setMedicalData({ ...medicalData, medical_notes: e.target.value })}
+                    onChange={(e) =>
+                      setMedicalData({ ...medicalData, medical_notes: e.target.value })
+                    }
                     placeholder="Provide any additional emergency contacts or instruction guidelines..."
                     rows={3}
                     className="w-full bg-white/50 border border-gray-200 disabled:opacity-75 disabled:bg-gray-50/50 rounded-xl px-4 py-3 text-xs outline-none focus:border-[#6D2E5B]/50 transition resize-none"
@@ -1334,8 +1535,12 @@ function ProfilePage() {
                     <Lock className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-serif font-bold text-primary-deep">Account Security</h3>
-                    <p className="text-xs text-slate-500">Manage credentials & password strength rules</p>
+                    <h3 className="text-lg font-serif font-bold text-primary-deep">
+                      Account Security
+                    </h3>
+                    <p className="text-xs text-slate-500">
+                      Manage credentials & password strength rules
+                    </p>
                   </div>
                 </div>
 
@@ -1348,7 +1553,7 @@ function ProfilePage() {
                   <div>
                     <span className="text-slate-500 block">Last Password Change</span>
                     <span className="font-bold text-slate-800">
-                      {dbUser.last_password_change 
+                      {dbUser.last_password_change
                         ? `${Math.max(0, Math.floor((Date.now() - new Date(dbUser.last_password_change).getTime()) / (1000 * 60 * 60 * 24)))} days ago`
                         : "15 Days Ago"}
                     </span>
@@ -1362,15 +1567,23 @@ function ProfilePage() {
                       <input
                         type={showPasswords.current ? "text" : "password"}
                         value={passwordState.currentPassword}
-                        onChange={(e) => setPasswordState({ ...passwordState, currentPassword: e.target.value })}
+                        onChange={(e) =>
+                          setPasswordState({ ...passwordState, currentPassword: e.target.value })
+                        }
                         className="w-full bg-white/50 border border-gray-200 rounded-xl pl-4 pr-10 py-3 text-xs outline-none focus:border-[#6D2E5B]/50 transition font-mono"
                       />
                       <button
                         type="button"
-                        onClick={() => setShowPasswords({ ...showPasswords, current: !showPasswords.current })}
+                        onClick={() =>
+                          setShowPasswords({ ...showPasswords, current: !showPasswords.current })
+                        }
                         className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition"
                       >
-                        {showPasswords.current ? <EyeOff className="h-4.5 w-4.5" /> : <Eye className="h-4.5 w-4.5" />}
+                        {showPasswords.current ? (
+                          <EyeOff className="h-4.5 w-4.5" />
+                        ) : (
+                          <Eye className="h-4.5 w-4.5" />
+                        )}
                       </button>
                     </div>
                   </div>
@@ -1382,34 +1595,52 @@ function ProfilePage() {
                         <input
                           type={showPasswords.new ? "text" : "password"}
                           value={passwordState.newPassword}
-                          onChange={(e) => setPasswordState({ ...passwordState, newPassword: e.target.value })}
+                          onChange={(e) =>
+                            setPasswordState({ ...passwordState, newPassword: e.target.value })
+                          }
                           className="w-full bg-white/50 border border-gray-200 rounded-xl pl-4 pr-10 py-3 text-xs outline-none focus:border-[#6D2E5B]/50 transition font-mono"
                         />
                         <button
                           type="button"
-                          onClick={() => setShowPasswords({ ...showPasswords, new: !showPasswords.new })}
+                          onClick={() =>
+                            setShowPasswords({ ...showPasswords, new: !showPasswords.new })
+                          }
                           className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition"
                         >
-                          {showPasswords.new ? <EyeOff className="h-4.5 w-4.5" /> : <Eye className="h-4.5 w-4.5" />}
+                          {showPasswords.new ? (
+                            <EyeOff className="h-4.5 w-4.5" />
+                          ) : (
+                            <Eye className="h-4.5 w-4.5" />
+                          )}
                         </button>
                       </div>
                     </div>
 
                     <div className="space-y-1.5 relative">
-                      <label className="text-xs font-bold text-slate-500">Confirm New Password</label>
+                      <label className="text-xs font-bold text-slate-500">
+                        Confirm New Password
+                      </label>
                       <div className="relative">
                         <input
                           type={showPasswords.confirm ? "text" : "password"}
                           value={passwordState.confirmPassword}
-                          onChange={(e) => setPasswordState({ ...passwordState, confirmPassword: e.target.value })}
+                          onChange={(e) =>
+                            setPasswordState({ ...passwordState, confirmPassword: e.target.value })
+                          }
                           className="w-full bg-white/50 border border-gray-200 rounded-xl pl-4 pr-10 py-3 text-xs outline-none focus:border-[#6D2E5B]/50 transition font-mono"
                         />
                         <button
                           type="button"
-                          onClick={() => setShowPasswords({ ...showPasswords, confirm: !showPasswords.confirm })}
+                          onClick={() =>
+                            setShowPasswords({ ...showPasswords, confirm: !showPasswords.confirm })
+                          }
                           className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition"
                         >
-                          {showPasswords.confirm ? <EyeOff className="h-4.5 w-4.5" /> : <Eye className="h-4.5 w-4.5" />}
+                          {showPasswords.confirm ? (
+                            <EyeOff className="h-4.5 w-4.5" />
+                          ) : (
+                            <Eye className="h-4.5 w-4.5" />
+                          )}
                         </button>
                       </div>
                     </div>
@@ -1419,11 +1650,51 @@ function ProfilePage() {
                   <div className="text-[10px] space-y-1 text-slate-400 font-semibold bg-gray-50/50 p-3.5 rounded-xl border border-gray-100">
                     <span className="block text-slate-500 mb-1">PASSWORD STRENGTH RULES:</span>
                     <div className="grid grid-cols-2 gap-x-4 gap-y-1">
-                      <span className={passwordState.newPassword.length >= 8 ? "text-emerald-600" : "text-slate-400"}>✓ Min 8 Characters</span>
-                      <span className={/[A-Z]/.test(passwordState.newPassword) ? "text-emerald-600" : "text-slate-400"}>✓ 1 Uppercase Letter</span>
-                      <span className={/[a-z]/.test(passwordState.newPassword) ? "text-emerald-600" : "text-slate-400"}>✓ 1 Lowercase Letter</span>
-                      <span className={/[0-9]/.test(passwordState.newPassword) ? "text-emerald-600" : "text-slate-400"}>✓ 1 Numeric Number</span>
-                      <span className={/[^A-Za-z0-9]/.test(passwordState.newPassword) ? "text-emerald-600" : "text-slate-400"}>✓ 1 Special Character</span>
+                      <span
+                        className={
+                          passwordState.newPassword.length >= 8
+                            ? "text-emerald-600"
+                            : "text-slate-400"
+                        }
+                      >
+                        ✓ Min 8 Characters
+                      </span>
+                      <span
+                        className={
+                          /[A-Z]/.test(passwordState.newPassword)
+                            ? "text-emerald-600"
+                            : "text-slate-400"
+                        }
+                      >
+                        ✓ 1 Uppercase Letter
+                      </span>
+                      <span
+                        className={
+                          /[a-z]/.test(passwordState.newPassword)
+                            ? "text-emerald-600"
+                            : "text-slate-400"
+                        }
+                      >
+                        ✓ 1 Lowercase Letter
+                      </span>
+                      <span
+                        className={
+                          /[0-9]/.test(passwordState.newPassword)
+                            ? "text-emerald-600"
+                            : "text-slate-400"
+                        }
+                      >
+                        ✓ 1 Numeric Number
+                      </span>
+                      <span
+                        className={
+                          /[^A-Za-z0-9]/.test(passwordState.newPassword)
+                            ? "text-emerald-600"
+                            : "text-slate-400"
+                        }
+                      >
+                        ✓ 1 Special Character
+                      </span>
                     </div>
                   </div>
 
@@ -1449,19 +1720,47 @@ function ProfilePage() {
                     <BellRing className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-serif font-bold text-primary-deep">Notification Preferences</h3>
-                    <p className="text-xs text-slate-500">Configure real-time safety alerts and update channels</p>
+                    <h3 className="text-lg font-serif font-bold text-primary-deep">
+                      Notification Preferences
+                    </h3>
+                    <p className="text-xs text-slate-500">
+                      Configure real-time safety alerts and update channels
+                    </p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {[
-                    { key: "notif_journey_alerts", label: "Journey Alerts", desc: "SOS warnings during navigation" },
-                    { key: "notif_emergency_notifs", label: "Emergency Notifications", desc: "Broadcast triggers from contacts" },
-                    { key: "notif_community_updates", label: "Community Updates", desc: "Local risk alert notifications" },
-                    { key: "notif_email_notifications", label: "Email Notifications", desc: "Weekly summaries & safety reports" },
-                    { key: "notif_sms_alerts", label: "SMS Alerts", desc: "Direct text messages during SOS" },
-                    { key: "notif_push_notifications", label: "Push Notifications", desc: "Immediate app banners & sounds" },
+                    {
+                      key: "notif_journey_alerts",
+                      label: "Journey Alerts",
+                      desc: "SOS warnings during navigation",
+                    },
+                    {
+                      key: "notif_emergency_notifs",
+                      label: "Emergency Notifications",
+                      desc: "Broadcast triggers from contacts",
+                    },
+                    {
+                      key: "notif_community_updates",
+                      label: "Community Updates",
+                      desc: "Local risk alert notifications",
+                    },
+                    {
+                      key: "notif_email_notifications",
+                      label: "Email Notifications",
+                      desc: "Weekly summaries & safety reports",
+                    },
+                    {
+                      key: "notif_sms_alerts",
+                      label: "SMS Alerts",
+                      desc: "Direct text messages during SOS",
+                    },
+                    {
+                      key: "notif_push_notifications",
+                      label: "Push Notifications",
+                      desc: "Immediate app banners & sounds",
+                    },
                   ].map((pref) => {
                     const isChecked = notifications[pref.key as keyof typeof notifications];
                     return (
@@ -1470,7 +1769,9 @@ function ProfilePage() {
                         className="flex items-center justify-between p-4 bg-white/40 border border-gray-100/50 rounded-2xl"
                       >
                         <div className="text-left space-y-0.5">
-                          <span className="font-bold text-primary-deep text-xs block">{pref.label}</span>
+                          <span className="font-bold text-primary-deep text-xs block">
+                            {pref.label}
+                          </span>
                           <span className="text-[10px] text-slate-500">{pref.desc}</span>
                         </div>
                         <button
@@ -1480,7 +1781,9 @@ function ProfilePage() {
                         >
                           <span
                             className="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"
-                            style={{ transform: isChecked ? "translateX(20px)" : "translateX(0px)" }}
+                            style={{
+                              transform: isChecked ? "translateX(20px)" : "translateX(0px)",
+                            }}
                           />
                         </button>
                       </div>
@@ -1501,18 +1804,42 @@ function ProfilePage() {
                     <Shield className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-serif font-bold text-primary-deep">Privacy Settings</h3>
-                    <p className="text-xs text-slate-500">Configure map privacy & anonymous telemetry parameters</p>
+                    <h3 className="text-lg font-serif font-bold text-primary-deep">
+                      Privacy Settings
+                    </h3>
+                    <p className="text-xs text-slate-500">
+                      Configure map privacy & anonymous telemetry parameters
+                    </p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {[
-                    { key: "priv_location_sharing", label: "Location Sharing", desc: "Allow system to query coordinates" },
-                    { key: "priv_trusted_contacts", label: "Trusted Contacts sharing", desc: "Allow contacts to query active routes" },
-                    { key: "priv_journey_history", label: "Journey History", desc: "Save route records for route analysis" },
-                    { key: "priv_anonymous_reports", label: "Anonymous Incident Reports", desc: "Mask identity on map logs" },
-                    { key: "priv_profile_visibility", label: "Profile Visibility", desc: "Enable profile visibility for safe checks" },
+                    {
+                      key: "priv_location_sharing",
+                      label: "Location Sharing",
+                      desc: "Allow system to query coordinates",
+                    },
+                    {
+                      key: "priv_trusted_contacts",
+                      label: "Trusted Contacts sharing",
+                      desc: "Allow contacts to query active routes",
+                    },
+                    {
+                      key: "priv_journey_history",
+                      label: "Journey History",
+                      desc: "Save route records for route analysis",
+                    },
+                    {
+                      key: "priv_anonymous_reports",
+                      label: "Anonymous Incident Reports",
+                      desc: "Mask identity on map logs",
+                    },
+                    {
+                      key: "priv_profile_visibility",
+                      label: "Profile Visibility",
+                      desc: "Enable profile visibility for safe checks",
+                    },
                   ].map((pref) => {
                     const isChecked = privacy[pref.key as keyof typeof privacy];
                     return (
@@ -1521,7 +1848,9 @@ function ProfilePage() {
                         className="flex items-center justify-between p-4 bg-white/40 border border-gray-100/50 rounded-2xl"
                       >
                         <div className="text-left space-y-0.5">
-                          <span className="font-bold text-primary-deep text-xs block">{pref.label}</span>
+                          <span className="font-bold text-primary-deep text-xs block">
+                            {pref.label}
+                          </span>
                           <span className="text-[10px] text-slate-500">{pref.desc}</span>
                         </div>
                         <button
@@ -1531,7 +1860,9 @@ function ProfilePage() {
                         >
                           <span
                             className="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"
-                            style={{ transform: isChecked ? "translateX(20px)" : "translateX(0px)" }}
+                            style={{
+                              transform: isChecked ? "translateX(20px)" : "translateX(0px)",
+                            }}
                           />
                         </button>
                       </div>
@@ -1556,12 +1887,16 @@ function ProfilePage() {
                       <Sparkles className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-serif font-bold text-primary-deep">Subscription Status</h3>
+                      <h3 className="text-lg font-serif font-bold text-primary-deep">
+                        Subscription Status
+                      </h3>
                       <p className="text-xs text-slate-500">Tier access permissions & features</p>
                     </div>
                   </div>
                   <div className="text-left sm:text-right">
-                    <span className="text-[10px] text-slate-400 uppercase font-extrabold tracking-wider block">CURRENT PLAN</span>
+                    <span className="text-[10px] text-slate-400 uppercase font-extrabold tracking-wider block">
+                      CURRENT PLAN
+                    </span>
                     <span className="text-lg font-bold bg-gradient-to-r from-[#6D2E5B] to-[#C97A72] text-transparent bg-clip-text font-serif">
                       SHEield Premium Active
                     </span>
@@ -1576,7 +1911,10 @@ function ProfilePage() {
                     "Community Safety Circle",
                     "Offline SOS Emergency Mode",
                   ].map((benefit) => (
-                    <div key={benefit} className="flex items-center gap-2 text-xs text-slate-700 bg-white/40 p-3 rounded-xl border border-gray-100">
+                    <div
+                      key={benefit}
+                      className="flex items-center gap-2 text-xs text-slate-700 bg-white/40 p-3 rounded-xl border border-gray-100"
+                    >
                       <CheckCircle2 className="h-4.5 w-4.5 text-emerald-600 shrink-0" />
                       <span className="font-semibold">{benefit}</span>
                     </div>
@@ -1584,7 +1922,11 @@ function ProfilePage() {
                 </div>
 
                 <button
-                  onClick={() => toast.info("Premium billing information is managed via App Store or Google Play.")}
+                  onClick={() =>
+                    toast.info(
+                      "Premium billing information is managed via App Store or Google Play.",
+                    )
+                  }
                   className="w-full bg-white hover:bg-gray-50 border border-[#D9A4C8] text-[#6D2E5B] text-xs font-semibold py-3 px-6 rounded-xl transition cursor-pointer"
                 >
                   Manage Subscription Settings
@@ -1603,18 +1945,40 @@ function ProfilePage() {
                     <Activity className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-serif font-bold text-primary-deep">Activity Summary</h3>
+                    <h3 className="text-lg font-serif font-bold text-primary-deep">
+                      Activity Summary
+                    </h3>
                     <p className="text-xs text-slate-500">Live safety stats and database checks</p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5">
                   {[
-                    { label: "Journeys History", value: dbUser.journeys?.length || "12", color: "from-[#6D2E5B]/10 to-[#D9A4C8]/10" },
-                    { label: "Safety Reports", value: dbUser.reports?.length || "2", color: "from-[#C97A72]/10 to-[#6D2E5B]/10" },
-                    { label: "Emergency Contacts", value: contacts.length, color: "from-[#D9A4C8]/10 to-[#C97A72]/10" },
-                    { label: "Last Journey Route", value: dbUser.journeys?.[0]?.from_name?.split(",")?.[0] || "Salt Lake", color: "from-emerald-50 to-teal-50" },
-                    { label: "Total Safe Trips", value: "98%", color: "from-[#6D2E5B]/10 to-teal-50" },
+                    {
+                      label: "Journeys History",
+                      value: dbUser.journeys?.length || "12",
+                      color: "from-[#6D2E5B]/10 to-[#D9A4C8]/10",
+                    },
+                    {
+                      label: "Safety Reports",
+                      value: dbUser.reports?.length || "2",
+                      color: "from-[#C97A72]/10 to-[#6D2E5B]/10",
+                    },
+                    {
+                      label: "Emergency Contacts",
+                      value: contacts.length,
+                      color: "from-[#D9A4C8]/10 to-[#C97A72]/10",
+                    },
+                    {
+                      label: "Last Journey Route",
+                      value: dbUser.journeys?.[0]?.from_name?.split(",")?.[0] || "Salt Lake",
+                      color: "from-emerald-50 to-teal-50",
+                    },
+                    {
+                      label: "Total Safe Trips",
+                      value: "98%",
+                      color: "from-[#6D2E5B]/10 to-teal-50",
+                    },
                   ].map((stat) => (
                     <div
                       key={stat.label}
@@ -1650,9 +2014,12 @@ function ProfilePage() {
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="text-left space-y-1">
-                    <span className="font-bold text-sm text-red-900 block">Delete Account Permanently</span>
+                    <span className="font-bold text-sm text-red-900 block">
+                      Delete Account Permanently
+                    </span>
                     <span className="text-xs text-slate-500 block">
-                      This will delete your profiles, travel histories, reports, and reset configurations.
+                      This will delete your profiles, travel histories, reports, and reset
+                      configurations.
                     </span>
                   </div>
                   <button
@@ -1663,12 +2030,9 @@ function ProfilePage() {
                   </button>
                 </div>
               </motion.div>
-
             </div>
-
           </div>
         </div>
-
       </div>
 
       {/* Delete Confirmation Modal Overlay */}
@@ -1695,7 +2059,8 @@ function ProfilePage() {
               <div className="space-y-2">
                 <h3 className="text-xl font-serif font-bold text-[#6D2E5B]">Are you sure?</h3>
                 <p className="text-sm text-slate-500 leading-relaxed">
-                  This action is irreversible and cannot be undone. All your database entries, configurations, and premium logs will be deleted permanently.
+                  This action is irreversible and cannot be undone. All your database entries,
+                  configurations, and premium logs will be deleted permanently.
                 </p>
               </div>
               <div className="flex gap-3 text-xs font-semibold">

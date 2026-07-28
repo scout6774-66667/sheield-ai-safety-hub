@@ -88,8 +88,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "SHEield AI — Your Safety, Our Priority" },
       {
         property: "og:description",
-        content:
-          "AI-powered women safety companion. Real-time alerts, safe routes, silent SOS.",
+        content: "AI-powered women safety companion. Real-time alerts, safe routes, silent SOS.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "SHEield AI" },

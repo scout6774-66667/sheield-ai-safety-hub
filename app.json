@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "SHEield AI Safety Hub",
+    "slug": "sheield-ai-safety-hub",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./src/assets/logo.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./src/assets/logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFF7F2"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.sheield.ai"
+    },
+    "android": {
+      "package": "com.sheield.ai",
+      "adaptiveIcon": {
+        "foregroundImage": "./src/assets/logo.png",
+        "backgroundColor": "#FFF7F2"
+      },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "CAMERA",
+        "RECORD_AUDIO",
+        "VIBRATE",
+        "USE_BIOMETRIC",
+        "USE_FINGERPRINT",
+        "RECEIVE_BOOT_COMPLETED"
+      ]
+    },
+    "web": {
+      "favicon": "./src/assets/logo.png"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "SHEield AI requires location permissions to calculate Safe Routes and broadcast emergency SOS live location to your trusted contacts."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "SHEield AI uses camera access for OCR Ride Verification license plate scanning."
+        }
+      ]
+    ]
+  }
+}

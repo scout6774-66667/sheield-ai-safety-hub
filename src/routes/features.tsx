@@ -8,7 +8,8 @@ export const Route = createFileRoute("/features")({
       { title: "Features — SHEield AI" },
       {
         name: "description",
-        content: "Explore the advanced AI safety features of SHEield AI, including Safe Route Planner, Silent SOS, and Journey Guardian.",
+        content:
+          "Explore the advanced AI safety features of SHEield AI, including Safe Route Planner, Silent SOS, and Journey Guardian.",
       },
     ],
   }),

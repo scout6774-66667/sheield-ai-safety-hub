@@ -123,7 +123,9 @@ function SignUpPage() {
                     placeholder="Jane Doe"
                   />
                   {errors.full_name && (
-                    <span className="text-xs text-red-500 mt-1 block">{errors.full_name.message}</span>
+                    <span className="text-xs text-red-500 mt-1 block">
+                      {errors.full_name.message}
+                    </span>
                   )}
                 </div>
               </div>
@@ -188,7 +190,9 @@ function SignUpPage() {
                     placeholder="••••••••"
                   />
                   {errors.password && (
-                    <span className="text-xs text-red-500 mt-1 block">{errors.password.message}</span>
+                    <span className="text-xs text-red-500 mt-1 block">
+                      {errors.password.message}
+                    </span>
                   )}
                 </div>
               </div>
@@ -208,7 +212,9 @@ function SignUpPage() {
                     placeholder="••••••••"
                   />
                   {errors.confirmPassword && (
-                    <span className="text-xs text-red-500 mt-1 block">{errors.confirmPassword.message}</span>
+                    <span className="text-xs text-red-500 mt-1 block">
+                      {errors.confirmPassword.message}
+                    </span>
                   )}
                 </div>
               </div>
@@ -221,12 +227,20 @@ function SignUpPage() {
                 animate={{ opacity: 1, height: "auto" }}
                 className="p-3 bg-white/40 rounded-xl border border-white/60 text-xs space-y-1.5"
               >
-                <span className="font-semibold text-primary-deep block">Password requirements:</span>
+                <span className="font-semibold text-primary-deep block">
+                  Password requirements:
+                </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1">
                   {requirements.map((req) => (
                     <div key={req.label} className="flex items-center gap-1.5">
-                      <span className={`h-1.5 w-1.5 rounded-full ${req.test ? "bg-green-500" : "bg-red-400"}`} />
-                      <span className={req.test ? "text-green-700/90 font-medium" : "text-muted-foreground"}>
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${req.test ? "bg-green-500" : "bg-red-400"}`}
+                      />
+                      <span
+                        className={
+                          req.test ? "text-green-700/90 font-medium" : "text-muted-foreground"
+                        }
+                      >
                         {req.label}
                       </span>
                     </div>

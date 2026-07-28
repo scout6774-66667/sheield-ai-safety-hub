@@ -12,7 +12,8 @@ if (typeof globalThis.module === "undefined") {
   (globalThis as any).module = { exports: {} };
 }
 
-const { PrismaClient: PrismaClientInstance } = require("../generated/prisma/index.js") as typeof import("../generated/prisma/index.js");
+const { PrismaClient: PrismaClientInstance } =
+  require("../generated/prisma/index.js") as typeof import("../generated/prisma/index.js");
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;

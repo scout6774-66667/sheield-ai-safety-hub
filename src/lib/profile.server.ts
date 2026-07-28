@@ -129,7 +129,10 @@ export const updateEmergencyContacts = createServerFn({ method: "POST" })
     });
     const parsed = z
       .object({
-        emergency_contacts: z.array(contactSchema).min(1, "At least one contact is required").max(5, "Maximum of 5 contacts allowed"),
+        emergency_contacts: z
+          .array(contactSchema)
+          .min(1, "At least one contact is required")
+          .max(5, "Maximum of 5 contacts allowed"),
       })
       .safeParse(payload);
     if (!parsed.success) {

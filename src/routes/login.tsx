@@ -69,9 +69,7 @@ function LoginPage() {
             </div>
           </div>
         </Link>
-        <h2 className="mt-6 text-3xl font-serif text-primary-deep tracking-tight">
-          Welcome Back
-        </h2>
+        <h2 className="mt-6 text-3xl font-serif text-primary-deep tracking-tight">Welcome Back</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           Enter your credentials to access your safety dashboard.
         </p>
@@ -137,13 +135,19 @@ function LoginPage() {
                   {...register("rememberMe")}
                   className="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded"
                 />
-                <label htmlFor="rememberMe" className="ml-2 block text-sm text-gray-700 font-medium">
+                <label
+                  htmlFor="rememberMe"
+                  className="ml-2 block text-sm text-gray-700 font-medium"
+                >
                   Remember Me
                 </label>
               </div>
 
               <div className="text-sm">
-                <Link to="/forgot-password" className="font-semibold text-[#6D2E5B] hover:underline">
+                <Link
+                  to="/forgot-password"
+                  className="font-semibold text-[#6D2E5B] hover:underline"
+                >
                   Forgot Password?
                 </Link>
               </div>

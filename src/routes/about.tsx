@@ -8,7 +8,8 @@ export const Route = createFileRoute("/about")({
       { title: "About Us — SHEield AI" },
       {
         name: "description",
-        content: "Learn more about the SHEield AI project, our mission, vision, and the technology behind intelligent safety companion.",
+        content:
+          "Learn more about the SHEield AI project, our mission, vision, and the technology behind intelligent safety companion.",
       },
     ],
   }),

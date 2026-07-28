@@ -1,4 +1,3 @@
-
 # SHEield AI — Premium Landing Page
 
 Build a single, production-quality landing page at `/` that visually matches the uploaded reference: soft warm pastel palette, glassmorphism, floating cards, DM Serif Display + Inter typography, generous whitespace, and premium illustration.
@@ -10,6 +9,7 @@ The project is on **TanStack Start + React 19 + Tailwind v4 + shadcn/ui**, not N
 ## Design tokens (src/styles.css)
 
 Add semantic tokens in `@theme inline` + `:root` using oklch equivalents of the palette:
+
 - `--primary` #6F2C5A, `--primary-hover` #7B3763, `--primary-deep` #5C214A
 - `--secondary` #C97A72, `--accent` #D9A4C8
 - `--background` #FFF9F6, gradient stops #FFF7F2 → #FFF3F7 → #FDF8FF
@@ -49,6 +49,7 @@ All saved under `src/assets/` and imported.
 ## Animations (Motion)
 
 Install `motion` package. Utilities:
+
 - Fade-up on scroll (IntersectionObserver via `whileInView`).
 - Floating cards: infinite y ±8px, 6s ease-in-out.
 - Hover glow/scale on feature + testimonial cards.

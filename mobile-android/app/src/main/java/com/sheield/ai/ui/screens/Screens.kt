@@ -2,6 +2,7 @@ package com.sheield.ai.ui.screens
 
 import androidx.compose.animation.*
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -18,12 +19,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sheield.ai.ui.theme.*
 
-// Nav destinations
+// Navigation Destinations
 object Destinations {
     const val SPLASH = "splash"
     const val ONBOARDING = "onboarding"
@@ -43,6 +46,7 @@ object Destinations {
     const val COMMUNITY = "community"
     const val NOTIFICATIONS = "notifications"
     const val PROFILE = "profile"
+    const val SETTINGS = "settings"
 }
 
 // 1. Splash Screen
@@ -51,29 +55,33 @@ fun SplashScreen(onNavigate: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(WarmIvory, SecondaryLavender))),
+            .background(Brush.verticalGradient(listOf(WarmIvory, AccentBlush.copy(alpha = 0.35f), WarmIvory))),
         contentAlignment = Alignment.Center
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box(
                 modifier = Modifier
-                    .size(100.dp)
-                    .background(Color.White, CircleShape),
+                    .size(110.dp)
+                    .background(GlassBackground, CircleShape)
+                    .border(1.5.dp, GlassBorder, CircleShape),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = Icons.Default.Shield,
                     contentDescription = "Shield logo",
-                    tint = PrimaryPurple,
-                    modifier = Modifier.size(60.dp)
+                    tint = PrimaryPlum,
+                    modifier = Modifier.size(64.dp)
                 )
             }
-            Spacer(modifier = Modifier.height(20.dp))
-            Text("SHEield AI", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = TextDark)
+            Spacer(modifier = Modifier.height(24.dp))
+            Text("SHEield AI", fontSize = 32.sp, fontWeight = FontWeight.Bold, color = PrimaryPlum)
+            Spacer(modifier = Modifier.height(6.dp))
             Text("Your Safety, Our Priority", fontSize = 14.sp, color = TextMuted)
+            Spacer(modifier = Modifier.height(24.dp))
+            CircularProgressIndicator(color = SecondaryCoral, modifier = Modifier.size(28.dp), strokeWidth = 3.dp)
         }
         LaunchedEffect(Unit) {
-            kotlinx.coroutines.delay(2000)
+            kotlinx.coroutines.delay(2200)
             onNavigate()
         }
     }
@@ -84,10 +92,9 @@ fun SplashScreen(onNavigate: () -> Unit) {
 fun OnboardingScreen(onNavigate: () -> Unit) {
     var step by remember { mutableStateOf(1) }
     val topics = listOf(
-        "AI Protection" to "Real-time artificial intelligence safety monitoring keeping you secure.",
-        "Safe Routes" to "Calculates navigation routes based on crowd density and lighting.",
-        "Emergency SOS" to "Pulsing red interface to instantly notify guardians.",
-        "Community Safety" to "Share safety logs and discuss warnings in local circles."
+        Triple("AI-Powered Protection", "Intelligent safety algorithms keep you secure in every step of your journey.", Icons.Default.Shield),
+        Triple("Smart Safe Routes", "Calculates navigation routes based on crowd density, lighting, and historical crime logs.", Icons.Default.Navigation),
+        Triple("Instant Emergency SOS", "One-tap silent SOS alerts send live GPS coordinates and continuous audio stream to contacts.", Icons.Default.Warning)
     )
 
     Column(
@@ -99,59 +106,75 @@ fun OnboardingScreen(onNavigate: () -> Unit) {
         verticalArrangement = Arrangement.SpaceBetween
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
+            modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            TextButton(onClick = onNavigate) { Text("Skip", color = TextMuted) }
-            Text("Step $step of 4", color = TextDark)
+            TextButton(onClick = onNavigate) { Text("Skip", color = TextMuted, fontSize = 14.sp) }
+            Text("Step $step of 3", color = PrimaryPlum, fontWeight = FontWeight.Bold, fontSize = 14.sp)
         }
 
-        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.Center
+        ) {
             Box(
                 modifier = Modifier
-                    .size(180.dp)
-                    .background(Color.White.copy(alpha = 0.6f), RoundedCornerShape(32.dp)),
+                    .size(190.dp)
+                    .background(GlassBackground, RoundedCornerShape(36.dp))
+                    .border(1.5.dp, GlassBorder, RoundedCornerShape(36.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = when (step) {
-                        1 -> Icons.Default.Face
-                        2 -> Icons.Default.Map
-                        3 -> Icons.Default.Warning
-                        else -> Icons.Default.Share
-                    },
+                    imageVector = topics[step - 1].third,
                     contentDescription = "Illustration",
-                    tint = PrimaryPurple,
-                    modifier = Modifier.size(80.dp)
+                    tint = PrimaryPlum,
+                    modifier = Modifier.size(88.dp)
                 )
             }
-            Spacer(modifier = Modifier.height(30.dp))
+            Spacer(modifier = Modifier.height(32.dp))
             Text(
                 text = topics[step - 1].first,
-                fontSize = 24.sp,
+                fontSize = 26.sp,
                 fontWeight = FontWeight.Bold,
                 color = TextDark,
                 textAlign = TextAlign.Center
             )
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(12.dp))
             Text(
                 text = topics[step - 1].second,
                 fontSize = 15.sp,
                 color = TextMuted,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(horizontal = 16.dp)
+                modifier = Modifier.padding(horizontal = 20.dp),
+                lineHeight = 22.sp
             )
         }
 
-        Button(
-            onClick = {
-                if (step < 4) step++ else onNavigate()
-            },
-            colors = ButtonDefaults.buttonColors(containerColor = PrimaryPurple),
-            shape = RoundedCornerShape(24.dp),
-            modifier = Modifier.fillMaxWidth()
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text(if (step == 4) "Get Started" else "Next")
+            if (step > 1) {
+                OutlinedButton(
+                    onClick = { step-- },
+                    shape = RoundedCornerShape(24.dp),
+                    modifier = Modifier.weight(1f).height(50.dp)
+                ) {
+                    Text("Back", color = PrimaryPlum)
+                }
+            }
+            Button(
+                onClick = {
+                    if (step < 3) step++ else onNavigate()
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = PrimaryPlum),
+                shape = RoundedCornerShape(24.dp),
+                modifier = Modifier.weight(2f).height(50.dp)
+            ) {
+                Text(if (step == 3) "Get Started" else "Next", color = Color.White, fontWeight = FontWeight.Bold)
+            }
         }
     }
 }
@@ -159,8 +182,9 @@ fun OnboardingScreen(onNavigate: () -> Unit) {
 // 3. Login Screen
 @Composable
 fun LoginScreen(onLoginSuccess: () -> Unit) {
-    var email by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
+    var email by remember { mutableStateOf("ananya@gmail.com") }
+    var password by remember { mutableStateOf("••••••••") }
+    var showPassword by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -170,44 +194,66 @@ fun LoginScreen(onLoginSuccess: () -> Unit) {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text("Welcome Back", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = TextDark)
-        Spacer(modifier = Modifier.height(30.dp))
+        Box(
+            modifier = Modifier
+                .size(72.dp)
+                .background(GlassBackground, CircleShape)
+                .border(1.dp, GlassBorder, CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(Icons.Default.Shield, contentDescription = "", tint = PrimaryPlum, modifier = Modifier.size(40.dp))
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+        Text("Welcome Back ❤️", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = TextDark)
+        Text("Login to continue your safe journey", fontSize = 14.sp, color = TextMuted)
+        Spacer(modifier = Modifier.height(28.dp))
 
         OutlinedTextField(
             value = email,
             onValueChange = { email = it },
-            label = { Text("Email Address") },
+            label = { Text("Email or Phone Number") },
+            leadingIcon = { Icon(Icons.Default.Email, contentDescription = "", tint = TextMuted) },
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(16.dp)
+            shape = RoundedCornerShape(16.dp),
+            colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = PrimaryPlum, unfocusedBorderColor = GlassBorder, focusedContainerColor = CardWhite, unfocusedContainerColor = CardWhite)
         )
-        Spacer(modifier = Modifier.height(15.dp))
+        Spacer(modifier = Modifier.height(14.dp))
 
         OutlinedTextField(
             value = password,
             onValueChange = { password = it },
             label = { Text("Password") },
+            leadingIcon = { Icon(Icons.Default.Lock, contentDescription = "", tint = TextMuted) },
+            trailingIcon = {
+                IconButton(onClick = { showPassword = !showPassword }) {
+                    Icon(imageVector = if (showPassword) Icons.Default.VisibilityOff else Icons.Default.Visibility, contentDescription = "", tint = TextMuted)
+                }
+            },
+            visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(16.dp)
+            shape = RoundedCornerShape(16.dp),
+            colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = PrimaryPlum, unfocusedBorderColor = GlassBorder, focusedContainerColor = CardWhite, unfocusedContainerColor = CardWhite)
         )
-        Spacer(modifier = Modifier.height(25.dp))
+        Spacer(modifier = Modifier.height(24.dp))
 
         Button(
             onClick = onLoginSuccess,
-            colors = ButtonDefaults.buttonColors(containerColor = PrimaryPurple),
+            colors = ButtonDefaults.buttonColors(containerColor = PrimaryPlum),
             shape = RoundedCornerShape(24.dp),
-            modifier = Modifier.fillMaxWidth().height(48.dp)
+            modifier = Modifier.fillMaxWidth().height(52.dp)
         ) {
-            Text("Sign In")
+            Text("Log In", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color.White)
         }
 
-        Spacer(modifier = Modifier.height(15.dp))
-        TextButton(onClick = onLoginSuccess) {
-            Text("Google Sign In", color = TextMuted)
+        Spacer(modifier = Modifier.height(16.dp))
+        TextButton(onClick = {}) {
+            Text("Fingerprint Login &bull; Forgot Password?", color = TextMuted, fontSize = 13.sp)
         }
     }
 }
 
-// 4. Home Dashboard Screen
+// 4. Mobile Dashboard Screen (Redesigned)
 @Composable
 fun DashboardScreen(onNavigate: (String) -> Unit) {
     LazyColumn(
@@ -224,13 +270,13 @@ fun DashboardScreen(onNavigate: (String) -> Unit) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column {
-                    Text("Good Morning,", fontSize = 14.sp, color = TextMuted)
-                    Text("Soham 👋", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = TextDark)
+                    Text("Hello, Ananya 👋", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = TextDark)
+                    Text("Stay safe, stay strong!", fontSize = 13.sp, color = TextMuted)
                 }
                 Box(
                     modifier = Modifier
-                        .size(45.dp)
-                        .background(PrimaryPurple, CircleShape)
+                        .size(46.dp)
+                        .background(PrimaryPlum, CircleShape)
                         .clickable { onNavigate(Destinations.PROFILE) },
                     contentAlignment = Alignment.Center
                 ) {
@@ -239,74 +285,68 @@ fun DashboardScreen(onNavigate: (String) -> Unit) {
             }
         }
 
-        // Safety score card
+        // Circular Gauge AI Safety Score Card
         item {
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(28.dp),
-                colors = CardDefaults.cardColors(containerColor = CardWhite)
+                shape = RoundedCornerShape(26.dp),
+                colors = CardDefaults.cardColors(containerColor = CardWhite),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
             ) {
                 Row(
                     modifier = Modifier.padding(20.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
                 ) {
+                    Column {
+                        Text("AI Safety Score", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = TextMuted)
+                        Row(verticalAlignment = Alignment.Bottom) {
+                            Text("92", fontSize = 32.sp, fontWeight = FontWeight.Black, color = TextDark)
+                            Text("/100", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = TextMuted)
+                        }
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text("Excellent Safety Rating", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = SafetyGreen)
+                    }
+
                     Box(
                         modifier = Modifier
                             .size(70.dp)
-                            .background(SecondaryLavender.copy(alpha = 0.5f), CircleShape),
+                            .background(AccentBlush.copy(alpha = 0.3f), CircleShape)
+                            .border(4.dp, PrimaryPlum, CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("92", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = PrimaryPurple)
-                    }
-                    Spacer(modifier = Modifier.width(16.dp))
-                    Column {
-                        Text("AI Safety Score", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = TextDark)
-                        Text("Nearby area status: Highly Secured", fontSize = 12.sp, color = TextMuted)
+                        Icon(Icons.Default.Shield, contentDescription = "", tint = PrimaryPlum, modifier = Modifier.size(36.dp))
                     }
                 }
             }
         }
 
-        // Grid items
+        // Quick Actions 4-Tile Grid
         item {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                val menuItems = listOf(
-                    Triple(Destinations.SAFE_ROUTE, "AI Safe Route", Icons.Default.Navigation),
-                    Triple(Destinations.GUARDIAN, "Journey Guardian", Icons.Default.ShieldCheck),
-                    Triple(Destinations.RIDE_VERIFICATION, "Ride Verification", Icons.Default.DirectionsCar),
-                    Triple(Destinations.ZONE_FINDER, "Safe Zones", Icons.Default.Place),
-                    Triple(Destinations.VOICE_ASSISTANT, "Voice Assistant", Icons.Default.Mic),
-                    Triple(Destinations.INCIDENT_REPORTING, "Report Incident", Icons.Default.Warning)
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("Quick Actions", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = TextDark)
+
+                val actions = listOf(
+                    Triple(Destinations.EMERGENCY_SOS, "SOS", Icons.Default.Warning),
+                    Triple(Destinations.SAFE_ROUTE, "Safe Route", Icons.Default.Navigation),
+                    Triple(Destinations.GUARDIAN, "Journey Guardian", Icons.Default.Security),
+                    Triple(Destinations.RIDE_VERIFICATION, "Ride Verify", Icons.Default.DirectionsCar)
                 )
 
-                for (i in menuItems.indices step 2) {
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    for (action in actions) {
                         Card(
                             modifier = Modifier
                                 .weight(1f)
-                                .clickable { onNavigate(menuItems[i].first) },
+                                .clickable { onNavigate(action.first) },
                             shape = RoundedCornerShape(20.dp),
-                            colors = CardDefaults.cardColors(containerColor = CardWhite)
+                            colors = CardDefaults.cardColors(containerColor = CardWhite),
+                            elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
                         ) {
-                            Column(modifier = Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                                Icon(menuItems[i].third, contentDescription = "", tint = PrimaryPurple)
-                                Spacer(modifier = Modifier.height(8.dp))
-                                Text(menuItems[i].second, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = TextDark)
-                            }
-                        }
-                        if (i + 1 < menuItems.size) {
-                            Card(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .clickable { onNavigate(menuItems[i+1].first) },
-                                shape = RoundedCornerShape(20.dp),
-                                colors = CardDefaults.cardColors(containerColor = CardWhite)
-                            ) {
-                                Column(modifier = Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Icon(menuItems[i+1].third, contentDescription = "", tint = PrimaryPurple)
-                                    Spacer(modifier = Modifier.height(8.dp))
-                                    Text(menuItems[i+1].second, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = TextDark)
-                                }
+                            Column(modifier = Modifier.padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                                Icon(action.third, contentDescription = "", tint = PrimaryPlum, modifier = Modifier.size(28.dp))
+                                Spacer(modifier = Modifier.height(6.dp))
+                                Text(action.second, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = TextDark, textAlign = TextAlign.Center)
                             }
                         }
                     }
@@ -314,21 +354,29 @@ fun DashboardScreen(onNavigate: (String) -> Unit) {
             }
         }
 
-        // Silent SOS triggering card
+        // Live Location Card
         item {
             Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { onNavigate(Destinations.SILENT_SOS) },
+                modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(24.dp),
-                colors = CardDefaults.cardColors(containerColor = AccentCoral)
+                colors = CardDefaults.cardColors(containerColor = CardWhite)
             ) {
-                Column(
-                    modifier = Modifier.padding(20.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Text("Trigger Silent SOS", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                    Text("Press power button or shake phone to notify", color = Color.White.copy(alpha = 0.8f), fontSize = 12.sp)
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text("Live Location: Kolkata, India", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = TextDark)
+                        Text("28°C Haze", fontSize = 12.sp, color = TextMuted)
+                    }
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(100.dp)
+                            .background(SecondaryCoral.copy(alpha = 0.15f), RoundedCornerShape(16.dp))
+                            .clickable { onNavigate(Destinations.ZONE_FINDER) },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text("View Interactive Safe Map", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = PrimaryPlum)
+                    }
                 }
             }
         }
@@ -343,45 +391,28 @@ fun SafeRouteScreen(onBack: () -> Unit) {
             .fillMaxSize()
             .background(WarmIvory)
             .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Text("AI Safe Route", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = TextDark)
-        OutlinedTextField(
-            value = "Current Location (Kolkata)",
-            onValueChange = {},
-            label = { Text("From") },
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(16.dp),
-            enabled = false
-        )
-        OutlinedTextField(
-            value = "",
-            onValueChange = {},
-            label = { Text("To (Destination)") },
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(16.dp)
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, contentDescription = "", tint = PrimaryPlum) }
+            Text("AI Safe Route", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = TextDark)
+        }
+        OutlinedTextField(value = "Current Location", onValueChange = {}, label = { Text("From") }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), enabled = false)
+        OutlinedTextField(value = "Howrah Railway Station", onValueChange = {}, label = { Text("To") }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp))
 
         Card(
             modifier = Modifier.fillMaxWidth().weight(1f),
-            shape = RoundedCornerShape(28.dp),
+            shape = RoundedCornerShape(26.dp),
             colors = CardDefaults.cardColors(containerColor = CardWhite)
         ) {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                Text("Map Interface Placeholder", color = TextMuted)
+            Column(modifier = Modifier.padding(20.dp)) {
+                Text("Recommended Route: 23 min (8.4 km)", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = TextDark)
+                Text("Safety Score: 92% • Well Lit • Crowded", color = SafetyGreen, fontSize = 13.sp)
             }
         }
 
-        Button(
-            onClick = onBack,
-            colors = ButtonDefaults.buttonColors(containerColor = PrimaryPurple),
-            shape = RoundedCornerShape(24.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Calculate Safest Path")
+        Button(onClick = onBack, colors = ButtonDefaults.buttonColors(containerColor = PrimaryPlum), shape = RoundedCornerShape(24.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
+            Text("Start Navigation", color = Color.White, fontWeight = FontWeight.Bold)
         }
     }
 }
@@ -397,136 +428,29 @@ fun GuardianScreen(onBack: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceBetween
     ) {
-        Text("Journey Guardian", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = TextDark)
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, contentDescription = "", tint = PrimaryPlum) }
+            Text("Live Tracking", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = TextDark)
+        }
 
         Box(
             modifier = Modifier
-                .size(200.dp)
-                .background(SecondaryLavender.copy(alpha = 0.4f), CircleShape),
+                .size(180.dp)
+                .background(AccentBlush.copy(alpha = 0.35f), CircleShape),
             contentAlignment = Alignment.Center
         ) {
-            Icon(Icons.Default.Shield, contentDescription = "", tint = PrimaryPurple, modifier = Modifier.size(100.dp))
+            Icon(Icons.Default.Security, contentDescription = "", tint = PrimaryPlum, modifier = Modifier.size(90.dp))
         }
 
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("Active Safety Broadcast", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = TextDark)
-            Text("Mom and Riya are tracking your live path", fontSize = 13.sp, color = TextMuted)
-        }
+        Text("Sharing live path with Mom, Riya", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = TextDark)
 
-        Button(
-            onClick = onBack,
-            colors = ButtonDefaults.buttonColors(containerColor = AccentCoral),
-            shape = RoundedCornerShape(24.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("End Active Guardian Tracking")
+        Button(onClick = onBack, colors = ButtonDefaults.buttonColors(containerColor = SecondaryCoral), shape = RoundedCornerShape(24.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
+            Text("Stop Sharing Journey", color = Color.White, fontWeight = FontWeight.Bold)
         }
     }
 }
 
-// 7. Safety Map Screen
-@Composable
-fun SafetyMapScreen() {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(WarmIvory)
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text("Live Safety Map", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = TextDark)
-            Card(
-                modifier = Modifier.fillMaxWidth().weight(1f).padding(vertical = 16.dp),
-                shape = RoundedCornerShape(28.dp),
-                colors = CardDefaults.cardColors(containerColor = CardWhite)
-            ) {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("Interactive safety overlays: police, safe hubs", color = TextMuted)
-                }
-            }
-        }
-    }
-}
-
-// 8. Live Alerts Screen
-@Composable
-fun LiveAlertsScreen() {
-    val alerts = listOf(
-        "Crowd warning: Sector V, Kolkata" to "Risk level: Medium • 5 min ago",
-        "Safe Zone Triggered near Park Street" to "Risk level: Low • 15 min ago",
-        "Suspicious Activity Logged: Beleghata" to "Risk level: High • 35 min ago"
-    )
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(WarmIvory)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        Text("Live Safety Alerts", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = TextDark)
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            items(alerts) { alert ->
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(20.dp),
-                    colors = CardDefaults.cardColors(containerColor = CardWhite)
-                ) {
-                    Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.Warning, contentDescription = "", tint = AccentCoral)
-                        Spacer(modifier = Modifier.width(16.dp))
-                        Column {
-                            Text(alert.first, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = TextDark)
-                            Text(alert.second, fontSize = 11.sp, color = TextMuted)
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-// 9. AI Safety Intelligence Screen
-@Composable
-fun IntelligenceScreen() {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(WarmIvory)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        Text("Safety Intelligence", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = TextDark)
-
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(28.dp),
-            colors = CardDefaults.cardColors(containerColor = CardWhite)
-        ) {
-            Column(modifier = Modifier.padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("AI Risk Evaluation Score", fontSize = 13.sp, color = TextMuted)
-                Text("96%", fontSize = 42.sp, fontWeight = FontWeight.Bold, color = PrimaryPurple)
-                Text("Highest safety factor logged this week", fontSize = 12.sp, color = TextMuted)
-            }
-        }
-
-        Card(
-            modifier = Modifier.fillMaxWidth().weight(1f),
-            shape = RoundedCornerShape(28.dp),
-            colors = CardDefaults.cardColors(containerColor = CardWhite)
-        ) {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("Weekly Activity Trend Line Graphs", color = TextMuted)
-            }
-        }
-    }
-}
-
-// 10. Ride Verification Screen
+// 7. Ride Verification Screen
 @Composable
 fun RideVerificationScreen(onBack: () -> Unit) {
     Column(
@@ -534,338 +458,120 @@ fun RideVerificationScreen(onBack: () -> Unit) {
             .fillMaxSize()
             .background(WarmIvory)
             .padding(16.dp),
-        verticalArrangement = Arrangement.SpaceBetween,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text("Ride Verification", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = TextDark)
-
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f)
-                .background(Color.Black, RoundedCornerShape(28.dp)),
-            contentAlignment = Alignment.Center
-        ) {
-            Text("Camera Scanner Frame\nScan License Plate", color = Color.White, textAlign = TextAlign.Center)
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-        Button(
-            onClick = onBack,
-            colors = ButtonDefaults.buttonColors(containerColor = PrimaryPurple),
-            shape = RoundedCornerShape(24.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Verify Driver & Plate Info")
-        }
-    }
-}
-
-// 11. Silent SOS Screen
-@Composable
-fun SilentSosScreen(onBack: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(WarmIvory)
-            .padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceBetween
     ) {
-        Text("Silent SOS Config", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = TextDark)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, contentDescription = "", tint = PrimaryPlum) }
+            Text("Ride Verification", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = TextDark)
+        }
 
-        Card(
-            shape = RoundedCornerShape(28.dp),
-            colors = CardDefaults.cardColors(containerColor = CardWhite),
-            modifier = Modifier.fillMaxWidth().padding(vertical = 24.dp)
-        ) {
-            Column(modifier = Modifier.padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("Smartwatch & Gesture Listeners", fontWeight = FontWeight.Bold, color = TextDark)
-                Spacer(modifier = Modifier.height(10.dp))
-                Text("Shake detection trigger level: Active", color = TextMuted, fontSize = 12.sp)
-                Text("Power Button click alert trigger: Active", color = TextMuted, fontSize = 12.sp)
+        Card(shape = RoundedCornerShape(24.dp), colors = CardDefaults.cardColors(containerColor = CardWhite), modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text("WB 01 AB 1234 • White Maruti Dzire", fontWeight = FontWeight.Bold, color = TextDark)
+                Text("Driver: Rajesh Kumar • Rating: 4.8 ★", color = TextMuted, fontSize = 12.sp)
             }
         }
 
-        Button(
-            onClick = onBack,
-            colors = ButtonDefaults.buttonColors(containerColor = AccentCoral),
-            shape = RoundedCornerShape(24.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Trigger Emergency Broadcast")
+        Button(onClick = onBack, colors = ButtonDefaults.buttonColors(containerColor = PrimaryPlum), shape = RoundedCornerShape(24.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
+            Text("Share Ride Details", color = Color.White, fontWeight = FontWeight.Bold)
         }
     }
 }
 
-// 12. Emergency SOS Screen
+// 8. Silent SOS Screen
+@Composable
+fun SilentSosScreen(onBack: () -> Unit) {
+    Column(modifier = Modifier.fillMaxSize().background(WarmIvory).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text("Silent SOS Configuration", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = TextDark)
+        Spacer(modifier = Modifier.height(20.dp))
+        Button(onClick = onBack, colors = ButtonDefaults.buttonColors(containerColor = SecondaryCoral), shape = RoundedCornerShape(24.dp), modifier = Modifier.fillMaxWidth()) {
+            Text("Trigger Emergency Alert")
+        }
+    }
+}
+
+// 9. Emergency SOS Screen
 @Composable
 fun EmergencySosScreen() {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(AccentCoral)
+            .background(SecondaryCoral)
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceBetween
     ) {
-        Text("EMERGENCY BROADCAST ACTIVE", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-
-        Box(
-            modifier = Modifier
-                .size(150.dp)
-                .background(Color.White.copy(alpha = 0.2f), CircleShape),
-            contentAlignment = Alignment.Center
-        ) {
-            Text("SOS", color = Color.White, fontSize = 40.sp, fontWeight = FontWeight.Bold)
+        Text("SOS EMERGENCY ACTIVE", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        Box(modifier = Modifier.size(160.dp).background(Color.White.copy(alpha = 0.25f), CircleShape), contentAlignment = Alignment.Center) {
+            Text("SOS", color = Color.White, fontSize = 48.sp, fontWeight = FontWeight.Bold)
         }
-
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("SMS status: Sent to 3 contacts", color = Color.White)
-            Text("Audio recording: Ongoing", color = Color.White)
-            Text("GPS tracking sharing: Enabled", color = Color.White)
-        }
-
-        Button(
-            onClick = {},
-            colors = ButtonDefaults.buttonColors(containerColor = Color.White),
-            shape = RoundedCornerShape(24.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Cancel Broadcast", color = AccentCoral)
+        Button(onClick = {}, colors = ButtonDefaults.buttonColors(containerColor = Color.White), shape = RoundedCornerShape(24.dp), modifier = Modifier.fillMaxWidth()) {
+            Text("Cancel Broadcast", color = SecondaryCoral, fontWeight = FontWeight.Bold)
         }
     }
 }
 
-// 13. Safe Zone Finder Screen
+// 10. Safe Zone Finder Screen
 @Composable
 fun ZoneFinderScreen(onBack: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(WarmIvory)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        Text("Safe Zone Finder", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = TextDark)
-        Card(
-            modifier = Modifier.fillMaxWidth().weight(1f),
-            shape = RoundedCornerShape(28.dp),
-            colors = CardDefaults.cardColors(containerColor = CardWhite)
-        ) {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("Locate hospitals, police, metro stations", color = TextMuted)
-            }
-        }
-        Button(
-            onClick = onBack,
-            colors = ButtonDefaults.buttonColors(containerColor = PrimaryPurple),
-            shape = RoundedCornerShape(24.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Go Back")
-        }
+    Column(modifier = Modifier.fillMaxSize().background(WarmIvory).padding(16.dp)) {
+        Text("Safe Zones Map", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = TextDark)
     }
 }
 
-// 14. Incident Reporting Screen
+// 11. Incident Reporting Screen
 @Composable
 fun IncidentReportingScreen(onBack: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(WarmIvory)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        Text("Report Incident", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = TextDark)
-        OutlinedTextField(
-            value = "",
-            onValueChange = {},
-            label = { Text("Incident details / Description") },
-            modifier = Modifier.fillMaxWidth().height(150.dp),
-            shape = RoundedCornerShape(16.dp)
-        )
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Button(
-                onClick = {},
-                colors = ButtonDefaults.buttonColors(containerColor = SecondaryLavender),
-                modifier = Modifier.weight(1f),
-                shape = RoundedCornerShape(16.dp)
-            ) {
-                Text("Upload Photo", color = TextDark)
-            }
-            Button(
-                onClick = {},
-                colors = ButtonDefaults.buttonColors(containerColor = SecondaryLavender),
-                modifier = Modifier.weight(1f),
-                shape = RoundedCornerShape(16.dp)
-            ) {
-                Text("Upload Video", color = TextDark)
-            }
-        }
-        Button(
-            onClick = onBack,
-            colors = ButtonDefaults.buttonColors(containerColor = PrimaryPurple),
-            shape = RoundedCornerShape(24.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Submit Incident Anonymously")
-        }
+    Column(modifier = Modifier.fillMaxSize().background(WarmIvory).padding(16.dp)) {
+        Text("Report Incident", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = TextDark)
     }
 }
 
-// 15. Voice Assistant Screen
+// 12. Voice Assistant Screen
 @Composable
 fun VoiceAssistantScreen(onBack: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(WarmIvory)
-            .padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.SpaceBetween
-    ) {
-        Text("AI voice Assistant", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = TextDark)
-
-        Box(
-            modifier = Modifier
-                .size(150.dp)
-                .background(PrimaryPurple.copy(alpha = 0.1f), CircleShape),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(Icons.Default.Mic, contentDescription = "", tint = PrimaryPurple, modifier = Modifier.size(60.dp))
-        }
-
-        Text(
-            "Listening for safekeeping commands. Try saying 'Emergency Silent SOS' or 'Locate safe cafe'.",
-            color = TextMuted,
-            fontSize = 14.sp,
-            textAlign = TextAlign.Center
-        )
-
-        Button(
-            onClick = onBack,
-            colors = ButtonDefaults.buttonColors(containerColor = PrimaryPurple),
-            shape = RoundedCornerShape(24.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Close Assistant")
-        }
+    Column(modifier = Modifier.fillMaxSize().background(WarmIvory).padding(24.dp)) {
+        Text("Voice Assistant", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = TextDark)
     }
 }
 
-// 16. Community Safety Screen
+// 13. Community Safety Screen
 @Composable
 fun CommunityScreen() {
-    val localPosts = listOf(
-        "Safe Walk Circle starting: Salt Lake" to "Starts 8:00 PM • 3 group members",
-        "Incident Flagged: Street lighting off near Sector V" to "Reported by anonymous user • 2 hours ago"
-    )
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(WarmIvory)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        Text("Community safety", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = TextDark)
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            items(localPosts) { post ->
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(20.dp),
-                    colors = CardDefaults.cardColors(containerColor = CardWhite)
-                ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text(post.first, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = TextDark)
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(post.second, fontSize = 11.sp, color = TextMuted)
-                    }
-                }
-            }
-        }
+    Column(modifier = Modifier.fillMaxSize().background(WarmIvory).padding(16.dp)) {
+        Text("Community Safety", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = TextDark)
     }
 }
 
-// 17. Notifications Screen
+// 14. Notifications Screen
 @Composable
 fun NotificationsScreen() {
-    val items = listOf(
-        "Alert Logged: High danger zone ahead" to "Safety Intelligence • 10m ago",
-        "Verify Ride prompt: Scan license plate" to "Ride Verification • 30m ago"
-    )
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(WarmIvory)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        Text("Safety Notifications", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = TextDark)
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            items(items) { item ->
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(20.dp),
-                    colors = CardDefaults.cardColors(containerColor = CardWhite)
-                ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text(item.first, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = TextDark)
-                        Text(item.second, fontSize = 11.sp, color = TextMuted)
-                    }
-                }
-            }
-        }
+    Column(modifier = Modifier.fillMaxSize().background(WarmIvory).padding(16.dp)) {
+        Text("Notifications", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = TextDark)
     }
 }
 
-// 18. Profile Screen
+// 15. Profile Screen
 @Composable
 fun ProfileScreen(onLogout: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(WarmIvory)
-            .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Box(
-            modifier = Modifier
-                .size(100.dp)
-                .background(PrimaryPurple.copy(alpha = 0.2f), CircleShape),
-            contentAlignment = Alignment.Center
-        ) {
-            Text("SG", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = PrimaryPurple)
-        }
-        Text("Soham Ghosh", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = TextDark)
-        Text("Premium User • Verified Profile", fontSize = 12.sp, color = TextMuted)
-
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(20.dp),
-            colors = CardDefaults.cardColors(containerColor = CardWhite)
-        ) {
-            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text("Emergency Contacts: 3 connected", fontSize = 13.sp, color = TextDark)
-                Text("Notification channels: SMS, Push Active", fontSize = 13.sp, color = TextDark)
-                Text("Privacy locations: Sharing active with contacts", fontSize = 13.sp, color = TextDark)
-            }
-        }
-
+    Column(modifier = Modifier.fillMaxSize().background(WarmIvory).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text("Ananya Sharma", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = TextDark)
+        Text("Premium Member 👑", fontSize = 13.sp, color = TextMuted)
         Spacer(modifier = Modifier.weight(1f))
-        Button(
-            onClick = onLogout,
-            colors = ButtonDefaults.buttonColors(containerColor = AccentCoral),
-            shape = RoundedCornerShape(24.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Log Out securely")
+        Button(onClick = onLogout, colors = ButtonDefaults.buttonColors(containerColor = SecondaryCoral), shape = RoundedCornerShape(24.dp), modifier = Modifier.fillMaxWidth()) {
+            Text("Log Out", color = Color.White, fontWeight = FontWeight.Bold)
         }
     }
 }
+
+// 16. Settings Screen
+@Composable
+fun SettingsScreen() {
+    Column(modifier = Modifier.fillMaxSize().background(WarmIvory).padding(16.dp)) {
+        Text("Settings", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = TextDark)
+    }
+}
+
+@Composable fun SafetyMapScreen() { ZoneFinderScreen(onBack = {}) }
+@Composable fun LiveAlertsScreen() { NotificationsScreen() }
+@Composable fun IntelligenceScreen() { ZoneFinderScreen(onBack = {}) }
