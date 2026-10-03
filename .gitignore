@@ -1,41 +1,84 @@
-# Logs
-logs
-*.log
+# ==============================================================================
+# SHEield AI - Git Ignore Configuration
+# ==============================================================================
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+.dev.vars
+
+# Node.js & Package Managers
+node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
+.npm/
 
-node_modules
-dist
-dist-ssr
-.output
-.vinxi
-.tanstack/**
-.nitro
-*.local
-
-# Wrangler / Cloudflare
+# Build & Compiler Outputs
+dist/
+dist-ssr/
+build/
+out/
+.output/
+.tanstack/
+.vinxi/
+.nitro/
+.vercel/
 .wrangler/
-.dev.vars
+.cache/
+coverage/
 
-# Editor directories and files
+# Android Native Build & Cache
+.gradle/
+**/.gradle/
+**/build/
+local.properties
+*.apk
+*.aab
+*.apks
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE & Editor Directories
+.idea/
 .vscode/*
 !.vscode/extensions.json
-.idea
+*.iml
+*.ipr
+*.iws
 .DS_Store
+Thumbs.db
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
 
-# Local Environment Secrets
-.env
-.env.*
-!.env.example
+# Local Databases & Dynamic Engine Binaries
+*.db
+*.sqlite
+*.sqlite3
+*.local
+*.node
+*.dylib.node
+*.so.node
+*.dll.node
 
-# Temp engine binaries
-*.tmp*
-
+# Temporary & Backup Files
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*.orig

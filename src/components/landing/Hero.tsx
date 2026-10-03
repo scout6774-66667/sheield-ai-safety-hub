@@ -3,6 +3,13 @@ import { ArrowRight, Play, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useCounter } from "@/hooks/use-counter";
 import heroImg from "@/assets/hero-woman.jpg";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 function StatItem({ label, target, suffix }: { label: string; target: number; suffix: string }) {
   const animatedValue = useCounter(target, 1600, true);
@@ -22,6 +29,7 @@ function StatItem({ label, target, suffix }: { label: string; target: number; su
 export function Hero() {
   const heroRef = useRef<HTMLDivElement>(null);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [isVideoOpen, setIsVideoOpen] = useState(false);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -122,7 +130,18 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.35 }}
             className="mt-6 lg:mt-8 flex flex-wrap items-center gap-4"
           >
-            <button className="relative overflow-hidden group inline-flex items-center gap-2 rounded-full bg-[#6D2E5B] px-8 py-4 text-[17px] font-semibold text-white shadow-[0_20px_40px_-12px_rgba(109,46,91,0.4)] transition hover:scale-[1.02] hover:bg-[#5C274D] duration-300">
+            <button
+              type="button"
+              onClick={() => {
+                const featuresSection = document.getElementById("features");
+                if (featuresSection) {
+                  featuresSection.scrollIntoView({ behavior: "smooth" });
+                } else {
+                  window.location.href = "/signup";
+                }
+              }}
+              className="relative overflow-hidden group inline-flex items-center gap-2 rounded-full bg-[#6D2E5B] px-8 py-4 text-[17px] font-semibold text-white shadow-[0_20px_40px_-12px_rgba(109,46,91,0.4)] transition hover:scale-[1.02] hover:bg-[#5C274D] duration-300"
+            >
               <span
                 className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"
                 style={{ transform: "skewX(-20deg)" }}
@@ -130,7 +149,9 @@ export function Hero() {
               Get Started →
             </button>
             <button
-              className="relative overflow-hidden group inline-flex items-center gap-3 rounded-full px-7 py-4 text-[17px] font-semibold text-[#6D2E5B] transition hover:scale-[1.02] duration-300"
+              type="button"
+              onClick={() => setIsVideoOpen(true)}
+              className="relative overflow-hidden group inline-flex items-center gap-3 rounded-full px-7 py-4 text-[17px] font-semibold text-[#6D2E5B] transition hover:scale-[1.02] duration-300 cursor-pointer"
               style={{
                 background: "rgba(255,255,255,.45)",
                 backdropFilter: "blur(10px)",
@@ -141,7 +162,7 @@ export function Hero() {
                 className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"
                 style={{ transform: "skewX(-20deg)" }}
               />
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/80">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/80 shadow-sm transition group-hover:scale-110">
                 <Play className="ml-0.5 h-3.5 w-3.5 fill-[#6D2E5B] text-[#6D2E5B]" />
               </span>
               Watch Video
@@ -149,6 +170,39 @@ export function Hero() {
           </motion.div>
         </div>
       </div>
+
+      {/* Video Modal Dialog */}
+      <Dialog open={isVideoOpen} onOpenChange={setIsVideoOpen}>
+        <DialogContent className="max-w-4xl w-[94vw] sm:w-[90vw] md:w-[85vw] p-4 sm:p-6 bg-[#160b14]/95 text-white border border-[#6D2E5B]/40 rounded-3xl shadow-[0_25px_60px_-15px_rgba(109,46,91,0.6)] backdrop-blur-2xl overflow-hidden">
+          <DialogHeader className="pb-3 border-b border-white/10">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center justify-center h-7 w-7 rounded-full bg-[#6D2E5B]/50 border border-[#6D2E5B]">
+                <Play className="h-3.5 w-3.5 fill-pink-300 text-pink-300 ml-0.5" />
+              </span>
+              <DialogTitle className="text-xl font-display font-bold text-white tracking-wide">
+                SHEield AI Overview
+              </DialogTitle>
+            </div>
+            <DialogDescription className="text-xs sm:text-sm text-pink-100/70 pt-1 text-left">
+              Discover how AI-powered protection, real-time alerts, and intelligent safety tools safeguard every journey.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="relative mt-2 w-full overflow-hidden rounded-2xl bg-black/90 aspect-video shadow-2xl border border-white/10 flex items-center justify-center">
+            {isVideoOpen && (
+              <video
+                src="/gemini_generated_video_ac2a0145.mp4"
+                controls
+                autoPlay
+                playsInline
+                className="h-full w-full object-contain rounded-2xl"
+              >
+                Your browser does not support the video tag.
+              </video>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* Floating Statistics Bar (Bottom) */}
       <div className="relative z-20 mt-auto w-full pt-4 pb-2">
