@@ -67,7 +67,117 @@ model User {
 
   // Membership & Security Details
   membership               String            @default("Premium User")
+  role                     String            @default("USER")
   last_password_change     DateTime?         @default(now())
+
+  // Community Safety Network Relations
+  community_reports        CommunityReport[]
+  community_verifications  CommunityVerification[]
+  community_disputes       CommunityDispute[]
+  community_flags          CommunityFlag[]
+}
+
+enum CommunityReportCategory {
+  POOR_LIGHTING
+  SUSPICIOUS_ACTIVITY
+  HARASSMENT
+  UNSAFE_ROAD
+  TRANSPORT_ISSUE
+  CROWDED_AREA
+  MISSING_PERSON
+  INFRASTRUCTURE
+  SAFE_HAVEN
+  OTHER
+}
+
+enum CommunityReportStatus {
+  PENDING
+  UNDER_REVIEW
+  VERIFIED
+  RESOLVED
+  REJECTED
+}
+
+enum CommunityReportSeverity {
+  LOW
+  MODERATE
+  HIGH
+  CRITICAL
+}
+
+model CommunityReport {
+  id                 String                  @id @default(uuid())
+  user_id            String
+  category           CommunityReportCategory @default(OTHER)
+  title              String
+  description        String
+  location_name      String?
+  latitude           Float?
+  longitude          Float?
+  status             CommunityReportStatus   @default(PENDING)
+  severity           CommunityReportSeverity @default(MODERATE)
+  verification_count Int                     @default(0)
+  dispute_count      Int                     @default(0)
+  evidence_url       String?
+  created_at         DateTime                @default(now())
+  updated_at         DateTime                @updatedAt
+  resolved_at        DateTime?
+
+  user               User                    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  verifications      CommunityVerification[]
+  disputes           CommunityDispute[]
+  flags              CommunityFlag[]
+
+  @@index([user_id])
+  @@index([status])
+  @@index([category])
+  @@index([created_at])
+  @@index([severity])
+}
+
+model CommunityVerification {
+  id         String          @id @default(uuid())
+  report_id  String
+  user_id    String
+  created_at DateTime        @default(now())
+
+  report     CommunityReport @relation(fields: [report_id], references: [id], onDelete: Cascade)
+  user       User            @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@unique([report_id, user_id])
+  @@index([report_id])
+  @@index([user_id])
+}
+
+model CommunityDispute {
+  id         String          @id @default(uuid())
+  report_id  String
+  user_id    String
+  reason     String?
+  created_at DateTime        @default(now())
+
+  report     CommunityReport @relation(fields: [report_id], references: [id], onDelete: Cascade)
+  user       User            @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@unique([report_id, user_id])
+  @@index([report_id])
+  @@index([user_id])
+}
+
+model CommunityFlag {
+  id         String          @id @default(uuid())
+  report_id  String
+  user_id    String
+  reason     String
+  details    String?
+  created_at DateTime        @default(now())
+
+  report     CommunityReport @relation(fields: [report_id], references: [id], onDelete: Cascade)
+  user       User            @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@unique([report_id, user_id])
+  @@index([report_id])
+  @@index([user_id])
 }
 
 model Session {

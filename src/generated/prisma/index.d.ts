@@ -19,6 +19,26 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
  */
 export type User = $Result.DefaultSelection<Prisma.$UserPayload>
 /**
+ * Model CommunityReport
+ * 
+ */
+export type CommunityReport = $Result.DefaultSelection<Prisma.$CommunityReportPayload>
+/**
+ * Model CommunityVerification
+ * 
+ */
+export type CommunityVerification = $Result.DefaultSelection<Prisma.$CommunityVerificationPayload>
+/**
+ * Model CommunityDispute
+ * 
+ */
+export type CommunityDispute = $Result.DefaultSelection<Prisma.$CommunityDisputePayload>
+/**
+ * Model CommunityFlag
+ * 
+ */
+export type CommunityFlag = $Result.DefaultSelection<Prisma.$CommunityFlagPayload>
+/**
  * Model Session
  * 
  */
@@ -58,6 +78,60 @@ export type UserPreference = $Result.DefaultSelection<Prisma.$UserPreferencePayl
  * 
  */
 export type RideVerification = $Result.DefaultSelection<Prisma.$RideVerificationPayload>
+
+/**
+ * Enums
+ */
+export namespace $Enums {
+  export const CommunityReportCategory: {
+  POOR_LIGHTING: 'POOR_LIGHTING',
+  SUSPICIOUS_ACTIVITY: 'SUSPICIOUS_ACTIVITY',
+  HARASSMENT: 'HARASSMENT',
+  UNSAFE_ROAD: 'UNSAFE_ROAD',
+  TRANSPORT_ISSUE: 'TRANSPORT_ISSUE',
+  CROWDED_AREA: 'CROWDED_AREA',
+  MISSING_PERSON: 'MISSING_PERSON',
+  INFRASTRUCTURE: 'INFRASTRUCTURE',
+  SAFE_HAVEN: 'SAFE_HAVEN',
+  OTHER: 'OTHER'
+};
+
+export type CommunityReportCategory = (typeof CommunityReportCategory)[keyof typeof CommunityReportCategory]
+
+
+export const CommunityReportStatus: {
+  PENDING: 'PENDING',
+  UNDER_REVIEW: 'UNDER_REVIEW',
+  VERIFIED: 'VERIFIED',
+  RESOLVED: 'RESOLVED',
+  REJECTED: 'REJECTED'
+};
+
+export type CommunityReportStatus = (typeof CommunityReportStatus)[keyof typeof CommunityReportStatus]
+
+
+export const CommunityReportSeverity: {
+  LOW: 'LOW',
+  MODERATE: 'MODERATE',
+  HIGH: 'HIGH',
+  CRITICAL: 'CRITICAL'
+};
+
+export type CommunityReportSeverity = (typeof CommunityReportSeverity)[keyof typeof CommunityReportSeverity]
+
+}
+
+export type CommunityReportCategory = $Enums.CommunityReportCategory
+
+export const CommunityReportCategory: typeof $Enums.CommunityReportCategory
+
+export type CommunityReportStatus = $Enums.CommunityReportStatus
+
+export const CommunityReportStatus: typeof $Enums.CommunityReportStatus
+
+export type CommunityReportSeverity = $Enums.CommunityReportSeverity
+
+export const CommunityReportSeverity: typeof $Enums.CommunityReportSeverity
 
 /**
  * ##  Prisma Client ʲˢ
@@ -186,6 +260,46 @@ export class PrismaClient<
     * ```
     */
   get user(): Prisma.UserDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.communityReport`: Exposes CRUD operations for the **CommunityReport** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CommunityReports
+    * const communityReports = await prisma.communityReport.findMany()
+    * ```
+    */
+  get communityReport(): Prisma.CommunityReportDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.communityVerification`: Exposes CRUD operations for the **CommunityVerification** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CommunityVerifications
+    * const communityVerifications = await prisma.communityVerification.findMany()
+    * ```
+    */
+  get communityVerification(): Prisma.CommunityVerificationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.communityDispute`: Exposes CRUD operations for the **CommunityDispute** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CommunityDisputes
+    * const communityDisputes = await prisma.communityDispute.findMany()
+    * ```
+    */
+  get communityDispute(): Prisma.CommunityDisputeDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.communityFlag`: Exposes CRUD operations for the **CommunityFlag** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CommunityFlags
+    * const communityFlags = await prisma.communityFlag.findMany()
+    * ```
+    */
+  get communityFlag(): Prisma.CommunityFlagDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.session`: Exposes CRUD operations for the **Session** model.
@@ -708,6 +822,10 @@ export namespace Prisma {
 
   export const ModelName: {
     User: 'User',
+    CommunityReport: 'CommunityReport',
+    CommunityVerification: 'CommunityVerification',
+    CommunityDispute: 'CommunityDispute',
+    CommunityFlag: 'CommunityFlag',
     Session: 'Session',
     LoginHistory: 'LoginHistory',
     PasswordReset: 'PasswordReset',
@@ -734,7 +852,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "session" | "loginHistory" | "passwordReset" | "journey" | "report" | "notification" | "userPreference" | "rideVerification"
+      modelProps: "user" | "communityReport" | "communityVerification" | "communityDispute" | "communityFlag" | "session" | "loginHistory" | "passwordReset" | "journey" | "report" | "notification" | "userPreference" | "rideVerification"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -809,6 +927,302 @@ export namespace Prisma {
           count: {
             args: Prisma.UserCountArgs<ExtArgs>
             result: $Utils.Optional<UserCountAggregateOutputType> | number
+          }
+        }
+      }
+      CommunityReport: {
+        payload: Prisma.$CommunityReportPayload<ExtArgs>
+        fields: Prisma.CommunityReportFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CommunityReportFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityReportPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CommunityReportFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityReportPayload>
+          }
+          findFirst: {
+            args: Prisma.CommunityReportFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityReportPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CommunityReportFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityReportPayload>
+          }
+          findMany: {
+            args: Prisma.CommunityReportFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityReportPayload>[]
+          }
+          create: {
+            args: Prisma.CommunityReportCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityReportPayload>
+          }
+          createMany: {
+            args: Prisma.CommunityReportCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CommunityReportCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityReportPayload>[]
+          }
+          delete: {
+            args: Prisma.CommunityReportDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityReportPayload>
+          }
+          update: {
+            args: Prisma.CommunityReportUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityReportPayload>
+          }
+          deleteMany: {
+            args: Prisma.CommunityReportDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CommunityReportUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CommunityReportUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityReportPayload>[]
+          }
+          upsert: {
+            args: Prisma.CommunityReportUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityReportPayload>
+          }
+          aggregate: {
+            args: Prisma.CommunityReportAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCommunityReport>
+          }
+          groupBy: {
+            args: Prisma.CommunityReportGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CommunityReportGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CommunityReportCountArgs<ExtArgs>
+            result: $Utils.Optional<CommunityReportCountAggregateOutputType> | number
+          }
+        }
+      }
+      CommunityVerification: {
+        payload: Prisma.$CommunityVerificationPayload<ExtArgs>
+        fields: Prisma.CommunityVerificationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CommunityVerificationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityVerificationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CommunityVerificationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityVerificationPayload>
+          }
+          findFirst: {
+            args: Prisma.CommunityVerificationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityVerificationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CommunityVerificationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityVerificationPayload>
+          }
+          findMany: {
+            args: Prisma.CommunityVerificationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityVerificationPayload>[]
+          }
+          create: {
+            args: Prisma.CommunityVerificationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityVerificationPayload>
+          }
+          createMany: {
+            args: Prisma.CommunityVerificationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CommunityVerificationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityVerificationPayload>[]
+          }
+          delete: {
+            args: Prisma.CommunityVerificationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityVerificationPayload>
+          }
+          update: {
+            args: Prisma.CommunityVerificationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityVerificationPayload>
+          }
+          deleteMany: {
+            args: Prisma.CommunityVerificationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CommunityVerificationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CommunityVerificationUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityVerificationPayload>[]
+          }
+          upsert: {
+            args: Prisma.CommunityVerificationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityVerificationPayload>
+          }
+          aggregate: {
+            args: Prisma.CommunityVerificationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCommunityVerification>
+          }
+          groupBy: {
+            args: Prisma.CommunityVerificationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CommunityVerificationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CommunityVerificationCountArgs<ExtArgs>
+            result: $Utils.Optional<CommunityVerificationCountAggregateOutputType> | number
+          }
+        }
+      }
+      CommunityDispute: {
+        payload: Prisma.$CommunityDisputePayload<ExtArgs>
+        fields: Prisma.CommunityDisputeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CommunityDisputeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityDisputePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CommunityDisputeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityDisputePayload>
+          }
+          findFirst: {
+            args: Prisma.CommunityDisputeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityDisputePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CommunityDisputeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityDisputePayload>
+          }
+          findMany: {
+            args: Prisma.CommunityDisputeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityDisputePayload>[]
+          }
+          create: {
+            args: Prisma.CommunityDisputeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityDisputePayload>
+          }
+          createMany: {
+            args: Prisma.CommunityDisputeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CommunityDisputeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityDisputePayload>[]
+          }
+          delete: {
+            args: Prisma.CommunityDisputeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityDisputePayload>
+          }
+          update: {
+            args: Prisma.CommunityDisputeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityDisputePayload>
+          }
+          deleteMany: {
+            args: Prisma.CommunityDisputeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CommunityDisputeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CommunityDisputeUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityDisputePayload>[]
+          }
+          upsert: {
+            args: Prisma.CommunityDisputeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityDisputePayload>
+          }
+          aggregate: {
+            args: Prisma.CommunityDisputeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCommunityDispute>
+          }
+          groupBy: {
+            args: Prisma.CommunityDisputeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CommunityDisputeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CommunityDisputeCountArgs<ExtArgs>
+            result: $Utils.Optional<CommunityDisputeCountAggregateOutputType> | number
+          }
+        }
+      }
+      CommunityFlag: {
+        payload: Prisma.$CommunityFlagPayload<ExtArgs>
+        fields: Prisma.CommunityFlagFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CommunityFlagFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityFlagPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CommunityFlagFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityFlagPayload>
+          }
+          findFirst: {
+            args: Prisma.CommunityFlagFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityFlagPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CommunityFlagFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityFlagPayload>
+          }
+          findMany: {
+            args: Prisma.CommunityFlagFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityFlagPayload>[]
+          }
+          create: {
+            args: Prisma.CommunityFlagCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityFlagPayload>
+          }
+          createMany: {
+            args: Prisma.CommunityFlagCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CommunityFlagCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityFlagPayload>[]
+          }
+          delete: {
+            args: Prisma.CommunityFlagDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityFlagPayload>
+          }
+          update: {
+            args: Prisma.CommunityFlagUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityFlagPayload>
+          }
+          deleteMany: {
+            args: Prisma.CommunityFlagDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CommunityFlagUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CommunityFlagUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityFlagPayload>[]
+          }
+          upsert: {
+            args: Prisma.CommunityFlagUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityFlagPayload>
+          }
+          aggregate: {
+            args: Prisma.CommunityFlagAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCommunityFlag>
+          }
+          groupBy: {
+            args: Prisma.CommunityFlagGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CommunityFlagGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CommunityFlagCountArgs<ExtArgs>
+            result: $Utils.Optional<CommunityFlagCountAggregateOutputType> | number
           }
         }
       }
@@ -1501,6 +1915,10 @@ export namespace Prisma {
   }
   export type GlobalOmitConfig = {
     user?: UserOmit
+    communityReport?: CommunityReportOmit
+    communityVerification?: CommunityVerificationOmit
+    communityDispute?: CommunityDisputeOmit
+    communityFlag?: CommunityFlagOmit
     session?: SessionOmit
     loginHistory?: LoginHistoryOmit
     passwordReset?: PasswordResetOmit
@@ -1594,6 +2012,10 @@ export namespace Prisma {
     reports: number
     notifications: number
     ride_verifications: number
+    community_reports: number
+    community_verifications: number
+    community_disputes: number
+    community_flags: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -1602,6 +2024,10 @@ export namespace Prisma {
     reports?: boolean | UserCountOutputTypeCountReportsArgs
     notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
     ride_verifications?: boolean | UserCountOutputTypeCountRide_verificationsArgs
+    community_reports?: boolean | UserCountOutputTypeCountCommunity_reportsArgs
+    community_verifications?: boolean | UserCountOutputTypeCountCommunity_verificationsArgs
+    community_disputes?: boolean | UserCountOutputTypeCountCommunity_disputesArgs
+    community_flags?: boolean | UserCountOutputTypeCountCommunity_flagsArgs
   }
 
   // Custom InputTypes
@@ -1648,6 +2074,83 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountRide_verificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: RideVerificationWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountCommunity_reportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommunityReportWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountCommunity_verificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommunityVerificationWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountCommunity_disputesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommunityDisputeWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountCommunity_flagsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommunityFlagWhereInput
+  }
+
+
+  /**
+   * Count Type CommunityReportCountOutputType
+   */
+
+  export type CommunityReportCountOutputType = {
+    verifications: number
+    disputes: number
+    flags: number
+  }
+
+  export type CommunityReportCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    verifications?: boolean | CommunityReportCountOutputTypeCountVerificationsArgs
+    disputes?: boolean | CommunityReportCountOutputTypeCountDisputesArgs
+    flags?: boolean | CommunityReportCountOutputTypeCountFlagsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * CommunityReportCountOutputType without action
+   */
+  export type CommunityReportCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityReportCountOutputType
+     */
+    select?: CommunityReportCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * CommunityReportCountOutputType without action
+   */
+  export type CommunityReportCountOutputTypeCountVerificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommunityVerificationWhereInput
+  }
+
+  /**
+   * CommunityReportCountOutputType without action
+   */
+  export type CommunityReportCountOutputTypeCountDisputesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommunityDisputeWhereInput
+  }
+
+  /**
+   * CommunityReportCountOutputType without action
+   */
+  export type CommunityReportCountOutputTypeCountFlagsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommunityFlagWhereInput
   }
 
 
@@ -1713,6 +2216,7 @@ export namespace Prisma {
     priv_anonymous_reports: boolean | null
     priv_profile_visibility: boolean | null
     membership: string | null
+    role: string | null
     last_password_change: Date | null
   }
 
@@ -1754,6 +2258,7 @@ export namespace Prisma {
     priv_anonymous_reports: boolean | null
     priv_profile_visibility: boolean | null
     membership: string | null
+    role: string | null
     last_password_change: Date | null
   }
 
@@ -1796,6 +2301,7 @@ export namespace Prisma {
     priv_anonymous_reports: number
     priv_profile_visibility: number
     membership: number
+    role: number
     last_password_change: number
     _all: number
   }
@@ -1847,6 +2353,7 @@ export namespace Prisma {
     priv_anonymous_reports?: true
     priv_profile_visibility?: true
     membership?: true
+    role?: true
     last_password_change?: true
   }
 
@@ -1888,6 +2395,7 @@ export namespace Prisma {
     priv_anonymous_reports?: true
     priv_profile_visibility?: true
     membership?: true
+    role?: true
     last_password_change?: true
   }
 
@@ -1930,6 +2438,7 @@ export namespace Prisma {
     priv_anonymous_reports?: true
     priv_profile_visibility?: true
     membership?: true
+    role?: true
     last_password_change?: true
     _all?: true
   }
@@ -2059,6 +2568,7 @@ export namespace Prisma {
     priv_anonymous_reports: boolean
     priv_profile_visibility: boolean
     membership: string
+    role: string
     last_password_change: Date | null
     _count: UserCountAggregateOutputType | null
     _avg: UserAvgAggregateOutputType | null
@@ -2120,6 +2630,7 @@ export namespace Prisma {
     priv_anonymous_reports?: boolean
     priv_profile_visibility?: boolean
     membership?: boolean
+    role?: boolean
     last_password_change?: boolean
     login_histories?: boolean | User$login_historiesArgs<ExtArgs>
     journeys?: boolean | User$journeysArgs<ExtArgs>
@@ -2127,6 +2638,10 @@ export namespace Prisma {
     notifications?: boolean | User$notificationsArgs<ExtArgs>
     preferences?: boolean | User$preferencesArgs<ExtArgs>
     ride_verifications?: boolean | User$ride_verificationsArgs<ExtArgs>
+    community_reports?: boolean | User$community_reportsArgs<ExtArgs>
+    community_verifications?: boolean | User$community_verificationsArgs<ExtArgs>
+    community_disputes?: boolean | User$community_disputesArgs<ExtArgs>
+    community_flags?: boolean | User$community_flagsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -2169,6 +2684,7 @@ export namespace Prisma {
     priv_anonymous_reports?: boolean
     priv_profile_visibility?: boolean
     membership?: boolean
+    role?: boolean
     last_password_change?: boolean
   }, ExtArgs["result"]["user"]>
 
@@ -2211,6 +2727,7 @@ export namespace Prisma {
     priv_anonymous_reports?: boolean
     priv_profile_visibility?: boolean
     membership?: boolean
+    role?: boolean
     last_password_change?: boolean
   }, ExtArgs["result"]["user"]>
 
@@ -2253,10 +2770,11 @@ export namespace Prisma {
     priv_anonymous_reports?: boolean
     priv_profile_visibility?: boolean
     membership?: boolean
+    role?: boolean
     last_password_change?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "firebase_uid" | "auth_provider" | "full_name" | "email" | "phone" | "password_hash" | "emergency_contact_name" | "emergency_contact_number" | "profile_image" | "safety_score" | "created_at" | "updated_at" | "username" | "dob" | "gender" | "address_location" | "address_city" | "address_state" | "address_country" | "address_pincode" | "emergency_contacts" | "medical_blood_group" | "medical_allergies" | "medical_conditions" | "medical_notes" | "notif_journey_alerts" | "notif_emergency_notifs" | "notif_community_updates" | "notif_email_notifications" | "notif_sms_alerts" | "notif_push_notifications" | "priv_location_sharing" | "priv_trusted_contacts" | "priv_journey_history" | "priv_anonymous_reports" | "priv_profile_visibility" | "membership" | "last_password_change", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "firebase_uid" | "auth_provider" | "full_name" | "email" | "phone" | "password_hash" | "emergency_contact_name" | "emergency_contact_number" | "profile_image" | "safety_score" | "created_at" | "updated_at" | "username" | "dob" | "gender" | "address_location" | "address_city" | "address_state" | "address_country" | "address_pincode" | "emergency_contacts" | "medical_blood_group" | "medical_allergies" | "medical_conditions" | "medical_notes" | "notif_journey_alerts" | "notif_emergency_notifs" | "notif_community_updates" | "notif_email_notifications" | "notif_sms_alerts" | "notif_push_notifications" | "priv_location_sharing" | "priv_trusted_contacts" | "priv_journey_history" | "priv_anonymous_reports" | "priv_profile_visibility" | "membership" | "role" | "last_password_change", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     login_histories?: boolean | User$login_historiesArgs<ExtArgs>
     journeys?: boolean | User$journeysArgs<ExtArgs>
@@ -2264,6 +2782,10 @@ export namespace Prisma {
     notifications?: boolean | User$notificationsArgs<ExtArgs>
     preferences?: boolean | User$preferencesArgs<ExtArgs>
     ride_verifications?: boolean | User$ride_verificationsArgs<ExtArgs>
+    community_reports?: boolean | User$community_reportsArgs<ExtArgs>
+    community_verifications?: boolean | User$community_verificationsArgs<ExtArgs>
+    community_disputes?: boolean | User$community_disputesArgs<ExtArgs>
+    community_flags?: boolean | User$community_flagsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -2278,6 +2800,10 @@ export namespace Prisma {
       notifications: Prisma.$NotificationPayload<ExtArgs>[]
       preferences: Prisma.$UserPreferencePayload<ExtArgs> | null
       ride_verifications: Prisma.$RideVerificationPayload<ExtArgs>[]
+      community_reports: Prisma.$CommunityReportPayload<ExtArgs>[]
+      community_verifications: Prisma.$CommunityVerificationPayload<ExtArgs>[]
+      community_disputes: Prisma.$CommunityDisputePayload<ExtArgs>[]
+      community_flags: Prisma.$CommunityFlagPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -2318,6 +2844,7 @@ export namespace Prisma {
       priv_anonymous_reports: boolean
       priv_profile_visibility: boolean
       membership: string
+      role: string
       last_password_change: Date | null
     }, ExtArgs["result"]["user"]>
     composites: {}
@@ -2719,6 +3246,10 @@ export namespace Prisma {
     notifications<T extends User$notificationsArgs<ExtArgs> = {}>(args?: Subset<T, User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     preferences<T extends User$preferencesArgs<ExtArgs> = {}>(args?: Subset<T, User$preferencesArgs<ExtArgs>>): Prisma__UserPreferenceClient<$Result.GetResult<Prisma.$UserPreferencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     ride_verifications<T extends User$ride_verificationsArgs<ExtArgs> = {}>(args?: Subset<T, User$ride_verificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RideVerificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    community_reports<T extends User$community_reportsArgs<ExtArgs> = {}>(args?: Subset<T, User$community_reportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    community_verifications<T extends User$community_verificationsArgs<ExtArgs> = {}>(args?: Subset<T, User$community_verificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityVerificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    community_disputes<T extends User$community_disputesArgs<ExtArgs> = {}>(args?: Subset<T, User$community_disputesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityDisputePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    community_flags<T extends User$community_flagsArgs<ExtArgs> = {}>(args?: Subset<T, User$community_flagsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityFlagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2786,6 +3317,7 @@ export namespace Prisma {
     readonly priv_anonymous_reports: FieldRef<"User", 'Boolean'>
     readonly priv_profile_visibility: FieldRef<"User", 'Boolean'>
     readonly membership: FieldRef<"User", 'String'>
+    readonly role: FieldRef<"User", 'String'>
     readonly last_password_change: FieldRef<"User", 'DateTime'>
   }
     
@@ -3314,6 +3846,102 @@ export namespace Prisma {
   }
 
   /**
+   * User.community_reports
+   */
+  export type User$community_reportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityReport
+     */
+    select?: CommunityReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityReport
+     */
+    omit?: CommunityReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityReportInclude<ExtArgs> | null
+    where?: CommunityReportWhereInput
+    orderBy?: CommunityReportOrderByWithRelationInput | CommunityReportOrderByWithRelationInput[]
+    cursor?: CommunityReportWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CommunityReportScalarFieldEnum | CommunityReportScalarFieldEnum[]
+  }
+
+  /**
+   * User.community_verifications
+   */
+  export type User$community_verificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityVerification
+     */
+    select?: CommunityVerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityVerification
+     */
+    omit?: CommunityVerificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityVerificationInclude<ExtArgs> | null
+    where?: CommunityVerificationWhereInput
+    orderBy?: CommunityVerificationOrderByWithRelationInput | CommunityVerificationOrderByWithRelationInput[]
+    cursor?: CommunityVerificationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CommunityVerificationScalarFieldEnum | CommunityVerificationScalarFieldEnum[]
+  }
+
+  /**
+   * User.community_disputes
+   */
+  export type User$community_disputesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityDispute
+     */
+    select?: CommunityDisputeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityDispute
+     */
+    omit?: CommunityDisputeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityDisputeInclude<ExtArgs> | null
+    where?: CommunityDisputeWhereInput
+    orderBy?: CommunityDisputeOrderByWithRelationInput | CommunityDisputeOrderByWithRelationInput[]
+    cursor?: CommunityDisputeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CommunityDisputeScalarFieldEnum | CommunityDisputeScalarFieldEnum[]
+  }
+
+  /**
+   * User.community_flags
+   */
+  export type User$community_flagsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityFlag
+     */
+    select?: CommunityFlagSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityFlag
+     */
+    omit?: CommunityFlagOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityFlagInclude<ExtArgs> | null
+    where?: CommunityFlagWhereInput
+    orderBy?: CommunityFlagOrderByWithRelationInput | CommunityFlagOrderByWithRelationInput[]
+    cursor?: CommunityFlagWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CommunityFlagScalarFieldEnum | CommunityFlagScalarFieldEnum[]
+  }
+
+  /**
    * User without action
    */
   export type UserDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3329,6 +3957,4537 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: UserInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CommunityReport
+   */
+
+  export type AggregateCommunityReport = {
+    _count: CommunityReportCountAggregateOutputType | null
+    _avg: CommunityReportAvgAggregateOutputType | null
+    _sum: CommunityReportSumAggregateOutputType | null
+    _min: CommunityReportMinAggregateOutputType | null
+    _max: CommunityReportMaxAggregateOutputType | null
+  }
+
+  export type CommunityReportAvgAggregateOutputType = {
+    latitude: number | null
+    longitude: number | null
+    verification_count: number | null
+    dispute_count: number | null
+  }
+
+  export type CommunityReportSumAggregateOutputType = {
+    latitude: number | null
+    longitude: number | null
+    verification_count: number | null
+    dispute_count: number | null
+  }
+
+  export type CommunityReportMinAggregateOutputType = {
+    id: string | null
+    user_id: string | null
+    category: $Enums.CommunityReportCategory | null
+    title: string | null
+    description: string | null
+    location_name: string | null
+    latitude: number | null
+    longitude: number | null
+    status: $Enums.CommunityReportStatus | null
+    severity: $Enums.CommunityReportSeverity | null
+    verification_count: number | null
+    dispute_count: number | null
+    evidence_url: string | null
+    created_at: Date | null
+    updated_at: Date | null
+    resolved_at: Date | null
+  }
+
+  export type CommunityReportMaxAggregateOutputType = {
+    id: string | null
+    user_id: string | null
+    category: $Enums.CommunityReportCategory | null
+    title: string | null
+    description: string | null
+    location_name: string | null
+    latitude: number | null
+    longitude: number | null
+    status: $Enums.CommunityReportStatus | null
+    severity: $Enums.CommunityReportSeverity | null
+    verification_count: number | null
+    dispute_count: number | null
+    evidence_url: string | null
+    created_at: Date | null
+    updated_at: Date | null
+    resolved_at: Date | null
+  }
+
+  export type CommunityReportCountAggregateOutputType = {
+    id: number
+    user_id: number
+    category: number
+    title: number
+    description: number
+    location_name: number
+    latitude: number
+    longitude: number
+    status: number
+    severity: number
+    verification_count: number
+    dispute_count: number
+    evidence_url: number
+    created_at: number
+    updated_at: number
+    resolved_at: number
+    _all: number
+  }
+
+
+  export type CommunityReportAvgAggregateInputType = {
+    latitude?: true
+    longitude?: true
+    verification_count?: true
+    dispute_count?: true
+  }
+
+  export type CommunityReportSumAggregateInputType = {
+    latitude?: true
+    longitude?: true
+    verification_count?: true
+    dispute_count?: true
+  }
+
+  export type CommunityReportMinAggregateInputType = {
+    id?: true
+    user_id?: true
+    category?: true
+    title?: true
+    description?: true
+    location_name?: true
+    latitude?: true
+    longitude?: true
+    status?: true
+    severity?: true
+    verification_count?: true
+    dispute_count?: true
+    evidence_url?: true
+    created_at?: true
+    updated_at?: true
+    resolved_at?: true
+  }
+
+  export type CommunityReportMaxAggregateInputType = {
+    id?: true
+    user_id?: true
+    category?: true
+    title?: true
+    description?: true
+    location_name?: true
+    latitude?: true
+    longitude?: true
+    status?: true
+    severity?: true
+    verification_count?: true
+    dispute_count?: true
+    evidence_url?: true
+    created_at?: true
+    updated_at?: true
+    resolved_at?: true
+  }
+
+  export type CommunityReportCountAggregateInputType = {
+    id?: true
+    user_id?: true
+    category?: true
+    title?: true
+    description?: true
+    location_name?: true
+    latitude?: true
+    longitude?: true
+    status?: true
+    severity?: true
+    verification_count?: true
+    dispute_count?: true
+    evidence_url?: true
+    created_at?: true
+    updated_at?: true
+    resolved_at?: true
+    _all?: true
+  }
+
+  export type CommunityReportAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CommunityReport to aggregate.
+     */
+    where?: CommunityReportWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityReports to fetch.
+     */
+    orderBy?: CommunityReportOrderByWithRelationInput | CommunityReportOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CommunityReportWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityReports from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityReports.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CommunityReports
+    **/
+    _count?: true | CommunityReportCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CommunityReportAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CommunityReportSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CommunityReportMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CommunityReportMaxAggregateInputType
+  }
+
+  export type GetCommunityReportAggregateType<T extends CommunityReportAggregateArgs> = {
+        [P in keyof T & keyof AggregateCommunityReport]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCommunityReport[P]>
+      : GetScalarType<T[P], AggregateCommunityReport[P]>
+  }
+
+
+
+
+  export type CommunityReportGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommunityReportWhereInput
+    orderBy?: CommunityReportOrderByWithAggregationInput | CommunityReportOrderByWithAggregationInput[]
+    by: CommunityReportScalarFieldEnum[] | CommunityReportScalarFieldEnum
+    having?: CommunityReportScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CommunityReportCountAggregateInputType | true
+    _avg?: CommunityReportAvgAggregateInputType
+    _sum?: CommunityReportSumAggregateInputType
+    _min?: CommunityReportMinAggregateInputType
+    _max?: CommunityReportMaxAggregateInputType
+  }
+
+  export type CommunityReportGroupByOutputType = {
+    id: string
+    user_id: string
+    category: $Enums.CommunityReportCategory
+    title: string
+    description: string
+    location_name: string | null
+    latitude: number | null
+    longitude: number | null
+    status: $Enums.CommunityReportStatus
+    severity: $Enums.CommunityReportSeverity
+    verification_count: number
+    dispute_count: number
+    evidence_url: string | null
+    created_at: Date
+    updated_at: Date
+    resolved_at: Date | null
+    _count: CommunityReportCountAggregateOutputType | null
+    _avg: CommunityReportAvgAggregateOutputType | null
+    _sum: CommunityReportSumAggregateOutputType | null
+    _min: CommunityReportMinAggregateOutputType | null
+    _max: CommunityReportMaxAggregateOutputType | null
+  }
+
+  type GetCommunityReportGroupByPayload<T extends CommunityReportGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CommunityReportGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CommunityReportGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CommunityReportGroupByOutputType[P]>
+            : GetScalarType<T[P], CommunityReportGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CommunityReportSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    user_id?: boolean
+    category?: boolean
+    title?: boolean
+    description?: boolean
+    location_name?: boolean
+    latitude?: boolean
+    longitude?: boolean
+    status?: boolean
+    severity?: boolean
+    verification_count?: boolean
+    dispute_count?: boolean
+    evidence_url?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    resolved_at?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    verifications?: boolean | CommunityReport$verificationsArgs<ExtArgs>
+    disputes?: boolean | CommunityReport$disputesArgs<ExtArgs>
+    flags?: boolean | CommunityReport$flagsArgs<ExtArgs>
+    _count?: boolean | CommunityReportCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["communityReport"]>
+
+  export type CommunityReportSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    user_id?: boolean
+    category?: boolean
+    title?: boolean
+    description?: boolean
+    location_name?: boolean
+    latitude?: boolean
+    longitude?: boolean
+    status?: boolean
+    severity?: boolean
+    verification_count?: boolean
+    dispute_count?: boolean
+    evidence_url?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    resolved_at?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["communityReport"]>
+
+  export type CommunityReportSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    user_id?: boolean
+    category?: boolean
+    title?: boolean
+    description?: boolean
+    location_name?: boolean
+    latitude?: boolean
+    longitude?: boolean
+    status?: boolean
+    severity?: boolean
+    verification_count?: boolean
+    dispute_count?: boolean
+    evidence_url?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    resolved_at?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["communityReport"]>
+
+  export type CommunityReportSelectScalar = {
+    id?: boolean
+    user_id?: boolean
+    category?: boolean
+    title?: boolean
+    description?: boolean
+    location_name?: boolean
+    latitude?: boolean
+    longitude?: boolean
+    status?: boolean
+    severity?: boolean
+    verification_count?: boolean
+    dispute_count?: boolean
+    evidence_url?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    resolved_at?: boolean
+  }
+
+  export type CommunityReportOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "user_id" | "category" | "title" | "description" | "location_name" | "latitude" | "longitude" | "status" | "severity" | "verification_count" | "dispute_count" | "evidence_url" | "created_at" | "updated_at" | "resolved_at", ExtArgs["result"]["communityReport"]>
+  export type CommunityReportInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    verifications?: boolean | CommunityReport$verificationsArgs<ExtArgs>
+    disputes?: boolean | CommunityReport$disputesArgs<ExtArgs>
+    flags?: boolean | CommunityReport$flagsArgs<ExtArgs>
+    _count?: boolean | CommunityReportCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type CommunityReportIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CommunityReportIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $CommunityReportPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CommunityReport"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      verifications: Prisma.$CommunityVerificationPayload<ExtArgs>[]
+      disputes: Prisma.$CommunityDisputePayload<ExtArgs>[]
+      flags: Prisma.$CommunityFlagPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      user_id: string
+      category: $Enums.CommunityReportCategory
+      title: string
+      description: string
+      location_name: string | null
+      latitude: number | null
+      longitude: number | null
+      status: $Enums.CommunityReportStatus
+      severity: $Enums.CommunityReportSeverity
+      verification_count: number
+      dispute_count: number
+      evidence_url: string | null
+      created_at: Date
+      updated_at: Date
+      resolved_at: Date | null
+    }, ExtArgs["result"]["communityReport"]>
+    composites: {}
+  }
+
+  type CommunityReportGetPayload<S extends boolean | null | undefined | CommunityReportDefaultArgs> = $Result.GetResult<Prisma.$CommunityReportPayload, S>
+
+  type CommunityReportCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CommunityReportFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CommunityReportCountAggregateInputType | true
+    }
+
+  export interface CommunityReportDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CommunityReport'], meta: { name: 'CommunityReport' } }
+    /**
+     * Find zero or one CommunityReport that matches the filter.
+     * @param {CommunityReportFindUniqueArgs} args - Arguments to find a CommunityReport
+     * @example
+     * // Get one CommunityReport
+     * const communityReport = await prisma.communityReport.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CommunityReportFindUniqueArgs>(args: SelectSubset<T, CommunityReportFindUniqueArgs<ExtArgs>>): Prisma__CommunityReportClient<$Result.GetResult<Prisma.$CommunityReportPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CommunityReport that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CommunityReportFindUniqueOrThrowArgs} args - Arguments to find a CommunityReport
+     * @example
+     * // Get one CommunityReport
+     * const communityReport = await prisma.communityReport.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CommunityReportFindUniqueOrThrowArgs>(args: SelectSubset<T, CommunityReportFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CommunityReportClient<$Result.GetResult<Prisma.$CommunityReportPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CommunityReport that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityReportFindFirstArgs} args - Arguments to find a CommunityReport
+     * @example
+     * // Get one CommunityReport
+     * const communityReport = await prisma.communityReport.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CommunityReportFindFirstArgs>(args?: SelectSubset<T, CommunityReportFindFirstArgs<ExtArgs>>): Prisma__CommunityReportClient<$Result.GetResult<Prisma.$CommunityReportPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CommunityReport that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityReportFindFirstOrThrowArgs} args - Arguments to find a CommunityReport
+     * @example
+     * // Get one CommunityReport
+     * const communityReport = await prisma.communityReport.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CommunityReportFindFirstOrThrowArgs>(args?: SelectSubset<T, CommunityReportFindFirstOrThrowArgs<ExtArgs>>): Prisma__CommunityReportClient<$Result.GetResult<Prisma.$CommunityReportPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CommunityReports that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityReportFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CommunityReports
+     * const communityReports = await prisma.communityReport.findMany()
+     * 
+     * // Get first 10 CommunityReports
+     * const communityReports = await prisma.communityReport.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const communityReportWithIdOnly = await prisma.communityReport.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CommunityReportFindManyArgs>(args?: SelectSubset<T, CommunityReportFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CommunityReport.
+     * @param {CommunityReportCreateArgs} args - Arguments to create a CommunityReport.
+     * @example
+     * // Create one CommunityReport
+     * const CommunityReport = await prisma.communityReport.create({
+     *   data: {
+     *     // ... data to create a CommunityReport
+     *   }
+     * })
+     * 
+     */
+    create<T extends CommunityReportCreateArgs>(args: SelectSubset<T, CommunityReportCreateArgs<ExtArgs>>): Prisma__CommunityReportClient<$Result.GetResult<Prisma.$CommunityReportPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CommunityReports.
+     * @param {CommunityReportCreateManyArgs} args - Arguments to create many CommunityReports.
+     * @example
+     * // Create many CommunityReports
+     * const communityReport = await prisma.communityReport.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CommunityReportCreateManyArgs>(args?: SelectSubset<T, CommunityReportCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CommunityReports and returns the data saved in the database.
+     * @param {CommunityReportCreateManyAndReturnArgs} args - Arguments to create many CommunityReports.
+     * @example
+     * // Create many CommunityReports
+     * const communityReport = await prisma.communityReport.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CommunityReports and only return the `id`
+     * const communityReportWithIdOnly = await prisma.communityReport.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CommunityReportCreateManyAndReturnArgs>(args?: SelectSubset<T, CommunityReportCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityReportPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CommunityReport.
+     * @param {CommunityReportDeleteArgs} args - Arguments to delete one CommunityReport.
+     * @example
+     * // Delete one CommunityReport
+     * const CommunityReport = await prisma.communityReport.delete({
+     *   where: {
+     *     // ... filter to delete one CommunityReport
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CommunityReportDeleteArgs>(args: SelectSubset<T, CommunityReportDeleteArgs<ExtArgs>>): Prisma__CommunityReportClient<$Result.GetResult<Prisma.$CommunityReportPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CommunityReport.
+     * @param {CommunityReportUpdateArgs} args - Arguments to update one CommunityReport.
+     * @example
+     * // Update one CommunityReport
+     * const communityReport = await prisma.communityReport.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CommunityReportUpdateArgs>(args: SelectSubset<T, CommunityReportUpdateArgs<ExtArgs>>): Prisma__CommunityReportClient<$Result.GetResult<Prisma.$CommunityReportPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CommunityReports.
+     * @param {CommunityReportDeleteManyArgs} args - Arguments to filter CommunityReports to delete.
+     * @example
+     * // Delete a few CommunityReports
+     * const { count } = await prisma.communityReport.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CommunityReportDeleteManyArgs>(args?: SelectSubset<T, CommunityReportDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CommunityReports.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityReportUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CommunityReports
+     * const communityReport = await prisma.communityReport.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CommunityReportUpdateManyArgs>(args: SelectSubset<T, CommunityReportUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CommunityReports and returns the data updated in the database.
+     * @param {CommunityReportUpdateManyAndReturnArgs} args - Arguments to update many CommunityReports.
+     * @example
+     * // Update many CommunityReports
+     * const communityReport = await prisma.communityReport.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CommunityReports and only return the `id`
+     * const communityReportWithIdOnly = await prisma.communityReport.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CommunityReportUpdateManyAndReturnArgs>(args: SelectSubset<T, CommunityReportUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityReportPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CommunityReport.
+     * @param {CommunityReportUpsertArgs} args - Arguments to update or create a CommunityReport.
+     * @example
+     * // Update or create a CommunityReport
+     * const communityReport = await prisma.communityReport.upsert({
+     *   create: {
+     *     // ... data to create a CommunityReport
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CommunityReport we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CommunityReportUpsertArgs>(args: SelectSubset<T, CommunityReportUpsertArgs<ExtArgs>>): Prisma__CommunityReportClient<$Result.GetResult<Prisma.$CommunityReportPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CommunityReports.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityReportCountArgs} args - Arguments to filter CommunityReports to count.
+     * @example
+     * // Count the number of CommunityReports
+     * const count = await prisma.communityReport.count({
+     *   where: {
+     *     // ... the filter for the CommunityReports we want to count
+     *   }
+     * })
+    **/
+    count<T extends CommunityReportCountArgs>(
+      args?: Subset<T, CommunityReportCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CommunityReportCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CommunityReport.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityReportAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CommunityReportAggregateArgs>(args: Subset<T, CommunityReportAggregateArgs>): Prisma.PrismaPromise<GetCommunityReportAggregateType<T>>
+
+    /**
+     * Group by CommunityReport.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityReportGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CommunityReportGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CommunityReportGroupByArgs['orderBy'] }
+        : { orderBy?: CommunityReportGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CommunityReportGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCommunityReportGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CommunityReport model
+   */
+  readonly fields: CommunityReportFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CommunityReport.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CommunityReportClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    verifications<T extends CommunityReport$verificationsArgs<ExtArgs> = {}>(args?: Subset<T, CommunityReport$verificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityVerificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    disputes<T extends CommunityReport$disputesArgs<ExtArgs> = {}>(args?: Subset<T, CommunityReport$disputesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityDisputePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    flags<T extends CommunityReport$flagsArgs<ExtArgs> = {}>(args?: Subset<T, CommunityReport$flagsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityFlagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CommunityReport model
+   */
+  interface CommunityReportFieldRefs {
+    readonly id: FieldRef<"CommunityReport", 'String'>
+    readonly user_id: FieldRef<"CommunityReport", 'String'>
+    readonly category: FieldRef<"CommunityReport", 'CommunityReportCategory'>
+    readonly title: FieldRef<"CommunityReport", 'String'>
+    readonly description: FieldRef<"CommunityReport", 'String'>
+    readonly location_name: FieldRef<"CommunityReport", 'String'>
+    readonly latitude: FieldRef<"CommunityReport", 'Float'>
+    readonly longitude: FieldRef<"CommunityReport", 'Float'>
+    readonly status: FieldRef<"CommunityReport", 'CommunityReportStatus'>
+    readonly severity: FieldRef<"CommunityReport", 'CommunityReportSeverity'>
+    readonly verification_count: FieldRef<"CommunityReport", 'Int'>
+    readonly dispute_count: FieldRef<"CommunityReport", 'Int'>
+    readonly evidence_url: FieldRef<"CommunityReport", 'String'>
+    readonly created_at: FieldRef<"CommunityReport", 'DateTime'>
+    readonly updated_at: FieldRef<"CommunityReport", 'DateTime'>
+    readonly resolved_at: FieldRef<"CommunityReport", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CommunityReport findUnique
+   */
+  export type CommunityReportFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityReport
+     */
+    select?: CommunityReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityReport
+     */
+    omit?: CommunityReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityReportInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityReport to fetch.
+     */
+    where: CommunityReportWhereUniqueInput
+  }
+
+  /**
+   * CommunityReport findUniqueOrThrow
+   */
+  export type CommunityReportFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityReport
+     */
+    select?: CommunityReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityReport
+     */
+    omit?: CommunityReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityReportInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityReport to fetch.
+     */
+    where: CommunityReportWhereUniqueInput
+  }
+
+  /**
+   * CommunityReport findFirst
+   */
+  export type CommunityReportFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityReport
+     */
+    select?: CommunityReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityReport
+     */
+    omit?: CommunityReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityReportInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityReport to fetch.
+     */
+    where?: CommunityReportWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityReports to fetch.
+     */
+    orderBy?: CommunityReportOrderByWithRelationInput | CommunityReportOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CommunityReports.
+     */
+    cursor?: CommunityReportWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityReports from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityReports.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CommunityReports.
+     */
+    distinct?: CommunityReportScalarFieldEnum | CommunityReportScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityReport findFirstOrThrow
+   */
+  export type CommunityReportFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityReport
+     */
+    select?: CommunityReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityReport
+     */
+    omit?: CommunityReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityReportInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityReport to fetch.
+     */
+    where?: CommunityReportWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityReports to fetch.
+     */
+    orderBy?: CommunityReportOrderByWithRelationInput | CommunityReportOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CommunityReports.
+     */
+    cursor?: CommunityReportWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityReports from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityReports.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CommunityReports.
+     */
+    distinct?: CommunityReportScalarFieldEnum | CommunityReportScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityReport findMany
+   */
+  export type CommunityReportFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityReport
+     */
+    select?: CommunityReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityReport
+     */
+    omit?: CommunityReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityReportInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityReports to fetch.
+     */
+    where?: CommunityReportWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityReports to fetch.
+     */
+    orderBy?: CommunityReportOrderByWithRelationInput | CommunityReportOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CommunityReports.
+     */
+    cursor?: CommunityReportWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityReports from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityReports.
+     */
+    skip?: number
+    distinct?: CommunityReportScalarFieldEnum | CommunityReportScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityReport create
+   */
+  export type CommunityReportCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityReport
+     */
+    select?: CommunityReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityReport
+     */
+    omit?: CommunityReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityReportInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CommunityReport.
+     */
+    data: XOR<CommunityReportCreateInput, CommunityReportUncheckedCreateInput>
+  }
+
+  /**
+   * CommunityReport createMany
+   */
+  export type CommunityReportCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CommunityReports.
+     */
+    data: CommunityReportCreateManyInput | CommunityReportCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CommunityReport createManyAndReturn
+   */
+  export type CommunityReportCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityReport
+     */
+    select?: CommunityReportSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityReport
+     */
+    omit?: CommunityReportOmit<ExtArgs> | null
+    /**
+     * The data used to create many CommunityReports.
+     */
+    data: CommunityReportCreateManyInput | CommunityReportCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityReportIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CommunityReport update
+   */
+  export type CommunityReportUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityReport
+     */
+    select?: CommunityReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityReport
+     */
+    omit?: CommunityReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityReportInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CommunityReport.
+     */
+    data: XOR<CommunityReportUpdateInput, CommunityReportUncheckedUpdateInput>
+    /**
+     * Choose, which CommunityReport to update.
+     */
+    where: CommunityReportWhereUniqueInput
+  }
+
+  /**
+   * CommunityReport updateMany
+   */
+  export type CommunityReportUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CommunityReports.
+     */
+    data: XOR<CommunityReportUpdateManyMutationInput, CommunityReportUncheckedUpdateManyInput>
+    /**
+     * Filter which CommunityReports to update
+     */
+    where?: CommunityReportWhereInput
+    /**
+     * Limit how many CommunityReports to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CommunityReport updateManyAndReturn
+   */
+  export type CommunityReportUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityReport
+     */
+    select?: CommunityReportSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityReport
+     */
+    omit?: CommunityReportOmit<ExtArgs> | null
+    /**
+     * The data used to update CommunityReports.
+     */
+    data: XOR<CommunityReportUpdateManyMutationInput, CommunityReportUncheckedUpdateManyInput>
+    /**
+     * Filter which CommunityReports to update
+     */
+    where?: CommunityReportWhereInput
+    /**
+     * Limit how many CommunityReports to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityReportIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CommunityReport upsert
+   */
+  export type CommunityReportUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityReport
+     */
+    select?: CommunityReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityReport
+     */
+    omit?: CommunityReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityReportInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CommunityReport to update in case it exists.
+     */
+    where: CommunityReportWhereUniqueInput
+    /**
+     * In case the CommunityReport found by the `where` argument doesn't exist, create a new CommunityReport with this data.
+     */
+    create: XOR<CommunityReportCreateInput, CommunityReportUncheckedCreateInput>
+    /**
+     * In case the CommunityReport was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CommunityReportUpdateInput, CommunityReportUncheckedUpdateInput>
+  }
+
+  /**
+   * CommunityReport delete
+   */
+  export type CommunityReportDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityReport
+     */
+    select?: CommunityReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityReport
+     */
+    omit?: CommunityReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityReportInclude<ExtArgs> | null
+    /**
+     * Filter which CommunityReport to delete.
+     */
+    where: CommunityReportWhereUniqueInput
+  }
+
+  /**
+   * CommunityReport deleteMany
+   */
+  export type CommunityReportDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CommunityReports to delete
+     */
+    where?: CommunityReportWhereInput
+    /**
+     * Limit how many CommunityReports to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CommunityReport.verifications
+   */
+  export type CommunityReport$verificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityVerification
+     */
+    select?: CommunityVerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityVerification
+     */
+    omit?: CommunityVerificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityVerificationInclude<ExtArgs> | null
+    where?: CommunityVerificationWhereInput
+    orderBy?: CommunityVerificationOrderByWithRelationInput | CommunityVerificationOrderByWithRelationInput[]
+    cursor?: CommunityVerificationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CommunityVerificationScalarFieldEnum | CommunityVerificationScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityReport.disputes
+   */
+  export type CommunityReport$disputesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityDispute
+     */
+    select?: CommunityDisputeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityDispute
+     */
+    omit?: CommunityDisputeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityDisputeInclude<ExtArgs> | null
+    where?: CommunityDisputeWhereInput
+    orderBy?: CommunityDisputeOrderByWithRelationInput | CommunityDisputeOrderByWithRelationInput[]
+    cursor?: CommunityDisputeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CommunityDisputeScalarFieldEnum | CommunityDisputeScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityReport.flags
+   */
+  export type CommunityReport$flagsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityFlag
+     */
+    select?: CommunityFlagSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityFlag
+     */
+    omit?: CommunityFlagOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityFlagInclude<ExtArgs> | null
+    where?: CommunityFlagWhereInput
+    orderBy?: CommunityFlagOrderByWithRelationInput | CommunityFlagOrderByWithRelationInput[]
+    cursor?: CommunityFlagWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CommunityFlagScalarFieldEnum | CommunityFlagScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityReport without action
+   */
+  export type CommunityReportDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityReport
+     */
+    select?: CommunityReportSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityReport
+     */
+    omit?: CommunityReportOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityReportInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CommunityVerification
+   */
+
+  export type AggregateCommunityVerification = {
+    _count: CommunityVerificationCountAggregateOutputType | null
+    _min: CommunityVerificationMinAggregateOutputType | null
+    _max: CommunityVerificationMaxAggregateOutputType | null
+  }
+
+  export type CommunityVerificationMinAggregateOutputType = {
+    id: string | null
+    report_id: string | null
+    user_id: string | null
+    created_at: Date | null
+  }
+
+  export type CommunityVerificationMaxAggregateOutputType = {
+    id: string | null
+    report_id: string | null
+    user_id: string | null
+    created_at: Date | null
+  }
+
+  export type CommunityVerificationCountAggregateOutputType = {
+    id: number
+    report_id: number
+    user_id: number
+    created_at: number
+    _all: number
+  }
+
+
+  export type CommunityVerificationMinAggregateInputType = {
+    id?: true
+    report_id?: true
+    user_id?: true
+    created_at?: true
+  }
+
+  export type CommunityVerificationMaxAggregateInputType = {
+    id?: true
+    report_id?: true
+    user_id?: true
+    created_at?: true
+  }
+
+  export type CommunityVerificationCountAggregateInputType = {
+    id?: true
+    report_id?: true
+    user_id?: true
+    created_at?: true
+    _all?: true
+  }
+
+  export type CommunityVerificationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CommunityVerification to aggregate.
+     */
+    where?: CommunityVerificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityVerifications to fetch.
+     */
+    orderBy?: CommunityVerificationOrderByWithRelationInput | CommunityVerificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CommunityVerificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityVerifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityVerifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CommunityVerifications
+    **/
+    _count?: true | CommunityVerificationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CommunityVerificationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CommunityVerificationMaxAggregateInputType
+  }
+
+  export type GetCommunityVerificationAggregateType<T extends CommunityVerificationAggregateArgs> = {
+        [P in keyof T & keyof AggregateCommunityVerification]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCommunityVerification[P]>
+      : GetScalarType<T[P], AggregateCommunityVerification[P]>
+  }
+
+
+
+
+  export type CommunityVerificationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommunityVerificationWhereInput
+    orderBy?: CommunityVerificationOrderByWithAggregationInput | CommunityVerificationOrderByWithAggregationInput[]
+    by: CommunityVerificationScalarFieldEnum[] | CommunityVerificationScalarFieldEnum
+    having?: CommunityVerificationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CommunityVerificationCountAggregateInputType | true
+    _min?: CommunityVerificationMinAggregateInputType
+    _max?: CommunityVerificationMaxAggregateInputType
+  }
+
+  export type CommunityVerificationGroupByOutputType = {
+    id: string
+    report_id: string
+    user_id: string
+    created_at: Date
+    _count: CommunityVerificationCountAggregateOutputType | null
+    _min: CommunityVerificationMinAggregateOutputType | null
+    _max: CommunityVerificationMaxAggregateOutputType | null
+  }
+
+  type GetCommunityVerificationGroupByPayload<T extends CommunityVerificationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CommunityVerificationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CommunityVerificationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CommunityVerificationGroupByOutputType[P]>
+            : GetScalarType<T[P], CommunityVerificationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CommunityVerificationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    report_id?: boolean
+    user_id?: boolean
+    created_at?: boolean
+    report?: boolean | CommunityReportDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["communityVerification"]>
+
+  export type CommunityVerificationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    report_id?: boolean
+    user_id?: boolean
+    created_at?: boolean
+    report?: boolean | CommunityReportDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["communityVerification"]>
+
+  export type CommunityVerificationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    report_id?: boolean
+    user_id?: boolean
+    created_at?: boolean
+    report?: boolean | CommunityReportDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["communityVerification"]>
+
+  export type CommunityVerificationSelectScalar = {
+    id?: boolean
+    report_id?: boolean
+    user_id?: boolean
+    created_at?: boolean
+  }
+
+  export type CommunityVerificationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "report_id" | "user_id" | "created_at", ExtArgs["result"]["communityVerification"]>
+  export type CommunityVerificationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    report?: boolean | CommunityReportDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CommunityVerificationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    report?: boolean | CommunityReportDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CommunityVerificationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    report?: boolean | CommunityReportDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $CommunityVerificationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CommunityVerification"
+    objects: {
+      report: Prisma.$CommunityReportPayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      report_id: string
+      user_id: string
+      created_at: Date
+    }, ExtArgs["result"]["communityVerification"]>
+    composites: {}
+  }
+
+  type CommunityVerificationGetPayload<S extends boolean | null | undefined | CommunityVerificationDefaultArgs> = $Result.GetResult<Prisma.$CommunityVerificationPayload, S>
+
+  type CommunityVerificationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CommunityVerificationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CommunityVerificationCountAggregateInputType | true
+    }
+
+  export interface CommunityVerificationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CommunityVerification'], meta: { name: 'CommunityVerification' } }
+    /**
+     * Find zero or one CommunityVerification that matches the filter.
+     * @param {CommunityVerificationFindUniqueArgs} args - Arguments to find a CommunityVerification
+     * @example
+     * // Get one CommunityVerification
+     * const communityVerification = await prisma.communityVerification.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CommunityVerificationFindUniqueArgs>(args: SelectSubset<T, CommunityVerificationFindUniqueArgs<ExtArgs>>): Prisma__CommunityVerificationClient<$Result.GetResult<Prisma.$CommunityVerificationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CommunityVerification that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CommunityVerificationFindUniqueOrThrowArgs} args - Arguments to find a CommunityVerification
+     * @example
+     * // Get one CommunityVerification
+     * const communityVerification = await prisma.communityVerification.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CommunityVerificationFindUniqueOrThrowArgs>(args: SelectSubset<T, CommunityVerificationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CommunityVerificationClient<$Result.GetResult<Prisma.$CommunityVerificationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CommunityVerification that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityVerificationFindFirstArgs} args - Arguments to find a CommunityVerification
+     * @example
+     * // Get one CommunityVerification
+     * const communityVerification = await prisma.communityVerification.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CommunityVerificationFindFirstArgs>(args?: SelectSubset<T, CommunityVerificationFindFirstArgs<ExtArgs>>): Prisma__CommunityVerificationClient<$Result.GetResult<Prisma.$CommunityVerificationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CommunityVerification that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityVerificationFindFirstOrThrowArgs} args - Arguments to find a CommunityVerification
+     * @example
+     * // Get one CommunityVerification
+     * const communityVerification = await prisma.communityVerification.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CommunityVerificationFindFirstOrThrowArgs>(args?: SelectSubset<T, CommunityVerificationFindFirstOrThrowArgs<ExtArgs>>): Prisma__CommunityVerificationClient<$Result.GetResult<Prisma.$CommunityVerificationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CommunityVerifications that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityVerificationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CommunityVerifications
+     * const communityVerifications = await prisma.communityVerification.findMany()
+     * 
+     * // Get first 10 CommunityVerifications
+     * const communityVerifications = await prisma.communityVerification.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const communityVerificationWithIdOnly = await prisma.communityVerification.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CommunityVerificationFindManyArgs>(args?: SelectSubset<T, CommunityVerificationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityVerificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CommunityVerification.
+     * @param {CommunityVerificationCreateArgs} args - Arguments to create a CommunityVerification.
+     * @example
+     * // Create one CommunityVerification
+     * const CommunityVerification = await prisma.communityVerification.create({
+     *   data: {
+     *     // ... data to create a CommunityVerification
+     *   }
+     * })
+     * 
+     */
+    create<T extends CommunityVerificationCreateArgs>(args: SelectSubset<T, CommunityVerificationCreateArgs<ExtArgs>>): Prisma__CommunityVerificationClient<$Result.GetResult<Prisma.$CommunityVerificationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CommunityVerifications.
+     * @param {CommunityVerificationCreateManyArgs} args - Arguments to create many CommunityVerifications.
+     * @example
+     * // Create many CommunityVerifications
+     * const communityVerification = await prisma.communityVerification.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CommunityVerificationCreateManyArgs>(args?: SelectSubset<T, CommunityVerificationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CommunityVerifications and returns the data saved in the database.
+     * @param {CommunityVerificationCreateManyAndReturnArgs} args - Arguments to create many CommunityVerifications.
+     * @example
+     * // Create many CommunityVerifications
+     * const communityVerification = await prisma.communityVerification.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CommunityVerifications and only return the `id`
+     * const communityVerificationWithIdOnly = await prisma.communityVerification.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CommunityVerificationCreateManyAndReturnArgs>(args?: SelectSubset<T, CommunityVerificationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityVerificationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CommunityVerification.
+     * @param {CommunityVerificationDeleteArgs} args - Arguments to delete one CommunityVerification.
+     * @example
+     * // Delete one CommunityVerification
+     * const CommunityVerification = await prisma.communityVerification.delete({
+     *   where: {
+     *     // ... filter to delete one CommunityVerification
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CommunityVerificationDeleteArgs>(args: SelectSubset<T, CommunityVerificationDeleteArgs<ExtArgs>>): Prisma__CommunityVerificationClient<$Result.GetResult<Prisma.$CommunityVerificationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CommunityVerification.
+     * @param {CommunityVerificationUpdateArgs} args - Arguments to update one CommunityVerification.
+     * @example
+     * // Update one CommunityVerification
+     * const communityVerification = await prisma.communityVerification.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CommunityVerificationUpdateArgs>(args: SelectSubset<T, CommunityVerificationUpdateArgs<ExtArgs>>): Prisma__CommunityVerificationClient<$Result.GetResult<Prisma.$CommunityVerificationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CommunityVerifications.
+     * @param {CommunityVerificationDeleteManyArgs} args - Arguments to filter CommunityVerifications to delete.
+     * @example
+     * // Delete a few CommunityVerifications
+     * const { count } = await prisma.communityVerification.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CommunityVerificationDeleteManyArgs>(args?: SelectSubset<T, CommunityVerificationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CommunityVerifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityVerificationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CommunityVerifications
+     * const communityVerification = await prisma.communityVerification.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CommunityVerificationUpdateManyArgs>(args: SelectSubset<T, CommunityVerificationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CommunityVerifications and returns the data updated in the database.
+     * @param {CommunityVerificationUpdateManyAndReturnArgs} args - Arguments to update many CommunityVerifications.
+     * @example
+     * // Update many CommunityVerifications
+     * const communityVerification = await prisma.communityVerification.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CommunityVerifications and only return the `id`
+     * const communityVerificationWithIdOnly = await prisma.communityVerification.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CommunityVerificationUpdateManyAndReturnArgs>(args: SelectSubset<T, CommunityVerificationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityVerificationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CommunityVerification.
+     * @param {CommunityVerificationUpsertArgs} args - Arguments to update or create a CommunityVerification.
+     * @example
+     * // Update or create a CommunityVerification
+     * const communityVerification = await prisma.communityVerification.upsert({
+     *   create: {
+     *     // ... data to create a CommunityVerification
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CommunityVerification we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CommunityVerificationUpsertArgs>(args: SelectSubset<T, CommunityVerificationUpsertArgs<ExtArgs>>): Prisma__CommunityVerificationClient<$Result.GetResult<Prisma.$CommunityVerificationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CommunityVerifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityVerificationCountArgs} args - Arguments to filter CommunityVerifications to count.
+     * @example
+     * // Count the number of CommunityVerifications
+     * const count = await prisma.communityVerification.count({
+     *   where: {
+     *     // ... the filter for the CommunityVerifications we want to count
+     *   }
+     * })
+    **/
+    count<T extends CommunityVerificationCountArgs>(
+      args?: Subset<T, CommunityVerificationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CommunityVerificationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CommunityVerification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityVerificationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CommunityVerificationAggregateArgs>(args: Subset<T, CommunityVerificationAggregateArgs>): Prisma.PrismaPromise<GetCommunityVerificationAggregateType<T>>
+
+    /**
+     * Group by CommunityVerification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityVerificationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CommunityVerificationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CommunityVerificationGroupByArgs['orderBy'] }
+        : { orderBy?: CommunityVerificationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CommunityVerificationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCommunityVerificationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CommunityVerification model
+   */
+  readonly fields: CommunityVerificationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CommunityVerification.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CommunityVerificationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    report<T extends CommunityReportDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CommunityReportDefaultArgs<ExtArgs>>): Prisma__CommunityReportClient<$Result.GetResult<Prisma.$CommunityReportPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CommunityVerification model
+   */
+  interface CommunityVerificationFieldRefs {
+    readonly id: FieldRef<"CommunityVerification", 'String'>
+    readonly report_id: FieldRef<"CommunityVerification", 'String'>
+    readonly user_id: FieldRef<"CommunityVerification", 'String'>
+    readonly created_at: FieldRef<"CommunityVerification", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CommunityVerification findUnique
+   */
+  export type CommunityVerificationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityVerification
+     */
+    select?: CommunityVerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityVerification
+     */
+    omit?: CommunityVerificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityVerificationInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityVerification to fetch.
+     */
+    where: CommunityVerificationWhereUniqueInput
+  }
+
+  /**
+   * CommunityVerification findUniqueOrThrow
+   */
+  export type CommunityVerificationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityVerification
+     */
+    select?: CommunityVerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityVerification
+     */
+    omit?: CommunityVerificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityVerificationInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityVerification to fetch.
+     */
+    where: CommunityVerificationWhereUniqueInput
+  }
+
+  /**
+   * CommunityVerification findFirst
+   */
+  export type CommunityVerificationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityVerification
+     */
+    select?: CommunityVerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityVerification
+     */
+    omit?: CommunityVerificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityVerificationInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityVerification to fetch.
+     */
+    where?: CommunityVerificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityVerifications to fetch.
+     */
+    orderBy?: CommunityVerificationOrderByWithRelationInput | CommunityVerificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CommunityVerifications.
+     */
+    cursor?: CommunityVerificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityVerifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityVerifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CommunityVerifications.
+     */
+    distinct?: CommunityVerificationScalarFieldEnum | CommunityVerificationScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityVerification findFirstOrThrow
+   */
+  export type CommunityVerificationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityVerification
+     */
+    select?: CommunityVerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityVerification
+     */
+    omit?: CommunityVerificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityVerificationInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityVerification to fetch.
+     */
+    where?: CommunityVerificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityVerifications to fetch.
+     */
+    orderBy?: CommunityVerificationOrderByWithRelationInput | CommunityVerificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CommunityVerifications.
+     */
+    cursor?: CommunityVerificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityVerifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityVerifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CommunityVerifications.
+     */
+    distinct?: CommunityVerificationScalarFieldEnum | CommunityVerificationScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityVerification findMany
+   */
+  export type CommunityVerificationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityVerification
+     */
+    select?: CommunityVerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityVerification
+     */
+    omit?: CommunityVerificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityVerificationInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityVerifications to fetch.
+     */
+    where?: CommunityVerificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityVerifications to fetch.
+     */
+    orderBy?: CommunityVerificationOrderByWithRelationInput | CommunityVerificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CommunityVerifications.
+     */
+    cursor?: CommunityVerificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityVerifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityVerifications.
+     */
+    skip?: number
+    distinct?: CommunityVerificationScalarFieldEnum | CommunityVerificationScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityVerification create
+   */
+  export type CommunityVerificationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityVerification
+     */
+    select?: CommunityVerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityVerification
+     */
+    omit?: CommunityVerificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityVerificationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CommunityVerification.
+     */
+    data: XOR<CommunityVerificationCreateInput, CommunityVerificationUncheckedCreateInput>
+  }
+
+  /**
+   * CommunityVerification createMany
+   */
+  export type CommunityVerificationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CommunityVerifications.
+     */
+    data: CommunityVerificationCreateManyInput | CommunityVerificationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CommunityVerification createManyAndReturn
+   */
+  export type CommunityVerificationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityVerification
+     */
+    select?: CommunityVerificationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityVerification
+     */
+    omit?: CommunityVerificationOmit<ExtArgs> | null
+    /**
+     * The data used to create many CommunityVerifications.
+     */
+    data: CommunityVerificationCreateManyInput | CommunityVerificationCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityVerificationIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CommunityVerification update
+   */
+  export type CommunityVerificationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityVerification
+     */
+    select?: CommunityVerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityVerification
+     */
+    omit?: CommunityVerificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityVerificationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CommunityVerification.
+     */
+    data: XOR<CommunityVerificationUpdateInput, CommunityVerificationUncheckedUpdateInput>
+    /**
+     * Choose, which CommunityVerification to update.
+     */
+    where: CommunityVerificationWhereUniqueInput
+  }
+
+  /**
+   * CommunityVerification updateMany
+   */
+  export type CommunityVerificationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CommunityVerifications.
+     */
+    data: XOR<CommunityVerificationUpdateManyMutationInput, CommunityVerificationUncheckedUpdateManyInput>
+    /**
+     * Filter which CommunityVerifications to update
+     */
+    where?: CommunityVerificationWhereInput
+    /**
+     * Limit how many CommunityVerifications to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CommunityVerification updateManyAndReturn
+   */
+  export type CommunityVerificationUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityVerification
+     */
+    select?: CommunityVerificationSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityVerification
+     */
+    omit?: CommunityVerificationOmit<ExtArgs> | null
+    /**
+     * The data used to update CommunityVerifications.
+     */
+    data: XOR<CommunityVerificationUpdateManyMutationInput, CommunityVerificationUncheckedUpdateManyInput>
+    /**
+     * Filter which CommunityVerifications to update
+     */
+    where?: CommunityVerificationWhereInput
+    /**
+     * Limit how many CommunityVerifications to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityVerificationIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CommunityVerification upsert
+   */
+  export type CommunityVerificationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityVerification
+     */
+    select?: CommunityVerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityVerification
+     */
+    omit?: CommunityVerificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityVerificationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CommunityVerification to update in case it exists.
+     */
+    where: CommunityVerificationWhereUniqueInput
+    /**
+     * In case the CommunityVerification found by the `where` argument doesn't exist, create a new CommunityVerification with this data.
+     */
+    create: XOR<CommunityVerificationCreateInput, CommunityVerificationUncheckedCreateInput>
+    /**
+     * In case the CommunityVerification was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CommunityVerificationUpdateInput, CommunityVerificationUncheckedUpdateInput>
+  }
+
+  /**
+   * CommunityVerification delete
+   */
+  export type CommunityVerificationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityVerification
+     */
+    select?: CommunityVerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityVerification
+     */
+    omit?: CommunityVerificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityVerificationInclude<ExtArgs> | null
+    /**
+     * Filter which CommunityVerification to delete.
+     */
+    where: CommunityVerificationWhereUniqueInput
+  }
+
+  /**
+   * CommunityVerification deleteMany
+   */
+  export type CommunityVerificationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CommunityVerifications to delete
+     */
+    where?: CommunityVerificationWhereInput
+    /**
+     * Limit how many CommunityVerifications to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CommunityVerification without action
+   */
+  export type CommunityVerificationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityVerification
+     */
+    select?: CommunityVerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityVerification
+     */
+    omit?: CommunityVerificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityVerificationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CommunityDispute
+   */
+
+  export type AggregateCommunityDispute = {
+    _count: CommunityDisputeCountAggregateOutputType | null
+    _min: CommunityDisputeMinAggregateOutputType | null
+    _max: CommunityDisputeMaxAggregateOutputType | null
+  }
+
+  export type CommunityDisputeMinAggregateOutputType = {
+    id: string | null
+    report_id: string | null
+    user_id: string | null
+    reason: string | null
+    created_at: Date | null
+  }
+
+  export type CommunityDisputeMaxAggregateOutputType = {
+    id: string | null
+    report_id: string | null
+    user_id: string | null
+    reason: string | null
+    created_at: Date | null
+  }
+
+  export type CommunityDisputeCountAggregateOutputType = {
+    id: number
+    report_id: number
+    user_id: number
+    reason: number
+    created_at: number
+    _all: number
+  }
+
+
+  export type CommunityDisputeMinAggregateInputType = {
+    id?: true
+    report_id?: true
+    user_id?: true
+    reason?: true
+    created_at?: true
+  }
+
+  export type CommunityDisputeMaxAggregateInputType = {
+    id?: true
+    report_id?: true
+    user_id?: true
+    reason?: true
+    created_at?: true
+  }
+
+  export type CommunityDisputeCountAggregateInputType = {
+    id?: true
+    report_id?: true
+    user_id?: true
+    reason?: true
+    created_at?: true
+    _all?: true
+  }
+
+  export type CommunityDisputeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CommunityDispute to aggregate.
+     */
+    where?: CommunityDisputeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityDisputes to fetch.
+     */
+    orderBy?: CommunityDisputeOrderByWithRelationInput | CommunityDisputeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CommunityDisputeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityDisputes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityDisputes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CommunityDisputes
+    **/
+    _count?: true | CommunityDisputeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CommunityDisputeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CommunityDisputeMaxAggregateInputType
+  }
+
+  export type GetCommunityDisputeAggregateType<T extends CommunityDisputeAggregateArgs> = {
+        [P in keyof T & keyof AggregateCommunityDispute]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCommunityDispute[P]>
+      : GetScalarType<T[P], AggregateCommunityDispute[P]>
+  }
+
+
+
+
+  export type CommunityDisputeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommunityDisputeWhereInput
+    orderBy?: CommunityDisputeOrderByWithAggregationInput | CommunityDisputeOrderByWithAggregationInput[]
+    by: CommunityDisputeScalarFieldEnum[] | CommunityDisputeScalarFieldEnum
+    having?: CommunityDisputeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CommunityDisputeCountAggregateInputType | true
+    _min?: CommunityDisputeMinAggregateInputType
+    _max?: CommunityDisputeMaxAggregateInputType
+  }
+
+  export type CommunityDisputeGroupByOutputType = {
+    id: string
+    report_id: string
+    user_id: string
+    reason: string | null
+    created_at: Date
+    _count: CommunityDisputeCountAggregateOutputType | null
+    _min: CommunityDisputeMinAggregateOutputType | null
+    _max: CommunityDisputeMaxAggregateOutputType | null
+  }
+
+  type GetCommunityDisputeGroupByPayload<T extends CommunityDisputeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CommunityDisputeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CommunityDisputeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CommunityDisputeGroupByOutputType[P]>
+            : GetScalarType<T[P], CommunityDisputeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CommunityDisputeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    report_id?: boolean
+    user_id?: boolean
+    reason?: boolean
+    created_at?: boolean
+    report?: boolean | CommunityReportDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["communityDispute"]>
+
+  export type CommunityDisputeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    report_id?: boolean
+    user_id?: boolean
+    reason?: boolean
+    created_at?: boolean
+    report?: boolean | CommunityReportDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["communityDispute"]>
+
+  export type CommunityDisputeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    report_id?: boolean
+    user_id?: boolean
+    reason?: boolean
+    created_at?: boolean
+    report?: boolean | CommunityReportDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["communityDispute"]>
+
+  export type CommunityDisputeSelectScalar = {
+    id?: boolean
+    report_id?: boolean
+    user_id?: boolean
+    reason?: boolean
+    created_at?: boolean
+  }
+
+  export type CommunityDisputeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "report_id" | "user_id" | "reason" | "created_at", ExtArgs["result"]["communityDispute"]>
+  export type CommunityDisputeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    report?: boolean | CommunityReportDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CommunityDisputeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    report?: boolean | CommunityReportDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CommunityDisputeIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    report?: boolean | CommunityReportDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $CommunityDisputePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CommunityDispute"
+    objects: {
+      report: Prisma.$CommunityReportPayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      report_id: string
+      user_id: string
+      reason: string | null
+      created_at: Date
+    }, ExtArgs["result"]["communityDispute"]>
+    composites: {}
+  }
+
+  type CommunityDisputeGetPayload<S extends boolean | null | undefined | CommunityDisputeDefaultArgs> = $Result.GetResult<Prisma.$CommunityDisputePayload, S>
+
+  type CommunityDisputeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CommunityDisputeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CommunityDisputeCountAggregateInputType | true
+    }
+
+  export interface CommunityDisputeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CommunityDispute'], meta: { name: 'CommunityDispute' } }
+    /**
+     * Find zero or one CommunityDispute that matches the filter.
+     * @param {CommunityDisputeFindUniqueArgs} args - Arguments to find a CommunityDispute
+     * @example
+     * // Get one CommunityDispute
+     * const communityDispute = await prisma.communityDispute.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CommunityDisputeFindUniqueArgs>(args: SelectSubset<T, CommunityDisputeFindUniqueArgs<ExtArgs>>): Prisma__CommunityDisputeClient<$Result.GetResult<Prisma.$CommunityDisputePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CommunityDispute that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CommunityDisputeFindUniqueOrThrowArgs} args - Arguments to find a CommunityDispute
+     * @example
+     * // Get one CommunityDispute
+     * const communityDispute = await prisma.communityDispute.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CommunityDisputeFindUniqueOrThrowArgs>(args: SelectSubset<T, CommunityDisputeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CommunityDisputeClient<$Result.GetResult<Prisma.$CommunityDisputePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CommunityDispute that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityDisputeFindFirstArgs} args - Arguments to find a CommunityDispute
+     * @example
+     * // Get one CommunityDispute
+     * const communityDispute = await prisma.communityDispute.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CommunityDisputeFindFirstArgs>(args?: SelectSubset<T, CommunityDisputeFindFirstArgs<ExtArgs>>): Prisma__CommunityDisputeClient<$Result.GetResult<Prisma.$CommunityDisputePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CommunityDispute that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityDisputeFindFirstOrThrowArgs} args - Arguments to find a CommunityDispute
+     * @example
+     * // Get one CommunityDispute
+     * const communityDispute = await prisma.communityDispute.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CommunityDisputeFindFirstOrThrowArgs>(args?: SelectSubset<T, CommunityDisputeFindFirstOrThrowArgs<ExtArgs>>): Prisma__CommunityDisputeClient<$Result.GetResult<Prisma.$CommunityDisputePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CommunityDisputes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityDisputeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CommunityDisputes
+     * const communityDisputes = await prisma.communityDispute.findMany()
+     * 
+     * // Get first 10 CommunityDisputes
+     * const communityDisputes = await prisma.communityDispute.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const communityDisputeWithIdOnly = await prisma.communityDispute.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CommunityDisputeFindManyArgs>(args?: SelectSubset<T, CommunityDisputeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityDisputePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CommunityDispute.
+     * @param {CommunityDisputeCreateArgs} args - Arguments to create a CommunityDispute.
+     * @example
+     * // Create one CommunityDispute
+     * const CommunityDispute = await prisma.communityDispute.create({
+     *   data: {
+     *     // ... data to create a CommunityDispute
+     *   }
+     * })
+     * 
+     */
+    create<T extends CommunityDisputeCreateArgs>(args: SelectSubset<T, CommunityDisputeCreateArgs<ExtArgs>>): Prisma__CommunityDisputeClient<$Result.GetResult<Prisma.$CommunityDisputePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CommunityDisputes.
+     * @param {CommunityDisputeCreateManyArgs} args - Arguments to create many CommunityDisputes.
+     * @example
+     * // Create many CommunityDisputes
+     * const communityDispute = await prisma.communityDispute.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CommunityDisputeCreateManyArgs>(args?: SelectSubset<T, CommunityDisputeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CommunityDisputes and returns the data saved in the database.
+     * @param {CommunityDisputeCreateManyAndReturnArgs} args - Arguments to create many CommunityDisputes.
+     * @example
+     * // Create many CommunityDisputes
+     * const communityDispute = await prisma.communityDispute.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CommunityDisputes and only return the `id`
+     * const communityDisputeWithIdOnly = await prisma.communityDispute.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CommunityDisputeCreateManyAndReturnArgs>(args?: SelectSubset<T, CommunityDisputeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityDisputePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CommunityDispute.
+     * @param {CommunityDisputeDeleteArgs} args - Arguments to delete one CommunityDispute.
+     * @example
+     * // Delete one CommunityDispute
+     * const CommunityDispute = await prisma.communityDispute.delete({
+     *   where: {
+     *     // ... filter to delete one CommunityDispute
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CommunityDisputeDeleteArgs>(args: SelectSubset<T, CommunityDisputeDeleteArgs<ExtArgs>>): Prisma__CommunityDisputeClient<$Result.GetResult<Prisma.$CommunityDisputePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CommunityDispute.
+     * @param {CommunityDisputeUpdateArgs} args - Arguments to update one CommunityDispute.
+     * @example
+     * // Update one CommunityDispute
+     * const communityDispute = await prisma.communityDispute.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CommunityDisputeUpdateArgs>(args: SelectSubset<T, CommunityDisputeUpdateArgs<ExtArgs>>): Prisma__CommunityDisputeClient<$Result.GetResult<Prisma.$CommunityDisputePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CommunityDisputes.
+     * @param {CommunityDisputeDeleteManyArgs} args - Arguments to filter CommunityDisputes to delete.
+     * @example
+     * // Delete a few CommunityDisputes
+     * const { count } = await prisma.communityDispute.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CommunityDisputeDeleteManyArgs>(args?: SelectSubset<T, CommunityDisputeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CommunityDisputes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityDisputeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CommunityDisputes
+     * const communityDispute = await prisma.communityDispute.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CommunityDisputeUpdateManyArgs>(args: SelectSubset<T, CommunityDisputeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CommunityDisputes and returns the data updated in the database.
+     * @param {CommunityDisputeUpdateManyAndReturnArgs} args - Arguments to update many CommunityDisputes.
+     * @example
+     * // Update many CommunityDisputes
+     * const communityDispute = await prisma.communityDispute.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CommunityDisputes and only return the `id`
+     * const communityDisputeWithIdOnly = await prisma.communityDispute.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CommunityDisputeUpdateManyAndReturnArgs>(args: SelectSubset<T, CommunityDisputeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityDisputePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CommunityDispute.
+     * @param {CommunityDisputeUpsertArgs} args - Arguments to update or create a CommunityDispute.
+     * @example
+     * // Update or create a CommunityDispute
+     * const communityDispute = await prisma.communityDispute.upsert({
+     *   create: {
+     *     // ... data to create a CommunityDispute
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CommunityDispute we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CommunityDisputeUpsertArgs>(args: SelectSubset<T, CommunityDisputeUpsertArgs<ExtArgs>>): Prisma__CommunityDisputeClient<$Result.GetResult<Prisma.$CommunityDisputePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CommunityDisputes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityDisputeCountArgs} args - Arguments to filter CommunityDisputes to count.
+     * @example
+     * // Count the number of CommunityDisputes
+     * const count = await prisma.communityDispute.count({
+     *   where: {
+     *     // ... the filter for the CommunityDisputes we want to count
+     *   }
+     * })
+    **/
+    count<T extends CommunityDisputeCountArgs>(
+      args?: Subset<T, CommunityDisputeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CommunityDisputeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CommunityDispute.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityDisputeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CommunityDisputeAggregateArgs>(args: Subset<T, CommunityDisputeAggregateArgs>): Prisma.PrismaPromise<GetCommunityDisputeAggregateType<T>>
+
+    /**
+     * Group by CommunityDispute.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityDisputeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CommunityDisputeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CommunityDisputeGroupByArgs['orderBy'] }
+        : { orderBy?: CommunityDisputeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CommunityDisputeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCommunityDisputeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CommunityDispute model
+   */
+  readonly fields: CommunityDisputeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CommunityDispute.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CommunityDisputeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    report<T extends CommunityReportDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CommunityReportDefaultArgs<ExtArgs>>): Prisma__CommunityReportClient<$Result.GetResult<Prisma.$CommunityReportPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CommunityDispute model
+   */
+  interface CommunityDisputeFieldRefs {
+    readonly id: FieldRef<"CommunityDispute", 'String'>
+    readonly report_id: FieldRef<"CommunityDispute", 'String'>
+    readonly user_id: FieldRef<"CommunityDispute", 'String'>
+    readonly reason: FieldRef<"CommunityDispute", 'String'>
+    readonly created_at: FieldRef<"CommunityDispute", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CommunityDispute findUnique
+   */
+  export type CommunityDisputeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityDispute
+     */
+    select?: CommunityDisputeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityDispute
+     */
+    omit?: CommunityDisputeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityDisputeInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityDispute to fetch.
+     */
+    where: CommunityDisputeWhereUniqueInput
+  }
+
+  /**
+   * CommunityDispute findUniqueOrThrow
+   */
+  export type CommunityDisputeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityDispute
+     */
+    select?: CommunityDisputeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityDispute
+     */
+    omit?: CommunityDisputeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityDisputeInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityDispute to fetch.
+     */
+    where: CommunityDisputeWhereUniqueInput
+  }
+
+  /**
+   * CommunityDispute findFirst
+   */
+  export type CommunityDisputeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityDispute
+     */
+    select?: CommunityDisputeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityDispute
+     */
+    omit?: CommunityDisputeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityDisputeInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityDispute to fetch.
+     */
+    where?: CommunityDisputeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityDisputes to fetch.
+     */
+    orderBy?: CommunityDisputeOrderByWithRelationInput | CommunityDisputeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CommunityDisputes.
+     */
+    cursor?: CommunityDisputeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityDisputes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityDisputes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CommunityDisputes.
+     */
+    distinct?: CommunityDisputeScalarFieldEnum | CommunityDisputeScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityDispute findFirstOrThrow
+   */
+  export type CommunityDisputeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityDispute
+     */
+    select?: CommunityDisputeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityDispute
+     */
+    omit?: CommunityDisputeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityDisputeInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityDispute to fetch.
+     */
+    where?: CommunityDisputeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityDisputes to fetch.
+     */
+    orderBy?: CommunityDisputeOrderByWithRelationInput | CommunityDisputeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CommunityDisputes.
+     */
+    cursor?: CommunityDisputeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityDisputes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityDisputes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CommunityDisputes.
+     */
+    distinct?: CommunityDisputeScalarFieldEnum | CommunityDisputeScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityDispute findMany
+   */
+  export type CommunityDisputeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityDispute
+     */
+    select?: CommunityDisputeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityDispute
+     */
+    omit?: CommunityDisputeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityDisputeInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityDisputes to fetch.
+     */
+    where?: CommunityDisputeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityDisputes to fetch.
+     */
+    orderBy?: CommunityDisputeOrderByWithRelationInput | CommunityDisputeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CommunityDisputes.
+     */
+    cursor?: CommunityDisputeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityDisputes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityDisputes.
+     */
+    skip?: number
+    distinct?: CommunityDisputeScalarFieldEnum | CommunityDisputeScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityDispute create
+   */
+  export type CommunityDisputeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityDispute
+     */
+    select?: CommunityDisputeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityDispute
+     */
+    omit?: CommunityDisputeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityDisputeInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CommunityDispute.
+     */
+    data: XOR<CommunityDisputeCreateInput, CommunityDisputeUncheckedCreateInput>
+  }
+
+  /**
+   * CommunityDispute createMany
+   */
+  export type CommunityDisputeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CommunityDisputes.
+     */
+    data: CommunityDisputeCreateManyInput | CommunityDisputeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CommunityDispute createManyAndReturn
+   */
+  export type CommunityDisputeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityDispute
+     */
+    select?: CommunityDisputeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityDispute
+     */
+    omit?: CommunityDisputeOmit<ExtArgs> | null
+    /**
+     * The data used to create many CommunityDisputes.
+     */
+    data: CommunityDisputeCreateManyInput | CommunityDisputeCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityDisputeIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CommunityDispute update
+   */
+  export type CommunityDisputeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityDispute
+     */
+    select?: CommunityDisputeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityDispute
+     */
+    omit?: CommunityDisputeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityDisputeInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CommunityDispute.
+     */
+    data: XOR<CommunityDisputeUpdateInput, CommunityDisputeUncheckedUpdateInput>
+    /**
+     * Choose, which CommunityDispute to update.
+     */
+    where: CommunityDisputeWhereUniqueInput
+  }
+
+  /**
+   * CommunityDispute updateMany
+   */
+  export type CommunityDisputeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CommunityDisputes.
+     */
+    data: XOR<CommunityDisputeUpdateManyMutationInput, CommunityDisputeUncheckedUpdateManyInput>
+    /**
+     * Filter which CommunityDisputes to update
+     */
+    where?: CommunityDisputeWhereInput
+    /**
+     * Limit how many CommunityDisputes to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CommunityDispute updateManyAndReturn
+   */
+  export type CommunityDisputeUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityDispute
+     */
+    select?: CommunityDisputeSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityDispute
+     */
+    omit?: CommunityDisputeOmit<ExtArgs> | null
+    /**
+     * The data used to update CommunityDisputes.
+     */
+    data: XOR<CommunityDisputeUpdateManyMutationInput, CommunityDisputeUncheckedUpdateManyInput>
+    /**
+     * Filter which CommunityDisputes to update
+     */
+    where?: CommunityDisputeWhereInput
+    /**
+     * Limit how many CommunityDisputes to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityDisputeIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CommunityDispute upsert
+   */
+  export type CommunityDisputeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityDispute
+     */
+    select?: CommunityDisputeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityDispute
+     */
+    omit?: CommunityDisputeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityDisputeInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CommunityDispute to update in case it exists.
+     */
+    where: CommunityDisputeWhereUniqueInput
+    /**
+     * In case the CommunityDispute found by the `where` argument doesn't exist, create a new CommunityDispute with this data.
+     */
+    create: XOR<CommunityDisputeCreateInput, CommunityDisputeUncheckedCreateInput>
+    /**
+     * In case the CommunityDispute was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CommunityDisputeUpdateInput, CommunityDisputeUncheckedUpdateInput>
+  }
+
+  /**
+   * CommunityDispute delete
+   */
+  export type CommunityDisputeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityDispute
+     */
+    select?: CommunityDisputeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityDispute
+     */
+    omit?: CommunityDisputeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityDisputeInclude<ExtArgs> | null
+    /**
+     * Filter which CommunityDispute to delete.
+     */
+    where: CommunityDisputeWhereUniqueInput
+  }
+
+  /**
+   * CommunityDispute deleteMany
+   */
+  export type CommunityDisputeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CommunityDisputes to delete
+     */
+    where?: CommunityDisputeWhereInput
+    /**
+     * Limit how many CommunityDisputes to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CommunityDispute without action
+   */
+  export type CommunityDisputeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityDispute
+     */
+    select?: CommunityDisputeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityDispute
+     */
+    omit?: CommunityDisputeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityDisputeInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CommunityFlag
+   */
+
+  export type AggregateCommunityFlag = {
+    _count: CommunityFlagCountAggregateOutputType | null
+    _min: CommunityFlagMinAggregateOutputType | null
+    _max: CommunityFlagMaxAggregateOutputType | null
+  }
+
+  export type CommunityFlagMinAggregateOutputType = {
+    id: string | null
+    report_id: string | null
+    user_id: string | null
+    reason: string | null
+    details: string | null
+    created_at: Date | null
+  }
+
+  export type CommunityFlagMaxAggregateOutputType = {
+    id: string | null
+    report_id: string | null
+    user_id: string | null
+    reason: string | null
+    details: string | null
+    created_at: Date | null
+  }
+
+  export type CommunityFlagCountAggregateOutputType = {
+    id: number
+    report_id: number
+    user_id: number
+    reason: number
+    details: number
+    created_at: number
+    _all: number
+  }
+
+
+  export type CommunityFlagMinAggregateInputType = {
+    id?: true
+    report_id?: true
+    user_id?: true
+    reason?: true
+    details?: true
+    created_at?: true
+  }
+
+  export type CommunityFlagMaxAggregateInputType = {
+    id?: true
+    report_id?: true
+    user_id?: true
+    reason?: true
+    details?: true
+    created_at?: true
+  }
+
+  export type CommunityFlagCountAggregateInputType = {
+    id?: true
+    report_id?: true
+    user_id?: true
+    reason?: true
+    details?: true
+    created_at?: true
+    _all?: true
+  }
+
+  export type CommunityFlagAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CommunityFlag to aggregate.
+     */
+    where?: CommunityFlagWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityFlags to fetch.
+     */
+    orderBy?: CommunityFlagOrderByWithRelationInput | CommunityFlagOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CommunityFlagWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityFlags from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityFlags.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CommunityFlags
+    **/
+    _count?: true | CommunityFlagCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CommunityFlagMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CommunityFlagMaxAggregateInputType
+  }
+
+  export type GetCommunityFlagAggregateType<T extends CommunityFlagAggregateArgs> = {
+        [P in keyof T & keyof AggregateCommunityFlag]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCommunityFlag[P]>
+      : GetScalarType<T[P], AggregateCommunityFlag[P]>
+  }
+
+
+
+
+  export type CommunityFlagGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommunityFlagWhereInput
+    orderBy?: CommunityFlagOrderByWithAggregationInput | CommunityFlagOrderByWithAggregationInput[]
+    by: CommunityFlagScalarFieldEnum[] | CommunityFlagScalarFieldEnum
+    having?: CommunityFlagScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CommunityFlagCountAggregateInputType | true
+    _min?: CommunityFlagMinAggregateInputType
+    _max?: CommunityFlagMaxAggregateInputType
+  }
+
+  export type CommunityFlagGroupByOutputType = {
+    id: string
+    report_id: string
+    user_id: string
+    reason: string
+    details: string | null
+    created_at: Date
+    _count: CommunityFlagCountAggregateOutputType | null
+    _min: CommunityFlagMinAggregateOutputType | null
+    _max: CommunityFlagMaxAggregateOutputType | null
+  }
+
+  type GetCommunityFlagGroupByPayload<T extends CommunityFlagGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CommunityFlagGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CommunityFlagGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CommunityFlagGroupByOutputType[P]>
+            : GetScalarType<T[P], CommunityFlagGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CommunityFlagSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    report_id?: boolean
+    user_id?: boolean
+    reason?: boolean
+    details?: boolean
+    created_at?: boolean
+    report?: boolean | CommunityReportDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["communityFlag"]>
+
+  export type CommunityFlagSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    report_id?: boolean
+    user_id?: boolean
+    reason?: boolean
+    details?: boolean
+    created_at?: boolean
+    report?: boolean | CommunityReportDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["communityFlag"]>
+
+  export type CommunityFlagSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    report_id?: boolean
+    user_id?: boolean
+    reason?: boolean
+    details?: boolean
+    created_at?: boolean
+    report?: boolean | CommunityReportDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["communityFlag"]>
+
+  export type CommunityFlagSelectScalar = {
+    id?: boolean
+    report_id?: boolean
+    user_id?: boolean
+    reason?: boolean
+    details?: boolean
+    created_at?: boolean
+  }
+
+  export type CommunityFlagOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "report_id" | "user_id" | "reason" | "details" | "created_at", ExtArgs["result"]["communityFlag"]>
+  export type CommunityFlagInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    report?: boolean | CommunityReportDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CommunityFlagIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    report?: boolean | CommunityReportDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CommunityFlagIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    report?: boolean | CommunityReportDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $CommunityFlagPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CommunityFlag"
+    objects: {
+      report: Prisma.$CommunityReportPayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      report_id: string
+      user_id: string
+      reason: string
+      details: string | null
+      created_at: Date
+    }, ExtArgs["result"]["communityFlag"]>
+    composites: {}
+  }
+
+  type CommunityFlagGetPayload<S extends boolean | null | undefined | CommunityFlagDefaultArgs> = $Result.GetResult<Prisma.$CommunityFlagPayload, S>
+
+  type CommunityFlagCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CommunityFlagFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CommunityFlagCountAggregateInputType | true
+    }
+
+  export interface CommunityFlagDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CommunityFlag'], meta: { name: 'CommunityFlag' } }
+    /**
+     * Find zero or one CommunityFlag that matches the filter.
+     * @param {CommunityFlagFindUniqueArgs} args - Arguments to find a CommunityFlag
+     * @example
+     * // Get one CommunityFlag
+     * const communityFlag = await prisma.communityFlag.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CommunityFlagFindUniqueArgs>(args: SelectSubset<T, CommunityFlagFindUniqueArgs<ExtArgs>>): Prisma__CommunityFlagClient<$Result.GetResult<Prisma.$CommunityFlagPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CommunityFlag that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CommunityFlagFindUniqueOrThrowArgs} args - Arguments to find a CommunityFlag
+     * @example
+     * // Get one CommunityFlag
+     * const communityFlag = await prisma.communityFlag.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CommunityFlagFindUniqueOrThrowArgs>(args: SelectSubset<T, CommunityFlagFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CommunityFlagClient<$Result.GetResult<Prisma.$CommunityFlagPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CommunityFlag that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityFlagFindFirstArgs} args - Arguments to find a CommunityFlag
+     * @example
+     * // Get one CommunityFlag
+     * const communityFlag = await prisma.communityFlag.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CommunityFlagFindFirstArgs>(args?: SelectSubset<T, CommunityFlagFindFirstArgs<ExtArgs>>): Prisma__CommunityFlagClient<$Result.GetResult<Prisma.$CommunityFlagPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CommunityFlag that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityFlagFindFirstOrThrowArgs} args - Arguments to find a CommunityFlag
+     * @example
+     * // Get one CommunityFlag
+     * const communityFlag = await prisma.communityFlag.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CommunityFlagFindFirstOrThrowArgs>(args?: SelectSubset<T, CommunityFlagFindFirstOrThrowArgs<ExtArgs>>): Prisma__CommunityFlagClient<$Result.GetResult<Prisma.$CommunityFlagPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CommunityFlags that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityFlagFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CommunityFlags
+     * const communityFlags = await prisma.communityFlag.findMany()
+     * 
+     * // Get first 10 CommunityFlags
+     * const communityFlags = await prisma.communityFlag.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const communityFlagWithIdOnly = await prisma.communityFlag.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CommunityFlagFindManyArgs>(args?: SelectSubset<T, CommunityFlagFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityFlagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CommunityFlag.
+     * @param {CommunityFlagCreateArgs} args - Arguments to create a CommunityFlag.
+     * @example
+     * // Create one CommunityFlag
+     * const CommunityFlag = await prisma.communityFlag.create({
+     *   data: {
+     *     // ... data to create a CommunityFlag
+     *   }
+     * })
+     * 
+     */
+    create<T extends CommunityFlagCreateArgs>(args: SelectSubset<T, CommunityFlagCreateArgs<ExtArgs>>): Prisma__CommunityFlagClient<$Result.GetResult<Prisma.$CommunityFlagPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CommunityFlags.
+     * @param {CommunityFlagCreateManyArgs} args - Arguments to create many CommunityFlags.
+     * @example
+     * // Create many CommunityFlags
+     * const communityFlag = await prisma.communityFlag.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CommunityFlagCreateManyArgs>(args?: SelectSubset<T, CommunityFlagCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CommunityFlags and returns the data saved in the database.
+     * @param {CommunityFlagCreateManyAndReturnArgs} args - Arguments to create many CommunityFlags.
+     * @example
+     * // Create many CommunityFlags
+     * const communityFlag = await prisma.communityFlag.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CommunityFlags and only return the `id`
+     * const communityFlagWithIdOnly = await prisma.communityFlag.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CommunityFlagCreateManyAndReturnArgs>(args?: SelectSubset<T, CommunityFlagCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityFlagPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CommunityFlag.
+     * @param {CommunityFlagDeleteArgs} args - Arguments to delete one CommunityFlag.
+     * @example
+     * // Delete one CommunityFlag
+     * const CommunityFlag = await prisma.communityFlag.delete({
+     *   where: {
+     *     // ... filter to delete one CommunityFlag
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CommunityFlagDeleteArgs>(args: SelectSubset<T, CommunityFlagDeleteArgs<ExtArgs>>): Prisma__CommunityFlagClient<$Result.GetResult<Prisma.$CommunityFlagPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CommunityFlag.
+     * @param {CommunityFlagUpdateArgs} args - Arguments to update one CommunityFlag.
+     * @example
+     * // Update one CommunityFlag
+     * const communityFlag = await prisma.communityFlag.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CommunityFlagUpdateArgs>(args: SelectSubset<T, CommunityFlagUpdateArgs<ExtArgs>>): Prisma__CommunityFlagClient<$Result.GetResult<Prisma.$CommunityFlagPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CommunityFlags.
+     * @param {CommunityFlagDeleteManyArgs} args - Arguments to filter CommunityFlags to delete.
+     * @example
+     * // Delete a few CommunityFlags
+     * const { count } = await prisma.communityFlag.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CommunityFlagDeleteManyArgs>(args?: SelectSubset<T, CommunityFlagDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CommunityFlags.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityFlagUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CommunityFlags
+     * const communityFlag = await prisma.communityFlag.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CommunityFlagUpdateManyArgs>(args: SelectSubset<T, CommunityFlagUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CommunityFlags and returns the data updated in the database.
+     * @param {CommunityFlagUpdateManyAndReturnArgs} args - Arguments to update many CommunityFlags.
+     * @example
+     * // Update many CommunityFlags
+     * const communityFlag = await prisma.communityFlag.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CommunityFlags and only return the `id`
+     * const communityFlagWithIdOnly = await prisma.communityFlag.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CommunityFlagUpdateManyAndReturnArgs>(args: SelectSubset<T, CommunityFlagUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityFlagPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CommunityFlag.
+     * @param {CommunityFlagUpsertArgs} args - Arguments to update or create a CommunityFlag.
+     * @example
+     * // Update or create a CommunityFlag
+     * const communityFlag = await prisma.communityFlag.upsert({
+     *   create: {
+     *     // ... data to create a CommunityFlag
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CommunityFlag we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CommunityFlagUpsertArgs>(args: SelectSubset<T, CommunityFlagUpsertArgs<ExtArgs>>): Prisma__CommunityFlagClient<$Result.GetResult<Prisma.$CommunityFlagPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CommunityFlags.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityFlagCountArgs} args - Arguments to filter CommunityFlags to count.
+     * @example
+     * // Count the number of CommunityFlags
+     * const count = await prisma.communityFlag.count({
+     *   where: {
+     *     // ... the filter for the CommunityFlags we want to count
+     *   }
+     * })
+    **/
+    count<T extends CommunityFlagCountArgs>(
+      args?: Subset<T, CommunityFlagCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CommunityFlagCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CommunityFlag.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityFlagAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CommunityFlagAggregateArgs>(args: Subset<T, CommunityFlagAggregateArgs>): Prisma.PrismaPromise<GetCommunityFlagAggregateType<T>>
+
+    /**
+     * Group by CommunityFlag.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityFlagGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CommunityFlagGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CommunityFlagGroupByArgs['orderBy'] }
+        : { orderBy?: CommunityFlagGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CommunityFlagGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCommunityFlagGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CommunityFlag model
+   */
+  readonly fields: CommunityFlagFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CommunityFlag.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CommunityFlagClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    report<T extends CommunityReportDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CommunityReportDefaultArgs<ExtArgs>>): Prisma__CommunityReportClient<$Result.GetResult<Prisma.$CommunityReportPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CommunityFlag model
+   */
+  interface CommunityFlagFieldRefs {
+    readonly id: FieldRef<"CommunityFlag", 'String'>
+    readonly report_id: FieldRef<"CommunityFlag", 'String'>
+    readonly user_id: FieldRef<"CommunityFlag", 'String'>
+    readonly reason: FieldRef<"CommunityFlag", 'String'>
+    readonly details: FieldRef<"CommunityFlag", 'String'>
+    readonly created_at: FieldRef<"CommunityFlag", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CommunityFlag findUnique
+   */
+  export type CommunityFlagFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityFlag
+     */
+    select?: CommunityFlagSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityFlag
+     */
+    omit?: CommunityFlagOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityFlagInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityFlag to fetch.
+     */
+    where: CommunityFlagWhereUniqueInput
+  }
+
+  /**
+   * CommunityFlag findUniqueOrThrow
+   */
+  export type CommunityFlagFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityFlag
+     */
+    select?: CommunityFlagSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityFlag
+     */
+    omit?: CommunityFlagOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityFlagInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityFlag to fetch.
+     */
+    where: CommunityFlagWhereUniqueInput
+  }
+
+  /**
+   * CommunityFlag findFirst
+   */
+  export type CommunityFlagFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityFlag
+     */
+    select?: CommunityFlagSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityFlag
+     */
+    omit?: CommunityFlagOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityFlagInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityFlag to fetch.
+     */
+    where?: CommunityFlagWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityFlags to fetch.
+     */
+    orderBy?: CommunityFlagOrderByWithRelationInput | CommunityFlagOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CommunityFlags.
+     */
+    cursor?: CommunityFlagWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityFlags from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityFlags.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CommunityFlags.
+     */
+    distinct?: CommunityFlagScalarFieldEnum | CommunityFlagScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityFlag findFirstOrThrow
+   */
+  export type CommunityFlagFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityFlag
+     */
+    select?: CommunityFlagSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityFlag
+     */
+    omit?: CommunityFlagOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityFlagInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityFlag to fetch.
+     */
+    where?: CommunityFlagWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityFlags to fetch.
+     */
+    orderBy?: CommunityFlagOrderByWithRelationInput | CommunityFlagOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CommunityFlags.
+     */
+    cursor?: CommunityFlagWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityFlags from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityFlags.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CommunityFlags.
+     */
+    distinct?: CommunityFlagScalarFieldEnum | CommunityFlagScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityFlag findMany
+   */
+  export type CommunityFlagFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityFlag
+     */
+    select?: CommunityFlagSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityFlag
+     */
+    omit?: CommunityFlagOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityFlagInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityFlags to fetch.
+     */
+    where?: CommunityFlagWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityFlags to fetch.
+     */
+    orderBy?: CommunityFlagOrderByWithRelationInput | CommunityFlagOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CommunityFlags.
+     */
+    cursor?: CommunityFlagWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityFlags from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityFlags.
+     */
+    skip?: number
+    distinct?: CommunityFlagScalarFieldEnum | CommunityFlagScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityFlag create
+   */
+  export type CommunityFlagCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityFlag
+     */
+    select?: CommunityFlagSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityFlag
+     */
+    omit?: CommunityFlagOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityFlagInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CommunityFlag.
+     */
+    data: XOR<CommunityFlagCreateInput, CommunityFlagUncheckedCreateInput>
+  }
+
+  /**
+   * CommunityFlag createMany
+   */
+  export type CommunityFlagCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CommunityFlags.
+     */
+    data: CommunityFlagCreateManyInput | CommunityFlagCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CommunityFlag createManyAndReturn
+   */
+  export type CommunityFlagCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityFlag
+     */
+    select?: CommunityFlagSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityFlag
+     */
+    omit?: CommunityFlagOmit<ExtArgs> | null
+    /**
+     * The data used to create many CommunityFlags.
+     */
+    data: CommunityFlagCreateManyInput | CommunityFlagCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityFlagIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CommunityFlag update
+   */
+  export type CommunityFlagUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityFlag
+     */
+    select?: CommunityFlagSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityFlag
+     */
+    omit?: CommunityFlagOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityFlagInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CommunityFlag.
+     */
+    data: XOR<CommunityFlagUpdateInput, CommunityFlagUncheckedUpdateInput>
+    /**
+     * Choose, which CommunityFlag to update.
+     */
+    where: CommunityFlagWhereUniqueInput
+  }
+
+  /**
+   * CommunityFlag updateMany
+   */
+  export type CommunityFlagUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CommunityFlags.
+     */
+    data: XOR<CommunityFlagUpdateManyMutationInput, CommunityFlagUncheckedUpdateManyInput>
+    /**
+     * Filter which CommunityFlags to update
+     */
+    where?: CommunityFlagWhereInput
+    /**
+     * Limit how many CommunityFlags to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CommunityFlag updateManyAndReturn
+   */
+  export type CommunityFlagUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityFlag
+     */
+    select?: CommunityFlagSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityFlag
+     */
+    omit?: CommunityFlagOmit<ExtArgs> | null
+    /**
+     * The data used to update CommunityFlags.
+     */
+    data: XOR<CommunityFlagUpdateManyMutationInput, CommunityFlagUncheckedUpdateManyInput>
+    /**
+     * Filter which CommunityFlags to update
+     */
+    where?: CommunityFlagWhereInput
+    /**
+     * Limit how many CommunityFlags to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityFlagIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CommunityFlag upsert
+   */
+  export type CommunityFlagUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityFlag
+     */
+    select?: CommunityFlagSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityFlag
+     */
+    omit?: CommunityFlagOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityFlagInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CommunityFlag to update in case it exists.
+     */
+    where: CommunityFlagWhereUniqueInput
+    /**
+     * In case the CommunityFlag found by the `where` argument doesn't exist, create a new CommunityFlag with this data.
+     */
+    create: XOR<CommunityFlagCreateInput, CommunityFlagUncheckedCreateInput>
+    /**
+     * In case the CommunityFlag was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CommunityFlagUpdateInput, CommunityFlagUncheckedUpdateInput>
+  }
+
+  /**
+   * CommunityFlag delete
+   */
+  export type CommunityFlagDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityFlag
+     */
+    select?: CommunityFlagSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityFlag
+     */
+    omit?: CommunityFlagOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityFlagInclude<ExtArgs> | null
+    /**
+     * Filter which CommunityFlag to delete.
+     */
+    where: CommunityFlagWhereUniqueInput
+  }
+
+  /**
+   * CommunityFlag deleteMany
+   */
+  export type CommunityFlagDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CommunityFlags to delete
+     */
+    where?: CommunityFlagWhereInput
+    /**
+     * Limit how many CommunityFlags to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CommunityFlag without action
+   */
+  export type CommunityFlagDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityFlag
+     */
+    select?: CommunityFlagSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityFlag
+     */
+    omit?: CommunityFlagOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityFlagInclude<ExtArgs> | null
   }
 
 
@@ -12003,10 +17162,66 @@ export namespace Prisma {
     priv_anonymous_reports: 'priv_anonymous_reports',
     priv_profile_visibility: 'priv_profile_visibility',
     membership: 'membership',
+    role: 'role',
     last_password_change: 'last_password_change'
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+  export const CommunityReportScalarFieldEnum: {
+    id: 'id',
+    user_id: 'user_id',
+    category: 'category',
+    title: 'title',
+    description: 'description',
+    location_name: 'location_name',
+    latitude: 'latitude',
+    longitude: 'longitude',
+    status: 'status',
+    severity: 'severity',
+    verification_count: 'verification_count',
+    dispute_count: 'dispute_count',
+    evidence_url: 'evidence_url',
+    created_at: 'created_at',
+    updated_at: 'updated_at',
+    resolved_at: 'resolved_at'
+  };
+
+  export type CommunityReportScalarFieldEnum = (typeof CommunityReportScalarFieldEnum)[keyof typeof CommunityReportScalarFieldEnum]
+
+
+  export const CommunityVerificationScalarFieldEnum: {
+    id: 'id',
+    report_id: 'report_id',
+    user_id: 'user_id',
+    created_at: 'created_at'
+  };
+
+  export type CommunityVerificationScalarFieldEnum = (typeof CommunityVerificationScalarFieldEnum)[keyof typeof CommunityVerificationScalarFieldEnum]
+
+
+  export const CommunityDisputeScalarFieldEnum: {
+    id: 'id',
+    report_id: 'report_id',
+    user_id: 'user_id',
+    reason: 'reason',
+    created_at: 'created_at'
+  };
+
+  export type CommunityDisputeScalarFieldEnum = (typeof CommunityDisputeScalarFieldEnum)[keyof typeof CommunityDisputeScalarFieldEnum]
+
+
+  export const CommunityFlagScalarFieldEnum: {
+    id: 'id',
+    report_id: 'report_id',
+    user_id: 'user_id',
+    reason: 'reason',
+    details: 'details',
+    created_at: 'created_at'
+  };
+
+  export type CommunityFlagScalarFieldEnum = (typeof CommunityFlagScalarFieldEnum)[keyof typeof CommunityFlagScalarFieldEnum]
 
 
   export const SessionScalarFieldEnum: {
@@ -12223,6 +17438,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'CommunityReportCategory'
+   */
+  export type EnumCommunityReportCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommunityReportCategory'>
+    
+
+
+  /**
+   * Reference to a field of type 'CommunityReportCategory[]'
+   */
+  export type ListEnumCommunityReportCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommunityReportCategory[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -12233,6 +17462,34 @@ export namespace Prisma {
    * Reference to a field of type 'Float[]'
    */
   export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'CommunityReportStatus'
+   */
+  export type EnumCommunityReportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommunityReportStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'CommunityReportStatus[]'
+   */
+  export type ListEnumCommunityReportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommunityReportStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'CommunityReportSeverity'
+   */
+  export type EnumCommunityReportSeverityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommunityReportSeverity'>
+    
+
+
+  /**
+   * Reference to a field of type 'CommunityReportSeverity[]'
+   */
+  export type ListEnumCommunityReportSeverityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommunityReportSeverity[]'>
     
   /**
    * Deep Input Types
@@ -12281,6 +17538,7 @@ export namespace Prisma {
     priv_anonymous_reports?: BoolFilter<"User"> | boolean
     priv_profile_visibility?: BoolFilter<"User"> | boolean
     membership?: StringFilter<"User"> | string
+    role?: StringFilter<"User"> | string
     last_password_change?: DateTimeNullableFilter<"User"> | Date | string | null
     login_histories?: LoginHistoryListRelationFilter
     journeys?: JourneyListRelationFilter
@@ -12288,6 +17546,10 @@ export namespace Prisma {
     notifications?: NotificationListRelationFilter
     preferences?: XOR<UserPreferenceNullableScalarRelationFilter, UserPreferenceWhereInput> | null
     ride_verifications?: RideVerificationListRelationFilter
+    community_reports?: CommunityReportListRelationFilter
+    community_verifications?: CommunityVerificationListRelationFilter
+    community_disputes?: CommunityDisputeListRelationFilter
+    community_flags?: CommunityFlagListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -12329,6 +17591,7 @@ export namespace Prisma {
     priv_anonymous_reports?: SortOrder
     priv_profile_visibility?: SortOrder
     membership?: SortOrder
+    role?: SortOrder
     last_password_change?: SortOrderInput | SortOrder
     login_histories?: LoginHistoryOrderByRelationAggregateInput
     journeys?: JourneyOrderByRelationAggregateInput
@@ -12336,6 +17599,10 @@ export namespace Prisma {
     notifications?: NotificationOrderByRelationAggregateInput
     preferences?: UserPreferenceOrderByWithRelationInput
     ride_verifications?: RideVerificationOrderByRelationAggregateInput
+    community_reports?: CommunityReportOrderByRelationAggregateInput
+    community_verifications?: CommunityVerificationOrderByRelationAggregateInput
+    community_disputes?: CommunityDisputeOrderByRelationAggregateInput
+    community_flags?: CommunityFlagOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -12380,6 +17647,7 @@ export namespace Prisma {
     priv_anonymous_reports?: BoolFilter<"User"> | boolean
     priv_profile_visibility?: BoolFilter<"User"> | boolean
     membership?: StringFilter<"User"> | string
+    role?: StringFilter<"User"> | string
     last_password_change?: DateTimeNullableFilter<"User"> | Date | string | null
     login_histories?: LoginHistoryListRelationFilter
     journeys?: JourneyListRelationFilter
@@ -12387,6 +17655,10 @@ export namespace Prisma {
     notifications?: NotificationListRelationFilter
     preferences?: XOR<UserPreferenceNullableScalarRelationFilter, UserPreferenceWhereInput> | null
     ride_verifications?: RideVerificationListRelationFilter
+    community_reports?: CommunityReportListRelationFilter
+    community_verifications?: CommunityVerificationListRelationFilter
+    community_disputes?: CommunityDisputeListRelationFilter
+    community_flags?: CommunityFlagListRelationFilter
   }, "id" | "firebase_uid" | "email" | "phone" | "username">
 
   export type UserOrderByWithAggregationInput = {
@@ -12428,6 +17700,7 @@ export namespace Prisma {
     priv_anonymous_reports?: SortOrder
     priv_profile_visibility?: SortOrder
     membership?: SortOrder
+    role?: SortOrder
     last_password_change?: SortOrderInput | SortOrder
     _count?: UserCountOrderByAggregateInput
     _avg?: UserAvgOrderByAggregateInput
@@ -12478,7 +17751,306 @@ export namespace Prisma {
     priv_anonymous_reports?: BoolWithAggregatesFilter<"User"> | boolean
     priv_profile_visibility?: BoolWithAggregatesFilter<"User"> | boolean
     membership?: StringWithAggregatesFilter<"User"> | string
+    role?: StringWithAggregatesFilter<"User"> | string
     last_password_change?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  }
+
+  export type CommunityReportWhereInput = {
+    AND?: CommunityReportWhereInput | CommunityReportWhereInput[]
+    OR?: CommunityReportWhereInput[]
+    NOT?: CommunityReportWhereInput | CommunityReportWhereInput[]
+    id?: StringFilter<"CommunityReport"> | string
+    user_id?: StringFilter<"CommunityReport"> | string
+    category?: EnumCommunityReportCategoryFilter<"CommunityReport"> | $Enums.CommunityReportCategory
+    title?: StringFilter<"CommunityReport"> | string
+    description?: StringFilter<"CommunityReport"> | string
+    location_name?: StringNullableFilter<"CommunityReport"> | string | null
+    latitude?: FloatNullableFilter<"CommunityReport"> | number | null
+    longitude?: FloatNullableFilter<"CommunityReport"> | number | null
+    status?: EnumCommunityReportStatusFilter<"CommunityReport"> | $Enums.CommunityReportStatus
+    severity?: EnumCommunityReportSeverityFilter<"CommunityReport"> | $Enums.CommunityReportSeverity
+    verification_count?: IntFilter<"CommunityReport"> | number
+    dispute_count?: IntFilter<"CommunityReport"> | number
+    evidence_url?: StringNullableFilter<"CommunityReport"> | string | null
+    created_at?: DateTimeFilter<"CommunityReport"> | Date | string
+    updated_at?: DateTimeFilter<"CommunityReport"> | Date | string
+    resolved_at?: DateTimeNullableFilter<"CommunityReport"> | Date | string | null
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    verifications?: CommunityVerificationListRelationFilter
+    disputes?: CommunityDisputeListRelationFilter
+    flags?: CommunityFlagListRelationFilter
+  }
+
+  export type CommunityReportOrderByWithRelationInput = {
+    id?: SortOrder
+    user_id?: SortOrder
+    category?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    location_name?: SortOrderInput | SortOrder
+    latitude?: SortOrderInput | SortOrder
+    longitude?: SortOrderInput | SortOrder
+    status?: SortOrder
+    severity?: SortOrder
+    verification_count?: SortOrder
+    dispute_count?: SortOrder
+    evidence_url?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    resolved_at?: SortOrderInput | SortOrder
+    user?: UserOrderByWithRelationInput
+    verifications?: CommunityVerificationOrderByRelationAggregateInput
+    disputes?: CommunityDisputeOrderByRelationAggregateInput
+    flags?: CommunityFlagOrderByRelationAggregateInput
+  }
+
+  export type CommunityReportWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: CommunityReportWhereInput | CommunityReportWhereInput[]
+    OR?: CommunityReportWhereInput[]
+    NOT?: CommunityReportWhereInput | CommunityReportWhereInput[]
+    user_id?: StringFilter<"CommunityReport"> | string
+    category?: EnumCommunityReportCategoryFilter<"CommunityReport"> | $Enums.CommunityReportCategory
+    title?: StringFilter<"CommunityReport"> | string
+    description?: StringFilter<"CommunityReport"> | string
+    location_name?: StringNullableFilter<"CommunityReport"> | string | null
+    latitude?: FloatNullableFilter<"CommunityReport"> | number | null
+    longitude?: FloatNullableFilter<"CommunityReport"> | number | null
+    status?: EnumCommunityReportStatusFilter<"CommunityReport"> | $Enums.CommunityReportStatus
+    severity?: EnumCommunityReportSeverityFilter<"CommunityReport"> | $Enums.CommunityReportSeverity
+    verification_count?: IntFilter<"CommunityReport"> | number
+    dispute_count?: IntFilter<"CommunityReport"> | number
+    evidence_url?: StringNullableFilter<"CommunityReport"> | string | null
+    created_at?: DateTimeFilter<"CommunityReport"> | Date | string
+    updated_at?: DateTimeFilter<"CommunityReport"> | Date | string
+    resolved_at?: DateTimeNullableFilter<"CommunityReport"> | Date | string | null
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    verifications?: CommunityVerificationListRelationFilter
+    disputes?: CommunityDisputeListRelationFilter
+    flags?: CommunityFlagListRelationFilter
+  }, "id">
+
+  export type CommunityReportOrderByWithAggregationInput = {
+    id?: SortOrder
+    user_id?: SortOrder
+    category?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    location_name?: SortOrderInput | SortOrder
+    latitude?: SortOrderInput | SortOrder
+    longitude?: SortOrderInput | SortOrder
+    status?: SortOrder
+    severity?: SortOrder
+    verification_count?: SortOrder
+    dispute_count?: SortOrder
+    evidence_url?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    resolved_at?: SortOrderInput | SortOrder
+    _count?: CommunityReportCountOrderByAggregateInput
+    _avg?: CommunityReportAvgOrderByAggregateInput
+    _max?: CommunityReportMaxOrderByAggregateInput
+    _min?: CommunityReportMinOrderByAggregateInput
+    _sum?: CommunityReportSumOrderByAggregateInput
+  }
+
+  export type CommunityReportScalarWhereWithAggregatesInput = {
+    AND?: CommunityReportScalarWhereWithAggregatesInput | CommunityReportScalarWhereWithAggregatesInput[]
+    OR?: CommunityReportScalarWhereWithAggregatesInput[]
+    NOT?: CommunityReportScalarWhereWithAggregatesInput | CommunityReportScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CommunityReport"> | string
+    user_id?: StringWithAggregatesFilter<"CommunityReport"> | string
+    category?: EnumCommunityReportCategoryWithAggregatesFilter<"CommunityReport"> | $Enums.CommunityReportCategory
+    title?: StringWithAggregatesFilter<"CommunityReport"> | string
+    description?: StringWithAggregatesFilter<"CommunityReport"> | string
+    location_name?: StringNullableWithAggregatesFilter<"CommunityReport"> | string | null
+    latitude?: FloatNullableWithAggregatesFilter<"CommunityReport"> | number | null
+    longitude?: FloatNullableWithAggregatesFilter<"CommunityReport"> | number | null
+    status?: EnumCommunityReportStatusWithAggregatesFilter<"CommunityReport"> | $Enums.CommunityReportStatus
+    severity?: EnumCommunityReportSeverityWithAggregatesFilter<"CommunityReport"> | $Enums.CommunityReportSeverity
+    verification_count?: IntWithAggregatesFilter<"CommunityReport"> | number
+    dispute_count?: IntWithAggregatesFilter<"CommunityReport"> | number
+    evidence_url?: StringNullableWithAggregatesFilter<"CommunityReport"> | string | null
+    created_at?: DateTimeWithAggregatesFilter<"CommunityReport"> | Date | string
+    updated_at?: DateTimeWithAggregatesFilter<"CommunityReport"> | Date | string
+    resolved_at?: DateTimeNullableWithAggregatesFilter<"CommunityReport"> | Date | string | null
+  }
+
+  export type CommunityVerificationWhereInput = {
+    AND?: CommunityVerificationWhereInput | CommunityVerificationWhereInput[]
+    OR?: CommunityVerificationWhereInput[]
+    NOT?: CommunityVerificationWhereInput | CommunityVerificationWhereInput[]
+    id?: StringFilter<"CommunityVerification"> | string
+    report_id?: StringFilter<"CommunityVerification"> | string
+    user_id?: StringFilter<"CommunityVerification"> | string
+    created_at?: DateTimeFilter<"CommunityVerification"> | Date | string
+    report?: XOR<CommunityReportScalarRelationFilter, CommunityReportWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type CommunityVerificationOrderByWithRelationInput = {
+    id?: SortOrder
+    report_id?: SortOrder
+    user_id?: SortOrder
+    created_at?: SortOrder
+    report?: CommunityReportOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type CommunityVerificationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    report_id_user_id?: CommunityVerificationReport_idUser_idCompoundUniqueInput
+    AND?: CommunityVerificationWhereInput | CommunityVerificationWhereInput[]
+    OR?: CommunityVerificationWhereInput[]
+    NOT?: CommunityVerificationWhereInput | CommunityVerificationWhereInput[]
+    report_id?: StringFilter<"CommunityVerification"> | string
+    user_id?: StringFilter<"CommunityVerification"> | string
+    created_at?: DateTimeFilter<"CommunityVerification"> | Date | string
+    report?: XOR<CommunityReportScalarRelationFilter, CommunityReportWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id" | "report_id_user_id">
+
+  export type CommunityVerificationOrderByWithAggregationInput = {
+    id?: SortOrder
+    report_id?: SortOrder
+    user_id?: SortOrder
+    created_at?: SortOrder
+    _count?: CommunityVerificationCountOrderByAggregateInput
+    _max?: CommunityVerificationMaxOrderByAggregateInput
+    _min?: CommunityVerificationMinOrderByAggregateInput
+  }
+
+  export type CommunityVerificationScalarWhereWithAggregatesInput = {
+    AND?: CommunityVerificationScalarWhereWithAggregatesInput | CommunityVerificationScalarWhereWithAggregatesInput[]
+    OR?: CommunityVerificationScalarWhereWithAggregatesInput[]
+    NOT?: CommunityVerificationScalarWhereWithAggregatesInput | CommunityVerificationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CommunityVerification"> | string
+    report_id?: StringWithAggregatesFilter<"CommunityVerification"> | string
+    user_id?: StringWithAggregatesFilter<"CommunityVerification"> | string
+    created_at?: DateTimeWithAggregatesFilter<"CommunityVerification"> | Date | string
+  }
+
+  export type CommunityDisputeWhereInput = {
+    AND?: CommunityDisputeWhereInput | CommunityDisputeWhereInput[]
+    OR?: CommunityDisputeWhereInput[]
+    NOT?: CommunityDisputeWhereInput | CommunityDisputeWhereInput[]
+    id?: StringFilter<"CommunityDispute"> | string
+    report_id?: StringFilter<"CommunityDispute"> | string
+    user_id?: StringFilter<"CommunityDispute"> | string
+    reason?: StringNullableFilter<"CommunityDispute"> | string | null
+    created_at?: DateTimeFilter<"CommunityDispute"> | Date | string
+    report?: XOR<CommunityReportScalarRelationFilter, CommunityReportWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type CommunityDisputeOrderByWithRelationInput = {
+    id?: SortOrder
+    report_id?: SortOrder
+    user_id?: SortOrder
+    reason?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    report?: CommunityReportOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type CommunityDisputeWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    report_id_user_id?: CommunityDisputeReport_idUser_idCompoundUniqueInput
+    AND?: CommunityDisputeWhereInput | CommunityDisputeWhereInput[]
+    OR?: CommunityDisputeWhereInput[]
+    NOT?: CommunityDisputeWhereInput | CommunityDisputeWhereInput[]
+    report_id?: StringFilter<"CommunityDispute"> | string
+    user_id?: StringFilter<"CommunityDispute"> | string
+    reason?: StringNullableFilter<"CommunityDispute"> | string | null
+    created_at?: DateTimeFilter<"CommunityDispute"> | Date | string
+    report?: XOR<CommunityReportScalarRelationFilter, CommunityReportWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id" | "report_id_user_id">
+
+  export type CommunityDisputeOrderByWithAggregationInput = {
+    id?: SortOrder
+    report_id?: SortOrder
+    user_id?: SortOrder
+    reason?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    _count?: CommunityDisputeCountOrderByAggregateInput
+    _max?: CommunityDisputeMaxOrderByAggregateInput
+    _min?: CommunityDisputeMinOrderByAggregateInput
+  }
+
+  export type CommunityDisputeScalarWhereWithAggregatesInput = {
+    AND?: CommunityDisputeScalarWhereWithAggregatesInput | CommunityDisputeScalarWhereWithAggregatesInput[]
+    OR?: CommunityDisputeScalarWhereWithAggregatesInput[]
+    NOT?: CommunityDisputeScalarWhereWithAggregatesInput | CommunityDisputeScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CommunityDispute"> | string
+    report_id?: StringWithAggregatesFilter<"CommunityDispute"> | string
+    user_id?: StringWithAggregatesFilter<"CommunityDispute"> | string
+    reason?: StringNullableWithAggregatesFilter<"CommunityDispute"> | string | null
+    created_at?: DateTimeWithAggregatesFilter<"CommunityDispute"> | Date | string
+  }
+
+  export type CommunityFlagWhereInput = {
+    AND?: CommunityFlagWhereInput | CommunityFlagWhereInput[]
+    OR?: CommunityFlagWhereInput[]
+    NOT?: CommunityFlagWhereInput | CommunityFlagWhereInput[]
+    id?: StringFilter<"CommunityFlag"> | string
+    report_id?: StringFilter<"CommunityFlag"> | string
+    user_id?: StringFilter<"CommunityFlag"> | string
+    reason?: StringFilter<"CommunityFlag"> | string
+    details?: StringNullableFilter<"CommunityFlag"> | string | null
+    created_at?: DateTimeFilter<"CommunityFlag"> | Date | string
+    report?: XOR<CommunityReportScalarRelationFilter, CommunityReportWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type CommunityFlagOrderByWithRelationInput = {
+    id?: SortOrder
+    report_id?: SortOrder
+    user_id?: SortOrder
+    reason?: SortOrder
+    details?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    report?: CommunityReportOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type CommunityFlagWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    report_id_user_id?: CommunityFlagReport_idUser_idCompoundUniqueInput
+    AND?: CommunityFlagWhereInput | CommunityFlagWhereInput[]
+    OR?: CommunityFlagWhereInput[]
+    NOT?: CommunityFlagWhereInput | CommunityFlagWhereInput[]
+    report_id?: StringFilter<"CommunityFlag"> | string
+    user_id?: StringFilter<"CommunityFlag"> | string
+    reason?: StringFilter<"CommunityFlag"> | string
+    details?: StringNullableFilter<"CommunityFlag"> | string | null
+    created_at?: DateTimeFilter<"CommunityFlag"> | Date | string
+    report?: XOR<CommunityReportScalarRelationFilter, CommunityReportWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id" | "report_id_user_id">
+
+  export type CommunityFlagOrderByWithAggregationInput = {
+    id?: SortOrder
+    report_id?: SortOrder
+    user_id?: SortOrder
+    reason?: SortOrder
+    details?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    _count?: CommunityFlagCountOrderByAggregateInput
+    _max?: CommunityFlagMaxOrderByAggregateInput
+    _min?: CommunityFlagMinOrderByAggregateInput
+  }
+
+  export type CommunityFlagScalarWhereWithAggregatesInput = {
+    AND?: CommunityFlagScalarWhereWithAggregatesInput | CommunityFlagScalarWhereWithAggregatesInput[]
+    OR?: CommunityFlagScalarWhereWithAggregatesInput[]
+    NOT?: CommunityFlagScalarWhereWithAggregatesInput | CommunityFlagScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CommunityFlag"> | string
+    report_id?: StringWithAggregatesFilter<"CommunityFlag"> | string
+    user_id?: StringWithAggregatesFilter<"CommunityFlag"> | string
+    reason?: StringWithAggregatesFilter<"CommunityFlag"> | string
+    details?: StringNullableWithAggregatesFilter<"CommunityFlag"> | string | null
+    created_at?: DateTimeWithAggregatesFilter<"CommunityFlag"> | Date | string
   }
 
   export type SessionWhereInput = {
@@ -13038,6 +18610,7 @@ export namespace Prisma {
     priv_anonymous_reports?: boolean
     priv_profile_visibility?: boolean
     membership?: string
+    role?: string
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -13045,6 +18618,10 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
+    community_reports?: CommunityReportCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -13086,6 +18663,7 @@ export namespace Prisma {
     priv_anonymous_reports?: boolean
     priv_profile_visibility?: boolean
     membership?: string
+    role?: string
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -13093,6 +18671,10 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeUncheckedCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -13134,6 +18716,7 @@ export namespace Prisma {
     priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -13141,6 +18724,10 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
+    community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -13182,6 +18769,7 @@ export namespace Prisma {
     priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -13189,6 +18777,10 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUncheckedUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -13230,6 +18822,7 @@ export namespace Prisma {
     priv_anonymous_reports?: boolean
     priv_profile_visibility?: boolean
     membership?: string
+    role?: string
     last_password_change?: Date | string | null
   }
 
@@ -13272,6 +18865,7 @@ export namespace Prisma {
     priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
@@ -13314,7 +18908,314 @@ export namespace Prisma {
     priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type CommunityReportCreateInput = {
+    id?: string
+    category?: $Enums.CommunityReportCategory
+    title: string
+    description: string
+    location_name?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    status?: $Enums.CommunityReportStatus
+    severity?: $Enums.CommunityReportSeverity
+    verification_count?: number
+    dispute_count?: number
+    evidence_url?: string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    resolved_at?: Date | string | null
+    user: UserCreateNestedOneWithoutCommunity_reportsInput
+    verifications?: CommunityVerificationCreateNestedManyWithoutReportInput
+    disputes?: CommunityDisputeCreateNestedManyWithoutReportInput
+    flags?: CommunityFlagCreateNestedManyWithoutReportInput
+  }
+
+  export type CommunityReportUncheckedCreateInput = {
+    id?: string
+    user_id: string
+    category?: $Enums.CommunityReportCategory
+    title: string
+    description: string
+    location_name?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    status?: $Enums.CommunityReportStatus
+    severity?: $Enums.CommunityReportSeverity
+    verification_count?: number
+    dispute_count?: number
+    evidence_url?: string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    resolved_at?: Date | string | null
+    verifications?: CommunityVerificationUncheckedCreateNestedManyWithoutReportInput
+    disputes?: CommunityDisputeUncheckedCreateNestedManyWithoutReportInput
+    flags?: CommunityFlagUncheckedCreateNestedManyWithoutReportInput
+  }
+
+  export type CommunityReportUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumCommunityReportCategoryFieldUpdateOperationsInput | $Enums.CommunityReportCategory
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    location_name?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: EnumCommunityReportStatusFieldUpdateOperationsInput | $Enums.CommunityReportStatus
+    severity?: EnumCommunityReportSeverityFieldUpdateOperationsInput | $Enums.CommunityReportSeverity
+    verification_count?: IntFieldUpdateOperationsInput | number
+    dispute_count?: IntFieldUpdateOperationsInput | number
+    evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    user?: UserUpdateOneRequiredWithoutCommunity_reportsNestedInput
+    verifications?: CommunityVerificationUpdateManyWithoutReportNestedInput
+    disputes?: CommunityDisputeUpdateManyWithoutReportNestedInput
+    flags?: CommunityFlagUpdateManyWithoutReportNestedInput
+  }
+
+  export type CommunityReportUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    category?: EnumCommunityReportCategoryFieldUpdateOperationsInput | $Enums.CommunityReportCategory
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    location_name?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: EnumCommunityReportStatusFieldUpdateOperationsInput | $Enums.CommunityReportStatus
+    severity?: EnumCommunityReportSeverityFieldUpdateOperationsInput | $Enums.CommunityReportSeverity
+    verification_count?: IntFieldUpdateOperationsInput | number
+    dispute_count?: IntFieldUpdateOperationsInput | number
+    evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verifications?: CommunityVerificationUncheckedUpdateManyWithoutReportNestedInput
+    disputes?: CommunityDisputeUncheckedUpdateManyWithoutReportNestedInput
+    flags?: CommunityFlagUncheckedUpdateManyWithoutReportNestedInput
+  }
+
+  export type CommunityReportCreateManyInput = {
+    id?: string
+    user_id: string
+    category?: $Enums.CommunityReportCategory
+    title: string
+    description: string
+    location_name?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    status?: $Enums.CommunityReportStatus
+    severity?: $Enums.CommunityReportSeverity
+    verification_count?: number
+    dispute_count?: number
+    evidence_url?: string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    resolved_at?: Date | string | null
+  }
+
+  export type CommunityReportUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumCommunityReportCategoryFieldUpdateOperationsInput | $Enums.CommunityReportCategory
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    location_name?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: EnumCommunityReportStatusFieldUpdateOperationsInput | $Enums.CommunityReportStatus
+    severity?: EnumCommunityReportSeverityFieldUpdateOperationsInput | $Enums.CommunityReportSeverity
+    verification_count?: IntFieldUpdateOperationsInput | number
+    dispute_count?: IntFieldUpdateOperationsInput | number
+    evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type CommunityReportUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    category?: EnumCommunityReportCategoryFieldUpdateOperationsInput | $Enums.CommunityReportCategory
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    location_name?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: EnumCommunityReportStatusFieldUpdateOperationsInput | $Enums.CommunityReportStatus
+    severity?: EnumCommunityReportSeverityFieldUpdateOperationsInput | $Enums.CommunityReportSeverity
+    verification_count?: IntFieldUpdateOperationsInput | number
+    dispute_count?: IntFieldUpdateOperationsInput | number
+    evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type CommunityVerificationCreateInput = {
+    id?: string
+    created_at?: Date | string
+    report: CommunityReportCreateNestedOneWithoutVerificationsInput
+    user: UserCreateNestedOneWithoutCommunity_verificationsInput
+  }
+
+  export type CommunityVerificationUncheckedCreateInput = {
+    id?: string
+    report_id: string
+    user_id: string
+    created_at?: Date | string
+  }
+
+  export type CommunityVerificationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    report?: CommunityReportUpdateOneRequiredWithoutVerificationsNestedInput
+    user?: UserUpdateOneRequiredWithoutCommunity_verificationsNestedInput
+  }
+
+  export type CommunityVerificationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    report_id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityVerificationCreateManyInput = {
+    id?: string
+    report_id: string
+    user_id: string
+    created_at?: Date | string
+  }
+
+  export type CommunityVerificationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityVerificationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    report_id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityDisputeCreateInput = {
+    id?: string
+    reason?: string | null
+    created_at?: Date | string
+    report: CommunityReportCreateNestedOneWithoutDisputesInput
+    user: UserCreateNestedOneWithoutCommunity_disputesInput
+  }
+
+  export type CommunityDisputeUncheckedCreateInput = {
+    id?: string
+    report_id: string
+    user_id: string
+    reason?: string | null
+    created_at?: Date | string
+  }
+
+  export type CommunityDisputeUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    report?: CommunityReportUpdateOneRequiredWithoutDisputesNestedInput
+    user?: UserUpdateOneRequiredWithoutCommunity_disputesNestedInput
+  }
+
+  export type CommunityDisputeUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    report_id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityDisputeCreateManyInput = {
+    id?: string
+    report_id: string
+    user_id: string
+    reason?: string | null
+    created_at?: Date | string
+  }
+
+  export type CommunityDisputeUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityDisputeUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    report_id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityFlagCreateInput = {
+    id?: string
+    reason: string
+    details?: string | null
+    created_at?: Date | string
+    report: CommunityReportCreateNestedOneWithoutFlagsInput
+    user: UserCreateNestedOneWithoutCommunity_flagsInput
+  }
+
+  export type CommunityFlagUncheckedCreateInput = {
+    id?: string
+    report_id: string
+    user_id: string
+    reason: string
+    details?: string | null
+    created_at?: Date | string
+  }
+
+  export type CommunityFlagUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    report?: CommunityReportUpdateOneRequiredWithoutFlagsNestedInput
+    user?: UserUpdateOneRequiredWithoutCommunity_flagsNestedInput
+  }
+
+  export type CommunityFlagUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    report_id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityFlagCreateManyInput = {
+    id?: string
+    report_id: string
+    user_id: string
+    reason: string
+    details?: string | null
+    created_at?: Date | string
+  }
+
+  export type CommunityFlagUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityFlagUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    report_id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SessionCreateInput = {
@@ -13997,6 +19898,30 @@ export namespace Prisma {
     none?: RideVerificationWhereInput
   }
 
+  export type CommunityReportListRelationFilter = {
+    every?: CommunityReportWhereInput
+    some?: CommunityReportWhereInput
+    none?: CommunityReportWhereInput
+  }
+
+  export type CommunityVerificationListRelationFilter = {
+    every?: CommunityVerificationWhereInput
+    some?: CommunityVerificationWhereInput
+    none?: CommunityVerificationWhereInput
+  }
+
+  export type CommunityDisputeListRelationFilter = {
+    every?: CommunityDisputeWhereInput
+    some?: CommunityDisputeWhereInput
+    none?: CommunityDisputeWhereInput
+  }
+
+  export type CommunityFlagListRelationFilter = {
+    every?: CommunityFlagWhereInput
+    some?: CommunityFlagWhereInput
+    none?: CommunityFlagWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -14019,6 +19944,22 @@ export namespace Prisma {
   }
 
   export type RideVerificationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CommunityReportOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CommunityVerificationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CommunityDisputeOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CommunityFlagOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -14061,6 +20002,7 @@ export namespace Prisma {
     priv_anonymous_reports?: SortOrder
     priv_profile_visibility?: SortOrder
     membership?: SortOrder
+    role?: SortOrder
     last_password_change?: SortOrder
   }
 
@@ -14106,6 +20048,7 @@ export namespace Prisma {
     priv_anonymous_reports?: SortOrder
     priv_profile_visibility?: SortOrder
     membership?: SortOrder
+    role?: SortOrder
     last_password_change?: SortOrder
   }
 
@@ -14147,6 +20090,7 @@ export namespace Prisma {
     priv_anonymous_reports?: SortOrder
     priv_profile_visibility?: SortOrder
     membership?: SortOrder
+    role?: SortOrder
     last_password_change?: SortOrder
   }
 
@@ -14268,6 +20212,252 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
+  export type EnumCommunityReportCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.CommunityReportCategory | EnumCommunityReportCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.CommunityReportCategory[] | ListEnumCommunityReportCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CommunityReportCategory[] | ListEnumCommunityReportCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumCommunityReportCategoryFilter<$PrismaModel> | $Enums.CommunityReportCategory
+  }
+
+  export type FloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type EnumCommunityReportStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.CommunityReportStatus | EnumCommunityReportStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CommunityReportStatus[] | ListEnumCommunityReportStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CommunityReportStatus[] | ListEnumCommunityReportStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCommunityReportStatusFilter<$PrismaModel> | $Enums.CommunityReportStatus
+  }
+
+  export type EnumCommunityReportSeverityFilter<$PrismaModel = never> = {
+    equals?: $Enums.CommunityReportSeverity | EnumCommunityReportSeverityFieldRefInput<$PrismaModel>
+    in?: $Enums.CommunityReportSeverity[] | ListEnumCommunityReportSeverityFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CommunityReportSeverity[] | ListEnumCommunityReportSeverityFieldRefInput<$PrismaModel>
+    not?: NestedEnumCommunityReportSeverityFilter<$PrismaModel> | $Enums.CommunityReportSeverity
+  }
+
+  export type UserScalarRelationFilter = {
+    is?: UserWhereInput
+    isNot?: UserWhereInput
+  }
+
+  export type CommunityReportCountOrderByAggregateInput = {
+    id?: SortOrder
+    user_id?: SortOrder
+    category?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    location_name?: SortOrder
+    latitude?: SortOrder
+    longitude?: SortOrder
+    status?: SortOrder
+    severity?: SortOrder
+    verification_count?: SortOrder
+    dispute_count?: SortOrder
+    evidence_url?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    resolved_at?: SortOrder
+  }
+
+  export type CommunityReportAvgOrderByAggregateInput = {
+    latitude?: SortOrder
+    longitude?: SortOrder
+    verification_count?: SortOrder
+    dispute_count?: SortOrder
+  }
+
+  export type CommunityReportMaxOrderByAggregateInput = {
+    id?: SortOrder
+    user_id?: SortOrder
+    category?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    location_name?: SortOrder
+    latitude?: SortOrder
+    longitude?: SortOrder
+    status?: SortOrder
+    severity?: SortOrder
+    verification_count?: SortOrder
+    dispute_count?: SortOrder
+    evidence_url?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    resolved_at?: SortOrder
+  }
+
+  export type CommunityReportMinOrderByAggregateInput = {
+    id?: SortOrder
+    user_id?: SortOrder
+    category?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    location_name?: SortOrder
+    latitude?: SortOrder
+    longitude?: SortOrder
+    status?: SortOrder
+    severity?: SortOrder
+    verification_count?: SortOrder
+    dispute_count?: SortOrder
+    evidence_url?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    resolved_at?: SortOrder
+  }
+
+  export type CommunityReportSumOrderByAggregateInput = {
+    latitude?: SortOrder
+    longitude?: SortOrder
+    verification_count?: SortOrder
+    dispute_count?: SortOrder
+  }
+
+  export type EnumCommunityReportCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CommunityReportCategory | EnumCommunityReportCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.CommunityReportCategory[] | ListEnumCommunityReportCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CommunityReportCategory[] | ListEnumCommunityReportCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumCommunityReportCategoryWithAggregatesFilter<$PrismaModel> | $Enums.CommunityReportCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCommunityReportCategoryFilter<$PrismaModel>
+    _max?: NestedEnumCommunityReportCategoryFilter<$PrismaModel>
+  }
+
+  export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
+  export type EnumCommunityReportStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CommunityReportStatus | EnumCommunityReportStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CommunityReportStatus[] | ListEnumCommunityReportStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CommunityReportStatus[] | ListEnumCommunityReportStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCommunityReportStatusWithAggregatesFilter<$PrismaModel> | $Enums.CommunityReportStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCommunityReportStatusFilter<$PrismaModel>
+    _max?: NestedEnumCommunityReportStatusFilter<$PrismaModel>
+  }
+
+  export type EnumCommunityReportSeverityWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CommunityReportSeverity | EnumCommunityReportSeverityFieldRefInput<$PrismaModel>
+    in?: $Enums.CommunityReportSeverity[] | ListEnumCommunityReportSeverityFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CommunityReportSeverity[] | ListEnumCommunityReportSeverityFieldRefInput<$PrismaModel>
+    not?: NestedEnumCommunityReportSeverityWithAggregatesFilter<$PrismaModel> | $Enums.CommunityReportSeverity
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCommunityReportSeverityFilter<$PrismaModel>
+    _max?: NestedEnumCommunityReportSeverityFilter<$PrismaModel>
+  }
+
+  export type CommunityReportScalarRelationFilter = {
+    is?: CommunityReportWhereInput
+    isNot?: CommunityReportWhereInput
+  }
+
+  export type CommunityVerificationReport_idUser_idCompoundUniqueInput = {
+    report_id: string
+    user_id: string
+  }
+
+  export type CommunityVerificationCountOrderByAggregateInput = {
+    id?: SortOrder
+    report_id?: SortOrder
+    user_id?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type CommunityVerificationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    report_id?: SortOrder
+    user_id?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type CommunityVerificationMinOrderByAggregateInput = {
+    id?: SortOrder
+    report_id?: SortOrder
+    user_id?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type CommunityDisputeReport_idUser_idCompoundUniqueInput = {
+    report_id: string
+    user_id: string
+  }
+
+  export type CommunityDisputeCountOrderByAggregateInput = {
+    id?: SortOrder
+    report_id?: SortOrder
+    user_id?: SortOrder
+    reason?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type CommunityDisputeMaxOrderByAggregateInput = {
+    id?: SortOrder
+    report_id?: SortOrder
+    user_id?: SortOrder
+    reason?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type CommunityDisputeMinOrderByAggregateInput = {
+    id?: SortOrder
+    report_id?: SortOrder
+    user_id?: SortOrder
+    reason?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type CommunityFlagReport_idUser_idCompoundUniqueInput = {
+    report_id: string
+    user_id: string
+  }
+
+  export type CommunityFlagCountOrderByAggregateInput = {
+    id?: SortOrder
+    report_id?: SortOrder
+    user_id?: SortOrder
+    reason?: SortOrder
+    details?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type CommunityFlagMaxOrderByAggregateInput = {
+    id?: SortOrder
+    report_id?: SortOrder
+    user_id?: SortOrder
+    reason?: SortOrder
+    details?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type CommunityFlagMinOrderByAggregateInput = {
+    id?: SortOrder
+    report_id?: SortOrder
+    user_id?: SortOrder
+    reason?: SortOrder
+    details?: SortOrder
+    created_at?: SortOrder
+  }
+
   export type SessionCountOrderByAggregateInput = {
     id?: SortOrder
     user_id?: SortOrder
@@ -14290,11 +20480,6 @@ export namespace Prisma {
     token?: SortOrder
     expires?: SortOrder
     created_at?: SortOrder
-  }
-
-  export type UserScalarRelationFilter = {
-    is?: UserWhereInput
-    isNot?: UserWhereInput
   }
 
   export type LoginHistoryCountOrderByAggregateInput = {
@@ -14599,6 +20784,34 @@ export namespace Prisma {
     connect?: RideVerificationWhereUniqueInput | RideVerificationWhereUniqueInput[]
   }
 
+  export type CommunityReportCreateNestedManyWithoutUserInput = {
+    create?: XOR<CommunityReportCreateWithoutUserInput, CommunityReportUncheckedCreateWithoutUserInput> | CommunityReportCreateWithoutUserInput[] | CommunityReportUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CommunityReportCreateOrConnectWithoutUserInput | CommunityReportCreateOrConnectWithoutUserInput[]
+    createMany?: CommunityReportCreateManyUserInputEnvelope
+    connect?: CommunityReportWhereUniqueInput | CommunityReportWhereUniqueInput[]
+  }
+
+  export type CommunityVerificationCreateNestedManyWithoutUserInput = {
+    create?: XOR<CommunityVerificationCreateWithoutUserInput, CommunityVerificationUncheckedCreateWithoutUserInput> | CommunityVerificationCreateWithoutUserInput[] | CommunityVerificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CommunityVerificationCreateOrConnectWithoutUserInput | CommunityVerificationCreateOrConnectWithoutUserInput[]
+    createMany?: CommunityVerificationCreateManyUserInputEnvelope
+    connect?: CommunityVerificationWhereUniqueInput | CommunityVerificationWhereUniqueInput[]
+  }
+
+  export type CommunityDisputeCreateNestedManyWithoutUserInput = {
+    create?: XOR<CommunityDisputeCreateWithoutUserInput, CommunityDisputeUncheckedCreateWithoutUserInput> | CommunityDisputeCreateWithoutUserInput[] | CommunityDisputeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CommunityDisputeCreateOrConnectWithoutUserInput | CommunityDisputeCreateOrConnectWithoutUserInput[]
+    createMany?: CommunityDisputeCreateManyUserInputEnvelope
+    connect?: CommunityDisputeWhereUniqueInput | CommunityDisputeWhereUniqueInput[]
+  }
+
+  export type CommunityFlagCreateNestedManyWithoutUserInput = {
+    create?: XOR<CommunityFlagCreateWithoutUserInput, CommunityFlagUncheckedCreateWithoutUserInput> | CommunityFlagCreateWithoutUserInput[] | CommunityFlagUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CommunityFlagCreateOrConnectWithoutUserInput | CommunityFlagCreateOrConnectWithoutUserInput[]
+    createMany?: CommunityFlagCreateManyUserInputEnvelope
+    connect?: CommunityFlagWhereUniqueInput | CommunityFlagWhereUniqueInput[]
+  }
+
   export type LoginHistoryUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<LoginHistoryCreateWithoutUserInput, LoginHistoryUncheckedCreateWithoutUserInput> | LoginHistoryCreateWithoutUserInput[] | LoginHistoryUncheckedCreateWithoutUserInput[]
     connectOrCreate?: LoginHistoryCreateOrConnectWithoutUserInput | LoginHistoryCreateOrConnectWithoutUserInput[]
@@ -14638,6 +20851,34 @@ export namespace Prisma {
     connectOrCreate?: RideVerificationCreateOrConnectWithoutUserInput | RideVerificationCreateOrConnectWithoutUserInput[]
     createMany?: RideVerificationCreateManyUserInputEnvelope
     connect?: RideVerificationWhereUniqueInput | RideVerificationWhereUniqueInput[]
+  }
+
+  export type CommunityReportUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<CommunityReportCreateWithoutUserInput, CommunityReportUncheckedCreateWithoutUserInput> | CommunityReportCreateWithoutUserInput[] | CommunityReportUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CommunityReportCreateOrConnectWithoutUserInput | CommunityReportCreateOrConnectWithoutUserInput[]
+    createMany?: CommunityReportCreateManyUserInputEnvelope
+    connect?: CommunityReportWhereUniqueInput | CommunityReportWhereUniqueInput[]
+  }
+
+  export type CommunityVerificationUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<CommunityVerificationCreateWithoutUserInput, CommunityVerificationUncheckedCreateWithoutUserInput> | CommunityVerificationCreateWithoutUserInput[] | CommunityVerificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CommunityVerificationCreateOrConnectWithoutUserInput | CommunityVerificationCreateOrConnectWithoutUserInput[]
+    createMany?: CommunityVerificationCreateManyUserInputEnvelope
+    connect?: CommunityVerificationWhereUniqueInput | CommunityVerificationWhereUniqueInput[]
+  }
+
+  export type CommunityDisputeUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<CommunityDisputeCreateWithoutUserInput, CommunityDisputeUncheckedCreateWithoutUserInput> | CommunityDisputeCreateWithoutUserInput[] | CommunityDisputeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CommunityDisputeCreateOrConnectWithoutUserInput | CommunityDisputeCreateOrConnectWithoutUserInput[]
+    createMany?: CommunityDisputeCreateManyUserInputEnvelope
+    connect?: CommunityDisputeWhereUniqueInput | CommunityDisputeWhereUniqueInput[]
+  }
+
+  export type CommunityFlagUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<CommunityFlagCreateWithoutUserInput, CommunityFlagUncheckedCreateWithoutUserInput> | CommunityFlagCreateWithoutUserInput[] | CommunityFlagUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CommunityFlagCreateOrConnectWithoutUserInput | CommunityFlagCreateOrConnectWithoutUserInput[]
+    createMany?: CommunityFlagCreateManyUserInputEnvelope
+    connect?: CommunityFlagWhereUniqueInput | CommunityFlagWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -14748,6 +20989,62 @@ export namespace Prisma {
     deleteMany?: RideVerificationScalarWhereInput | RideVerificationScalarWhereInput[]
   }
 
+  export type CommunityReportUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CommunityReportCreateWithoutUserInput, CommunityReportUncheckedCreateWithoutUserInput> | CommunityReportCreateWithoutUserInput[] | CommunityReportUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CommunityReportCreateOrConnectWithoutUserInput | CommunityReportCreateOrConnectWithoutUserInput[]
+    upsert?: CommunityReportUpsertWithWhereUniqueWithoutUserInput | CommunityReportUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CommunityReportCreateManyUserInputEnvelope
+    set?: CommunityReportWhereUniqueInput | CommunityReportWhereUniqueInput[]
+    disconnect?: CommunityReportWhereUniqueInput | CommunityReportWhereUniqueInput[]
+    delete?: CommunityReportWhereUniqueInput | CommunityReportWhereUniqueInput[]
+    connect?: CommunityReportWhereUniqueInput | CommunityReportWhereUniqueInput[]
+    update?: CommunityReportUpdateWithWhereUniqueWithoutUserInput | CommunityReportUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CommunityReportUpdateManyWithWhereWithoutUserInput | CommunityReportUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CommunityReportScalarWhereInput | CommunityReportScalarWhereInput[]
+  }
+
+  export type CommunityVerificationUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CommunityVerificationCreateWithoutUserInput, CommunityVerificationUncheckedCreateWithoutUserInput> | CommunityVerificationCreateWithoutUserInput[] | CommunityVerificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CommunityVerificationCreateOrConnectWithoutUserInput | CommunityVerificationCreateOrConnectWithoutUserInput[]
+    upsert?: CommunityVerificationUpsertWithWhereUniqueWithoutUserInput | CommunityVerificationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CommunityVerificationCreateManyUserInputEnvelope
+    set?: CommunityVerificationWhereUniqueInput | CommunityVerificationWhereUniqueInput[]
+    disconnect?: CommunityVerificationWhereUniqueInput | CommunityVerificationWhereUniqueInput[]
+    delete?: CommunityVerificationWhereUniqueInput | CommunityVerificationWhereUniqueInput[]
+    connect?: CommunityVerificationWhereUniqueInput | CommunityVerificationWhereUniqueInput[]
+    update?: CommunityVerificationUpdateWithWhereUniqueWithoutUserInput | CommunityVerificationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CommunityVerificationUpdateManyWithWhereWithoutUserInput | CommunityVerificationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CommunityVerificationScalarWhereInput | CommunityVerificationScalarWhereInput[]
+  }
+
+  export type CommunityDisputeUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CommunityDisputeCreateWithoutUserInput, CommunityDisputeUncheckedCreateWithoutUserInput> | CommunityDisputeCreateWithoutUserInput[] | CommunityDisputeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CommunityDisputeCreateOrConnectWithoutUserInput | CommunityDisputeCreateOrConnectWithoutUserInput[]
+    upsert?: CommunityDisputeUpsertWithWhereUniqueWithoutUserInput | CommunityDisputeUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CommunityDisputeCreateManyUserInputEnvelope
+    set?: CommunityDisputeWhereUniqueInput | CommunityDisputeWhereUniqueInput[]
+    disconnect?: CommunityDisputeWhereUniqueInput | CommunityDisputeWhereUniqueInput[]
+    delete?: CommunityDisputeWhereUniqueInput | CommunityDisputeWhereUniqueInput[]
+    connect?: CommunityDisputeWhereUniqueInput | CommunityDisputeWhereUniqueInput[]
+    update?: CommunityDisputeUpdateWithWhereUniqueWithoutUserInput | CommunityDisputeUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CommunityDisputeUpdateManyWithWhereWithoutUserInput | CommunityDisputeUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CommunityDisputeScalarWhereInput | CommunityDisputeScalarWhereInput[]
+  }
+
+  export type CommunityFlagUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CommunityFlagCreateWithoutUserInput, CommunityFlagUncheckedCreateWithoutUserInput> | CommunityFlagCreateWithoutUserInput[] | CommunityFlagUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CommunityFlagCreateOrConnectWithoutUserInput | CommunityFlagCreateOrConnectWithoutUserInput[]
+    upsert?: CommunityFlagUpsertWithWhereUniqueWithoutUserInput | CommunityFlagUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CommunityFlagCreateManyUserInputEnvelope
+    set?: CommunityFlagWhereUniqueInput | CommunityFlagWhereUniqueInput[]
+    disconnect?: CommunityFlagWhereUniqueInput | CommunityFlagWhereUniqueInput[]
+    delete?: CommunityFlagWhereUniqueInput | CommunityFlagWhereUniqueInput[]
+    connect?: CommunityFlagWhereUniqueInput | CommunityFlagWhereUniqueInput[]
+    update?: CommunityFlagUpdateWithWhereUniqueWithoutUserInput | CommunityFlagUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CommunityFlagUpdateManyWithWhereWithoutUserInput | CommunityFlagUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CommunityFlagScalarWhereInput | CommunityFlagScalarWhereInput[]
+  }
+
   export type LoginHistoryUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<LoginHistoryCreateWithoutUserInput, LoginHistoryUncheckedCreateWithoutUserInput> | LoginHistoryCreateWithoutUserInput[] | LoginHistoryUncheckedCreateWithoutUserInput[]
     connectOrCreate?: LoginHistoryCreateOrConnectWithoutUserInput | LoginHistoryCreateOrConnectWithoutUserInput[]
@@ -14826,6 +21123,306 @@ export namespace Prisma {
     update?: RideVerificationUpdateWithWhereUniqueWithoutUserInput | RideVerificationUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: RideVerificationUpdateManyWithWhereWithoutUserInput | RideVerificationUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: RideVerificationScalarWhereInput | RideVerificationScalarWhereInput[]
+  }
+
+  export type CommunityReportUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CommunityReportCreateWithoutUserInput, CommunityReportUncheckedCreateWithoutUserInput> | CommunityReportCreateWithoutUserInput[] | CommunityReportUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CommunityReportCreateOrConnectWithoutUserInput | CommunityReportCreateOrConnectWithoutUserInput[]
+    upsert?: CommunityReportUpsertWithWhereUniqueWithoutUserInput | CommunityReportUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CommunityReportCreateManyUserInputEnvelope
+    set?: CommunityReportWhereUniqueInput | CommunityReportWhereUniqueInput[]
+    disconnect?: CommunityReportWhereUniqueInput | CommunityReportWhereUniqueInput[]
+    delete?: CommunityReportWhereUniqueInput | CommunityReportWhereUniqueInput[]
+    connect?: CommunityReportWhereUniqueInput | CommunityReportWhereUniqueInput[]
+    update?: CommunityReportUpdateWithWhereUniqueWithoutUserInput | CommunityReportUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CommunityReportUpdateManyWithWhereWithoutUserInput | CommunityReportUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CommunityReportScalarWhereInput | CommunityReportScalarWhereInput[]
+  }
+
+  export type CommunityVerificationUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CommunityVerificationCreateWithoutUserInput, CommunityVerificationUncheckedCreateWithoutUserInput> | CommunityVerificationCreateWithoutUserInput[] | CommunityVerificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CommunityVerificationCreateOrConnectWithoutUserInput | CommunityVerificationCreateOrConnectWithoutUserInput[]
+    upsert?: CommunityVerificationUpsertWithWhereUniqueWithoutUserInput | CommunityVerificationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CommunityVerificationCreateManyUserInputEnvelope
+    set?: CommunityVerificationWhereUniqueInput | CommunityVerificationWhereUniqueInput[]
+    disconnect?: CommunityVerificationWhereUniqueInput | CommunityVerificationWhereUniqueInput[]
+    delete?: CommunityVerificationWhereUniqueInput | CommunityVerificationWhereUniqueInput[]
+    connect?: CommunityVerificationWhereUniqueInput | CommunityVerificationWhereUniqueInput[]
+    update?: CommunityVerificationUpdateWithWhereUniqueWithoutUserInput | CommunityVerificationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CommunityVerificationUpdateManyWithWhereWithoutUserInput | CommunityVerificationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CommunityVerificationScalarWhereInput | CommunityVerificationScalarWhereInput[]
+  }
+
+  export type CommunityDisputeUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CommunityDisputeCreateWithoutUserInput, CommunityDisputeUncheckedCreateWithoutUserInput> | CommunityDisputeCreateWithoutUserInput[] | CommunityDisputeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CommunityDisputeCreateOrConnectWithoutUserInput | CommunityDisputeCreateOrConnectWithoutUserInput[]
+    upsert?: CommunityDisputeUpsertWithWhereUniqueWithoutUserInput | CommunityDisputeUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CommunityDisputeCreateManyUserInputEnvelope
+    set?: CommunityDisputeWhereUniqueInput | CommunityDisputeWhereUniqueInput[]
+    disconnect?: CommunityDisputeWhereUniqueInput | CommunityDisputeWhereUniqueInput[]
+    delete?: CommunityDisputeWhereUniqueInput | CommunityDisputeWhereUniqueInput[]
+    connect?: CommunityDisputeWhereUniqueInput | CommunityDisputeWhereUniqueInput[]
+    update?: CommunityDisputeUpdateWithWhereUniqueWithoutUserInput | CommunityDisputeUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CommunityDisputeUpdateManyWithWhereWithoutUserInput | CommunityDisputeUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CommunityDisputeScalarWhereInput | CommunityDisputeScalarWhereInput[]
+  }
+
+  export type CommunityFlagUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CommunityFlagCreateWithoutUserInput, CommunityFlagUncheckedCreateWithoutUserInput> | CommunityFlagCreateWithoutUserInput[] | CommunityFlagUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CommunityFlagCreateOrConnectWithoutUserInput | CommunityFlagCreateOrConnectWithoutUserInput[]
+    upsert?: CommunityFlagUpsertWithWhereUniqueWithoutUserInput | CommunityFlagUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CommunityFlagCreateManyUserInputEnvelope
+    set?: CommunityFlagWhereUniqueInput | CommunityFlagWhereUniqueInput[]
+    disconnect?: CommunityFlagWhereUniqueInput | CommunityFlagWhereUniqueInput[]
+    delete?: CommunityFlagWhereUniqueInput | CommunityFlagWhereUniqueInput[]
+    connect?: CommunityFlagWhereUniqueInput | CommunityFlagWhereUniqueInput[]
+    update?: CommunityFlagUpdateWithWhereUniqueWithoutUserInput | CommunityFlagUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CommunityFlagUpdateManyWithWhereWithoutUserInput | CommunityFlagUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CommunityFlagScalarWhereInput | CommunityFlagScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutCommunity_reportsInput = {
+    create?: XOR<UserCreateWithoutCommunity_reportsInput, UserUncheckedCreateWithoutCommunity_reportsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCommunity_reportsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type CommunityVerificationCreateNestedManyWithoutReportInput = {
+    create?: XOR<CommunityVerificationCreateWithoutReportInput, CommunityVerificationUncheckedCreateWithoutReportInput> | CommunityVerificationCreateWithoutReportInput[] | CommunityVerificationUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: CommunityVerificationCreateOrConnectWithoutReportInput | CommunityVerificationCreateOrConnectWithoutReportInput[]
+    createMany?: CommunityVerificationCreateManyReportInputEnvelope
+    connect?: CommunityVerificationWhereUniqueInput | CommunityVerificationWhereUniqueInput[]
+  }
+
+  export type CommunityDisputeCreateNestedManyWithoutReportInput = {
+    create?: XOR<CommunityDisputeCreateWithoutReportInput, CommunityDisputeUncheckedCreateWithoutReportInput> | CommunityDisputeCreateWithoutReportInput[] | CommunityDisputeUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: CommunityDisputeCreateOrConnectWithoutReportInput | CommunityDisputeCreateOrConnectWithoutReportInput[]
+    createMany?: CommunityDisputeCreateManyReportInputEnvelope
+    connect?: CommunityDisputeWhereUniqueInput | CommunityDisputeWhereUniqueInput[]
+  }
+
+  export type CommunityFlagCreateNestedManyWithoutReportInput = {
+    create?: XOR<CommunityFlagCreateWithoutReportInput, CommunityFlagUncheckedCreateWithoutReportInput> | CommunityFlagCreateWithoutReportInput[] | CommunityFlagUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: CommunityFlagCreateOrConnectWithoutReportInput | CommunityFlagCreateOrConnectWithoutReportInput[]
+    createMany?: CommunityFlagCreateManyReportInputEnvelope
+    connect?: CommunityFlagWhereUniqueInput | CommunityFlagWhereUniqueInput[]
+  }
+
+  export type CommunityVerificationUncheckedCreateNestedManyWithoutReportInput = {
+    create?: XOR<CommunityVerificationCreateWithoutReportInput, CommunityVerificationUncheckedCreateWithoutReportInput> | CommunityVerificationCreateWithoutReportInput[] | CommunityVerificationUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: CommunityVerificationCreateOrConnectWithoutReportInput | CommunityVerificationCreateOrConnectWithoutReportInput[]
+    createMany?: CommunityVerificationCreateManyReportInputEnvelope
+    connect?: CommunityVerificationWhereUniqueInput | CommunityVerificationWhereUniqueInput[]
+  }
+
+  export type CommunityDisputeUncheckedCreateNestedManyWithoutReportInput = {
+    create?: XOR<CommunityDisputeCreateWithoutReportInput, CommunityDisputeUncheckedCreateWithoutReportInput> | CommunityDisputeCreateWithoutReportInput[] | CommunityDisputeUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: CommunityDisputeCreateOrConnectWithoutReportInput | CommunityDisputeCreateOrConnectWithoutReportInput[]
+    createMany?: CommunityDisputeCreateManyReportInputEnvelope
+    connect?: CommunityDisputeWhereUniqueInput | CommunityDisputeWhereUniqueInput[]
+  }
+
+  export type CommunityFlagUncheckedCreateNestedManyWithoutReportInput = {
+    create?: XOR<CommunityFlagCreateWithoutReportInput, CommunityFlagUncheckedCreateWithoutReportInput> | CommunityFlagCreateWithoutReportInput[] | CommunityFlagUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: CommunityFlagCreateOrConnectWithoutReportInput | CommunityFlagCreateOrConnectWithoutReportInput[]
+    createMany?: CommunityFlagCreateManyReportInputEnvelope
+    connect?: CommunityFlagWhereUniqueInput | CommunityFlagWhereUniqueInput[]
+  }
+
+  export type EnumCommunityReportCategoryFieldUpdateOperationsInput = {
+    set?: $Enums.CommunityReportCategory
+  }
+
+  export type NullableFloatFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type EnumCommunityReportStatusFieldUpdateOperationsInput = {
+    set?: $Enums.CommunityReportStatus
+  }
+
+  export type EnumCommunityReportSeverityFieldUpdateOperationsInput = {
+    set?: $Enums.CommunityReportSeverity
+  }
+
+  export type UserUpdateOneRequiredWithoutCommunity_reportsNestedInput = {
+    create?: XOR<UserCreateWithoutCommunity_reportsInput, UserUncheckedCreateWithoutCommunity_reportsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCommunity_reportsInput
+    upsert?: UserUpsertWithoutCommunity_reportsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCommunity_reportsInput, UserUpdateWithoutCommunity_reportsInput>, UserUncheckedUpdateWithoutCommunity_reportsInput>
+  }
+
+  export type CommunityVerificationUpdateManyWithoutReportNestedInput = {
+    create?: XOR<CommunityVerificationCreateWithoutReportInput, CommunityVerificationUncheckedCreateWithoutReportInput> | CommunityVerificationCreateWithoutReportInput[] | CommunityVerificationUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: CommunityVerificationCreateOrConnectWithoutReportInput | CommunityVerificationCreateOrConnectWithoutReportInput[]
+    upsert?: CommunityVerificationUpsertWithWhereUniqueWithoutReportInput | CommunityVerificationUpsertWithWhereUniqueWithoutReportInput[]
+    createMany?: CommunityVerificationCreateManyReportInputEnvelope
+    set?: CommunityVerificationWhereUniqueInput | CommunityVerificationWhereUniqueInput[]
+    disconnect?: CommunityVerificationWhereUniqueInput | CommunityVerificationWhereUniqueInput[]
+    delete?: CommunityVerificationWhereUniqueInput | CommunityVerificationWhereUniqueInput[]
+    connect?: CommunityVerificationWhereUniqueInput | CommunityVerificationWhereUniqueInput[]
+    update?: CommunityVerificationUpdateWithWhereUniqueWithoutReportInput | CommunityVerificationUpdateWithWhereUniqueWithoutReportInput[]
+    updateMany?: CommunityVerificationUpdateManyWithWhereWithoutReportInput | CommunityVerificationUpdateManyWithWhereWithoutReportInput[]
+    deleteMany?: CommunityVerificationScalarWhereInput | CommunityVerificationScalarWhereInput[]
+  }
+
+  export type CommunityDisputeUpdateManyWithoutReportNestedInput = {
+    create?: XOR<CommunityDisputeCreateWithoutReportInput, CommunityDisputeUncheckedCreateWithoutReportInput> | CommunityDisputeCreateWithoutReportInput[] | CommunityDisputeUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: CommunityDisputeCreateOrConnectWithoutReportInput | CommunityDisputeCreateOrConnectWithoutReportInput[]
+    upsert?: CommunityDisputeUpsertWithWhereUniqueWithoutReportInput | CommunityDisputeUpsertWithWhereUniqueWithoutReportInput[]
+    createMany?: CommunityDisputeCreateManyReportInputEnvelope
+    set?: CommunityDisputeWhereUniqueInput | CommunityDisputeWhereUniqueInput[]
+    disconnect?: CommunityDisputeWhereUniqueInput | CommunityDisputeWhereUniqueInput[]
+    delete?: CommunityDisputeWhereUniqueInput | CommunityDisputeWhereUniqueInput[]
+    connect?: CommunityDisputeWhereUniqueInput | CommunityDisputeWhereUniqueInput[]
+    update?: CommunityDisputeUpdateWithWhereUniqueWithoutReportInput | CommunityDisputeUpdateWithWhereUniqueWithoutReportInput[]
+    updateMany?: CommunityDisputeUpdateManyWithWhereWithoutReportInput | CommunityDisputeUpdateManyWithWhereWithoutReportInput[]
+    deleteMany?: CommunityDisputeScalarWhereInput | CommunityDisputeScalarWhereInput[]
+  }
+
+  export type CommunityFlagUpdateManyWithoutReportNestedInput = {
+    create?: XOR<CommunityFlagCreateWithoutReportInput, CommunityFlagUncheckedCreateWithoutReportInput> | CommunityFlagCreateWithoutReportInput[] | CommunityFlagUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: CommunityFlagCreateOrConnectWithoutReportInput | CommunityFlagCreateOrConnectWithoutReportInput[]
+    upsert?: CommunityFlagUpsertWithWhereUniqueWithoutReportInput | CommunityFlagUpsertWithWhereUniqueWithoutReportInput[]
+    createMany?: CommunityFlagCreateManyReportInputEnvelope
+    set?: CommunityFlagWhereUniqueInput | CommunityFlagWhereUniqueInput[]
+    disconnect?: CommunityFlagWhereUniqueInput | CommunityFlagWhereUniqueInput[]
+    delete?: CommunityFlagWhereUniqueInput | CommunityFlagWhereUniqueInput[]
+    connect?: CommunityFlagWhereUniqueInput | CommunityFlagWhereUniqueInput[]
+    update?: CommunityFlagUpdateWithWhereUniqueWithoutReportInput | CommunityFlagUpdateWithWhereUniqueWithoutReportInput[]
+    updateMany?: CommunityFlagUpdateManyWithWhereWithoutReportInput | CommunityFlagUpdateManyWithWhereWithoutReportInput[]
+    deleteMany?: CommunityFlagScalarWhereInput | CommunityFlagScalarWhereInput[]
+  }
+
+  export type CommunityVerificationUncheckedUpdateManyWithoutReportNestedInput = {
+    create?: XOR<CommunityVerificationCreateWithoutReportInput, CommunityVerificationUncheckedCreateWithoutReportInput> | CommunityVerificationCreateWithoutReportInput[] | CommunityVerificationUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: CommunityVerificationCreateOrConnectWithoutReportInput | CommunityVerificationCreateOrConnectWithoutReportInput[]
+    upsert?: CommunityVerificationUpsertWithWhereUniqueWithoutReportInput | CommunityVerificationUpsertWithWhereUniqueWithoutReportInput[]
+    createMany?: CommunityVerificationCreateManyReportInputEnvelope
+    set?: CommunityVerificationWhereUniqueInput | CommunityVerificationWhereUniqueInput[]
+    disconnect?: CommunityVerificationWhereUniqueInput | CommunityVerificationWhereUniqueInput[]
+    delete?: CommunityVerificationWhereUniqueInput | CommunityVerificationWhereUniqueInput[]
+    connect?: CommunityVerificationWhereUniqueInput | CommunityVerificationWhereUniqueInput[]
+    update?: CommunityVerificationUpdateWithWhereUniqueWithoutReportInput | CommunityVerificationUpdateWithWhereUniqueWithoutReportInput[]
+    updateMany?: CommunityVerificationUpdateManyWithWhereWithoutReportInput | CommunityVerificationUpdateManyWithWhereWithoutReportInput[]
+    deleteMany?: CommunityVerificationScalarWhereInput | CommunityVerificationScalarWhereInput[]
+  }
+
+  export type CommunityDisputeUncheckedUpdateManyWithoutReportNestedInput = {
+    create?: XOR<CommunityDisputeCreateWithoutReportInput, CommunityDisputeUncheckedCreateWithoutReportInput> | CommunityDisputeCreateWithoutReportInput[] | CommunityDisputeUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: CommunityDisputeCreateOrConnectWithoutReportInput | CommunityDisputeCreateOrConnectWithoutReportInput[]
+    upsert?: CommunityDisputeUpsertWithWhereUniqueWithoutReportInput | CommunityDisputeUpsertWithWhereUniqueWithoutReportInput[]
+    createMany?: CommunityDisputeCreateManyReportInputEnvelope
+    set?: CommunityDisputeWhereUniqueInput | CommunityDisputeWhereUniqueInput[]
+    disconnect?: CommunityDisputeWhereUniqueInput | CommunityDisputeWhereUniqueInput[]
+    delete?: CommunityDisputeWhereUniqueInput | CommunityDisputeWhereUniqueInput[]
+    connect?: CommunityDisputeWhereUniqueInput | CommunityDisputeWhereUniqueInput[]
+    update?: CommunityDisputeUpdateWithWhereUniqueWithoutReportInput | CommunityDisputeUpdateWithWhereUniqueWithoutReportInput[]
+    updateMany?: CommunityDisputeUpdateManyWithWhereWithoutReportInput | CommunityDisputeUpdateManyWithWhereWithoutReportInput[]
+    deleteMany?: CommunityDisputeScalarWhereInput | CommunityDisputeScalarWhereInput[]
+  }
+
+  export type CommunityFlagUncheckedUpdateManyWithoutReportNestedInput = {
+    create?: XOR<CommunityFlagCreateWithoutReportInput, CommunityFlagUncheckedCreateWithoutReportInput> | CommunityFlagCreateWithoutReportInput[] | CommunityFlagUncheckedCreateWithoutReportInput[]
+    connectOrCreate?: CommunityFlagCreateOrConnectWithoutReportInput | CommunityFlagCreateOrConnectWithoutReportInput[]
+    upsert?: CommunityFlagUpsertWithWhereUniqueWithoutReportInput | CommunityFlagUpsertWithWhereUniqueWithoutReportInput[]
+    createMany?: CommunityFlagCreateManyReportInputEnvelope
+    set?: CommunityFlagWhereUniqueInput | CommunityFlagWhereUniqueInput[]
+    disconnect?: CommunityFlagWhereUniqueInput | CommunityFlagWhereUniqueInput[]
+    delete?: CommunityFlagWhereUniqueInput | CommunityFlagWhereUniqueInput[]
+    connect?: CommunityFlagWhereUniqueInput | CommunityFlagWhereUniqueInput[]
+    update?: CommunityFlagUpdateWithWhereUniqueWithoutReportInput | CommunityFlagUpdateWithWhereUniqueWithoutReportInput[]
+    updateMany?: CommunityFlagUpdateManyWithWhereWithoutReportInput | CommunityFlagUpdateManyWithWhereWithoutReportInput[]
+    deleteMany?: CommunityFlagScalarWhereInput | CommunityFlagScalarWhereInput[]
+  }
+
+  export type CommunityReportCreateNestedOneWithoutVerificationsInput = {
+    create?: XOR<CommunityReportCreateWithoutVerificationsInput, CommunityReportUncheckedCreateWithoutVerificationsInput>
+    connectOrCreate?: CommunityReportCreateOrConnectWithoutVerificationsInput
+    connect?: CommunityReportWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutCommunity_verificationsInput = {
+    create?: XOR<UserCreateWithoutCommunity_verificationsInput, UserUncheckedCreateWithoutCommunity_verificationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCommunity_verificationsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type CommunityReportUpdateOneRequiredWithoutVerificationsNestedInput = {
+    create?: XOR<CommunityReportCreateWithoutVerificationsInput, CommunityReportUncheckedCreateWithoutVerificationsInput>
+    connectOrCreate?: CommunityReportCreateOrConnectWithoutVerificationsInput
+    upsert?: CommunityReportUpsertWithoutVerificationsInput
+    connect?: CommunityReportWhereUniqueInput
+    update?: XOR<XOR<CommunityReportUpdateToOneWithWhereWithoutVerificationsInput, CommunityReportUpdateWithoutVerificationsInput>, CommunityReportUncheckedUpdateWithoutVerificationsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutCommunity_verificationsNestedInput = {
+    create?: XOR<UserCreateWithoutCommunity_verificationsInput, UserUncheckedCreateWithoutCommunity_verificationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCommunity_verificationsInput
+    upsert?: UserUpsertWithoutCommunity_verificationsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCommunity_verificationsInput, UserUpdateWithoutCommunity_verificationsInput>, UserUncheckedUpdateWithoutCommunity_verificationsInput>
+  }
+
+  export type CommunityReportCreateNestedOneWithoutDisputesInput = {
+    create?: XOR<CommunityReportCreateWithoutDisputesInput, CommunityReportUncheckedCreateWithoutDisputesInput>
+    connectOrCreate?: CommunityReportCreateOrConnectWithoutDisputesInput
+    connect?: CommunityReportWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutCommunity_disputesInput = {
+    create?: XOR<UserCreateWithoutCommunity_disputesInput, UserUncheckedCreateWithoutCommunity_disputesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCommunity_disputesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type CommunityReportUpdateOneRequiredWithoutDisputesNestedInput = {
+    create?: XOR<CommunityReportCreateWithoutDisputesInput, CommunityReportUncheckedCreateWithoutDisputesInput>
+    connectOrCreate?: CommunityReportCreateOrConnectWithoutDisputesInput
+    upsert?: CommunityReportUpsertWithoutDisputesInput
+    connect?: CommunityReportWhereUniqueInput
+    update?: XOR<XOR<CommunityReportUpdateToOneWithWhereWithoutDisputesInput, CommunityReportUpdateWithoutDisputesInput>, CommunityReportUncheckedUpdateWithoutDisputesInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutCommunity_disputesNestedInput = {
+    create?: XOR<UserCreateWithoutCommunity_disputesInput, UserUncheckedCreateWithoutCommunity_disputesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCommunity_disputesInput
+    upsert?: UserUpsertWithoutCommunity_disputesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCommunity_disputesInput, UserUpdateWithoutCommunity_disputesInput>, UserUncheckedUpdateWithoutCommunity_disputesInput>
+  }
+
+  export type CommunityReportCreateNestedOneWithoutFlagsInput = {
+    create?: XOR<CommunityReportCreateWithoutFlagsInput, CommunityReportUncheckedCreateWithoutFlagsInput>
+    connectOrCreate?: CommunityReportCreateOrConnectWithoutFlagsInput
+    connect?: CommunityReportWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutCommunity_flagsInput = {
+    create?: XOR<UserCreateWithoutCommunity_flagsInput, UserUncheckedCreateWithoutCommunity_flagsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCommunity_flagsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type CommunityReportUpdateOneRequiredWithoutFlagsNestedInput = {
+    create?: XOR<CommunityReportCreateWithoutFlagsInput, CommunityReportUncheckedCreateWithoutFlagsInput>
+    connectOrCreate?: CommunityReportCreateOrConnectWithoutFlagsInput
+    upsert?: CommunityReportUpsertWithoutFlagsInput
+    connect?: CommunityReportWhereUniqueInput
+    update?: XOR<XOR<CommunityReportUpdateToOneWithWhereWithoutFlagsInput, CommunityReportUpdateWithoutFlagsInput>, CommunityReportUncheckedUpdateWithoutFlagsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutCommunity_flagsNestedInput = {
+    create?: XOR<UserCreateWithoutCommunity_flagsInput, UserUncheckedCreateWithoutCommunity_flagsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCommunity_flagsInput
+    upsert?: UserUpsertWithoutCommunity_flagsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCommunity_flagsInput, UserUpdateWithoutCommunity_flagsInput>, UserUncheckedUpdateWithoutCommunity_flagsInput>
   }
 
   export type UserCreateNestedOneWithoutLogin_historiesInput = {
@@ -15117,6 +21714,84 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
+  export type NestedEnumCommunityReportCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.CommunityReportCategory | EnumCommunityReportCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.CommunityReportCategory[] | ListEnumCommunityReportCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CommunityReportCategory[] | ListEnumCommunityReportCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumCommunityReportCategoryFilter<$PrismaModel> | $Enums.CommunityReportCategory
+  }
+
+  export type NestedFloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedEnumCommunityReportStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.CommunityReportStatus | EnumCommunityReportStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CommunityReportStatus[] | ListEnumCommunityReportStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CommunityReportStatus[] | ListEnumCommunityReportStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCommunityReportStatusFilter<$PrismaModel> | $Enums.CommunityReportStatus
+  }
+
+  export type NestedEnumCommunityReportSeverityFilter<$PrismaModel = never> = {
+    equals?: $Enums.CommunityReportSeverity | EnumCommunityReportSeverityFieldRefInput<$PrismaModel>
+    in?: $Enums.CommunityReportSeverity[] | ListEnumCommunityReportSeverityFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CommunityReportSeverity[] | ListEnumCommunityReportSeverityFieldRefInput<$PrismaModel>
+    not?: NestedEnumCommunityReportSeverityFilter<$PrismaModel> | $Enums.CommunityReportSeverity
+  }
+
+  export type NestedEnumCommunityReportCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CommunityReportCategory | EnumCommunityReportCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.CommunityReportCategory[] | ListEnumCommunityReportCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CommunityReportCategory[] | ListEnumCommunityReportCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumCommunityReportCategoryWithAggregatesFilter<$PrismaModel> | $Enums.CommunityReportCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCommunityReportCategoryFilter<$PrismaModel>
+    _max?: NestedEnumCommunityReportCategoryFilter<$PrismaModel>
+  }
+
+  export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumCommunityReportStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CommunityReportStatus | EnumCommunityReportStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CommunityReportStatus[] | ListEnumCommunityReportStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CommunityReportStatus[] | ListEnumCommunityReportStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCommunityReportStatusWithAggregatesFilter<$PrismaModel> | $Enums.CommunityReportStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCommunityReportStatusFilter<$PrismaModel>
+    _max?: NestedEnumCommunityReportStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumCommunityReportSeverityWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CommunityReportSeverity | EnumCommunityReportSeverityFieldRefInput<$PrismaModel>
+    in?: $Enums.CommunityReportSeverity[] | ListEnumCommunityReportSeverityFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CommunityReportSeverity[] | ListEnumCommunityReportSeverityFieldRefInput<$PrismaModel>
+    not?: NestedEnumCommunityReportSeverityWithAggregatesFilter<$PrismaModel> | $Enums.CommunityReportSeverity
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCommunityReportSeverityFilter<$PrismaModel>
+    _max?: NestedEnumCommunityReportSeverityFilter<$PrismaModel>
+  }
+
   export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
     in?: number[] | ListFloatFieldRefInput<$PrismaModel>
@@ -15304,6 +21979,130 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type CommunityReportCreateWithoutUserInput = {
+    id?: string
+    category?: $Enums.CommunityReportCategory
+    title: string
+    description: string
+    location_name?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    status?: $Enums.CommunityReportStatus
+    severity?: $Enums.CommunityReportSeverity
+    verification_count?: number
+    dispute_count?: number
+    evidence_url?: string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    resolved_at?: Date | string | null
+    verifications?: CommunityVerificationCreateNestedManyWithoutReportInput
+    disputes?: CommunityDisputeCreateNestedManyWithoutReportInput
+    flags?: CommunityFlagCreateNestedManyWithoutReportInput
+  }
+
+  export type CommunityReportUncheckedCreateWithoutUserInput = {
+    id?: string
+    category?: $Enums.CommunityReportCategory
+    title: string
+    description: string
+    location_name?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    status?: $Enums.CommunityReportStatus
+    severity?: $Enums.CommunityReportSeverity
+    verification_count?: number
+    dispute_count?: number
+    evidence_url?: string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    resolved_at?: Date | string | null
+    verifications?: CommunityVerificationUncheckedCreateNestedManyWithoutReportInput
+    disputes?: CommunityDisputeUncheckedCreateNestedManyWithoutReportInput
+    flags?: CommunityFlagUncheckedCreateNestedManyWithoutReportInput
+  }
+
+  export type CommunityReportCreateOrConnectWithoutUserInput = {
+    where: CommunityReportWhereUniqueInput
+    create: XOR<CommunityReportCreateWithoutUserInput, CommunityReportUncheckedCreateWithoutUserInput>
+  }
+
+  export type CommunityReportCreateManyUserInputEnvelope = {
+    data: CommunityReportCreateManyUserInput | CommunityReportCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CommunityVerificationCreateWithoutUserInput = {
+    id?: string
+    created_at?: Date | string
+    report: CommunityReportCreateNestedOneWithoutVerificationsInput
+  }
+
+  export type CommunityVerificationUncheckedCreateWithoutUserInput = {
+    id?: string
+    report_id: string
+    created_at?: Date | string
+  }
+
+  export type CommunityVerificationCreateOrConnectWithoutUserInput = {
+    where: CommunityVerificationWhereUniqueInput
+    create: XOR<CommunityVerificationCreateWithoutUserInput, CommunityVerificationUncheckedCreateWithoutUserInput>
+  }
+
+  export type CommunityVerificationCreateManyUserInputEnvelope = {
+    data: CommunityVerificationCreateManyUserInput | CommunityVerificationCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CommunityDisputeCreateWithoutUserInput = {
+    id?: string
+    reason?: string | null
+    created_at?: Date | string
+    report: CommunityReportCreateNestedOneWithoutDisputesInput
+  }
+
+  export type CommunityDisputeUncheckedCreateWithoutUserInput = {
+    id?: string
+    report_id: string
+    reason?: string | null
+    created_at?: Date | string
+  }
+
+  export type CommunityDisputeCreateOrConnectWithoutUserInput = {
+    where: CommunityDisputeWhereUniqueInput
+    create: XOR<CommunityDisputeCreateWithoutUserInput, CommunityDisputeUncheckedCreateWithoutUserInput>
+  }
+
+  export type CommunityDisputeCreateManyUserInputEnvelope = {
+    data: CommunityDisputeCreateManyUserInput | CommunityDisputeCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CommunityFlagCreateWithoutUserInput = {
+    id?: string
+    reason: string
+    details?: string | null
+    created_at?: Date | string
+    report: CommunityReportCreateNestedOneWithoutFlagsInput
+  }
+
+  export type CommunityFlagUncheckedCreateWithoutUserInput = {
+    id?: string
+    report_id: string
+    reason: string
+    details?: string | null
+    created_at?: Date | string
+  }
+
+  export type CommunityFlagCreateOrConnectWithoutUserInput = {
+    where: CommunityFlagWhereUniqueInput
+    create: XOR<CommunityFlagCreateWithoutUserInput, CommunityFlagUncheckedCreateWithoutUserInput>
+  }
+
+  export type CommunityFlagCreateManyUserInputEnvelope = {
+    data: CommunityFlagCreateManyUserInput | CommunityFlagCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type LoginHistoryUpsertWithWhereUniqueWithoutUserInput = {
     where: LoginHistoryWhereUniqueInput
     update: XOR<LoginHistoryUpdateWithoutUserInput, LoginHistoryUncheckedUpdateWithoutUserInput>
@@ -15480,6 +22279,1441 @@ export namespace Prisma {
     created_at?: DateTimeFilter<"RideVerification"> | Date | string
   }
 
+  export type CommunityReportUpsertWithWhereUniqueWithoutUserInput = {
+    where: CommunityReportWhereUniqueInput
+    update: XOR<CommunityReportUpdateWithoutUserInput, CommunityReportUncheckedUpdateWithoutUserInput>
+    create: XOR<CommunityReportCreateWithoutUserInput, CommunityReportUncheckedCreateWithoutUserInput>
+  }
+
+  export type CommunityReportUpdateWithWhereUniqueWithoutUserInput = {
+    where: CommunityReportWhereUniqueInput
+    data: XOR<CommunityReportUpdateWithoutUserInput, CommunityReportUncheckedUpdateWithoutUserInput>
+  }
+
+  export type CommunityReportUpdateManyWithWhereWithoutUserInput = {
+    where: CommunityReportScalarWhereInput
+    data: XOR<CommunityReportUpdateManyMutationInput, CommunityReportUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type CommunityReportScalarWhereInput = {
+    AND?: CommunityReportScalarWhereInput | CommunityReportScalarWhereInput[]
+    OR?: CommunityReportScalarWhereInput[]
+    NOT?: CommunityReportScalarWhereInput | CommunityReportScalarWhereInput[]
+    id?: StringFilter<"CommunityReport"> | string
+    user_id?: StringFilter<"CommunityReport"> | string
+    category?: EnumCommunityReportCategoryFilter<"CommunityReport"> | $Enums.CommunityReportCategory
+    title?: StringFilter<"CommunityReport"> | string
+    description?: StringFilter<"CommunityReport"> | string
+    location_name?: StringNullableFilter<"CommunityReport"> | string | null
+    latitude?: FloatNullableFilter<"CommunityReport"> | number | null
+    longitude?: FloatNullableFilter<"CommunityReport"> | number | null
+    status?: EnumCommunityReportStatusFilter<"CommunityReport"> | $Enums.CommunityReportStatus
+    severity?: EnumCommunityReportSeverityFilter<"CommunityReport"> | $Enums.CommunityReportSeverity
+    verification_count?: IntFilter<"CommunityReport"> | number
+    dispute_count?: IntFilter<"CommunityReport"> | number
+    evidence_url?: StringNullableFilter<"CommunityReport"> | string | null
+    created_at?: DateTimeFilter<"CommunityReport"> | Date | string
+    updated_at?: DateTimeFilter<"CommunityReport"> | Date | string
+    resolved_at?: DateTimeNullableFilter<"CommunityReport"> | Date | string | null
+  }
+
+  export type CommunityVerificationUpsertWithWhereUniqueWithoutUserInput = {
+    where: CommunityVerificationWhereUniqueInput
+    update: XOR<CommunityVerificationUpdateWithoutUserInput, CommunityVerificationUncheckedUpdateWithoutUserInput>
+    create: XOR<CommunityVerificationCreateWithoutUserInput, CommunityVerificationUncheckedCreateWithoutUserInput>
+  }
+
+  export type CommunityVerificationUpdateWithWhereUniqueWithoutUserInput = {
+    where: CommunityVerificationWhereUniqueInput
+    data: XOR<CommunityVerificationUpdateWithoutUserInput, CommunityVerificationUncheckedUpdateWithoutUserInput>
+  }
+
+  export type CommunityVerificationUpdateManyWithWhereWithoutUserInput = {
+    where: CommunityVerificationScalarWhereInput
+    data: XOR<CommunityVerificationUpdateManyMutationInput, CommunityVerificationUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type CommunityVerificationScalarWhereInput = {
+    AND?: CommunityVerificationScalarWhereInput | CommunityVerificationScalarWhereInput[]
+    OR?: CommunityVerificationScalarWhereInput[]
+    NOT?: CommunityVerificationScalarWhereInput | CommunityVerificationScalarWhereInput[]
+    id?: StringFilter<"CommunityVerification"> | string
+    report_id?: StringFilter<"CommunityVerification"> | string
+    user_id?: StringFilter<"CommunityVerification"> | string
+    created_at?: DateTimeFilter<"CommunityVerification"> | Date | string
+  }
+
+  export type CommunityDisputeUpsertWithWhereUniqueWithoutUserInput = {
+    where: CommunityDisputeWhereUniqueInput
+    update: XOR<CommunityDisputeUpdateWithoutUserInput, CommunityDisputeUncheckedUpdateWithoutUserInput>
+    create: XOR<CommunityDisputeCreateWithoutUserInput, CommunityDisputeUncheckedCreateWithoutUserInput>
+  }
+
+  export type CommunityDisputeUpdateWithWhereUniqueWithoutUserInput = {
+    where: CommunityDisputeWhereUniqueInput
+    data: XOR<CommunityDisputeUpdateWithoutUserInput, CommunityDisputeUncheckedUpdateWithoutUserInput>
+  }
+
+  export type CommunityDisputeUpdateManyWithWhereWithoutUserInput = {
+    where: CommunityDisputeScalarWhereInput
+    data: XOR<CommunityDisputeUpdateManyMutationInput, CommunityDisputeUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type CommunityDisputeScalarWhereInput = {
+    AND?: CommunityDisputeScalarWhereInput | CommunityDisputeScalarWhereInput[]
+    OR?: CommunityDisputeScalarWhereInput[]
+    NOT?: CommunityDisputeScalarWhereInput | CommunityDisputeScalarWhereInput[]
+    id?: StringFilter<"CommunityDispute"> | string
+    report_id?: StringFilter<"CommunityDispute"> | string
+    user_id?: StringFilter<"CommunityDispute"> | string
+    reason?: StringNullableFilter<"CommunityDispute"> | string | null
+    created_at?: DateTimeFilter<"CommunityDispute"> | Date | string
+  }
+
+  export type CommunityFlagUpsertWithWhereUniqueWithoutUserInput = {
+    where: CommunityFlagWhereUniqueInput
+    update: XOR<CommunityFlagUpdateWithoutUserInput, CommunityFlagUncheckedUpdateWithoutUserInput>
+    create: XOR<CommunityFlagCreateWithoutUserInput, CommunityFlagUncheckedCreateWithoutUserInput>
+  }
+
+  export type CommunityFlagUpdateWithWhereUniqueWithoutUserInput = {
+    where: CommunityFlagWhereUniqueInput
+    data: XOR<CommunityFlagUpdateWithoutUserInput, CommunityFlagUncheckedUpdateWithoutUserInput>
+  }
+
+  export type CommunityFlagUpdateManyWithWhereWithoutUserInput = {
+    where: CommunityFlagScalarWhereInput
+    data: XOR<CommunityFlagUpdateManyMutationInput, CommunityFlagUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type CommunityFlagScalarWhereInput = {
+    AND?: CommunityFlagScalarWhereInput | CommunityFlagScalarWhereInput[]
+    OR?: CommunityFlagScalarWhereInput[]
+    NOT?: CommunityFlagScalarWhereInput | CommunityFlagScalarWhereInput[]
+    id?: StringFilter<"CommunityFlag"> | string
+    report_id?: StringFilter<"CommunityFlag"> | string
+    user_id?: StringFilter<"CommunityFlag"> | string
+    reason?: StringFilter<"CommunityFlag"> | string
+    details?: StringNullableFilter<"CommunityFlag"> | string | null
+    created_at?: DateTimeFilter<"CommunityFlag"> | Date | string
+  }
+
+  export type UserCreateWithoutCommunity_reportsInput = {
+    id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
+    full_name: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
+    emergency_contact_name?: string | null
+    emergency_contact_number?: string | null
+    profile_image?: string | null
+    safety_score?: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    role?: string
+    last_password_change?: Date | string | null
+    login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
+    journeys?: JourneyCreateNestedManyWithoutUserInput
+    reports?: ReportCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    preferences?: UserPreferenceCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutCommunity_reportsInput = {
+    id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
+    full_name: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
+    emergency_contact_name?: string | null
+    emergency_contact_number?: string | null
+    profile_image?: string | null
+    safety_score?: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    role?: string
+    last_password_change?: Date | string | null
+    login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
+    journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
+    reports?: ReportUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeUncheckedCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutCommunity_reportsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutCommunity_reportsInput, UserUncheckedCreateWithoutCommunity_reportsInput>
+  }
+
+  export type CommunityVerificationCreateWithoutReportInput = {
+    id?: string
+    created_at?: Date | string
+    user: UserCreateNestedOneWithoutCommunity_verificationsInput
+  }
+
+  export type CommunityVerificationUncheckedCreateWithoutReportInput = {
+    id?: string
+    user_id: string
+    created_at?: Date | string
+  }
+
+  export type CommunityVerificationCreateOrConnectWithoutReportInput = {
+    where: CommunityVerificationWhereUniqueInput
+    create: XOR<CommunityVerificationCreateWithoutReportInput, CommunityVerificationUncheckedCreateWithoutReportInput>
+  }
+
+  export type CommunityVerificationCreateManyReportInputEnvelope = {
+    data: CommunityVerificationCreateManyReportInput | CommunityVerificationCreateManyReportInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CommunityDisputeCreateWithoutReportInput = {
+    id?: string
+    reason?: string | null
+    created_at?: Date | string
+    user: UserCreateNestedOneWithoutCommunity_disputesInput
+  }
+
+  export type CommunityDisputeUncheckedCreateWithoutReportInput = {
+    id?: string
+    user_id: string
+    reason?: string | null
+    created_at?: Date | string
+  }
+
+  export type CommunityDisputeCreateOrConnectWithoutReportInput = {
+    where: CommunityDisputeWhereUniqueInput
+    create: XOR<CommunityDisputeCreateWithoutReportInput, CommunityDisputeUncheckedCreateWithoutReportInput>
+  }
+
+  export type CommunityDisputeCreateManyReportInputEnvelope = {
+    data: CommunityDisputeCreateManyReportInput | CommunityDisputeCreateManyReportInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CommunityFlagCreateWithoutReportInput = {
+    id?: string
+    reason: string
+    details?: string | null
+    created_at?: Date | string
+    user: UserCreateNestedOneWithoutCommunity_flagsInput
+  }
+
+  export type CommunityFlagUncheckedCreateWithoutReportInput = {
+    id?: string
+    user_id: string
+    reason: string
+    details?: string | null
+    created_at?: Date | string
+  }
+
+  export type CommunityFlagCreateOrConnectWithoutReportInput = {
+    where: CommunityFlagWhereUniqueInput
+    create: XOR<CommunityFlagCreateWithoutReportInput, CommunityFlagUncheckedCreateWithoutReportInput>
+  }
+
+  export type CommunityFlagCreateManyReportInputEnvelope = {
+    data: CommunityFlagCreateManyReportInput | CommunityFlagCreateManyReportInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserUpsertWithoutCommunity_reportsInput = {
+    update: XOR<UserUpdateWithoutCommunity_reportsInput, UserUncheckedUpdateWithoutCommunity_reportsInput>
+    create: XOR<UserCreateWithoutCommunity_reportsInput, UserUncheckedCreateWithoutCommunity_reportsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutCommunity_reportsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutCommunity_reportsInput, UserUncheckedUpdateWithoutCommunity_reportsInput>
+  }
+
+  export type UserUpdateWithoutCommunity_reportsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    full_name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_image?: NullableStringFieldUpdateOperationsInput | string | null
+    safety_score?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
+    journeys?: JourneyUpdateManyWithoutUserNestedInput
+    reports?: ReportUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutCommunity_reportsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    full_name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_image?: NullableStringFieldUpdateOperationsInput | string | null
+    safety_score?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
+    journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
+    reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUncheckedUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type CommunityVerificationUpsertWithWhereUniqueWithoutReportInput = {
+    where: CommunityVerificationWhereUniqueInput
+    update: XOR<CommunityVerificationUpdateWithoutReportInput, CommunityVerificationUncheckedUpdateWithoutReportInput>
+    create: XOR<CommunityVerificationCreateWithoutReportInput, CommunityVerificationUncheckedCreateWithoutReportInput>
+  }
+
+  export type CommunityVerificationUpdateWithWhereUniqueWithoutReportInput = {
+    where: CommunityVerificationWhereUniqueInput
+    data: XOR<CommunityVerificationUpdateWithoutReportInput, CommunityVerificationUncheckedUpdateWithoutReportInput>
+  }
+
+  export type CommunityVerificationUpdateManyWithWhereWithoutReportInput = {
+    where: CommunityVerificationScalarWhereInput
+    data: XOR<CommunityVerificationUpdateManyMutationInput, CommunityVerificationUncheckedUpdateManyWithoutReportInput>
+  }
+
+  export type CommunityDisputeUpsertWithWhereUniqueWithoutReportInput = {
+    where: CommunityDisputeWhereUniqueInput
+    update: XOR<CommunityDisputeUpdateWithoutReportInput, CommunityDisputeUncheckedUpdateWithoutReportInput>
+    create: XOR<CommunityDisputeCreateWithoutReportInput, CommunityDisputeUncheckedCreateWithoutReportInput>
+  }
+
+  export type CommunityDisputeUpdateWithWhereUniqueWithoutReportInput = {
+    where: CommunityDisputeWhereUniqueInput
+    data: XOR<CommunityDisputeUpdateWithoutReportInput, CommunityDisputeUncheckedUpdateWithoutReportInput>
+  }
+
+  export type CommunityDisputeUpdateManyWithWhereWithoutReportInput = {
+    where: CommunityDisputeScalarWhereInput
+    data: XOR<CommunityDisputeUpdateManyMutationInput, CommunityDisputeUncheckedUpdateManyWithoutReportInput>
+  }
+
+  export type CommunityFlagUpsertWithWhereUniqueWithoutReportInput = {
+    where: CommunityFlagWhereUniqueInput
+    update: XOR<CommunityFlagUpdateWithoutReportInput, CommunityFlagUncheckedUpdateWithoutReportInput>
+    create: XOR<CommunityFlagCreateWithoutReportInput, CommunityFlagUncheckedCreateWithoutReportInput>
+  }
+
+  export type CommunityFlagUpdateWithWhereUniqueWithoutReportInput = {
+    where: CommunityFlagWhereUniqueInput
+    data: XOR<CommunityFlagUpdateWithoutReportInput, CommunityFlagUncheckedUpdateWithoutReportInput>
+  }
+
+  export type CommunityFlagUpdateManyWithWhereWithoutReportInput = {
+    where: CommunityFlagScalarWhereInput
+    data: XOR<CommunityFlagUpdateManyMutationInput, CommunityFlagUncheckedUpdateManyWithoutReportInput>
+  }
+
+  export type CommunityReportCreateWithoutVerificationsInput = {
+    id?: string
+    category?: $Enums.CommunityReportCategory
+    title: string
+    description: string
+    location_name?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    status?: $Enums.CommunityReportStatus
+    severity?: $Enums.CommunityReportSeverity
+    verification_count?: number
+    dispute_count?: number
+    evidence_url?: string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    resolved_at?: Date | string | null
+    user: UserCreateNestedOneWithoutCommunity_reportsInput
+    disputes?: CommunityDisputeCreateNestedManyWithoutReportInput
+    flags?: CommunityFlagCreateNestedManyWithoutReportInput
+  }
+
+  export type CommunityReportUncheckedCreateWithoutVerificationsInput = {
+    id?: string
+    user_id: string
+    category?: $Enums.CommunityReportCategory
+    title: string
+    description: string
+    location_name?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    status?: $Enums.CommunityReportStatus
+    severity?: $Enums.CommunityReportSeverity
+    verification_count?: number
+    dispute_count?: number
+    evidence_url?: string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    resolved_at?: Date | string | null
+    disputes?: CommunityDisputeUncheckedCreateNestedManyWithoutReportInput
+    flags?: CommunityFlagUncheckedCreateNestedManyWithoutReportInput
+  }
+
+  export type CommunityReportCreateOrConnectWithoutVerificationsInput = {
+    where: CommunityReportWhereUniqueInput
+    create: XOR<CommunityReportCreateWithoutVerificationsInput, CommunityReportUncheckedCreateWithoutVerificationsInput>
+  }
+
+  export type UserCreateWithoutCommunity_verificationsInput = {
+    id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
+    full_name: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
+    emergency_contact_name?: string | null
+    emergency_contact_number?: string | null
+    profile_image?: string | null
+    safety_score?: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    role?: string
+    last_password_change?: Date | string | null
+    login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
+    journeys?: JourneyCreateNestedManyWithoutUserInput
+    reports?: ReportCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    preferences?: UserPreferenceCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
+    community_reports?: CommunityReportCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutCommunity_verificationsInput = {
+    id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
+    full_name: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
+    emergency_contact_name?: string | null
+    emergency_contact_number?: string | null
+    profile_image?: string | null
+    safety_score?: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    role?: string
+    last_password_change?: Date | string | null
+    login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
+    journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
+    reports?: ReportUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeUncheckedCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutCommunity_verificationsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutCommunity_verificationsInput, UserUncheckedCreateWithoutCommunity_verificationsInput>
+  }
+
+  export type CommunityReportUpsertWithoutVerificationsInput = {
+    update: XOR<CommunityReportUpdateWithoutVerificationsInput, CommunityReportUncheckedUpdateWithoutVerificationsInput>
+    create: XOR<CommunityReportCreateWithoutVerificationsInput, CommunityReportUncheckedCreateWithoutVerificationsInput>
+    where?: CommunityReportWhereInput
+  }
+
+  export type CommunityReportUpdateToOneWithWhereWithoutVerificationsInput = {
+    where?: CommunityReportWhereInput
+    data: XOR<CommunityReportUpdateWithoutVerificationsInput, CommunityReportUncheckedUpdateWithoutVerificationsInput>
+  }
+
+  export type CommunityReportUpdateWithoutVerificationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumCommunityReportCategoryFieldUpdateOperationsInput | $Enums.CommunityReportCategory
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    location_name?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: EnumCommunityReportStatusFieldUpdateOperationsInput | $Enums.CommunityReportStatus
+    severity?: EnumCommunityReportSeverityFieldUpdateOperationsInput | $Enums.CommunityReportSeverity
+    verification_count?: IntFieldUpdateOperationsInput | number
+    dispute_count?: IntFieldUpdateOperationsInput | number
+    evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    user?: UserUpdateOneRequiredWithoutCommunity_reportsNestedInput
+    disputes?: CommunityDisputeUpdateManyWithoutReportNestedInput
+    flags?: CommunityFlagUpdateManyWithoutReportNestedInput
+  }
+
+  export type CommunityReportUncheckedUpdateWithoutVerificationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    category?: EnumCommunityReportCategoryFieldUpdateOperationsInput | $Enums.CommunityReportCategory
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    location_name?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: EnumCommunityReportStatusFieldUpdateOperationsInput | $Enums.CommunityReportStatus
+    severity?: EnumCommunityReportSeverityFieldUpdateOperationsInput | $Enums.CommunityReportSeverity
+    verification_count?: IntFieldUpdateOperationsInput | number
+    dispute_count?: IntFieldUpdateOperationsInput | number
+    evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    disputes?: CommunityDisputeUncheckedUpdateManyWithoutReportNestedInput
+    flags?: CommunityFlagUncheckedUpdateManyWithoutReportNestedInput
+  }
+
+  export type UserUpsertWithoutCommunity_verificationsInput = {
+    update: XOR<UserUpdateWithoutCommunity_verificationsInput, UserUncheckedUpdateWithoutCommunity_verificationsInput>
+    create: XOR<UserCreateWithoutCommunity_verificationsInput, UserUncheckedCreateWithoutCommunity_verificationsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutCommunity_verificationsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutCommunity_verificationsInput, UserUncheckedUpdateWithoutCommunity_verificationsInput>
+  }
+
+  export type UserUpdateWithoutCommunity_verificationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    full_name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_image?: NullableStringFieldUpdateOperationsInput | string | null
+    safety_score?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
+    journeys?: JourneyUpdateManyWithoutUserNestedInput
+    reports?: ReportUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
+    community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutCommunity_verificationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    full_name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_image?: NullableStringFieldUpdateOperationsInput | string | null
+    safety_score?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
+    journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
+    reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUncheckedUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type CommunityReportCreateWithoutDisputesInput = {
+    id?: string
+    category?: $Enums.CommunityReportCategory
+    title: string
+    description: string
+    location_name?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    status?: $Enums.CommunityReportStatus
+    severity?: $Enums.CommunityReportSeverity
+    verification_count?: number
+    dispute_count?: number
+    evidence_url?: string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    resolved_at?: Date | string | null
+    user: UserCreateNestedOneWithoutCommunity_reportsInput
+    verifications?: CommunityVerificationCreateNestedManyWithoutReportInput
+    flags?: CommunityFlagCreateNestedManyWithoutReportInput
+  }
+
+  export type CommunityReportUncheckedCreateWithoutDisputesInput = {
+    id?: string
+    user_id: string
+    category?: $Enums.CommunityReportCategory
+    title: string
+    description: string
+    location_name?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    status?: $Enums.CommunityReportStatus
+    severity?: $Enums.CommunityReportSeverity
+    verification_count?: number
+    dispute_count?: number
+    evidence_url?: string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    resolved_at?: Date | string | null
+    verifications?: CommunityVerificationUncheckedCreateNestedManyWithoutReportInput
+    flags?: CommunityFlagUncheckedCreateNestedManyWithoutReportInput
+  }
+
+  export type CommunityReportCreateOrConnectWithoutDisputesInput = {
+    where: CommunityReportWhereUniqueInput
+    create: XOR<CommunityReportCreateWithoutDisputesInput, CommunityReportUncheckedCreateWithoutDisputesInput>
+  }
+
+  export type UserCreateWithoutCommunity_disputesInput = {
+    id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
+    full_name: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
+    emergency_contact_name?: string | null
+    emergency_contact_number?: string | null
+    profile_image?: string | null
+    safety_score?: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    role?: string
+    last_password_change?: Date | string | null
+    login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
+    journeys?: JourneyCreateNestedManyWithoutUserInput
+    reports?: ReportCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    preferences?: UserPreferenceCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
+    community_reports?: CommunityReportCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutCommunity_disputesInput = {
+    id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
+    full_name: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
+    emergency_contact_name?: string | null
+    emergency_contact_number?: string | null
+    profile_image?: string | null
+    safety_score?: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    role?: string
+    last_password_change?: Date | string | null
+    login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
+    journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
+    reports?: ReportUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutCommunity_disputesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutCommunity_disputesInput, UserUncheckedCreateWithoutCommunity_disputesInput>
+  }
+
+  export type CommunityReportUpsertWithoutDisputesInput = {
+    update: XOR<CommunityReportUpdateWithoutDisputesInput, CommunityReportUncheckedUpdateWithoutDisputesInput>
+    create: XOR<CommunityReportCreateWithoutDisputesInput, CommunityReportUncheckedCreateWithoutDisputesInput>
+    where?: CommunityReportWhereInput
+  }
+
+  export type CommunityReportUpdateToOneWithWhereWithoutDisputesInput = {
+    where?: CommunityReportWhereInput
+    data: XOR<CommunityReportUpdateWithoutDisputesInput, CommunityReportUncheckedUpdateWithoutDisputesInput>
+  }
+
+  export type CommunityReportUpdateWithoutDisputesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumCommunityReportCategoryFieldUpdateOperationsInput | $Enums.CommunityReportCategory
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    location_name?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: EnumCommunityReportStatusFieldUpdateOperationsInput | $Enums.CommunityReportStatus
+    severity?: EnumCommunityReportSeverityFieldUpdateOperationsInput | $Enums.CommunityReportSeverity
+    verification_count?: IntFieldUpdateOperationsInput | number
+    dispute_count?: IntFieldUpdateOperationsInput | number
+    evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    user?: UserUpdateOneRequiredWithoutCommunity_reportsNestedInput
+    verifications?: CommunityVerificationUpdateManyWithoutReportNestedInput
+    flags?: CommunityFlagUpdateManyWithoutReportNestedInput
+  }
+
+  export type CommunityReportUncheckedUpdateWithoutDisputesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    category?: EnumCommunityReportCategoryFieldUpdateOperationsInput | $Enums.CommunityReportCategory
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    location_name?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: EnumCommunityReportStatusFieldUpdateOperationsInput | $Enums.CommunityReportStatus
+    severity?: EnumCommunityReportSeverityFieldUpdateOperationsInput | $Enums.CommunityReportSeverity
+    verification_count?: IntFieldUpdateOperationsInput | number
+    dispute_count?: IntFieldUpdateOperationsInput | number
+    evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verifications?: CommunityVerificationUncheckedUpdateManyWithoutReportNestedInput
+    flags?: CommunityFlagUncheckedUpdateManyWithoutReportNestedInput
+  }
+
+  export type UserUpsertWithoutCommunity_disputesInput = {
+    update: XOR<UserUpdateWithoutCommunity_disputesInput, UserUncheckedUpdateWithoutCommunity_disputesInput>
+    create: XOR<UserCreateWithoutCommunity_disputesInput, UserUncheckedCreateWithoutCommunity_disputesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutCommunity_disputesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutCommunity_disputesInput, UserUncheckedUpdateWithoutCommunity_disputesInput>
+  }
+
+  export type UserUpdateWithoutCommunity_disputesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    full_name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_image?: NullableStringFieldUpdateOperationsInput | string | null
+    safety_score?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
+    journeys?: JourneyUpdateManyWithoutUserNestedInput
+    reports?: ReportUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
+    community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutCommunity_disputesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    full_name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_image?: NullableStringFieldUpdateOperationsInput | string | null
+    safety_score?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
+    journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
+    reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type CommunityReportCreateWithoutFlagsInput = {
+    id?: string
+    category?: $Enums.CommunityReportCategory
+    title: string
+    description: string
+    location_name?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    status?: $Enums.CommunityReportStatus
+    severity?: $Enums.CommunityReportSeverity
+    verification_count?: number
+    dispute_count?: number
+    evidence_url?: string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    resolved_at?: Date | string | null
+    user: UserCreateNestedOneWithoutCommunity_reportsInput
+    verifications?: CommunityVerificationCreateNestedManyWithoutReportInput
+    disputes?: CommunityDisputeCreateNestedManyWithoutReportInput
+  }
+
+  export type CommunityReportUncheckedCreateWithoutFlagsInput = {
+    id?: string
+    user_id: string
+    category?: $Enums.CommunityReportCategory
+    title: string
+    description: string
+    location_name?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    status?: $Enums.CommunityReportStatus
+    severity?: $Enums.CommunityReportSeverity
+    verification_count?: number
+    dispute_count?: number
+    evidence_url?: string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    resolved_at?: Date | string | null
+    verifications?: CommunityVerificationUncheckedCreateNestedManyWithoutReportInput
+    disputes?: CommunityDisputeUncheckedCreateNestedManyWithoutReportInput
+  }
+
+  export type CommunityReportCreateOrConnectWithoutFlagsInput = {
+    where: CommunityReportWhereUniqueInput
+    create: XOR<CommunityReportCreateWithoutFlagsInput, CommunityReportUncheckedCreateWithoutFlagsInput>
+  }
+
+  export type UserCreateWithoutCommunity_flagsInput = {
+    id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
+    full_name: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
+    emergency_contact_name?: string | null
+    emergency_contact_number?: string | null
+    profile_image?: string | null
+    safety_score?: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    role?: string
+    last_password_change?: Date | string | null
+    login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
+    journeys?: JourneyCreateNestedManyWithoutUserInput
+    reports?: ReportCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    preferences?: UserPreferenceCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
+    community_reports?: CommunityReportCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutCommunity_flagsInput = {
+    id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
+    full_name: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
+    emergency_contact_name?: string | null
+    emergency_contact_number?: string | null
+    profile_image?: string | null
+    safety_score?: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    role?: string
+    last_password_change?: Date | string | null
+    login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
+    journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
+    reports?: ReportUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutCommunity_flagsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutCommunity_flagsInput, UserUncheckedCreateWithoutCommunity_flagsInput>
+  }
+
+  export type CommunityReportUpsertWithoutFlagsInput = {
+    update: XOR<CommunityReportUpdateWithoutFlagsInput, CommunityReportUncheckedUpdateWithoutFlagsInput>
+    create: XOR<CommunityReportCreateWithoutFlagsInput, CommunityReportUncheckedCreateWithoutFlagsInput>
+    where?: CommunityReportWhereInput
+  }
+
+  export type CommunityReportUpdateToOneWithWhereWithoutFlagsInput = {
+    where?: CommunityReportWhereInput
+    data: XOR<CommunityReportUpdateWithoutFlagsInput, CommunityReportUncheckedUpdateWithoutFlagsInput>
+  }
+
+  export type CommunityReportUpdateWithoutFlagsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumCommunityReportCategoryFieldUpdateOperationsInput | $Enums.CommunityReportCategory
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    location_name?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: EnumCommunityReportStatusFieldUpdateOperationsInput | $Enums.CommunityReportStatus
+    severity?: EnumCommunityReportSeverityFieldUpdateOperationsInput | $Enums.CommunityReportSeverity
+    verification_count?: IntFieldUpdateOperationsInput | number
+    dispute_count?: IntFieldUpdateOperationsInput | number
+    evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    user?: UserUpdateOneRequiredWithoutCommunity_reportsNestedInput
+    verifications?: CommunityVerificationUpdateManyWithoutReportNestedInput
+    disputes?: CommunityDisputeUpdateManyWithoutReportNestedInput
+  }
+
+  export type CommunityReportUncheckedUpdateWithoutFlagsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    category?: EnumCommunityReportCategoryFieldUpdateOperationsInput | $Enums.CommunityReportCategory
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    location_name?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: EnumCommunityReportStatusFieldUpdateOperationsInput | $Enums.CommunityReportStatus
+    severity?: EnumCommunityReportSeverityFieldUpdateOperationsInput | $Enums.CommunityReportSeverity
+    verification_count?: IntFieldUpdateOperationsInput | number
+    dispute_count?: IntFieldUpdateOperationsInput | number
+    evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verifications?: CommunityVerificationUncheckedUpdateManyWithoutReportNestedInput
+    disputes?: CommunityDisputeUncheckedUpdateManyWithoutReportNestedInput
+  }
+
+  export type UserUpsertWithoutCommunity_flagsInput = {
+    update: XOR<UserUpdateWithoutCommunity_flagsInput, UserUncheckedUpdateWithoutCommunity_flagsInput>
+    create: XOR<UserCreateWithoutCommunity_flagsInput, UserUncheckedCreateWithoutCommunity_flagsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutCommunity_flagsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutCommunity_flagsInput, UserUncheckedUpdateWithoutCommunity_flagsInput>
+  }
+
+  export type UserUpdateWithoutCommunity_flagsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    full_name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_image?: NullableStringFieldUpdateOperationsInput | string | null
+    safety_score?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
+    journeys?: JourneyUpdateManyWithoutUserNestedInput
+    reports?: ReportUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
+    community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutCommunity_flagsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    full_name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_image?: NullableStringFieldUpdateOperationsInput | string | null
+    safety_score?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
+    journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
+    reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUncheckedUpdateManyWithoutUserNestedInput
+  }
+
   export type UserCreateWithoutLogin_historiesInput = {
     id?: string
     firebase_uid?: string | null
@@ -15519,12 +23753,17 @@ export namespace Prisma {
     priv_anonymous_reports?: boolean
     priv_profile_visibility?: boolean
     membership?: string
+    role?: string
     last_password_change?: Date | string | null
     journeys?: JourneyCreateNestedManyWithoutUserInput
     reports?: ReportCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
+    community_reports?: CommunityReportCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutLogin_historiesInput = {
@@ -15566,12 +23805,17 @@ export namespace Prisma {
     priv_anonymous_reports?: boolean
     priv_profile_visibility?: boolean
     membership?: string
+    role?: string
     last_password_change?: Date | string | null
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
     reports?: ReportUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeUncheckedCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutLogin_historiesInput = {
@@ -15629,12 +23873,17 @@ export namespace Prisma {
     priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     journeys?: JourneyUpdateManyWithoutUserNestedInput
     reports?: ReportUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
+    community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLogin_historiesInput = {
@@ -15676,12 +23925,17 @@ export namespace Prisma {
     priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
     reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUncheckedUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutJourneysInput = {
@@ -15723,12 +23977,17 @@ export namespace Prisma {
     priv_anonymous_reports?: boolean
     priv_profile_visibility?: boolean
     membership?: string
+    role?: string
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     reports?: ReportCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
+    community_reports?: CommunityReportCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutJourneysInput = {
@@ -15770,12 +24029,17 @@ export namespace Prisma {
     priv_anonymous_reports?: boolean
     priv_profile_visibility?: boolean
     membership?: string
+    role?: string
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     reports?: ReportUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeUncheckedCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutJourneysInput = {
@@ -15833,12 +24097,17 @@ export namespace Prisma {
     priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     reports?: ReportUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
+    community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutJourneysInput = {
@@ -15880,12 +24149,17 @@ export namespace Prisma {
     priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUncheckedUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutReportsInput = {
@@ -15927,12 +24201,17 @@ export namespace Prisma {
     priv_anonymous_reports?: boolean
     priv_profile_visibility?: boolean
     membership?: string
+    role?: string
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
+    community_reports?: CommunityReportCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutReportsInput = {
@@ -15974,12 +24253,17 @@ export namespace Prisma {
     priv_anonymous_reports?: boolean
     priv_profile_visibility?: boolean
     membership?: string
+    role?: string
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeUncheckedCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutReportsInput = {
@@ -16037,12 +24321,17 @@ export namespace Prisma {
     priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
+    community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReportsInput = {
@@ -16084,12 +24373,17 @@ export namespace Prisma {
     priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUncheckedUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutNotificationsInput = {
@@ -16131,12 +24425,17 @@ export namespace Prisma {
     priv_anonymous_reports?: boolean
     priv_profile_visibility?: boolean
     membership?: string
+    role?: string
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
     reports?: ReportCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
+    community_reports?: CommunityReportCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -16178,12 +24477,17 @@ export namespace Prisma {
     priv_anonymous_reports?: boolean
     priv_profile_visibility?: boolean
     membership?: string
+    role?: string
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
     reports?: ReportUncheckedCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeUncheckedCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -16241,12 +24545,17 @@ export namespace Prisma {
     priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
     reports?: ReportUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
+    community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -16288,12 +24597,17 @@ export namespace Prisma {
     priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
     reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUncheckedUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutPreferencesInput = {
@@ -16335,12 +24649,17 @@ export namespace Prisma {
     priv_anonymous_reports?: boolean
     priv_profile_visibility?: boolean
     membership?: string
+    role?: string
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
     reports?: ReportCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
+    community_reports?: CommunityReportCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutPreferencesInput = {
@@ -16382,12 +24701,17 @@ export namespace Prisma {
     priv_anonymous_reports?: boolean
     priv_profile_visibility?: boolean
     membership?: string
+    role?: string
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
     reports?: ReportUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeUncheckedCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPreferencesInput = {
@@ -16445,12 +24769,17 @@ export namespace Prisma {
     priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
     reports?: ReportUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
+    community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPreferencesInput = {
@@ -16492,12 +24821,17 @@ export namespace Prisma {
     priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
     reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUncheckedUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutRide_verificationsInput = {
@@ -16539,12 +24873,17 @@ export namespace Prisma {
     priv_anonymous_reports?: boolean
     priv_profile_visibility?: boolean
     membership?: string
+    role?: string
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
     reports?: ReportCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
+    community_reports?: CommunityReportCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutRide_verificationsInput = {
@@ -16586,12 +24925,17 @@ export namespace Prisma {
     priv_anonymous_reports?: boolean
     priv_profile_visibility?: boolean
     membership?: string
+    role?: string
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
     reports?: ReportUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+    community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeUncheckedCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutRide_verificationsInput = {
@@ -16649,12 +24993,17 @@ export namespace Prisma {
     priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
     reports?: ReportUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
+    community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRide_verificationsInput = {
@@ -16696,12 +25045,17 @@ export namespace Prisma {
     priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
     reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUncheckedUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type LoginHistoryCreateManyUserInput = {
@@ -16752,6 +25106,45 @@ export namespace Prisma {
     verification_time?: Date | string
     pickup_location?: string | null
     destination?: string | null
+    created_at?: Date | string
+  }
+
+  export type CommunityReportCreateManyUserInput = {
+    id?: string
+    category?: $Enums.CommunityReportCategory
+    title: string
+    description: string
+    location_name?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    status?: $Enums.CommunityReportStatus
+    severity?: $Enums.CommunityReportSeverity
+    verification_count?: number
+    dispute_count?: number
+    evidence_url?: string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    resolved_at?: Date | string | null
+  }
+
+  export type CommunityVerificationCreateManyUserInput = {
+    id?: string
+    report_id: string
+    created_at?: Date | string
+  }
+
+  export type CommunityDisputeCreateManyUserInput = {
+    id?: string
+    report_id: string
+    reason?: string | null
+    created_at?: Date | string
+  }
+
+  export type CommunityFlagCreateManyUserInput = {
+    id?: string
+    report_id: string
+    reason: string
+    details?: string | null
     created_at?: Date | string
   }
 
@@ -16905,6 +25298,213 @@ export namespace Prisma {
     verification_time?: DateTimeFieldUpdateOperationsInput | Date | string
     pickup_location?: NullableStringFieldUpdateOperationsInput | string | null
     destination?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityReportUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumCommunityReportCategoryFieldUpdateOperationsInput | $Enums.CommunityReportCategory
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    location_name?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: EnumCommunityReportStatusFieldUpdateOperationsInput | $Enums.CommunityReportStatus
+    severity?: EnumCommunityReportSeverityFieldUpdateOperationsInput | $Enums.CommunityReportSeverity
+    verification_count?: IntFieldUpdateOperationsInput | number
+    dispute_count?: IntFieldUpdateOperationsInput | number
+    evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verifications?: CommunityVerificationUpdateManyWithoutReportNestedInput
+    disputes?: CommunityDisputeUpdateManyWithoutReportNestedInput
+    flags?: CommunityFlagUpdateManyWithoutReportNestedInput
+  }
+
+  export type CommunityReportUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumCommunityReportCategoryFieldUpdateOperationsInput | $Enums.CommunityReportCategory
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    location_name?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: EnumCommunityReportStatusFieldUpdateOperationsInput | $Enums.CommunityReportStatus
+    severity?: EnumCommunityReportSeverityFieldUpdateOperationsInput | $Enums.CommunityReportSeverity
+    verification_count?: IntFieldUpdateOperationsInput | number
+    dispute_count?: IntFieldUpdateOperationsInput | number
+    evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verifications?: CommunityVerificationUncheckedUpdateManyWithoutReportNestedInput
+    disputes?: CommunityDisputeUncheckedUpdateManyWithoutReportNestedInput
+    flags?: CommunityFlagUncheckedUpdateManyWithoutReportNestedInput
+  }
+
+  export type CommunityReportUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumCommunityReportCategoryFieldUpdateOperationsInput | $Enums.CommunityReportCategory
+    title?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    location_name?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    status?: EnumCommunityReportStatusFieldUpdateOperationsInput | $Enums.CommunityReportStatus
+    severity?: EnumCommunityReportSeverityFieldUpdateOperationsInput | $Enums.CommunityReportSeverity
+    verification_count?: IntFieldUpdateOperationsInput | number
+    dispute_count?: IntFieldUpdateOperationsInput | number
+    evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type CommunityVerificationUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    report?: CommunityReportUpdateOneRequiredWithoutVerificationsNestedInput
+  }
+
+  export type CommunityVerificationUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    report_id?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityVerificationUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    report_id?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityDisputeUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    report?: CommunityReportUpdateOneRequiredWithoutDisputesNestedInput
+  }
+
+  export type CommunityDisputeUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    report_id?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityDisputeUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    report_id?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityFlagUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    report?: CommunityReportUpdateOneRequiredWithoutFlagsNestedInput
+  }
+
+  export type CommunityFlagUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    report_id?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityFlagUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    report_id?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityVerificationCreateManyReportInput = {
+    id?: string
+    user_id: string
+    created_at?: Date | string
+  }
+
+  export type CommunityDisputeCreateManyReportInput = {
+    id?: string
+    user_id: string
+    reason?: string | null
+    created_at?: Date | string
+  }
+
+  export type CommunityFlagCreateManyReportInput = {
+    id?: string
+    user_id: string
+    reason: string
+    details?: string | null
+    created_at?: Date | string
+  }
+
+  export type CommunityVerificationUpdateWithoutReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutCommunity_verificationsNestedInput
+  }
+
+  export type CommunityVerificationUncheckedUpdateWithoutReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityVerificationUncheckedUpdateManyWithoutReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityDisputeUpdateWithoutReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutCommunity_disputesNestedInput
+  }
+
+  export type CommunityDisputeUncheckedUpdateWithoutReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityDisputeUncheckedUpdateManyWithoutReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityFlagUpdateWithoutReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutCommunity_flagsNestedInput
+  }
+
+  export type CommunityFlagUncheckedUpdateWithoutReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    details?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityFlagUncheckedUpdateManyWithoutReportInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    details?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

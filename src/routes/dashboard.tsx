@@ -49,6 +49,7 @@ import sidebarImg from "@/assets/sidebar_image.jpg";
 import avatar1 from "@/assets/avatar-1.jpg";
 import avatar2 from "@/assets/avatar-2.jpg";
 import { RideVerificationView } from "../components/dashboard/RideVerificationView";
+import { CommunityView } from "../components/dashboard/CommunityView";
 import { Features as PremiumFeatures } from "@/components/landing/Sections";
 import avatar3 from "@/assets/avatar-3.jpg";
 
@@ -683,10 +684,14 @@ function DashboardPage() {
             </button>
             <div>
               <h1 className="font-serif text-2xl md:text-3xl font-semibold text-primary-deep flex items-center gap-1.5">
-                {currentGreeting.text}, {formatFirstName(dbUser.full_name)} 👋
+                {activeTab === "Community"
+                  ? "Community Safety Network"
+                  : `${currentGreeting.text}, ${formatFirstName(dbUser.full_name)} 👋`}
               </h1>
               <p className="text-xs md:text-sm text-muted-foreground mt-0.5">
-                {currentGreeting.subtitle}
+                {activeTab === "Community"
+                  ? "Stay informed. Look out for each other."
+                  : currentGreeting.subtitle}
               </p>
             </div>
           </div>
@@ -803,7 +808,9 @@ function DashboardPage() {
 
         {/* Dashboard Panels Grid layout */}
         <div className="p-6 lg:p-10 space-y-8 flex-1">
-          {activeTab === "Ride Verification" ? (
+          {activeTab === "Community" ? (
+            <CommunityView dbUser={dbUser} onTriggerSos={handleSosTrigger} />
+          ) : activeTab === "Ride Verification" ? (
             <RideVerificationView dbUser={dbUser} />
           ) : activeTab === "Features" ? (
             <div className="flex-1 overflow-y-auto max-h-[calc(100vh-140px)] rounded-[32px] shadow-inner">

@@ -160,7 +160,51 @@ exports.Prisma.UserScalarFieldEnum = {
   priv_anonymous_reports: 'priv_anonymous_reports',
   priv_profile_visibility: 'priv_profile_visibility',
   membership: 'membership',
+  role: 'role',
   last_password_change: 'last_password_change'
+};
+
+exports.Prisma.CommunityReportScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  category: 'category',
+  title: 'title',
+  description: 'description',
+  location_name: 'location_name',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  status: 'status',
+  severity: 'severity',
+  verification_count: 'verification_count',
+  dispute_count: 'dispute_count',
+  evidence_url: 'evidence_url',
+  created_at: 'created_at',
+  updated_at: 'updated_at',
+  resolved_at: 'resolved_at'
+};
+
+exports.Prisma.CommunityVerificationScalarFieldEnum = {
+  id: 'id',
+  report_id: 'report_id',
+  user_id: 'user_id',
+  created_at: 'created_at'
+};
+
+exports.Prisma.CommunityDisputeScalarFieldEnum = {
+  id: 'id',
+  report_id: 'report_id',
+  user_id: 'user_id',
+  reason: 'reason',
+  created_at: 'created_at'
+};
+
+exports.Prisma.CommunityFlagScalarFieldEnum = {
+  id: 'id',
+  report_id: 'report_id',
+  user_id: 'user_id',
+  reason: 'reason',
+  details: 'details',
+  created_at: 'created_at'
 };
 
 exports.Prisma.SessionScalarFieldEnum = {
@@ -268,10 +312,40 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
+exports.CommunityReportCategory = exports.$Enums.CommunityReportCategory = {
+  POOR_LIGHTING: 'POOR_LIGHTING',
+  SUSPICIOUS_ACTIVITY: 'SUSPICIOUS_ACTIVITY',
+  HARASSMENT: 'HARASSMENT',
+  UNSAFE_ROAD: 'UNSAFE_ROAD',
+  TRANSPORT_ISSUE: 'TRANSPORT_ISSUE',
+  CROWDED_AREA: 'CROWDED_AREA',
+  MISSING_PERSON: 'MISSING_PERSON',
+  INFRASTRUCTURE: 'INFRASTRUCTURE',
+  SAFE_HAVEN: 'SAFE_HAVEN',
+  OTHER: 'OTHER'
+};
 
+exports.CommunityReportStatus = exports.$Enums.CommunityReportStatus = {
+  PENDING: 'PENDING',
+  UNDER_REVIEW: 'UNDER_REVIEW',
+  VERIFIED: 'VERIFIED',
+  RESOLVED: 'RESOLVED',
+  REJECTED: 'REJECTED'
+};
+
+exports.CommunityReportSeverity = exports.$Enums.CommunityReportSeverity = {
+  LOW: 'LOW',
+  MODERATE: 'MODERATE',
+  HIGH: 'HIGH',
+  CRITICAL: 'CRITICAL'
+};
 
 exports.Prisma.ModelName = {
   User: 'User',
+  CommunityReport: 'CommunityReport',
+  CommunityVerification: 'CommunityVerification',
+  CommunityDispute: 'CommunityDispute',
+  CommunityFlag: 'CommunityFlag',
   Session: 'Session',
   LoginHistory: 'LoginHistory',
   PasswordReset: 'PasswordReset',
