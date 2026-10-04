@@ -123,6 +123,8 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
 
 exports.Prisma.UserScalarFieldEnum = {
   id: 'id',
+  firebase_uid: 'firebase_uid',
+  auth_provider: 'auth_provider',
   full_name: 'full_name',
   email: 'email',
   phone: 'phone',

@@ -1,5 +1,6 @@
 import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 import { getCurrentUser, logoutUser } from "@/lib/auth.server";
+import { firebaseSignOutUser } from "@/lib/firebase";
 import { getDashboardData, updateUserPreferences, triggerSosAlert } from "@/lib/dashboard.server";
 import { motion, AnimatePresence } from "motion/react";
 import { toast } from "sonner";
@@ -373,6 +374,7 @@ function DashboardPage() {
   const handleLogout = async () => {
     setIsLoggingOut(true);
     try {
+      await firebaseSignOutUser();
       await logoutUser();
       toast.success("Successfully logged out.");
       navigate({ to: "/" });

@@ -8,6 +8,7 @@ import { registerUser } from "@/lib/auth.server";
 import { Shield, Sparkles, User, Mail, Phone, Lock, Heart, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import logoImg from "@/assets/logo.png";
+import { SocialAuthButtons } from "@/components/auth/SocialAuthButtons";
 
 export const Route = createFileRoute("/signup")({
   component: SignUpPage,
@@ -105,6 +106,22 @@ function SignUpPage() {
             backdropFilter: "blur(20px)",
           }}
         >
+          {/* Social Auth Providers (Google & Phone) */}
+          <div className="mb-6">
+            <SocialAuthButtons />
+
+            <div className="relative mt-6">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-gray-300/60" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-[#FFF9F6]/90 px-3 font-semibold text-muted-foreground tracking-wider">
+                  OR REGISTER WITH EMAIL
+                </span>
+              </div>
+            </div>
+          </div>
+
           <form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
             {/* Primary Details */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

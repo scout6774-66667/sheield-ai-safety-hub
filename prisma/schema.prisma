@@ -10,10 +10,12 @@ generator client {
 
 model User {
   id                       String            @id @default(uuid())
+  firebase_uid             String?           @unique
+  auth_provider            String?           @default("email")
   full_name                String
-  email                    String            @unique
-  phone                    String            @unique
-  password_hash            String
+  email                    String?           @unique
+  phone                    String?           @unique
+  password_hash            String?
   emergency_contact_name   String?
   emergency_contact_number String?
   profile_image            String?

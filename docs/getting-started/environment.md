@@ -1,6 +1,6 @@
 # Environment Variables Configuration
 
-This document outlines all environment variables utilized within the **SHEield AI** project, including database connection parameters, authentication secrets, and runtime configurations.
+This document outlines all environment variables utilized within the **SHEield AI** project, including database connection parameters, authentication secrets, Firebase client/server configurations, and runtime parameters.
 
 ---
 
@@ -10,7 +10,7 @@ The project relies on environment variables loaded at runtime. Never commit `.en
 
 | Environment File | Purpose | Version Controlled |
 |---|---|---|
-| `.env` | Local development variables and database credentials | No (`.gitignore`) |
+| `.env` | Local development variables, Firebase secrets, and database credentials | No (`.gitignore`) |
 | `.env.example` | Template demonstrating required variables with placeholders | Yes |
 | `.env.production` | Production deployment variables (managed via CI/CD secrets) | No |
 
@@ -18,40 +18,54 @@ The project relies on environment variables loaded at runtime. Never commit `.en
 
 ## Variable Reference
 
-### 1. `DATABASE_URL`
+### 1. Database & Core Session Security
 
+#### `DATABASE_URL`
 - **Type**: String (URI)
 - **Required**: Yes
-- **Usage**: Configures the PostgreSQL connection string for Prisma ORM client and database migrations.
-- **Format**:
-  ```text
-  postgresql://[USER]:[PASSWORD]@[HOST]:[PORT]/[DATABASE]?schema=[SCHEMA]&sslmode=[SSL_MODE]
-  ```
+- **Usage**: Configures the PostgreSQL connection string for Prisma ORM client and database queries.
 - **Example**:
   ```env
-  DATABASE_URL="postgresql://postgres:postgres@localhost:5432/sheield_safety_db?schema=public"
+  DATABASE_URL="postgresql://username:password@localhost:5432/sheield_safety_db?schema=public"
   ```
 
-### 2. `JWT_SECRET`
-
+#### `JWT_SECRET`
 - **Type**: String
-- **Required**: Yes (Defaults to a fallback string in development, strictly required in production)
-- **Usage**: Used by `jose` and `src/lib/auth.server.ts` to sign and verify HS256 authentication tokens stored in the `sheield_session` HTTP-only cookie.
-- **Recommended Length**: Minimum 256 bits (32 characters or base64 equivalent).
+- **Required**: Yes
+- **Usage**: Used by `jose` in `src/lib/auth.server.ts` to sign and verify HS256 application session tokens in the `sheield_session` HTTP-only cookie.
 - **Example**:
   ```env
-  JWT_SECRET="your-secure-random-jwt-secret-key-min-32-chars"
+  JWT_SECRET="your_high_entropy_jwt_secret_min_32_characters"
   ```
 
-### 3. `OPENWEATHER_API_KEY` (Optional / Planned)
+---
 
-- **Type**: String
-- **Required**: No
-- **Usage**: Reserved for future weather and visibility risk heuristic calculations in route safety modeling.
-- **Example**:
-  ```env
-  OPENWEATHER_API_KEY="your_api_key"
-  ```
+### 2. Firebase Client Web SDK (`VITE_FIREBASE_*`)
+
+These variables configure client-side Firebase Authentication (Google Sign-In, Phone OTP, reCAPTCHA).
+
+| Variable | Required | Default / Description |
+|---|---|---|
+| `VITE_FIREBASE_API_KEY` | Yes | Web API key from Firebase Console |
+| `VITE_FIREBASE_AUTH_DOMAIN` | Optional | `shield-ai-ddb05.firebaseapp.com` |
+| `VITE_FIREBASE_PROJECT_ID` | Optional | `shield-ai-ddb05` |
+| `VITE_FIREBASE_STORAGE_BUCKET` | Optional | `shield-ai-ddb05.firebasestorage.app` |
+| `VITE_FIREBASE_MESSAGING_SENDER_ID` | Optional | Sender ID from Firebase project settings |
+| `VITE_FIREBASE_APP_ID` | Optional | Web App ID from Firebase Console |
+| `VITE_FIREBASE_MEASUREMENT_ID` | Optional | Optional Google Analytics Measurement ID |
+
+---
+
+### 3. Firebase Admin SDK (Server-Side Token Verification)
+
+These variables configure server-side ID token verification in `src/lib/firebase-admin.server.ts`. Never expose these variables to the frontend.
+
+| Variable | Required | Description |
+|---|---|---|
+| `FIREBASE_PROJECT_ID` | Optional | `shield-ai-ddb05` |
+| `FIREBASE_CLIENT_EMAIL` | Production | Service account client email |
+| `FIREBASE_PRIVATE_KEY` | Production | Service account private key (with escaped `\n`) |
+| `FIREBASE_SERVICE_ACCOUNT_KEY` | Alternative | Raw JSON or Base64 string of service account file |
 
 ---
 
@@ -62,11 +76,27 @@ The project relies on environment variables loaded at runtime. Never commit `.en
 # SHEield AI Environment Configuration Template
 # ==============================================================================
 
-# Database Connection (PostgreSQL)
+# Relational Database Connection (PostgreSQL)
 DATABASE_URL="postgresql://username:password@localhost:5432/sheield_safety_db?schema=public"
 
-# Authentication & Session Security
+# Authentication & Session Security (Min 32 characters)
 JWT_SECRET="your_high_entropy_jwt_secret_min_32_characters"
+
+# Firebase Client Configuration (Web SDK)
+VITE_FIREBASE_API_KEY=""
+VITE_FIREBASE_AUTH_DOMAIN="shield-ai-ddb05.firebaseapp.com"
+VITE_FIREBASE_PROJECT_ID="shield-ai-ddb05"
+VITE_FIREBASE_STORAGE_BUCKET="shield-ai-ddb05.firebasestorage.app"
+VITE_FIREBASE_MESSAGING_SENDER_ID=""
+VITE_FIREBASE_APP_ID=""
+VITE_FIREBASE_MEASUREMENT_ID=""
+
+# Firebase Admin SDK Configuration (Server-side Token Verification)
+FIREBASE_PROJECT_ID="shield-ai-ddb05"
+FIREBASE_CLIENT_EMAIL=""
+FIREBASE_PRIVATE_KEY=""
+# Or raw JSON / Base64 string of service account key
+FIREBASE_SERVICE_ACCOUNT_KEY=""
 
 # External Integrations (Optional)
 # OPENWEATHER_API_KEY="your_openweather_key"
@@ -74,26 +104,8 @@ JWT_SECRET="your_high_entropy_jwt_secret_min_32_characters"
 
 ---
 
-## Environment Handling in Code
-
-The runtime loads environment variables during server initialization:
-
-- **Server-Side Handlers**: Access variables via `process.env[VARIABLE_NAME]`.
-- **SSR Wrapper (`src/server.ts`)**: Injects environment bindings from the execution context into `process.env` during request handling.
-- **Client-Side Code**: For security reasons, environment variables without explicit framework prefixes are never bundled into client JavaScript.
-
----
-
-## Security Best Practices
-
-1. **Secret Rotation**: Rotate `JWT_SECRET` periodically. Note that rotating the secret invalidates active user sessions, requiring re-authentication.
-2. **Database Isolation**: Use separate database instances or schemas for `development`, `staging`, and `production`.
-3. **CI/CD Integration**: In production platforms (Cloudflare, Vercel, Railway, Docker, or AWS), inject variables as platform-managed secrets rather than static files.
-
----
-
 ## Cross References
 
-- [Installation Guide](installation.md)
-- [Authentication & Security Architecture](../architecture/security-architecture.md)
-- [Production Deployment](../deployment/web-deployment.md)
+- [Backend Authentication Architecture](../backend/authentication.md)
+- [Authentication Security Details](../security/authentication-security.md)
+- [Environment Configuration](../deployment/environment-configuration.md)

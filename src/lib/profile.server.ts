@@ -223,9 +223,11 @@ export const changeUserPassword = createServerFn({ method: "POST" })
       throw new Error("User not found");
     }
 
-    const isMatch = await comparePassword(data.currentPassword, user.password_hash);
-    if (!isMatch) {
-      throw new Error("Current password is incorrect");
+    if (user.password_hash) {
+      const isMatch = await comparePassword(data.currentPassword, user.password_hash);
+      if (!isMatch) {
+        throw new Error("Current password is incorrect");
+      }
     }
 
     // Hash and save new password

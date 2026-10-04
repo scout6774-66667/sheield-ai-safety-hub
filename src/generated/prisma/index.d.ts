@@ -1677,6 +1677,8 @@ export namespace Prisma {
 
   export type UserMinAggregateOutputType = {
     id: string | null
+    firebase_uid: string | null
+    auth_provider: string | null
     full_name: string | null
     email: string | null
     phone: string | null
@@ -1716,6 +1718,8 @@ export namespace Prisma {
 
   export type UserMaxAggregateOutputType = {
     id: string | null
+    firebase_uid: string | null
+    auth_provider: string | null
     full_name: string | null
     email: string | null
     phone: string | null
@@ -1755,6 +1759,8 @@ export namespace Prisma {
 
   export type UserCountAggregateOutputType = {
     id: number
+    firebase_uid: number
+    auth_provider: number
     full_name: number
     email: number
     phone: number
@@ -1805,6 +1811,8 @@ export namespace Prisma {
 
   export type UserMinAggregateInputType = {
     id?: true
+    firebase_uid?: true
+    auth_provider?: true
     full_name?: true
     email?: true
     phone?: true
@@ -1844,6 +1852,8 @@ export namespace Prisma {
 
   export type UserMaxAggregateInputType = {
     id?: true
+    firebase_uid?: true
+    auth_provider?: true
     full_name?: true
     email?: true
     phone?: true
@@ -1883,6 +1893,8 @@ export namespace Prisma {
 
   export type UserCountAggregateInputType = {
     id?: true
+    firebase_uid?: true
+    auth_provider?: true
     full_name?: true
     email?: true
     phone?: true
@@ -2010,10 +2022,12 @@ export namespace Prisma {
 
   export type UserGroupByOutputType = {
     id: string
+    firebase_uid: string | null
+    auth_provider: string | null
     full_name: string
-    email: string
-    phone: string
-    password_hash: string
+    email: string | null
+    phone: string | null
+    password_hash: string | null
     emergency_contact_name: string | null
     emergency_contact_number: string | null
     profile_image: string | null
@@ -2069,6 +2083,8 @@ export namespace Prisma {
 
   export type UserSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    firebase_uid?: boolean
+    auth_provider?: boolean
     full_name?: boolean
     email?: boolean
     phone?: boolean
@@ -2116,6 +2132,8 @@ export namespace Prisma {
 
   export type UserSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    firebase_uid?: boolean
+    auth_provider?: boolean
     full_name?: boolean
     email?: boolean
     phone?: boolean
@@ -2156,6 +2174,8 @@ export namespace Prisma {
 
   export type UserSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    firebase_uid?: boolean
+    auth_provider?: boolean
     full_name?: boolean
     email?: boolean
     phone?: boolean
@@ -2196,6 +2216,8 @@ export namespace Prisma {
 
   export type UserSelectScalar = {
     id?: boolean
+    firebase_uid?: boolean
+    auth_provider?: boolean
     full_name?: boolean
     email?: boolean
     phone?: boolean
@@ -2234,7 +2256,7 @@ export namespace Prisma {
     last_password_change?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "full_name" | "email" | "phone" | "password_hash" | "emergency_contact_name" | "emergency_contact_number" | "profile_image" | "safety_score" | "created_at" | "updated_at" | "username" | "dob" | "gender" | "address_location" | "address_city" | "address_state" | "address_country" | "address_pincode" | "emergency_contacts" | "medical_blood_group" | "medical_allergies" | "medical_conditions" | "medical_notes" | "notif_journey_alerts" | "notif_emergency_notifs" | "notif_community_updates" | "notif_email_notifications" | "notif_sms_alerts" | "notif_push_notifications" | "priv_location_sharing" | "priv_trusted_contacts" | "priv_journey_history" | "priv_anonymous_reports" | "priv_profile_visibility" | "membership" | "last_password_change", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "firebase_uid" | "auth_provider" | "full_name" | "email" | "phone" | "password_hash" | "emergency_contact_name" | "emergency_contact_number" | "profile_image" | "safety_score" | "created_at" | "updated_at" | "username" | "dob" | "gender" | "address_location" | "address_city" | "address_state" | "address_country" | "address_pincode" | "emergency_contacts" | "medical_blood_group" | "medical_allergies" | "medical_conditions" | "medical_notes" | "notif_journey_alerts" | "notif_emergency_notifs" | "notif_community_updates" | "notif_email_notifications" | "notif_sms_alerts" | "notif_push_notifications" | "priv_location_sharing" | "priv_trusted_contacts" | "priv_journey_history" | "priv_anonymous_reports" | "priv_profile_visibility" | "membership" | "last_password_change", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     login_histories?: boolean | User$login_historiesArgs<ExtArgs>
     journeys?: boolean | User$journeysArgs<ExtArgs>
@@ -2259,10 +2281,12 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
+      firebase_uid: string | null
+      auth_provider: string | null
       full_name: string
-      email: string
-      phone: string
-      password_hash: string
+      email: string | null
+      phone: string | null
+      password_hash: string | null
       emergency_contact_name: string | null
       emergency_contact_number: string | null
       profile_image: string | null
@@ -2725,6 +2749,8 @@ export namespace Prisma {
    */
   interface UserFieldRefs {
     readonly id: FieldRef<"User", 'String'>
+    readonly firebase_uid: FieldRef<"User", 'String'>
+    readonly auth_provider: FieldRef<"User", 'String'>
     readonly full_name: FieldRef<"User", 'String'>
     readonly email: FieldRef<"User", 'String'>
     readonly phone: FieldRef<"User", 'String'>
@@ -11940,6 +11966,8 @@ export namespace Prisma {
 
   export const UserScalarFieldEnum: {
     id: 'id',
+    firebase_uid: 'firebase_uid',
+    auth_provider: 'auth_provider',
     full_name: 'full_name',
     email: 'email',
     phone: 'phone',
@@ -12216,10 +12244,12 @@ export namespace Prisma {
     OR?: UserWhereInput[]
     NOT?: UserWhereInput | UserWhereInput[]
     id?: StringFilter<"User"> | string
+    firebase_uid?: StringNullableFilter<"User"> | string | null
+    auth_provider?: StringNullableFilter<"User"> | string | null
     full_name?: StringFilter<"User"> | string
-    email?: StringFilter<"User"> | string
-    phone?: StringFilter<"User"> | string
-    password_hash?: StringFilter<"User"> | string
+    email?: StringNullableFilter<"User"> | string | null
+    phone?: StringNullableFilter<"User"> | string | null
+    password_hash?: StringNullableFilter<"User"> | string | null
     emergency_contact_name?: StringNullableFilter<"User"> | string | null
     emergency_contact_number?: StringNullableFilter<"User"> | string | null
     profile_image?: StringNullableFilter<"User"> | string | null
@@ -12262,10 +12292,12 @@ export namespace Prisma {
 
   export type UserOrderByWithRelationInput = {
     id?: SortOrder
+    firebase_uid?: SortOrderInput | SortOrder
+    auth_provider?: SortOrderInput | SortOrder
     full_name?: SortOrder
-    email?: SortOrder
-    phone?: SortOrder
-    password_hash?: SortOrder
+    email?: SortOrderInput | SortOrder
+    phone?: SortOrderInput | SortOrder
+    password_hash?: SortOrderInput | SortOrder
     emergency_contact_name?: SortOrderInput | SortOrder
     emergency_contact_number?: SortOrderInput | SortOrder
     profile_image?: SortOrderInput | SortOrder
@@ -12308,14 +12340,16 @@ export namespace Prisma {
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    firebase_uid?: string
     email?: string
     phone?: string
     username?: string
     AND?: UserWhereInput | UserWhereInput[]
     OR?: UserWhereInput[]
     NOT?: UserWhereInput | UserWhereInput[]
+    auth_provider?: StringNullableFilter<"User"> | string | null
     full_name?: StringFilter<"User"> | string
-    password_hash?: StringFilter<"User"> | string
+    password_hash?: StringNullableFilter<"User"> | string | null
     emergency_contact_name?: StringNullableFilter<"User"> | string | null
     emergency_contact_number?: StringNullableFilter<"User"> | string | null
     profile_image?: StringNullableFilter<"User"> | string | null
@@ -12353,14 +12387,16 @@ export namespace Prisma {
     notifications?: NotificationListRelationFilter
     preferences?: XOR<UserPreferenceNullableScalarRelationFilter, UserPreferenceWhereInput> | null
     ride_verifications?: RideVerificationListRelationFilter
-  }, "id" | "email" | "phone" | "username">
+  }, "id" | "firebase_uid" | "email" | "phone" | "username">
 
   export type UserOrderByWithAggregationInput = {
     id?: SortOrder
+    firebase_uid?: SortOrderInput | SortOrder
+    auth_provider?: SortOrderInput | SortOrder
     full_name?: SortOrder
-    email?: SortOrder
-    phone?: SortOrder
-    password_hash?: SortOrder
+    email?: SortOrderInput | SortOrder
+    phone?: SortOrderInput | SortOrder
+    password_hash?: SortOrderInput | SortOrder
     emergency_contact_name?: SortOrderInput | SortOrder
     emergency_contact_number?: SortOrderInput | SortOrder
     profile_image?: SortOrderInput | SortOrder
@@ -12405,10 +12441,12 @@ export namespace Prisma {
     OR?: UserScalarWhereWithAggregatesInput[]
     NOT?: UserScalarWhereWithAggregatesInput | UserScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"User"> | string
+    firebase_uid?: StringNullableWithAggregatesFilter<"User"> | string | null
+    auth_provider?: StringNullableWithAggregatesFilter<"User"> | string | null
     full_name?: StringWithAggregatesFilter<"User"> | string
-    email?: StringWithAggregatesFilter<"User"> | string
-    phone?: StringWithAggregatesFilter<"User"> | string
-    password_hash?: StringWithAggregatesFilter<"User"> | string
+    email?: StringNullableWithAggregatesFilter<"User"> | string | null
+    phone?: StringNullableWithAggregatesFilter<"User"> | string | null
+    password_hash?: StringNullableWithAggregatesFilter<"User"> | string | null
     emergency_contact_name?: StringNullableWithAggregatesFilter<"User"> | string | null
     emergency_contact_number?: StringNullableWithAggregatesFilter<"User"> | string | null
     profile_image?: StringNullableWithAggregatesFilter<"User"> | string | null
@@ -12963,10 +13001,12 @@ export namespace Prisma {
 
   export type UserCreateInput = {
     id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
     full_name: string
-    email: string
-    phone: string
-    password_hash: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
     emergency_contact_name?: string | null
     emergency_contact_number?: string | null
     profile_image?: string | null
@@ -13009,10 +13049,12 @@ export namespace Prisma {
 
   export type UserUncheckedCreateInput = {
     id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
     full_name: string
-    email: string
-    phone: string
-    password_hash: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
     emergency_contact_name?: string | null
     emergency_contact_number?: string | null
     profile_image?: string | null
@@ -13055,10 +13097,12 @@ export namespace Prisma {
 
   export type UserUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
     full_name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    phone?: StringFieldUpdateOperationsInput | string
-    password_hash?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
     profile_image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -13101,10 +13145,12 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
     full_name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    phone?: StringFieldUpdateOperationsInput | string
-    password_hash?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
     profile_image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -13147,10 +13193,12 @@ export namespace Prisma {
 
   export type UserCreateManyInput = {
     id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
     full_name: string
-    email: string
-    phone: string
-    password_hash: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
     emergency_contact_name?: string | null
     emergency_contact_number?: string | null
     profile_image?: string | null
@@ -13187,10 +13235,12 @@ export namespace Prisma {
 
   export type UserUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
     full_name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    phone?: StringFieldUpdateOperationsInput | string
-    password_hash?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
     profile_image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -13227,10 +13277,12 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
     full_name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    phone?: StringFieldUpdateOperationsInput | string
-    password_hash?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
     profile_image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -13972,6 +14024,8 @@ export namespace Prisma {
 
   export type UserCountOrderByAggregateInput = {
     id?: SortOrder
+    firebase_uid?: SortOrder
+    auth_provider?: SortOrder
     full_name?: SortOrder
     email?: SortOrder
     phone?: SortOrder
@@ -14016,6 +14070,8 @@ export namespace Prisma {
 
   export type UserMaxOrderByAggregateInput = {
     id?: SortOrder
+    firebase_uid?: SortOrder
+    auth_provider?: SortOrder
     full_name?: SortOrder
     email?: SortOrder
     phone?: SortOrder
@@ -14055,6 +14111,8 @@ export namespace Prisma {
 
   export type UserMinOrderByAggregateInput = {
     id?: SortOrder
+    firebase_uid?: SortOrder
+    auth_provider?: SortOrder
     full_name?: SortOrder
     email?: SortOrder
     phone?: SortOrder
@@ -15424,10 +15482,12 @@ export namespace Prisma {
 
   export type UserCreateWithoutLogin_historiesInput = {
     id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
     full_name: string
-    email: string
-    phone: string
-    password_hash: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
     emergency_contact_name?: string | null
     emergency_contact_number?: string | null
     profile_image?: string | null
@@ -15469,10 +15529,12 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutLogin_historiesInput = {
     id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
     full_name: string
-    email: string
-    phone: string
-    password_hash: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
     emergency_contact_name?: string | null
     emergency_contact_number?: string | null
     profile_image?: string | null
@@ -15530,10 +15592,12 @@ export namespace Prisma {
 
   export type UserUpdateWithoutLogin_historiesInput = {
     id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
     full_name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    phone?: StringFieldUpdateOperationsInput | string
-    password_hash?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
     profile_image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -15575,10 +15639,12 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutLogin_historiesInput = {
     id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
     full_name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    phone?: StringFieldUpdateOperationsInput | string
-    password_hash?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
     profile_image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -15620,10 +15686,12 @@ export namespace Prisma {
 
   export type UserCreateWithoutJourneysInput = {
     id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
     full_name: string
-    email: string
-    phone: string
-    password_hash: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
     emergency_contact_name?: string | null
     emergency_contact_number?: string | null
     profile_image?: string | null
@@ -15665,10 +15733,12 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutJourneysInput = {
     id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
     full_name: string
-    email: string
-    phone: string
-    password_hash: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
     emergency_contact_name?: string | null
     emergency_contact_number?: string | null
     profile_image?: string | null
@@ -15726,10 +15796,12 @@ export namespace Prisma {
 
   export type UserUpdateWithoutJourneysInput = {
     id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
     full_name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    phone?: StringFieldUpdateOperationsInput | string
-    password_hash?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
     profile_image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -15771,10 +15843,12 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutJourneysInput = {
     id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
     full_name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    phone?: StringFieldUpdateOperationsInput | string
-    password_hash?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
     profile_image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -15816,10 +15890,12 @@ export namespace Prisma {
 
   export type UserCreateWithoutReportsInput = {
     id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
     full_name: string
-    email: string
-    phone: string
-    password_hash: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
     emergency_contact_name?: string | null
     emergency_contact_number?: string | null
     profile_image?: string | null
@@ -15861,10 +15937,12 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutReportsInput = {
     id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
     full_name: string
-    email: string
-    phone: string
-    password_hash: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
     emergency_contact_name?: string | null
     emergency_contact_number?: string | null
     profile_image?: string | null
@@ -15922,10 +16000,12 @@ export namespace Prisma {
 
   export type UserUpdateWithoutReportsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
     full_name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    phone?: StringFieldUpdateOperationsInput | string
-    password_hash?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
     profile_image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -15967,10 +16047,12 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutReportsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
     full_name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    phone?: StringFieldUpdateOperationsInput | string
-    password_hash?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
     profile_image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -16012,10 +16094,12 @@ export namespace Prisma {
 
   export type UserCreateWithoutNotificationsInput = {
     id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
     full_name: string
-    email: string
-    phone: string
-    password_hash: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
     emergency_contact_name?: string | null
     emergency_contact_number?: string | null
     profile_image?: string | null
@@ -16057,10 +16141,12 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutNotificationsInput = {
     id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
     full_name: string
-    email: string
-    phone: string
-    password_hash: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
     emergency_contact_name?: string | null
     emergency_contact_number?: string | null
     profile_image?: string | null
@@ -16118,10 +16204,12 @@ export namespace Prisma {
 
   export type UserUpdateWithoutNotificationsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
     full_name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    phone?: StringFieldUpdateOperationsInput | string
-    password_hash?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
     profile_image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -16163,10 +16251,12 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutNotificationsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
     full_name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    phone?: StringFieldUpdateOperationsInput | string
-    password_hash?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
     profile_image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -16208,10 +16298,12 @@ export namespace Prisma {
 
   export type UserCreateWithoutPreferencesInput = {
     id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
     full_name: string
-    email: string
-    phone: string
-    password_hash: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
     emergency_contact_name?: string | null
     emergency_contact_number?: string | null
     profile_image?: string | null
@@ -16253,10 +16345,12 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutPreferencesInput = {
     id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
     full_name: string
-    email: string
-    phone: string
-    password_hash: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
     emergency_contact_name?: string | null
     emergency_contact_number?: string | null
     profile_image?: string | null
@@ -16314,10 +16408,12 @@ export namespace Prisma {
 
   export type UserUpdateWithoutPreferencesInput = {
     id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
     full_name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    phone?: StringFieldUpdateOperationsInput | string
-    password_hash?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
     profile_image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -16359,10 +16455,12 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutPreferencesInput = {
     id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
     full_name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    phone?: StringFieldUpdateOperationsInput | string
-    password_hash?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
     profile_image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -16404,10 +16502,12 @@ export namespace Prisma {
 
   export type UserCreateWithoutRide_verificationsInput = {
     id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
     full_name: string
-    email: string
-    phone: string
-    password_hash: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
     emergency_contact_name?: string | null
     emergency_contact_number?: string | null
     profile_image?: string | null
@@ -16449,10 +16549,12 @@ export namespace Prisma {
 
   export type UserUncheckedCreateWithoutRide_verificationsInput = {
     id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
     full_name: string
-    email: string
-    phone: string
-    password_hash: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
     emergency_contact_name?: string | null
     emergency_contact_number?: string | null
     profile_image?: string | null
@@ -16510,10 +16612,12 @@ export namespace Prisma {
 
   export type UserUpdateWithoutRide_verificationsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
     full_name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    phone?: StringFieldUpdateOperationsInput | string
-    password_hash?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
     profile_image?: NullableStringFieldUpdateOperationsInput | string | null
@@ -16555,10 +16659,12 @@ export namespace Prisma {
 
   export type UserUncheckedUpdateWithoutRide_verificationsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
     full_name?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    phone?: StringFieldUpdateOperationsInput | string
-    password_hash?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
     emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
     profile_image?: NullableStringFieldUpdateOperationsInput | string | null

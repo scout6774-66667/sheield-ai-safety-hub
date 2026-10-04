@@ -8,6 +8,7 @@ import { loginUser } from "@/lib/auth.server";
 import { Shield, Mail, Lock, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import logoImg from "@/assets/logo.png";
+import { SocialAuthButtons } from "@/components/auth/SocialAuthButtons";
 
 export const Route = createFileRoute("/login")({
   component: LoginPage,
@@ -163,12 +164,30 @@ function LoginPage() {
                   <div className="h-5 w-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                 ) : (
                   <span className="flex items-center gap-2">
-                    Log In <ArrowRight className="h-4 w-4" />
+                    Sign In <ArrowRight className="h-4 w-4" />
                   </span>
                 )}
               </button>
             </div>
           </form>
+
+          {/* Social Auth Providers (Google & Phone) */}
+          <div className="mt-6">
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-gray-300/60" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-[#FFF9F6]/90 px-3 font-semibold text-muted-foreground tracking-wider">
+                  OR
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-6">
+              <SocialAuthButtons />
+            </div>
+          </div>
 
           <div className="mt-6 text-center">
             <span className="text-sm text-muted-foreground">
