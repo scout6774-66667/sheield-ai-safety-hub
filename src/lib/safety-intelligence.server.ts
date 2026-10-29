@@ -65,7 +65,17 @@ export const getSafetyIntelligenceData = createServerFn({ method: "GET" })
       },
     });
 
+    // These exact titles are seeded by the legacy demo workflow in community.server.ts.
+    // Exclude them from Safety Intelligence so demo fixtures are not presented as real incidents.
+    const legacyDemoTitles = new Set([
+      "Street Lighting Outage",
+      "Suspicious Loitering Group",
+      "Pedestrian Sidewalk Blocked",
+      "Auto-Rickshaw Stand Disruption",
+      "24/7 Women Police Safety Booth",
+    ]);
     const reports = sourceReports
+      .filter((report) => !legacyDemoTitles.has(report.title))
       .filter((report) => Number.isFinite(report.latitude) && Number.isFinite(report.longitude))
       .map((report) => ({
         ...report,
