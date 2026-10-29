@@ -50,6 +50,7 @@ import avatar1 from "@/assets/avatar-1.jpg";
 import avatar2 from "@/assets/avatar-2.jpg";
 import { RideVerificationView } from "../components/dashboard/RideVerificationView";
 import { CommunityView } from "../components/dashboard/CommunityView";
+import { SafetyIntelligenceView } from "../components/dashboard/SafetyIntelligenceView";
 import { Features as PremiumFeatures } from "@/components/landing/Sections";
 import avatar3 from "@/assets/avatar-3.jpg";
 
@@ -808,7 +809,9 @@ function DashboardPage() {
 
         {/* Dashboard Panels Grid layout */}
         <div className="p-6 lg:p-10 space-y-8 flex-1">
-          {activeTab === "Community" ? (
+          {activeTab === "Safety Intelligence" ? (
+            <SafetyIntelligenceView />
+          ) : activeTab === "Community" ? (
             <CommunityView dbUser={dbUser} onTriggerSos={handleSosTrigger} />
           ) : activeTab === "Ride Verification" ? (
             <RideVerificationView dbUser={dbUser} />
