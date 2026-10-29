@@ -115,7 +115,7 @@ export function SafetyIntelligenceView() {
 
   const visibleReports = useMemo(() => {
     const reports = data?.reports ?? [];
-    if (filter === "Safe Zones") return [];
+    if (filter === "Safe Zones") return reports.filter((report) => /SAFE_HAVEN/i.test(report.category));
     if (filter === "Transport") return reports.filter((report) => /TRANSPORT/i.test(report.category));
     if (filter === "Incidents") return reports.filter((report) => !/SAFE_HAVEN/i.test(report.category));
     return reports;
@@ -138,7 +138,7 @@ export function SafetyIntelligenceView() {
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="font-display text-4xl font-bold text-[#5B2453]">Safety Intelligence</h1>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
-              <CheckCircle2 className="h-4 w-4" /> DATA CONNECTED
+              <CheckCircle2 className="h-4 w-4" /> BACKEND CONNECTED
             </span>
           </div>
           <p className="mt-2 max-w-2xl text-base text-[#8B7A88]">
