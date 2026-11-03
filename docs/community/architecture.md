@@ -52,25 +52,27 @@ flowchart TD
 
 ## Technical Stack
 
-| Layer | Technology | Purpose |
-| :--- | :--- | :--- |
-| **Frontend Framework** | React 19 + TanStack Router | Component tree, interactive modals, responsive states |
-| **Full-Stack Meta-Framework** | TanStack Start | Server-side rendering (SSR) and RPC server functions |
-| **Validation** | Zod | Runtime payload and input validation |
-| **Authentication** | JWT (`sheield_session`) + Firebase Auth | Session verification and identity extraction |
-| **Data Layer** | Prisma ORM 6.x | Schema migrations, type-safe queries, and transactions |
-| **Database** | PostgreSQL (Neon Cloud) | ACID-compliant relational data store with foreign keys |
-| **Styling & Animation** | Tailwind CSS + Framer Motion + Lucide Icons | Responsive UI, animated alerts, and micro-interactions |
+| Layer                         | Technology                                  | Purpose                                                |
+| :---------------------------- | :------------------------------------------ | :----------------------------------------------------- |
+| **Frontend Framework**        | React 19 + TanStack Router                  | Component tree, interactive modals, responsive states  |
+| **Full-Stack Meta-Framework** | TanStack Start                              | Server-side rendering (SSR) and RPC server functions   |
+| **Validation**                | Zod                                         | Runtime payload and input validation                   |
+| **Authentication**            | JWT (`sheield_session`) + Firebase Auth     | Session verification and identity extraction           |
+| **Data Layer**                | Prisma ORM 6.x                              | Schema migrations, type-safe queries, and transactions |
+| **Database**                  | PostgreSQL (Neon Cloud)                     | ACID-compliant relational data store with foreign keys |
+| **Styling & Animation**       | Tailwind CSS + Framer Motion + Lucide Icons | Responsive UI, animated alerts, and micro-interactions |
 
 ---
 
 ## File Responsibilities
 
 ### 1. `prisma/schema.prisma`
+
 - **Location:** `prisma/schema.prisma`
 - **Responsibility:** Defines relational models (`CommunityReport`, `CommunityVerification`, `CommunityDispute`, `CommunityFlag`), database enums (`CommunityReportCategory`, `CommunityReportStatus`, `CommunityReportSeverity`), index strategies, cascading deletes, and unique compound constraints (such as `@@unique([report_id, user_id])`).
 
 ### 2. `src/lib/community.server.ts`
+
 - **Location:** `src/lib/community.server.ts`
 - **Responsibility:** Houses all server-authoritative backend RPC functions:
   - `getCommunityData`: Multi-criteria search, category filters, auto-seeding demo baseline, dynamic score calculation, and user contribution computation.
@@ -82,6 +84,7 @@ flowchart TD
   - `moderateCommunityReport`: Admin-only status updates (`VERIFIED`, `RESOLVED`, `REJECTED`, etc.) with user notification generation.
 
 ### 3. `src/components/dashboard/CommunityView.tsx`
+
 - **Location:** `src/components/dashboard/CommunityView.tsx`
 - **Responsibility:** The primary client dashboard view for the Community module:
   - Renders 4 high-level KPI stat cards (Nearby Reports, Verified Issues, Active Alerts, Community Impact).
@@ -92,6 +95,7 @@ flowchart TD
   - Displays the user's personal contribution breakdown and community safety guidelines.
 
 ### 4. `src/routes/dashboard.tsx`
+
 - **Location:** `src/routes/dashboard.tsx`
 - **Responsibility:** Top-level authenticated dashboard route:
   - Mounts `CommunityView` when the `activeTab === "Community"`.

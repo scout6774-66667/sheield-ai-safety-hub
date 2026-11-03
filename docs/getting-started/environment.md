@@ -8,11 +8,11 @@ This document outlines all environment variables utilized within the **SHEield A
 
 The project relies on environment variables loaded at runtime. Never commit `.env` or production credentials to source control.
 
-| Environment File | Purpose | Version Controlled |
-|---|---|---|
-| `.env` | Local development variables, Firebase secrets, and database credentials | No (`.gitignore`) |
-| `.env.example` | Template demonstrating required variables with placeholders | Yes |
-| `.env.production` | Production deployment variables (managed via CI/CD secrets) | No |
+| Environment File  | Purpose                                                                 | Version Controlled |
+| ----------------- | ----------------------------------------------------------------------- | ------------------ |
+| `.env`            | Local development variables, Firebase secrets, and database credentials | No (`.gitignore`)  |
+| `.env.example`    | Template demonstrating required variables with placeholders             | Yes                |
+| `.env.production` | Production deployment variables (managed via CI/CD secrets)             | No                 |
 
 ---
 
@@ -21,6 +21,7 @@ The project relies on environment variables loaded at runtime. Never commit `.en
 ### 1. Database & Core Session Security
 
 #### `DATABASE_URL`
+
 - **Type**: String (URI)
 - **Required**: Yes
 - **Usage**: Configures the PostgreSQL connection string for Prisma ORM client and database queries.
@@ -30,6 +31,7 @@ The project relies on environment variables loaded at runtime. Never commit `.en
   ```
 
 #### `JWT_SECRET`
+
 - **Type**: String
 - **Required**: Yes
 - **Usage**: Used by `jose` in `src/lib/auth.server.ts` to sign and verify HS256 application session tokens in the `sheield_session` HTTP-only cookie.
@@ -44,15 +46,15 @@ The project relies on environment variables loaded at runtime. Never commit `.en
 
 These variables configure client-side Firebase Authentication (Google Sign-In, Phone OTP, reCAPTCHA).
 
-| Variable | Required | Default / Description |
-|---|---|---|
-| `VITE_FIREBASE_API_KEY` | Yes | Web API key from Firebase Console |
-| `VITE_FIREBASE_AUTH_DOMAIN` | Optional | `shield-ai-ddb05.firebaseapp.com` |
-| `VITE_FIREBASE_PROJECT_ID` | Optional | `shield-ai-ddb05` |
-| `VITE_FIREBASE_STORAGE_BUCKET` | Optional | `shield-ai-ddb05.firebasestorage.app` |
+| Variable                            | Required | Default / Description                    |
+| ----------------------------------- | -------- | ---------------------------------------- |
+| `VITE_FIREBASE_API_KEY`             | Yes      | Web API key from Firebase Console        |
+| `VITE_FIREBASE_AUTH_DOMAIN`         | Optional | `shield-ai-ddb05.firebaseapp.com`        |
+| `VITE_FIREBASE_PROJECT_ID`          | Optional | `shield-ai-ddb05`                        |
+| `VITE_FIREBASE_STORAGE_BUCKET`      | Optional | `shield-ai-ddb05.firebasestorage.app`    |
 | `VITE_FIREBASE_MESSAGING_SENDER_ID` | Optional | Sender ID from Firebase project settings |
-| `VITE_FIREBASE_APP_ID` | Optional | Web App ID from Firebase Console |
-| `VITE_FIREBASE_MEASUREMENT_ID` | Optional | Optional Google Analytics Measurement ID |
+| `VITE_FIREBASE_APP_ID`              | Optional | Web App ID from Firebase Console         |
+| `VITE_FIREBASE_MEASUREMENT_ID`      | Optional | Optional Google Analytics Measurement ID |
 
 ---
 
@@ -60,11 +62,11 @@ These variables configure client-side Firebase Authentication (Google Sign-In, P
 
 These variables configure server-side ID token verification in `src/lib/firebase-admin.server.ts`. Never expose these variables to the frontend.
 
-| Variable | Required | Description |
-|---|---|---|
-| `FIREBASE_PROJECT_ID` | Optional | `shield-ai-ddb05` |
-| `FIREBASE_CLIENT_EMAIL` | Production | Service account client email |
-| `FIREBASE_PRIVATE_KEY` | Production | Service account private key (with escaped `\n`) |
+| Variable                       | Required    | Description                                       |
+| ------------------------------ | ----------- | ------------------------------------------------- |
+| `FIREBASE_PROJECT_ID`          | Optional    | `shield-ai-ddb05`                                 |
+| `FIREBASE_CLIENT_EMAIL`        | Production  | Service account client email                      |
+| `FIREBASE_PRIVATE_KEY`         | Production  | Service account private key (with escaped `\n`)   |
 | `FIREBASE_SERVICE_ACCOUNT_KEY` | Alternative | Raw JSON or Base64 string of service account file |
 
 ---

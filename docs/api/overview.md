@@ -22,25 +22,25 @@ async function handleSosClick() {
 
 ## Endpoint Catalog
 
-| Domain | Function Name | Method | Auth Required | Description |
-|---|---|---|---|---|
-| Auth | `registerUser` | POST | No | Registers new user and issues session cookie |
-| Auth | `loginUser` | POST | No | Validates credentials and issues session cookie |
-| Auth | `logoutUser` | POST | Yes | Destroys active session cookie |
-| Auth | `getCurrentUser` | GET | Yes | Returns active user profile or null |
-| Auth | `requestPasswordReset` | POST | No | Generates recovery token for email |
-| Auth | `resetPasswordWithToken` | POST | No | Resets password with valid token |
-| Dashboard | `getDashboardData` | GET | Yes | Retrieves safety statistics, journeys, and alerts |
-| Dashboard | `updateUserPreferences` | POST | Yes | Updates real-time monitoring preference flags |
-| Emergency | `triggerSosAlert` | POST | Yes | Creates high-risk emergency record and broadcast alert |
-| Ride | `saveRideVerification` | POST | Yes | Saves vehicle plate check to user history |
-| Ride | `getRideVerifications` | GET | Yes | Retrieves vehicle verification audit trail |
-| Profile | `updatePersonalDetails` | POST | Yes | Updates name, email, phone, and username |
-| Profile | `updateAddressDetails` | POST | Yes | Updates geographic address fields |
-| Profile | `updateEmergencyContacts` | POST | Yes | Updates JSON array of trusted contacts |
-| Profile | `updateMedicalInfo` | POST | Yes | Updates blood group, allergies, and health notes |
-| Profile | `changeUserPassword` | POST | Yes | Hashes and saves updated password |
-| Profile | `deleteUserAccount` | POST | Yes | Cascades account deletion and clears session |
+| Domain    | Function Name             | Method | Auth Required | Description                                            |
+| --------- | ------------------------- | ------ | ------------- | ------------------------------------------------------ |
+| Auth      | `registerUser`            | POST   | No            | Registers new user and issues session cookie           |
+| Auth      | `loginUser`               | POST   | No            | Validates credentials and issues session cookie        |
+| Auth      | `logoutUser`              | POST   | Yes           | Destroys active session cookie                         |
+| Auth      | `getCurrentUser`          | GET    | Yes           | Returns active user profile or null                    |
+| Auth      | `requestPasswordReset`    | POST   | No            | Generates recovery token for email                     |
+| Auth      | `resetPasswordWithToken`  | POST   | No            | Resets password with valid token                       |
+| Dashboard | `getDashboardData`        | GET    | Yes           | Retrieves safety statistics, journeys, and alerts      |
+| Dashboard | `updateUserPreferences`   | POST   | Yes           | Updates real-time monitoring preference flags          |
+| Emergency | `triggerSosAlert`         | POST   | Yes           | Creates high-risk emergency record and broadcast alert |
+| Ride      | `saveRideVerification`    | POST   | Yes           | Saves vehicle plate check to user history              |
+| Ride      | `getRideVerifications`    | GET    | Yes           | Retrieves vehicle verification audit trail             |
+| Profile   | `updatePersonalDetails`   | POST   | Yes           | Updates name, email, phone, and username               |
+| Profile   | `updateAddressDetails`    | POST   | Yes           | Updates geographic address fields                      |
+| Profile   | `updateEmergencyContacts` | POST   | Yes           | Updates JSON array of trusted contacts                 |
+| Profile   | `updateMedicalInfo`       | POST   | Yes           | Updates blood group, allergies, and health notes       |
+| Profile   | `changeUserPassword`      | POST   | Yes           | Hashes and saves updated password                      |
+| Profile   | `deleteUserAccount`       | POST   | Yes           | Cascades account deletion and clears session           |
 
 ---
 

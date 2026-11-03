@@ -2,11 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { Phone, Shield } from "lucide-react";
-import {
-  signInWithGoogle,
-  checkRedirectResult,
-  mapFirebaseAuthError,
-} from "@/lib/firebase";
+import { signInWithGoogle, checkRedirectResult, mapFirebaseAuthError } from "@/lib/firebase";
 import { firebaseAuthenticate } from "@/lib/auth.server";
 import { PhoneAuthDialog } from "./PhoneAuthDialog";
 

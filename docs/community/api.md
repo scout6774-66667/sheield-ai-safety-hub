@@ -9,12 +9,14 @@ All backend operations in the SHEield AI Community module are exposed as type-sa
 ## 1. `getCommunityData`
 
 ### Purpose
+
 Fetches filtered community reports, KPI dashboard statistics, dynamic area safety score, user contribution counts, and current user verification state.
 
 - **Method:** `GET` (via `createServerFn({ method: "GET" })`)
 - **Authentication:** Required (extracts user session from `sheield_session` cookie).
 
 ### Input Validation
+
 ```typescript
 {
   category?: string;  // e.g. "POOR_LIGHTING", "ALL"
@@ -27,6 +29,7 @@ Fetches filtered community reports, KPI dashboard statistics, dynamic area safet
 ```
 
 ### Database Operations
+
 1. Queries authenticated user role and profile.
 2. Checks report count; if zero, auto-seeds initial demo records for the baseline area.
 3. Queries up to 50 matching `CommunityReport` records ordered by `created_at desc`.
@@ -35,6 +38,7 @@ Fetches filtered community reports, KPI dashboard statistics, dynamic area safet
 6. Evaluates dynamic Area Safety Score with recency penalties and resolved status boosts.
 
 ### Response
+
 ```typescript
 {
   success: true,
@@ -62,12 +66,14 @@ Fetches filtered community reports, KPI dashboard statistics, dynamic area safet
 ## 2. `createCommunityReport`
 
 ### Purpose
+
 Creates a new crowdsourced safety report with duplicate checking, rate limiting, and author confirmation.
 
 - **Method:** `POST`
 - **Authentication:** Required
 
 ### Input Validation Schema (`Zod`)
+
 ```typescript
 z.object({
   category: z.enum([
@@ -89,10 +95,11 @@ z.object({
   longitude: z.number().min(-180).max(180).optional(),
   severity: z.enum(["LOW", "MODERATE", "HIGH", "CRITICAL"]).default("MODERATE"),
   evidence_url: z.string().url().optional().or(z.literal("")),
-})
+});
 ```
 
 ### Execution Logic & Safeguards
+
 1. **Rate Limiting:** Enforces a maximum of 5 reports per hour per user.
 2. **Duplicate Detection:** Queries for identical category reports in the same landmark vicinity within the last 2 hours.
 3. **Transaction Execution (`$transaction`):**
@@ -105,20 +112,24 @@ z.object({
 ## 3. `toggleVerifyCommunityReport`
 
 ### Purpose
+
 Toggles community confirmation for a report. Enforces strict 1-per-user uniqueness.
 
 - **Method:** `POST`
 - **Authentication:** Required
 
 ### Input Validation
+
 ```typescript
 z.object({
   reportId: z.string().uuid(),
-})
+});
 ```
 
 ### Execution Logic
+
 Executed within a Prisma ACID transaction:
+
 1. If user already verified $\rightarrow$ Deletes `CommunityVerification` row and decrements `CommunityReport.verification_count`.
 2. If not verified $\rightarrow$ Inserts `CommunityVerification` row, deletes any prior `CommunityDispute` by the same user, and increments `verification_count`.
 3. **Auto-Promotion:** If `verification_count >= 5` and status is `PENDING`, automatically upgrades status to `VERIFIED`.
@@ -129,20 +140,23 @@ Executed within a Prisma ACID transaction:
 ## 4. `disputeCommunityReport`
 
 ### Purpose
+
 Submits inaccuracy feedback for a community report.
 
 - **Method:** `POST`
 - **Authentication:** Required
 
 ### Input Validation
+
 ```typescript
 z.object({
   reportId: z.string().uuid(),
   reason: z.string().max(200).optional(),
-})
+});
 ```
 
 ### Execution Logic
+
 1. Checks for existing dispute (prevents multi-disputing).
 2. Inserts `CommunityDispute` row.
 3. Removes any existing positive verification by the user on that report.
@@ -154,21 +168,24 @@ z.object({
 ## 5. `flagCommunityReport`
 
 ### Purpose
+
 Flags abusive, inappropriate, or privacy-violating content for administrator review.
 
 - **Method:** `POST`
 - **Authentication:** Required
 
 ### Input Validation
+
 ```typescript
 z.object({
   reportId: z.string().uuid(),
   reason: z.string().min(2).max(100),
   details: z.string().max(300).optional(),
-})
+});
 ```
 
 ### Execution Logic
+
 Upserts record in `CommunityFlag` table mapped to `report_id` and `user_id`.
 
 ---
@@ -176,6 +193,7 @@ Upserts record in `CommunityFlag` table mapped to `report_id` and `user_id`.
 ## 6. `deleteCommunityReport`
 
 ### Purpose
+
 Deletes a community report. Allowed only for the report author or an administrator.
 
 - **Method:** `POST`
@@ -183,10 +201,11 @@ Deletes a community report. Allowed only for the report author or an administrat
 - **Authorization:** Author (`report.user_id === userId`) or Admin (`user.role === "ADMIN"`).
 
 ### Input Validation
+
 ```typescript
 z.object({
   reportId: z.string().uuid(),
-})
+});
 ```
 
 ---
@@ -194,6 +213,7 @@ z.object({
 ## 7. `moderateCommunityReport`
 
 ### Purpose
+
 Administrative endpoint to transition report status and resolve issues.
 
 - **Method:** `POST`
@@ -201,14 +221,16 @@ Administrative endpoint to transition report status and resolve issues.
 - **Authorization:** Administrator / Moderator only (`user.role === "ADMIN" || "MODERATOR"`).
 
 ### Input Validation
+
 ```typescript
 z.object({
   reportId: z.string().uuid(),
   status: z.enum(["PENDING", "UNDER_REVIEW", "VERIFIED", "RESOLVED", "REJECTED"]),
-})
+});
 ```
 
 ### Execution Logic
+
 1. Verifies administrative permissions; throws `Forbidden` if unauthorized.
 2. Updates `CommunityReport.status` and sets `resolved_at` if status is `RESOLVED`.
 3. Generates database `Notification` informing the author of the status update.

@@ -7,6 +7,7 @@ This document outlines safeguards protecting emergency contacts, medical records
 ## Sensitive Emergency Fields
 
 The `User` entity contains critical emergency data that requires specialized isolation:
+
 - `emergency_contacts`: JSON array of trusted contacts (Names, Phone Numbers, Relationships).
 - `medical_blood_group`, `medical_allergies`, `medical_conditions`, `medical_notes`: Critical health records for first responders.
 

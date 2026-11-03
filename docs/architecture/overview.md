@@ -38,20 +38,24 @@ SHEield AI is structured as a multi-tier platform combining a modern full-stack 
 ## Subsystem Descriptions
 
 ### 1. Presentation Tier (Client Applications)
+
 - **Web Application**: Built on React 19 and TanStack Start, providing responsive layouts, server-side rendered pages, dashboard views, and an in-browser mobile emulator.
 - **Native Android Application**: Written in Kotlin with Jetpack Compose, delivering mobile UI workflows, hardware sensor integration placeholders, and emergency trigger controls.
 
 ### 2. Application & API Tier (Server Functions)
+
 - **TanStack Start RPC Runtime**: Server functions (`createServerFn`) act as lightweight, type-safe API endpoints that execute on the server.
 - **Validation Boundary**: All payloads passing into server functions are sanitized through `zod` schemas.
 - **Session Layer**: Manages stateless JWT tokens signed with HS256, transmitted in secure HTTP-only cookies (`sheield_session`).
 
 ### 3. Business & Safety Logic Layer
+
 - **Identity & User Management**: Handles registration, authentication, login audit histories, and profile updates.
 - **Safety Engine**: Orchestrates active journey records, emergency SOS event logging, ride verification entries, and safety preference toggles.
 - **Safety Score Calculator**: Evaluates composite risk indicators based on verified user history, active routes, and incident severity.
 
 ### 4. Data Persistence Tier
+
 - **Prisma ORM 6.x**: Provides type-safe database queries, schema migrations, and connection pooling.
 - **PostgreSQL 14+**: Stores relational entities including `User`, `Journey`, `Report`, `Notification`, `UserPreference`, and `RideVerification`.
 

@@ -54,7 +54,7 @@ export async function hashPassword(password: string): Promise<string> {
     encoder.encode(password),
     { name: "PBKDF2" },
     false,
-    ["deriveBits"]
+    ["deriveBits"],
   );
   const salt = encoder.encode("sheield-ai-safety-salt-2026");
   const hashBuffer = await crypto.subtle.deriveBits(
@@ -65,7 +65,7 @@ export async function hashPassword(password: string): Promise<string> {
       hash: "SHA-256",
     },
     passwordKey,
-    256
+    256,
   );
   return Array.from(new Uint8Array(hashBuffer))
     .map((b) => b.toString(16).padStart(2, "0"))
@@ -94,10 +94,10 @@ All server functions require explicit user identity verification before executin
 async function getAuthorizedUserId(): Promise<string> {
   const token = getCookie("sheield_session");
   if (!token) throw new Error("Unauthorized");
-  
+
   const payload = await verifyJWT(token);
   if (!payload || !payload.userId) throw new Error("Unauthorized");
-  
+
   return payload.userId;
 }
 ```
@@ -109,6 +109,7 @@ Every database query includes `where: { id: userId }` or `where: { user_id: user
 ## Production Security Roadmap
 
 Before deploying to live production with real users:
+
 1. **Per-User Dynamic Salt**: Upgrade the PBKDF2 hashing implementation to generate unique, cryptographically random 16-byte salts per user record or transition to Argon2id.
 2. **Rate Limiting**: Implement token-bucket rate limiting on `/login`, `/signup`, and `/forgot-password` endpoints to prevent brute-force credential stuffing.
 3. **Database Encryption at Rest**: Enable PostgreSQL Transparent Data Encryption (TDE) for medical and emergency contact columns.

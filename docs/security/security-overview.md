@@ -14,14 +14,14 @@ This document outlines the security policies, threat vectors, defense mechanisms
 
 ## Threat Model & Mitigations
 
-| Threat Vector | Potential Impact | Implemented Mitigation |
-|---|---|---|
-| Session Token Hijacking | Account Takeover | HS256 JWTs stored in `httpOnly`, `SameSite=Lax`, `secure` cookies |
-| SQL Injection | Database Compromise | Type-safe parameterized queries enforced by Prisma ORM |
-| Cross-Site Scripting (XSS) | DOM Execution / Exfiltration | React 19 JSX auto-escaping; cookies inaccessible to JavaScript |
-| Insecure Direct Object Reference | Unauthorized Profile Access | Server functions enforce `where: { id: userId }` using session tokens |
-| Password Database Leak | Credential Exposure | PBKDF2-SHA256 password derivation with 100,000 rounds and salt |
-| Malicious Incident Spam | Feed Distortion | Rate limiting and user reputation scoring |
+| Threat Vector                    | Potential Impact             | Implemented Mitigation                                                |
+| -------------------------------- | ---------------------------- | --------------------------------------------------------------------- |
+| Session Token Hijacking          | Account Takeover             | HS256 JWTs stored in `httpOnly`, `SameSite=Lax`, `secure` cookies     |
+| SQL Injection                    | Database Compromise          | Type-safe parameterized queries enforced by Prisma ORM                |
+| Cross-Site Scripting (XSS)       | DOM Execution / Exfiltration | React 19 JSX auto-escaping; cookies inaccessible to JavaScript        |
+| Insecure Direct Object Reference | Unauthorized Profile Access  | Server functions enforce `where: { id: userId }` using session tokens |
+| Password Database Leak           | Credential Exposure          | PBKDF2-SHA256 password derivation with 100,000 rounds and salt        |
+| Malicious Incident Spam          | Feed Distortion              | Rate limiting and user reputation scoring                             |
 
 ---
 

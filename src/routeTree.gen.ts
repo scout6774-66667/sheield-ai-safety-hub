@@ -17,6 +17,7 @@ import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MobileRouteImport } from './routes/mobile'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as SafetyNewsRouteImport } from './routes/safety-news'
 import { Route as SignupRouteImport } from './routes/signup'
 
 const IndexRoute = IndexRouteImport.update({
@@ -59,6 +60,11 @@ const ProfileRoute = ProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SafetyNewsRoute = SafetyNewsRouteImport.update({
+  id: '/safety-news',
+  path: '/safety-news',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
@@ -74,6 +80,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/mobile': typeof MobileRoute
   '/profile': typeof ProfileRoute
+  '/safety-news': typeof SafetyNewsRoute
   '/signup': typeof SignupRoute
 }
 export interface FileRoutesByTo {
@@ -85,6 +92,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/mobile': typeof MobileRoute
   '/profile': typeof ProfileRoute
+  '/safety-news': typeof SafetyNewsRoute
   '/signup': typeof SignupRoute
 }
 export interface FileRoutesById {
@@ -97,6 +105,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/mobile': typeof MobileRoute
   '/profile': typeof ProfileRoute
+  '/safety-news': typeof SafetyNewsRoute
   '/signup': typeof SignupRoute
 }
 export interface FileRouteTypes {
@@ -110,6 +119,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/mobile'
     | '/profile'
+    | '/safety-news'
     | '/signup'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -121,6 +131,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/mobile'
     | '/profile'
+    | '/safety-news'
     | '/signup'
   id:
     | '__root__'
@@ -132,6 +143,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/mobile'
     | '/profile'
+    | '/safety-news'
     | '/signup'
   fileRoutesById: FileRoutesById
 }
@@ -144,6 +156,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   MobileRoute: typeof MobileRoute
   ProfileRoute: typeof ProfileRoute
+  SafetyNewsRoute: typeof SafetyNewsRoute
   SignupRoute: typeof SignupRoute
 }
 
@@ -205,6 +218,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/safety-news': {
+      id: '/safety-news'
+      path: '/safety-news'
+      fullPath: '/safety-news'
+      preLoaderRoute: typeof SafetyNewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/signup': {
       id: '/signup'
       path: '/signup'
@@ -224,6 +244,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   MobileRoute: MobileRoute,
   ProfileRoute: ProfileRoute,
+  SafetyNewsRoute: SafetyNewsRoute,
   SignupRoute: SignupRoute,
 }
 export const routeTree = rootRouteImport

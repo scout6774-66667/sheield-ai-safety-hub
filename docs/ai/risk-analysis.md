@@ -11,6 +11,7 @@ The risk analysis engine is designed to evaluate geographical corridors and assi
 $$R_{seg} = w_1 \cdot I_{density} + w_2 \cdot (1 - L_{illum}) + w_3 \cdot C_{temporal} + w_4 \cdot (1 - S_{proximity})$$
 
 ### Risk Weights and Parameters:
+
 1. **$I_{density}$ (Incident Density)** ($w_1 = 0.35$): Normalized count of verified safety reports (`Report` table) within a 250m radius of the corridor segment.
 2. **$L_{illum}$ (Lighting Index)** ($w_2 = 0.25$): Street illumination level (0.0 for unlit alleys, 1.0 for continuously lit arterial roads).
 3. **$C_{temporal}$ (Temporal Risk Multiplier)** ($w_3 = 0.20$): Time-of-day factor increasing during late-night hours (22:00 to 05:00).

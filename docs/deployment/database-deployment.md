@@ -21,7 +21,7 @@ In production CI/CD pipelines, execute Prisma migrations before starting the new
 npx prisma migrate deploy
 ```
 
-*Note: Do not run `prisma db push` in production as it can lead to unintentional schema drift without migration history logs.*
+_Note: Do not run `prisma db push` in production as it can lead to unintentional schema drift without migration history logs._
 
 ---
 

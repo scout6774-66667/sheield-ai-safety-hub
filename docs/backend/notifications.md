@@ -52,13 +52,13 @@ model Notification {
 
 ## Current Status vs. Multi-Channel Roadmap
 
-| Channel | Current Status | Notes |
-|---|---|---|
-| In-App Dashboard Feed | Implemented | Database-backed unread/read state in `dashboard.tsx` |
-| Toast Popups | Implemented | Client-side dynamic toasts using `sonner` |
-| SMS Emergency Broadcast | Planned | Requires integration with Twilio / AWS SNS |
-| Mobile Push Notifications | Planned | Requires Firebase Cloud Messaging (FCM) on Android |
-| Transactional Email | Planned | Requires SMTP / Resend integration for password recovery |
+| Channel                   | Current Status | Notes                                                    |
+| ------------------------- | -------------- | -------------------------------------------------------- |
+| In-App Dashboard Feed     | Implemented    | Database-backed unread/read state in `dashboard.tsx`     |
+| Toast Popups              | Implemented    | Client-side dynamic toasts using `sonner`                |
+| SMS Emergency Broadcast   | Planned        | Requires integration with Twilio / AWS SNS               |
+| Mobile Push Notifications | Planned        | Requires Firebase Cloud Messaging (FCM) on Android       |
+| Transactional Email       | Planned        | Requires SMTP / Resend integration for password recovery |
 
 ---
 

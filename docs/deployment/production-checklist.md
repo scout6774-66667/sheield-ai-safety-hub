@@ -5,6 +5,7 @@ This document provides a comprehensive pre-launch checklist to verify security, 
 ---
 
 ## 1. Application & Server
+
 - [ ] Build compiles cleanly with `npm run build` without TypeScript errors.
 - [ ] Production environment variables (`DATABASE_URL`, `JWT_SECRET`) populated in cloud secret store.
 - [ ] `NODE_ENV` set to `production`.
@@ -14,6 +15,7 @@ This document provides a comprehensive pre-launch checklist to verify security, 
 ---
 
 ## 2. Database & Data Layer
+
 - [ ] Production PostgreSQL database provisioned with private VPC networking.
 - [ ] `npx prisma migrate deploy` executed successfully.
 - [ ] Automated daily backups and point-in-time recovery (PITR) configured.
@@ -22,6 +24,7 @@ This document provides a comprehensive pre-launch checklist to verify security, 
 ---
 
 ## 3. Authentication & Security
+
 - [ ] High-entropy 512-bit `JWT_SECRET` generated and secured.
 - [ ] HTTP-only, secure, sameSite session cookie attributes verified.
 - [ ] Rate limiting enabled on authentication endpoints (`/login`, `/signup`).
@@ -30,6 +33,7 @@ This document provides a comprehensive pre-launch checklist to verify security, 
 ---
 
 ## 4. Mobile & Offline Readiness
+
 - [ ] Android release APK/AAB compiled and signed with production keystore.
 - [ ] Runtime permission flows tested for Location, Camera, and Audio on physical Android devices.
 - [ ] ProGuard / R8 code shrinking enabled.
@@ -38,6 +42,7 @@ This document provides a comprehensive pre-launch checklist to verify security, 
 ---
 
 ## 5. Compliance & Privacy
+
 - [ ] Privacy policy and Terms of Service linked from public landing pages.
 - [ ] Location privacy switches tested for location masking and ephemeral telemetry handling.
 - [ ] Emergency contact notification consent mechanisms in place.

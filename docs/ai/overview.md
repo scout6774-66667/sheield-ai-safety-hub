@@ -32,13 +32,13 @@ Application Outputs:
 
 ## Classification of AI Capabilities
 
-| Capability | Current State in Repository | Planned Production Architecture |
-|---|---|---|
-| Route Risk Scoring | Heuristic Prototype (Rule-based evaluation) | Multimodal Graph Neural Network (GNN) on live GIS data |
-| Ride Verification OCR | Simulated Workflow & Matching Logic | On-device Google ML Kit Optical Character Recognition |
-| Incident Classification | Category Tagging & Database Storage | NLP Intent & Urgency Classifier (e.g., BERT / DistilBERT) |
-| Voice Assistant | Simulated Intent Event Handlers | On-device Vosk / Whisper wake-word and intent pipeline |
-| Community Aggregation | Relational PostgreSQL Queries | Spatial Clustering (DBSCAN) and temporal risk decay algorithms |
+| Capability              | Current State in Repository                 | Planned Production Architecture                                |
+| ----------------------- | ------------------------------------------- | -------------------------------------------------------------- |
+| Route Risk Scoring      | Heuristic Prototype (Rule-based evaluation) | Multimodal Graph Neural Network (GNN) on live GIS data         |
+| Ride Verification OCR   | Simulated Workflow & Matching Logic         | On-device Google ML Kit Optical Character Recognition          |
+| Incident Classification | Category Tagging & Database Storage         | NLP Intent & Urgency Classifier (e.g., BERT / DistilBERT)      |
+| Voice Assistant         | Simulated Intent Event Handlers             | On-device Vosk / Whisper wake-word and intent pipeline         |
+| Community Aggregation   | Relational PostgreSQL Queries               | Spatial Clustering (DBSCAN) and temporal risk decay algorithms |
 
 ---
 

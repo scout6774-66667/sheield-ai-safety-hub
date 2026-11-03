@@ -37,6 +37,7 @@ Given a path $P$ composed of $n$ segments, the overall Route Safety Score $S_{ro
 $$S_{route} = \max\left(0, 100 \cdot \left(1 - \frac{1}{\sum l_i} \sum_{i=1}^{n} l_i \cdot R_{seg, i}\right) - P_{hazard}\right)$$
 
 Where:
+
 - $l_i$ is the length of segment $i$.
 - $R_{seg, i}$ is the segment risk score.
 - $P_{hazard}$ is an additional penalty deducted if an active High-Risk report is within 50m of the polyline.

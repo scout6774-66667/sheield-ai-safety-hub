@@ -17,10 +17,10 @@ This document details the journey management and monitoring functions in `src/li
       user_id: string;
       from_name: string;
       to_name: string;
-      duration: number;       // Minutes
-      distance: number;       // Kilometers
-      risk_level: string;     // "Safe" | "Moderate" | "High Risk"
-      status: string;         // "Active" | "Completed"
+      duration: number; // Minutes
+      distance: number; // Kilometers
+      risk_level: string; // "Safe" | "Moderate" | "High Risk"
+      status: string; // "Active" | "Completed"
       created_at: string;
     }>;
   }

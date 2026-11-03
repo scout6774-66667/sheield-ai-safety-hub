@@ -6,23 +6,24 @@ This document provides complete documentation of the data models defined in `pri
 
 ## Model Summary
 
-| Model | Purpose | Relationships |
-|---|---|---|
-| `User` | Core identity, safety score, medical info, notification & privacy settings | 1-to-many with Journey, Report, Notification, LoginHistory, RideVerification; 1-to-1 with UserPreference |
-| `Session` | Database token session record | Linked to User ID |
-| `LoginHistory` | Audit trail of login IPs, devices, and timestamps | Belongs to `User` |
-| `PasswordReset` | Temporary tokens for password recovery | Independent table with expiration |
-| `Journey` | Tracked trips, distances, durations, and safety risk levels | Belongs to `User` |
-| `Report` | Personal and community incident safety reports | Belongs to `User` |
-| `Notification` | System and emergency alerts delivered to users | Belongs to `User` |
-| `UserPreference` | Feature toggles (risk alerts, silent guardian, location sharing) | Belongs to `User` (1-to-1) |
-| `RideVerification` | Vehicle plate verification audit logs and safety ratings | Belongs to `User` |
+| Model              | Purpose                                                                    | Relationships                                                                                            |
+| ------------------ | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `User`             | Core identity, safety score, medical info, notification & privacy settings | 1-to-many with Journey, Report, Notification, LoginHistory, RideVerification; 1-to-1 with UserPreference |
+| `Session`          | Database token session record                                              | Linked to User ID                                                                                        |
+| `LoginHistory`     | Audit trail of login IPs, devices, and timestamps                          | Belongs to `User`                                                                                        |
+| `PasswordReset`    | Temporary tokens for password recovery                                     | Independent table with expiration                                                                        |
+| `Journey`          | Tracked trips, distances, durations, and safety risk levels                | Belongs to `User`                                                                                        |
+| `Report`           | Personal and community incident safety reports                             | Belongs to `User`                                                                                        |
+| `Notification`     | System and emergency alerts delivered to users                             | Belongs to `User`                                                                                        |
+| `UserPreference`   | Feature toggles (risk alerts, silent guardian, location sharing)           | Belongs to `User` (1-to-1)                                                                               |
+| `RideVerification` | Vehicle plate verification audit logs and safety ratings                   | Belongs to `User`                                                                                        |
 
 ---
 
 ## Detailed Model Definitions
 
 ### 1. `User`
+
 ```prisma
 model User {
   id                       String            @id @default(uuid())
@@ -88,6 +89,7 @@ model User {
 ```
 
 ### 2. `Journey`
+
 ```prisma
 model Journey {
   id         String   @id @default(uuid())
@@ -104,6 +106,7 @@ model Journey {
 ```
 
 ### 3. `Report`
+
 ```prisma
 model Report {
   id            String   @id @default(uuid())
@@ -119,6 +122,7 @@ model Report {
 ```
 
 ### 4. `RideVerification`
+
 ```prisma
 model RideVerification {
   id                  String   @id @default(uuid())

@@ -5,9 +5,7 @@ let adminApp: App | null = null;
 let adminAuth: Auth | null = null;
 
 const PROJECT_ID =
-  process.env.FIREBASE_PROJECT_ID ||
-  process.env.VITE_FIREBASE_PROJECT_ID ||
-  "shield-ai-ddb05";
+  process.env.FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID || "shield-ai-ddb05";
 
 /**
  * Initialize Firebase Admin SDK singleton instance securely on the server.
@@ -98,9 +96,7 @@ export type VerifiedFirebaseUser = {
 /**
  * Verify a Firebase ID Token on the backend server.
  */
-export async function verifyFirebaseIdToken(
-  idToken: string,
-): Promise<VerifiedFirebaseUser | null> {
+export async function verifyFirebaseIdToken(idToken: string): Promise<VerifiedFirebaseUser | null> {
   if (!idToken || typeof idToken !== "string") {
     return null;
   }

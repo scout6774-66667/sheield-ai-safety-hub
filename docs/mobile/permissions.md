@@ -6,16 +6,16 @@ This document catalogs every permission declared in `mobile-android/app/src/main
 
 ## Permissions Matrix
 
-| Permission | Category | Declared | Runtime Prompt Required | Purpose in SHEield AI | Production Notes |
-|---|---|---|---|---|---|
-| `android.permission.INTERNET` | Normal | Yes | No | Allows client-server RPCs and map tile downloads | Granted automatically by OS |
-| `android.permission.ACCESS_FINE_LOCATION` | Dangerous | Yes | Yes | High-accuracy GPS positioning for SOS and journeys | Required for geofencing & routing |
-| `android.permission.ACCESS_COARSE_LOCATION` | Dangerous | Yes | Yes | Cell-tower/Wi-Fi positioning for general hazard lookup | Battery-efficient fallback |
-| `android.permission.CAMERA` | Dangerous | Yes | Yes | Capturing number plates for OCR & incident evidence | Requires runtime permission flow |
-| `android.permission.RECORD_AUDIO` | Dangerous | Yes | Yes | Voice assistant hotword detection & emergency audio | Requires user consent modal |
-| `android.permission.VIBRATE` | Normal | Yes | No | Haptic confirmation for silent SOS alarms | Granted automatically |
-| `android.permission.SEND_SMS` | Dangerous | Yes | Yes | Offline emergency SMS broadcasts to trusted contacts | Critical for no-data contingency |
-| `android.permission.CALL_PHONE` | Dangerous | Yes | Yes | Direct one-touch calling to local emergency dispatch | Requires explicit user intent |
+| Permission                                  | Category  | Declared | Runtime Prompt Required | Purpose in SHEield AI                                  | Production Notes                  |
+| ------------------------------------------- | --------- | -------- | ----------------------- | ------------------------------------------------------ | --------------------------------- |
+| `android.permission.INTERNET`               | Normal    | Yes      | No                      | Allows client-server RPCs and map tile downloads       | Granted automatically by OS       |
+| `android.permission.ACCESS_FINE_LOCATION`   | Dangerous | Yes      | Yes                     | High-accuracy GPS positioning for SOS and journeys     | Required for geofencing & routing |
+| `android.permission.ACCESS_COARSE_LOCATION` | Dangerous | Yes      | Yes                     | Cell-tower/Wi-Fi positioning for general hazard lookup | Battery-efficient fallback        |
+| `android.permission.CAMERA`                 | Dangerous | Yes      | Yes                     | Capturing number plates for OCR & incident evidence    | Requires runtime permission flow  |
+| `android.permission.RECORD_AUDIO`           | Dangerous | Yes      | Yes                     | Voice assistant hotword detection & emergency audio    | Requires user consent modal       |
+| `android.permission.VIBRATE`                | Normal    | Yes      | No                      | Haptic confirmation for silent SOS alarms              | Granted automatically             |
+| `android.permission.SEND_SMS`               | Dangerous | Yes      | Yes                     | Offline emergency SMS broadcasts to trusted contacts   | Critical for no-data contingency  |
+| `android.permission.CALL_PHONE`             | Dangerous | Yes      | Yes                     | Direct one-touch calling to local emergency dispatch   | Requires explicit user intent     |
 
 ---
 

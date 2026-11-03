@@ -1,0 +1,183 @@
+import { z } from "zod";
+
+/**
+ * Data availability status for Safety Intelligence features
+ */
+export type DataAvailability = "available" | "partial" | "unavailable";
+
+export type TravelMode = "walking" | "bike" | "car" | "transit";
+
+export type TimeFilterOption = "Current Location" | "Day" | "Night" | "Week" | "Custom";
+
+export type MapLayer = "safety" | "heatmap" | "safezones" | "transport" | "lighting";
+
+// ---------------------------------------------------------------------------
+// 1. Core Data Contract Interfaces
+// ---------------------------------------------------------------------------
+
+export interface AreaSafetyData {
+  score: number | null;
+  maxScore: number;
+  status: "Very Safe" | "Moderate Safe" | "Caution Required" | "High Risk" | "Data Insufficient";
+  statusColor: string;
+  locationName: string;
+  latitude: number | null;
+  longitude: number | null;
+  geographicLevel: "METROPOLITAN" | "DISTRICT" | "STATE" | "LOCAL" | null;
+  supportingText: string;
+  updatedAgo: string;
+  calculatedAt: string | null;
+  methodologyVersion: string;
+  isDemonstration: boolean;
+}
+
+export interface KeyInsightItem {
+  id: string;
+  title: string;
+  text: string;
+  description: string;
+  type: "positive" | "caution" | "transport" | "neutral";
+  iconType: "trending-up" | "users" | "bus" | "alert-triangle" | "shield-alert" | "cloud-rain";
+  category: string;
+  severity: "LOW" | "MODERATE" | "HIGH" | "INFO" | "SAFE";
+  source: string;
+  observedAt: string | null;
+  limitations?: string[];
+  supportingFactors?: string[];
+  confidence?: "HIGH" | "MODERATE" | "LOW";
+}
+
+export interface CurrentConditionData {
+  temperature: number | null;
+  conditionText: string;
+  weatherCode: number | null;
+  iconName:
+    "sun" | "cloud-sun" | "cloud" | "cloud-rain" | "cloud-lightning" | "cloud-fog" | "offline";
+  rainChance: string;
+  rainProbability: number | null;
+  visibility: string;
+  visibilityMeters: number | null;
+  traffic: string;
+  trafficStatus: "available" | "unavailable";
+  trafficProvider: string;
+  updatedAgo: string;
+  fetchedAt: string | null;
+  observedAt: string | null;
+  availability: DataAvailability;
+  provider: string;
+}
+
+export interface NearbyInsight {
+  id: string;
+  title: string;
+  location: string;
+  distance: string;
+  timeAgo: string;
+  category: "incident" | "lighting" | "transport" | "safe_zone";
+  severity: "High Risk" | "Moderate" | "Good Activity" | "Always Active" | "Safe";
+  badgeVariant: "red" | "amber" | "purple" | "green";
+  verificationStatus: "VERIFIED" | "UNDER_REVIEW" | "PENDING" | "RESOLVED" | "DISPUTED";
+  verificationCount: number;
+  disputeCount: number;
+  coordinates: { lat: number; lng: number } | null;
+  createdAt: string;
+  isResolved: boolean;
+}
+
+export interface RouteOption {
+  id: string;
+  title: string;
+  badgeLabel: "Safest" | "Moderate" | "Higher Risk";
+  badgeVariant: "green" | "amber" | "red";
+  score: number;
+  distance: string;
+  distanceMeters: number;
+  duration: string;
+  durationSeconds: number;
+  factors: string[];
+  strokeColor: string;
+  strokeDash?: boolean;
+  geometry?: [number, number][]; // [lng, lat] coordinates along path
+  dataAvailability: DataAvailability;
+  limitations: string[];
+}
+
+export interface SafetyFactorWeight {
+  id: string;
+  label: string;
+  percentage: number;
+  value: number | null; // Evaluated factor score (0-100)
+  contribution: number | null; // Weighted contribution towards total score
+  availability: DataAvailability;
+  color: string;
+  explanation: string;
+  sourceTimestamp: string | null;
+}
+
+export interface DataQualitySummary {
+  availability: DataAvailability;
+  missingSources: string[];
+  limitations: string[];
+  lastAssessedAt: string;
+}
+
+export interface SafetyMapMarker {
+  id: string;
+  type: "incident" | "safe_zone" | "lighting" | "transport";
+  title: string;
+  description: string;
+  lat: number;
+  lng: number;
+  severity: "LOW" | "MODERATE" | "HIGH" | "CRITICAL" | "SAFE";
+  verified: boolean;
+  timeAgo: string;
+}
+
+export interface SafetyIntelligencePayload {
+  areaAssessment: AreaSafetyData;
+  keyInsights: KeyInsightItem[];
+  currentConditions: CurrentConditionData;
+  nearbyInsights: NearbyInsight[];
+  routes: RouteOption[];
+  factorWeights: SafetyFactorWeight[];
+  dataQuality: DataQualitySummary;
+  userLocation: {
+    name: string;
+    coordinates: { lat: number; lng: number };
+  };
+  mapFeatures: {
+    markers: SafetyMapMarker[];
+    heatPoints: Array<{ lat: number; lng: number; intensity: number }>;
+    safeZonesCount: number;
+    incidentCount: number;
+    lightingIssueCount: number;
+    transitStopCount: number;
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 2. Zod Validation Schemas
+// ---------------------------------------------------------------------------
+
+export const safetyQueryInputSchema = z.object({
+  areaName: z.string().trim().max(120).optional(),
+  lat: z.number().min(-90).max(90).optional(),
+  lng: z.number().min(-180).max(180).optional(),
+  timeFilter: z
+    .enum(["Current Location", "Day", "Night", "Week", "Custom"])
+    .optional()
+    .default("Current Location"),
+  radiusKm: z.number().min(0.5).max(50).optional().default(5),
+});
+
+export type SafetyQueryInput = z.infer<typeof safetyQueryInputSchema>;
+
+export const routeQueryInputSchema = z.object({
+  from: z.string().trim().min(2, "Starting origin required").max(160),
+  to: z.string().trim().min(2, "Destination required").max(160),
+  travelMode: z.enum(["walking", "bike", "car", "transit"]),
+  fromCoords: z.object({ lat: z.number(), lng: z.number() }).optional(),
+  toCoords: z.object({ lat: z.number(), lng: z.number() }).optional(),
+});
+
+export type RouteQueryInput = z.infer<typeof routeQueryInputSchema>;

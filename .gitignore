@@ -94,3 +94,26 @@ Thumbs.db
 *.swo
 *.bak
 *.orig
+
+# Additional local secrets and Android signing files
+.dev.vars.*
+!.dev.vars.example
+.envrc
+*.jks
+*.keystore
+key.properties
+keystore.properties
+serviceAccountKey.json
+serviceAccount*.json
+application_default_credentials.json
+
+# Local database exports and test/tool caches
+backups/
+dumps/
+*.sql.gz
+*.sql.dump
+*.tsbuildinfo
+.eslintcache
+.prettiercache
+playwright-report/
+test-results/

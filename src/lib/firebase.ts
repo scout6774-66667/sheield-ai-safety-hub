@@ -20,8 +20,7 @@ import {
 // Client configuration values are supplied via environment variables
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "",
-  authDomain:
-    import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "shield-ai-ddb05.firebaseapp.com",
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "shield-ai-ddb05.firebaseapp.com",
   projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "shield-ai-ddb05",
   storageBucket:
     import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "shield-ai-ddb05.firebasestorage.app",

@@ -26,11 +26,14 @@ This document outlines the design and operational resilience mechanisms that mai
 ## Key Offline Subsystems
 
 ### 1. Pre-Cached Safety Data
+
 - **Offline Safe Zones**: Stores coordinates and phone numbers for top 50 regional emergency shelters and police posts in local SQLite storage.
 - **Trusted Contacts Store**: Critical contact phone numbers are cached in `EncryptedSharedPreferences` to ensure emergency dialers work without network queries.
 
 ### 2. SMS Emergency Fallback
+
 When data is lost during an SOS trigger, the mobile client falls back to cellular SMS transmission:
+
 ```text
 SMS Payload Format:
 "SHEIELD SOS: [User Full Name] needs immediate assistance.
@@ -39,6 +42,7 @@ Time: [ISO Timestamp]"
 ```
 
 ### 3. Local Incident Evidence Buffering
+
 If a user files an incident report while offline, the payload and media are stored locally in Room DB with status `PENDING_SYNC`. A background `WorkManager` worker automatically uploads buffered reports when connectivity returns.
 
 ---

@@ -68,13 +68,13 @@ All Compose screens are declared in `com.sheield.ai.ui.screens.Screens.kt` with 
 
 ## Current Status & Next Steps
 
-| Component | Status | Next Engineering Step |
-|---|---|---|
-| Compose UI & Navigation | Implemented | Add shared viewmodels for state persistence |
-| Theming & Design System | Implemented | Add dynamic dark/light mode switching |
-| Camera OCR Pipeline | Prototype | Integrate Google ML Kit Text Recognition |
-| Geolocation Tracking | Prototype | Integrate FusedLocationProviderClient Foreground Service |
-| SMS Emergency Fallback | Prototype | Integrate Android `SmsManager` with runtime permissions |
+| Component               | Status      | Next Engineering Step                                    |
+| ----------------------- | ----------- | -------------------------------------------------------- |
+| Compose UI & Navigation | Implemented | Add shared viewmodels for state persistence              |
+| Theming & Design System | Implemented | Add dynamic dark/light mode switching                    |
+| Camera OCR Pipeline     | Prototype   | Integrate Google ML Kit Text Recognition                 |
+| Geolocation Tracking    | Prototype   | Integrate FusedLocationProviderClient Foreground Service |
+| SMS Emergency Fallback  | Prototype   | Integrate Android `SmsManager` with runtime permissions  |
 
 ---
 

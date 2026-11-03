@@ -35,12 +35,12 @@ if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = db;
 
 ## Database Management Commands
 
-| Operation | Command | Notes |
-|---|---|---|
-| Generate Prisma Client | `npx prisma generate` | Regenerates type-safe TypeScript models |
-| Push Schema to DB | `npx prisma db push` | Rapid prototyping sync without migration files |
-| Create Migration | `npx prisma migrate dev` | Generates SQL migration scripts for production tracking |
-| Open Visual Studio GUI | `npx prisma studio` | Interactive web interface to view/edit database records |
+| Operation              | Command                  | Notes                                                   |
+| ---------------------- | ------------------------ | ------------------------------------------------------- |
+| Generate Prisma Client | `npx prisma generate`    | Regenerates type-safe TypeScript models                 |
+| Push Schema to DB      | `npx prisma db push`     | Rapid prototyping sync without migration files          |
+| Create Migration       | `npx prisma migrate dev` | Generates SQL migration scripts for production tracking |
+| Open Visual Studio GUI | `npx prisma studio`      | Interactive web interface to view/edit database records |
 
 ---
 
@@ -59,6 +59,7 @@ When a new user accesses the safety dashboard (`src/lib/dashboard.server.ts`), t
 ## Data Lifecycle & Cascading Rules
 
 The database schema enforces relational integrity with cascading deletes (`onDelete: Cascade`):
+
 - When a `User` record is deleted (e.g., via `deleteUserAccount`), all associated records in `Journey`, `Report`, `Notification`, `UserPreference`, `RideVerification`, and `LoginHistory` are automatically purged by PostgreSQL.
 
 ---

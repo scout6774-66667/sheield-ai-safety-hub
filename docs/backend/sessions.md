@@ -39,11 +39,11 @@ When a user registers or logs in, the cookie is set using `@tanstack/react-start
 
 ```typescript
 setCookie("sheield_session", token, {
-  httpOnly: true,                                // Inaccessible to client JavaScript
+  httpOnly: true, // Inaccessible to client JavaScript
   secure: process.env.NODE_ENV === "production", // Transmitted only via HTTPS in prod
-  sameSite: "lax",                               // Mitigates CSRF vulnerabilities
-  maxAge: 60 * 60 * 24 * 7,                      // 7 days in seconds
-  path: "/",                                     // Available across all routes
+  sameSite: "lax", // Mitigates CSRF vulnerabilities
+  maxAge: 60 * 60 * 24 * 7, // 7 days in seconds
+  path: "/", // Available across all routes
 });
 ```
 

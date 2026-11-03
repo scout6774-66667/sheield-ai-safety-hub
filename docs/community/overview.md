@@ -11,9 +11,11 @@ The **Community Safety Network** is an integral safety intelligence layer within
 ## Purpose & Problem Statement
 
 ### The Problem
+
 Traditional emergency response systems and navigation tools often lack immediate, hyper-local situational awareness. Commuters frequently encounter micro-level hazards—such as malfunctioning street lighting along pedestrian paths, isolated transport stands, suspicious loitering in poorly lit alleys, or sidewalk obstructions—that do not rise to the level of official police dispatches but severely impact personal safety, particularly for women and vulnerable commuters.
 
 ### The Solution
+
 The Community Safety Network bridges this gap by enabling authenticated users to report and validate real-time environmental hazards. Through decentralised community confirmations, transparent dispute mechanisms, administrative moderation, and recency-decay algorithms, SHEield AI maintains a trustworthy, live map and dynamic safety score of surrounding urban sectors.
 
 ---
@@ -21,6 +23,7 @@ The Community Safety Network bridges this gap by enabling authenticated users to
 ## Role in the SHEield AI Ecosystem
 
 The Community Safety Network interfaces directly with other SHEield AI modules:
+
 - **Safety Intelligence**: Ingests confirmed incident reports to refine risk factors for routing algorithms.
 - **Safe Route & Journey Guardian**: Evaluates nearby high-risk community reports to provide active deviation alerts and safer path suggestions.
 - **SOS Emergency**: Feeds critical severity alerts into the emergency dispatch and monitoring loop.
@@ -62,6 +65,7 @@ flowchart TD
 ## User & Administrator Capabilities
 
 ### Authenticated Users Can:
+
 1. **Browse & Filter Nearby Reports**: Discover verified safety issues and safe havens by category, status, and severity.
 2. **Submit Geotagged Safety Reports**: File reports with accurate location tags, categories, severity ratings, descriptions, and optional evidence URLs.
 3. **Verify Existing Reports**: Confirm reports they witness personally (strictly enforced at one verification per user to prevent vote manipulation).
@@ -71,6 +75,7 @@ flowchart TD
 7. **Delete Owned Reports**: Manage and remove their own pending or non-critical submissions.
 
 ### Administrators & Moderators Can:
+
 1. **Review Pending & High-Risk Reports**: Assess submissions flagged by community members or elevated due to high severity.
 2. **Execute Status Transitions**: Transition reports between `PENDING`, `UNDER_REVIEW`, `VERIFIED`, `RESOLVED`, and `REJECTED`.
 3. **Audit & Sanitize Content**: Inspect reported evidence and delete malicious or privacy-violating submissions.
@@ -80,15 +85,15 @@ flowchart TD
 
 ## Core Capabilities Summary
 
-| Capability | Technical Description | Primary Value |
-| :--- | :--- | :--- |
-| **Location-Based Reports** | Geotagged coordinates with reverse-geocoded landmarks | Immediate situational awareness for nearby commuters |
-| **Community Verification** | Unique 1-per-user confirmations with auto-promotion at threshold | Crowd-validated hazard confirmation without central bottleneck |
-| **Dispute Mechanism** | Unique 1-per-user dispute submission with review triggers | Rapid identification and suppression of obsolete/false reports |
-| **Content Flagging** | Structured abuse reporting (`False Info`, `Spam`, `Harassment`, etc.) | Protection against bad-faith actors and platform abuse |
-| **Interactive Safety Map** | Geolocation-scaled SVG visualizer with category filtering | Instant spatial comprehension of danger and safe zones |
-| **Area Safety Score** | Real-time mathematical scoring with recency decay | Objective, dynamic assessment of local urban safety levels |
-| **Privacy Safeguards** | Strict exclusion of personal PII (email, phone, exact address) | Anonymity and safety protection for reporting users |
+| Capability                 | Technical Description                                                 | Primary Value                                                  |
+| :------------------------- | :-------------------------------------------------------------------- | :------------------------------------------------------------- |
+| **Location-Based Reports** | Geotagged coordinates with reverse-geocoded landmarks                 | Immediate situational awareness for nearby commuters           |
+| **Community Verification** | Unique 1-per-user confirmations with auto-promotion at threshold      | Crowd-validated hazard confirmation without central bottleneck |
+| **Dispute Mechanism**      | Unique 1-per-user dispute submission with review triggers             | Rapid identification and suppression of obsolete/false reports |
+| **Content Flagging**       | Structured abuse reporting (`False Info`, `Spam`, `Harassment`, etc.) | Protection against bad-faith actors and platform abuse         |
+| **Interactive Safety Map** | Geolocation-scaled SVG visualizer with category filtering             | Instant spatial comprehension of danger and safe zones         |
+| **Area Safety Score**      | Real-time mathematical scoring with recency decay                     | Objective, dynamic assessment of local urban safety levels     |
+| **Privacy Safeguards**     | Strict exclusion of personal PII (email, phone, exact address)        | Anonymity and safety protection for reporting users            |
 
 ---
 

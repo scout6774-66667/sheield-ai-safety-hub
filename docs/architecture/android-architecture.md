@@ -74,6 +74,7 @@ The application operates as a Single-Activity architecture using `MainActivity.k
 ```
 
 ### Destination Routes (`Destinations`)
+
 - `SPLASH`: Brand introduction with animated entrance.
 - `ONBOARDING`: Feature overview carousel for first-time users.
 - `LOGIN`: Mobile sign-in and credential verification interface.

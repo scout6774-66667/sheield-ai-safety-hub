@@ -12,7 +12,7 @@ Before beginning, ensure that your development machine has the following tools i
 - **Package Manager**: `npm` (v10+), `pnpm`, or `bun`.
 - **Database**: PostgreSQL `v14.0` or higher (running locally or provisioned via a managed cloud provider such as Supabase, Neon, or AWS RDS).
 - **Git**: For version control management.
-- **Android Studio** *(Optional, for native mobile work)*: Android Studio Hedgehog (2023.1.1) or newer with Android SDK Platform 34 installed.
+- **Android Studio** _(Optional, for native mobile work)_: Android Studio Hedgehog (2023.1.1) or newer with Android SDK Platform 34 installed.
 
 Verify your installed versions:
 
@@ -44,6 +44,7 @@ npm install
 ```
 
 This installs core dependencies including:
+
 - React 19 and TanStack Start / Router
 - Prisma Client and database tooling
 - Tailwind CSS 4 and Radix UI components
@@ -95,7 +96,7 @@ If you prefer using formal migration histories:
 npx prisma migrate dev --name init
 ```
 
-*Note: The application includes auto-seeding logic in `src/lib/dashboard.server.ts` that will automatically populate default journey records, security alerts, and preferences when a user logs in for the first time.*
+_Note: The application includes auto-seeding logic in `src/lib/dashboard.server.ts` that will automatically populate default journey records, security alerts, and preferences when a user logs in for the first time._
 
 ---
 
@@ -108,6 +109,7 @@ npm run dev
 ```
 
 The application will start at:
+
 ```text
 http://localhost:3000
 ```

@@ -19,7 +19,7 @@ This document details the incident reporting functions in `src/lib/dashboard.ser
       location: string;
       time_ago: string;
       distance_away: string;
-      risk_level: string;     // "High Risk" | "Important" | "Moderate"
+      risk_level: string; // "High Risk" | "Important" | "Moderate"
       created_at: string;
     }>;
   }

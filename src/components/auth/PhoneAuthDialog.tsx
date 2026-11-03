@@ -355,12 +355,7 @@ export function PhoneAuthDialog({ open, onOpenChange, onSuccess }: PhoneAuthDial
                 <label className="block text-xs font-semibold text-primary-deep uppercase tracking-wider mb-3">
                   Verification Code
                 </label>
-                <InputOTP
-                  maxLength={6}
-                  value={otp}
-                  onChange={(val) => setOtp(val)}
-                  autoFocus
-                >
+                <InputOTP maxLength={6} value={otp} onChange={(val) => setOtp(val)} autoFocus>
                   <InputOTPGroup className="gap-2 sm:gap-2.5">
                     <InputOTPSlot
                       index={0}

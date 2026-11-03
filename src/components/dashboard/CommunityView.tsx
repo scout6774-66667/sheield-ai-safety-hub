@@ -87,7 +87,9 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
   // Filter & Search State
   const [selectedFilter, setSelectedFilter] = useState<string>("ALL");
   const [searchQuery, setSearchQuery] = useState("");
-  const [mapFilter, setMapFilter] = useState<"ALL" | "SAFE" | "CAUTION" | "HIGH RISK" | "FACILITIES">("ALL");
+  const [mapFilter, setMapFilter] = useState<
+    "ALL" | "SAFE" | "CAUTION" | "HIGH RISK" | "FACILITIES"
+  >("ALL");
   const [selectedMarker, setSelectedMarker] = useState<CommunityReportItem | null>(null);
 
   // Reports, stats and user contributions from PostgreSQL
@@ -118,7 +120,17 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
   // New report form state
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [newReport, setNewReport] = useState<{
-    category: "POOR_LIGHTING" | "SUSPICIOUS_ACTIVITY" | "HARASSMENT" | "UNSAFE_ROAD" | "TRANSPORT_ISSUE" | "CROWDED_AREA" | "MISSING_PERSON" | "INFRASTRUCTURE" | "SAFE_HAVEN" | "OTHER";
+    category:
+      | "POOR_LIGHTING"
+      | "SUSPICIOUS_ACTIVITY"
+      | "HARASSMENT"
+      | "UNSAFE_ROAD"
+      | "TRANSPORT_ISSUE"
+      | "CROWDED_AREA"
+      | "MISSING_PERSON"
+      | "INFRASTRUCTURE"
+      | "SAFE_HAVEN"
+      | "OTHER";
     title: string;
     location_name: string;
     description: string;
@@ -144,7 +156,15 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
     try {
       const res = await getCommunityData({
         data: {
-          category: selectedFilter !== "ALL" && selectedFilter !== "HIGH RISK" && selectedFilter !== "RECENT" && selectedFilter !== "VERIFIED" && selectedFilter !== "RESOLVED" && selectedFilter !== "NEARBY" ? selectedFilter : undefined,
+          category:
+            selectedFilter !== "ALL" &&
+            selectedFilter !== "HIGH RISK" &&
+            selectedFilter !== "RECENT" &&
+            selectedFilter !== "VERIFIED" &&
+            selectedFilter !== "RESOLVED" &&
+            selectedFilter !== "NEARBY"
+              ? selectedFilter
+              : undefined,
         },
       });
 
@@ -175,7 +195,10 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
             ...r,
             userConfirmed: isNowConfirmed,
             confirmations: isNowConfirmed ? r.confirmations + 1 : Math.max(0, r.confirmations - 1),
-            status: isNowConfirmed && r.confirmations + 1 >= 5 && r.status === "PENDING" ? "VERIFIED" : r.status,
+            status:
+              isNowConfirmed && r.confirmations + 1 >= 5 && r.status === "PENDING"
+                ? "VERIFIED"
+                : r.status,
           };
         }
         return r;
@@ -208,7 +231,9 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
     );
 
     try {
-      const res = await disputeCommunityReport({ data: { reportId: id, reason: "Marked inaccurate" } });
+      const res = await disputeCommunityReport({
+        data: { reportId: id, reason: "Marked inaccurate" },
+      });
       if (res.success) {
         toast.info(res.message);
       }
@@ -265,9 +290,7 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
       });
       if (res.success) {
         toast.success(res.message);
-        setReports((prev) =>
-          prev.map((r) => (r.id === id ? { ...r, status: newStatus } : r)),
-        );
+        setReports((prev) => prev.map((r) => (r.id === id ? { ...r, status: newStatus } : r)));
       }
     } catch (err: any) {
       toast.error(err?.message || "Admin moderation failed.");
@@ -329,10 +352,18 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
     }
 
     if (selectedFilter === "ALL") return true;
-    if (selectedFilter === "NEARBY") return item.distance_away.includes("0.") || item.distance_away.includes("1.");
-    if (selectedFilter === "HIGH RISK") return item.severity === "HIGH" || item.severity === "CRITICAL";
-    if (selectedFilter === "RECENT") return item.time_ago.includes("min") || item.time_ago.includes("now") || item.time_ago.includes("Just");
-    if (selectedFilter === "VERIFIED") return item.status === "VERIFIED" || item.status === "RESOLVED";
+    if (selectedFilter === "NEARBY")
+      return item.distance_away.includes("0.") || item.distance_away.includes("1.");
+    if (selectedFilter === "HIGH RISK")
+      return item.severity === "HIGH" || item.severity === "CRITICAL";
+    if (selectedFilter === "RECENT")
+      return (
+        item.time_ago.includes("min") ||
+        item.time_ago.includes("now") ||
+        item.time_ago.includes("Just")
+      );
+    if (selectedFilter === "VERIFIED")
+      return item.status === "VERIFIED" || item.status === "RESOLVED";
     if (selectedFilter === "RESOLVED") return item.status === "RESOLVED";
     return item.categoryRaw === selectedFilter;
   });
@@ -372,13 +403,16 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
             <span className="text-xs font-bold uppercase tracking-wider text-primary-deep bg-white/80 px-3 py-1 rounded-full border border-[#6D2E5B]/10">
               PostgreSQL Connected Network
             </span>
-            <span className="text-xs text-muted-foreground font-medium">Kolkata Metropolitan Area</span>
+            <span className="text-xs text-muted-foreground font-medium">
+              Kolkata Metropolitan Area
+            </span>
           </div>
           <h2 className="font-serif text-2xl font-bold text-primary-deep">
             Community Safety Network
           </h2>
           <p className="text-xs sm:text-sm text-muted-foreground">
-            Stay informed. Look out for each other. Real-time verified insights from women in your neighborhood.
+            Stay informed. Look out for each other. Real-time verified insights from women in your
+            neighborhood.
           </p>
         </div>
 
@@ -568,7 +602,9 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
               {loading ? (
                 <div className="py-12 text-center text-muted-foreground space-y-3">
                   <div className="h-8 w-8 rounded-full border-2 border-[#6D2E5B] border-t-transparent animate-spin mx-auto" />
-                  <p className="font-semibold text-xs">Loading live community reports from PostgreSQL...</p>
+                  <p className="font-semibold text-xs">
+                    Loading live community reports from PostgreSQL...
+                  </p>
                 </div>
               ) : filteredReports.length === 0 ? (
                 <div className="py-12 text-center text-muted-foreground">
@@ -690,7 +726,9 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
                             }`}
                           >
                             <ThumbsUp className="h-3.5 w-3.5" />
-                            <span>{report.userConfirmed ? "Confirmed by You" : "I experienced this"}</span>
+                            <span>
+                              {report.userConfirmed ? "Confirmed by You" : "I experienced this"}
+                            </span>
                           </button>
 
                           <button
@@ -755,7 +793,8 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
             <div className="flex items-center justify-between text-xs text-muted-foreground pt-2">
               <span className="flex items-center gap-1.5">
                 <Info className="h-3.5 w-3.5 text-primary-deep" />
-                Community confirmations help SHEield AI assess the reliability of live safety alerts.
+                Community confirmations help SHEield AI assess the reliability of live safety
+                alerts.
               </span>
               <button
                 onClick={() => {
@@ -807,7 +846,11 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
 
             {/* Interactive Vector Map Canvas */}
             <div className="relative min-h-[380px] bg-[#FAF7F5] overflow-hidden">
-              <svg className="absolute inset-0 h-full w-full select-none" viewBox="0 0 600 400" fill="none">
+              <svg
+                className="absolute inset-0 h-full w-full select-none"
+                viewBox="0 0 600 400"
+                fill="none"
+              >
                 {/* Background Grid Roads */}
                 <rect width="100%" height="100%" fill="#FAF7F5" />
                 <path d="M 0 50 Q 300 80, 600 50" stroke="#E6E0DD" strokeWidth="6" />
@@ -819,7 +862,14 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
                 <path d="M 480 0 Q 520 200, 490 400" stroke="#E6E0DD" strokeWidth="8" />
 
                 {/* City Landmarks */}
-                <text x="320" y="140" fill="#9C9592" fontSize="12" fontWeight="bold" letterSpacing="1">
+                <text
+                  x="320"
+                  y="140"
+                  fill="#9C9592"
+                  fontSize="12"
+                  fontWeight="bold"
+                  letterSpacing="1"
+                >
                   Sector V
                 </text>
                 <text x="220" y="220" fill="#9C9592" fontSize="13" fontWeight="bold">
@@ -882,8 +932,24 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
                       className="cursor-pointer transition hover:scale-110"
                       onClick={() => setSelectedMarker(rep)}
                     >
-                      {isHigh && <circle cx={cx} cy={cy} r="14" fill={pinColor} opacity="0.2" className="animate-ping" />}
-                      <circle cx={cx} cy={cy} r="10" fill={pinColor} stroke="white" strokeWidth="2.5" />
+                      {isHigh && (
+                        <circle
+                          cx={cx}
+                          cy={cy}
+                          r="14"
+                          fill={pinColor}
+                          opacity="0.2"
+                          className="animate-ping"
+                        />
+                      )}
+                      <circle
+                        cx={cx}
+                        cy={cy}
+                        r="10"
+                        fill={pinColor}
+                        stroke="white"
+                        strokeWidth="2.5"
+                      />
                       <circle cx={cx} cy={cy} r="3" fill="white" />
                     </g>
                   );
@@ -963,7 +1029,9 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
 
               {/* Map Legend */}
               <div className="absolute left-4 bottom-4 bg-white/90 backdrop-blur-sm px-3 py-2 rounded-xl border border-gray-200 text-[10px] space-y-1 shadow-xs hidden sm:block">
-                <div className="font-bold text-primary-deep uppercase tracking-wider text-[9px]">Map Legend</div>
+                <div className="font-bold text-primary-deep uppercase tracking-wider text-[9px]">
+                  Map Legend
+                </div>
                 <div className="flex items-center gap-3">
                   <span className="flex items-center gap-1">
                     <span className="h-2 w-2 rounded-full bg-green-500" /> Safe Haven
@@ -1022,9 +1090,7 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
                   <span className="text-3xl font-display font-extrabold text-[#6D2E5B]">
                     {stats.areaSafetyScore}
                   </span>
-                  <span className="text-[10px] text-muted-foreground block mt-1">
-                    /100
-                  </span>
+                  <span className="text-[10px] text-muted-foreground block mt-1">/100</span>
                   <span className="text-[10px] font-bold text-green-600 uppercase block mt-1">
                     {stats.scoreStatus}
                   </span>
@@ -1041,11 +1107,15 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">Active Nearby Reports</span>
-                <span className="font-bold text-primary-deep">{stats.totalNearbyReports} in area</span>
+                <span className="font-bold text-primary-deep">
+                  {stats.totalNearbyReports} in area
+                </span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">Resolved Hazards</span>
-                <span className="font-bold text-green-600">{stats.resolvedCount} verified safe</span>
+                <span className="font-bold text-green-600">
+                  {stats.resolvedCount} verified safe
+                </span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">Database Sync</span>
@@ -1147,7 +1217,10 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
 
             <div className="p-3 bg-gradient-to-r from-[#6D2E5B]/5 to-[#C97A72]/5 rounded-2xl text-xs text-primary-deep font-semibold flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-[#6D2E5B] shrink-0" />
-              <span>You have helped improve safety intelligence for {userContribution.peopleHelped} people around you.</span>
+              <span>
+                You have helped improve safety intelligence for {userContribution.peopleHelped}{" "}
+                people around you.
+              </span>
             </div>
           </div>
 
@@ -1160,20 +1233,28 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
             <div className="space-y-3.5 relative pl-4 border-l-2 border-dashed border-[#6D2E5B]/20 text-xs">
               <div className="relative">
                 <div className="absolute -left-[21px] top-0.5 h-2.5 w-2.5 rounded-full bg-green-500" />
-                <span className="font-bold text-primary-deep block">Community verification active</span>
-                <span className="text-[10px] text-muted-foreground">Real-time confirmation triggers status upgrades</span>
+                <span className="font-bold text-primary-deep block">
+                  Community verification active
+                </span>
+                <span className="text-[10px] text-muted-foreground">
+                  Real-time confirmation triggers status upgrades
+                </span>
               </div>
 
               <div className="relative">
                 <div className="absolute -left-[21px] top-0.5 h-2.5 w-2.5 rounded-full bg-primary" />
                 <span className="font-bold text-primary-deep block">Safety score recalculated</span>
-                <span className="text-[10px] text-muted-foreground">Updated based on recent reports & resolutions</span>
+                <span className="text-[10px] text-muted-foreground">
+                  Updated based on recent reports & resolutions
+                </span>
               </div>
 
               <div className="relative">
                 <div className="absolute -left-[21px] top-0.5 h-2.5 w-2.5 rounded-full bg-sky-500" />
                 <span className="font-bold text-primary-deep block">Safe Havens monitored</span>
-                <span className="text-[10px] text-muted-foreground">Women police kiosks active in 5km radius</span>
+                <span className="text-[10px] text-muted-foreground">
+                  Women police kiosks active in 5km radius
+                </span>
               </div>
             </div>
           </div>
@@ -1214,7 +1295,9 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
                 Community reports are NOT a substitute for police or medical emergency services.
               </p>
               <button
-                onClick={onTriggerSos ? onTriggerSos : () => toast.error("SOS Emergency Triggered.")}
+                onClick={
+                  onTriggerSos ? onTriggerSos : () => toast.error("SOS Emergency Triggered.")
+                }
                 className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition shadow-sm cursor-pointer"
               >
                 <Siren className="h-4 w-4 animate-pulse" />
@@ -1316,7 +1399,9 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
                       type="text"
                       required
                       value={newReport.location_name}
-                      onChange={(e) => setNewReport({ ...newReport, location_name: e.target.value })}
+                      onChange={(e) =>
+                        setNewReport({ ...newReport, location_name: e.target.value })
+                      }
                       className="w-full bg-[#FFF9F6] border border-[#6D2E5B]/15 rounded-2xl pl-10 pr-4 py-3 text-xs text-primary-deep focus:outline-none focus:ring-2 focus:ring-[#6D2E5B]/20"
                     />
                     <MapPin className="h-4 w-4 text-[#C97A72] absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -1357,7 +1442,11 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
                             : "bg-[#FFF9F6] text-muted-foreground border-gray-200 hover:bg-gray-50"
                         }`}
                       >
-                        {lvl === "CRITICAL" ? "High Alert" : lvl === "HIGH" ? "Important" : "Moderate"}
+                        {lvl === "CRITICAL"
+                          ? "High Alert"
+                          : lvl === "HIGH"
+                            ? "Important"
+                            : "Moderate"}
                       </button>
                     ))}
                   </div>
@@ -1370,7 +1459,8 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
                     Your Privacy Matters
                   </span>
                   <p className="text-muted-foreground leading-tight">
-                    Avoid sharing personal identifiers of yourself or others. SHEield AI uses reports to map safety patterns and assist evening commuters.
+                    Avoid sharing personal identifiers of yourself or others. SHEield AI uses
+                    reports to map safety patterns and assist evening commuters.
                   </p>
                 </div>
 
@@ -1445,7 +1535,9 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
                     <option value="False information">False or inaccurate information</option>
                     <option value="Spam / Advert">Spam or commercial advertisement</option>
                     <option value="Harassment">Harassment or abusive language</option>
-                    <option value="Privacy violation">Revealing personal / private phone / address</option>
+                    <option value="Privacy violation">
+                      Revealing personal / private phone / address
+                    </option>
                     <option value="Offensive content">Offensive or inappropriate content</option>
                     <option value="Other">Other reason</option>
                   </select>

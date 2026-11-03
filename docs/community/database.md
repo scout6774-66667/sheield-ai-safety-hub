@@ -86,6 +86,7 @@ erDiagram
 ## Model Definitions
 
 ### 1. `CommunityReport` Model
+
 Stores individual crowdsourced safety incidents, infrastructure issues, and safe havens.
 
 ```prisma
@@ -121,6 +122,7 @@ model CommunityReport {
 ```
 
 #### Field Specifications:
+
 - `id`: UUID primary key.
 - `user_id`: Foreign key referencing `User.id` with `onDelete: Cascade`.
 - `category`: Categorical enum for query indexing and filtering.
@@ -137,6 +139,7 @@ model CommunityReport {
 ---
 
 ### 2. `CommunityVerification` Model
+
 Enforces unique community confirmations and tracks voter identity.
 
 ```prisma
@@ -156,11 +159,13 @@ model CommunityVerification {
 ```
 
 #### Key Constraint:
+
 - `@@unique([report_id, user_id])`: **Crucial security invariant**. Guarantees at the database level that no user can verify the same report more than once. Any duplicate insert attempts are rejected immediately by PostgreSQL.
 
 ---
 
 ### 3. `CommunityDispute` Model
+
 Tracks community reports marked as inaccurate or resolved.
 
 ```prisma
@@ -181,11 +186,13 @@ model CommunityDispute {
 ```
 
 #### Key Constraint:
+
 - `@@unique([report_id, user_id])`: Enforces one dispute per user per report.
 
 ---
 
 ### 4. `CommunityFlag` Model
+
 Stores flagged reports submitted to the moderation queue.
 
 ```prisma
@@ -211,6 +218,7 @@ model CommunityFlag {
 ## Database Enums
 
 ### 1. `CommunityReportCategory`
+
 ```prisma
 enum CommunityReportCategory {
   POOR_LIGHTING
@@ -227,6 +235,7 @@ enum CommunityReportCategory {
 ```
 
 ### 2. `CommunityReportStatus`
+
 ```prisma
 enum CommunityReportStatus {
   PENDING
@@ -238,6 +247,7 @@ enum CommunityReportStatus {
 ```
 
 ### 3. `CommunityReportSeverity`
+
 ```prisma
 enum CommunityReportSeverity {
   LOW
@@ -252,6 +262,7 @@ enum CommunityReportSeverity {
 ## Indexing Strategy
 
 To guarantee high query throughput and sub-millisecond lookups on large datasets:
+
 1. `@@index([user_id])`: Optimizes user contribution aggregation and profile queries.
 2. `@@index([status])`: Speeds up active vs resolved report lookups.
 3. `@@index([category])`: Enables fast category filter switching.

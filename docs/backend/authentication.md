@@ -1,6 +1,7 @@
 # Authentication & Identity Architecture
 
 This document describes the unified multi-provider authentication system in SHEield AI, supporting:
+
 1. **Email & Password Authentication**
 2. **Continue with Google (Firebase Authentication)**
 3. **Continue with Phone Number + OTP (Firebase Authentication)**
@@ -110,12 +111,14 @@ Backend verifies ID Token, resolves user record, and establishes session
 ## 3. Email & Password Flows
 
 ### User Registration
+
 - Validates payload with `registerSchema` (Zod).
 - Enforces unique email and phone constraints.
 - Derives password hash via PBKDF2-SHA256 (100,000 rounds).
 - Creates PostgreSQL user record and issues session.
 
 ### User Login
+
 - Validates payload with `loginSchema` (Zod).
 - Checks if account was created via social/phone auth without password.
 - Verifies password against PBKDF2 hash.
@@ -126,6 +129,7 @@ Backend verifies ID Token, resolves user record, and establishes session
 ## 4. Account Linking & Duplicate Prevention
 
 To prevent duplicate accounts when a user signs in through multiple authentication channels:
+
 - If a user registered with email `jane@example.com` and later logs in with Google using `jane@example.com`, the backend automatically links their `firebase_uid` to the existing SHEield user.
 - Verified phone numbers are normalized to E.164 standard (`+919876543210`) to match accurately across phone OTP and manual profile entries.
 - User-customized profile pictures and names are protected and not overwritten unnecessarily during recurring logins.

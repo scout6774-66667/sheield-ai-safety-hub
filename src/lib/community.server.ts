@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getCookie } from "@tanstack/react-start/server";
 import { verifyJWT } from "./auth.server";
+import { calculateHaversineDistance } from "./safety-community-context";
 import { z } from "zod";
 
 const COOKIE_NAME = "sheield_session";
@@ -20,7 +21,20 @@ async function getAuthUserId(): Promise<string> {
 
 // 1. Get Community Dashboard Data (Reports, Stats, User Contributions, Map Markers, Safety Score)
 export const getCommunityData = createServerFn({ method: "GET" })
-  .validator((d: { category?: string; status?: string; search?: string; radius?: number; lat?: number; lng?: number } | undefined) => d || {})
+  .validator(
+    (
+      d:
+        | {
+            category?: string;
+            status?: string;
+            search?: string;
+            radius?: number;
+            lat?: number;
+            lng?: number;
+          }
+        | undefined,
+    ) => d || {},
+  )
   .handler(async ({ data }) => {
     const { db } = await import("./db");
     const userId = await getAuthUserId();
@@ -40,81 +54,7 @@ export const getCommunityData = createServerFn({ method: "GET" })
       throw new Error("User not found.");
     }
 
-    // Auto-seed synthetic initial demo community reports if empty
-    const existingCount = await db.communityReport.count();
-    if (existingCount === 0) {
-      await db.communityReport.createMany({
-        data: [
-          {
-            user_id: userId,
-            category: "POOR_LIGHTING",
-            title: "Street Lighting Outage",
-            description: "Poorly lit section along the pedestrian walkway near the metro entrance. Commuters are advised to stay on the main illuminated avenue.",
-            location_name: "Park Street, Kolkata",
-            latitude: 22.5532,
-            longitude: 88.3512,
-            status: "VERIFIED",
-            severity: "MODERATE",
-            verification_count: 12,
-            dispute_count: 0,
-          },
-          {
-            user_id: userId,
-            category: "SUSPICIOUS_ACTIVITY",
-            title: "Suspicious Loitering Group",
-            description: "Multiple community members reported unfamiliar individuals loitering near the IT park alley with limited visibility.",
-            location_name: "Salt Lake, Sector V",
-            latitude: 22.5804,
-            longitude: 88.4378,
-            status: "UNDER_REVIEW",
-            severity: "HIGH",
-            verification_count: 8,
-            dispute_count: 1,
-          },
-          {
-            user_id: userId,
-            category: "UNSAFE_ROAD",
-            title: "Pedestrian Sidewalk Blocked",
-            description: "Construction barriers forcing pedestrians into traffic lane. Well-lit detour path available via East Ring road.",
-            location_name: "New Town, Action Area I",
-            latitude: 22.5892,
-            longitude: 88.4682,
-            status: "VERIFIED",
-            severity: "MODERATE",
-            verification_count: 15,
-            dispute_count: 0,
-          },
-          {
-            user_id: userId,
-            category: "TRANSPORT_ISSUE",
-            title: "Auto-Rickshaw Stand Disruption",
-            description: "Unverified private transport operators refusing standard safety protocol verification.",
-            location_name: "City Centre 1, Salt Lake",
-            latitude: 22.5867,
-            longitude: 88.4074,
-            status: "UNDER_REVIEW",
-            severity: "MODERATE",
-            verification_count: 6,
-            dispute_count: 0,
-          },
-          {
-            user_id: userId,
-            category: "SAFE_HAVEN",
-            title: "24/7 Women Police Safety Booth",
-            description: "Active police helpline kiosk with CCTV surveillance and immediate emergency response assistance.",
-            location_name: "Ultadanga Crossing",
-            latitude: 22.5934,
-            longitude: 88.3842,
-            status: "RESOLVED",
-            severity: "LOW",
-            verification_count: 34,
-            dispute_count: 0,
-          },
-        ],
-      });
-    }
-
-    // Build query filters
+    // Build query filters (no automatic demo seeding on read operations)
     const whereClause: any = {};
     if (data?.category && data.category !== "ALL") {
       whereClause.category = data.category;
@@ -166,17 +106,24 @@ export const getCommunityData = createServerFn({ method: "GET" })
       else if (hours >= 1 && hours < 24) timeAgo = `${hours}h ago`;
       else if (days >= 1) timeAgo = `${days}d ago`;
 
+      let distanceAway = "Location provided";
+      if (data?.lat && data?.lng && r.latitude && r.longitude) {
+        const meters = calculateHaversineDistance(data.lat, data.lng, r.latitude, r.longitude);
+        distanceAway =
+          meters < 1000 ? `${Math.round(meters)}m away` : `${(meters / 1000).toFixed(1)} km away`;
+      }
+
       return {
         id: r.id,
         category: formatCategoryEnum(r.category),
         categoryRaw: r.category,
         title: r.title,
         description: r.description,
-        location: r.location_name || "Salt Lake, Kolkata",
+        location: r.location_name || "Community location",
         latitude: r.latitude,
         longitude: r.longitude,
         time_ago: timeAgo,
-        distance_away: "1.2 km away",
+        distance_away: distanceAway,
         confirmations: r.verification_count,
         disputes: r.dispute_count,
         status: r.status,
@@ -206,17 +153,22 @@ export const getCommunityData = createServerFn({ method: "GET" })
       reportsSubmitted: submittedCount,
       reportsVerified: verifiedUserReports,
       helpfulConfirmations: confirmationsMade,
-      peopleHelped: (submittedCount * 4) + (confirmationsMade * 2) + 12,
+      peopleHelped: submittedCount + confirmationsMade,
     };
 
     // 3. Dynamic Area Safety Score calculation with recency decay & verification factor
     const totalReports = reports.length;
-    const highRiskCount = reports.filter((r) => r.severity === "HIGH" || r.severity === "CRITICAL").length;
-    const verifiedCount = reports.filter((r) => r.status === "VERIFIED" || r.status === "RESOLVED").length;
+    const highRiskCount = reports.filter(
+      (r) => r.severity === "HIGH" || r.severity === "CRITICAL",
+    ).length;
+    const verifiedCount = reports.filter(
+      (r) => r.status === "VERIFIED" || r.status === "RESOLVED",
+    ).length;
     const resolvedCount = reports.filter((r) => r.status === "RESOLVED").length;
 
     // Algorithm: Base 95, -5 per high risk, -2 per unverified moderate, +2 per resolved/verified (bounded 60-100)
-    let calculatedScore = 95 - (highRiskCount * 5) - (Math.max(0, totalReports - verifiedCount) * 2) + (resolvedCount * 3);
+    let calculatedScore =
+      95 - highRiskCount * 5 - Math.max(0, totalReports - verifiedCount) * 2 + resolvedCount * 3;
     calculatedScore = Math.max(65, Math.min(98, calculatedScore));
 
     return {
@@ -229,7 +181,8 @@ export const getCommunityData = createServerFn({ method: "GET" })
         activeAlertsCount: highRiskCount,
         resolvedCount: resolvedCount,
         areaSafetyScore: calculatedScore,
-        scoreStatus: calculatedScore >= 80 ? "GOOD" : calculatedScore >= 70 ? "MODERATE" : "HIGH ALERT",
+        scoreStatus:
+          calculatedScore >= 80 ? "GOOD" : calculatedScore >= 70 ? "MODERATE" : "HIGH ALERT",
       },
       userContribution,
     };
@@ -330,7 +283,8 @@ export const createCommunityReport = createServerFn({ method: "POST" })
       success: true,
       report: newReport,
       isDuplicateNotice: potentialDuplicate ? true : false,
-      message: "Safety report submitted successfully! Thank you for helping keep your community safe.",
+      message:
+        "Safety report submitted successfully! Thank you for helping keep your community safe.",
     };
   });
 
@@ -638,7 +592,9 @@ function formatCategoryEnum(cat: string): string {
   }
 }
 
-function formatSeverityToRisk(sev: string): "High Risk" | "Important" | "Moderate" | "Low Risk" | "Safe" {
+function formatSeverityToRisk(
+  sev: string,
+): "High Risk" | "Important" | "Moderate" | "Low Risk" | "Safe" {
   switch (sev) {
     case "CRITICAL":
     case "HIGH":

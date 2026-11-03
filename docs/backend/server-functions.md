@@ -7,6 +7,7 @@ This document catalogs every server function implemented in the **SHEield AI** c
 ## 1. Authentication Server Functions (`src/lib/auth.server.ts`)
 
 ### `registerUser`
+
 - **Method**: `POST`
 - **Auth Required**: No
 - **Input**: `{ full_name, email, phone, password, emergency_contact_name?, emergency_contact_number? }`
@@ -15,6 +16,7 @@ This document catalogs every server function implemented in the **SHEield AI** c
 - **Output**: `{ success: true, user: { id, email, full_name, ... } }`
 
 ### `loginUser`
+
 - **Method**: `POST`
 - **Auth Required**: No
 - **Input**: `{ email, password }`
@@ -23,6 +25,7 @@ This document catalogs every server function implemented in the **SHEield AI** c
 - **Output**: `{ success: true, user: { id, email, full_name } }`
 
 ### `logoutUser`
+
 - **Method**: `POST`
 - **Auth Required**: Yes
 - **Input**: None
@@ -30,17 +33,20 @@ This document catalogs every server function implemented in the **SHEield AI** c
 - **Output**: `{ success: true }`
 
 ### `getCurrentUser`
+
 - **Method**: `GET`
 - **Auth Required**: Yes (Returns `null` if unauthenticated)
 - **Output**: `{ user: User | null }`
 
 ### `requestPasswordReset`
+
 - **Method**: `POST`
 - **Input**: `{ email }`
 - **Database Effect**: Creates a temporary token entry in `PasswordReset` with 30-minute expiry.
 - **Output**: `{ success: true, message: string, token: string }`
 
 ### `resetPasswordWithToken`
+
 - **Method**: `POST`
 - **Input**: `{ token, newPassword }`
 - **Database Effect**: Verifies token validity, updates `User.password_hash`, deletes used token.
@@ -51,6 +57,7 @@ This document catalogs every server function implemented in the **SHEield AI** c
 ## 2. Dashboard Server Functions (`src/lib/dashboard.server.ts`)
 
 ### `getDashboardData`
+
 - **Method**: `GET`
 - **Auth Required**: Yes
 - **Input**: None
@@ -58,6 +65,7 @@ This document catalogs every server function implemented in the **SHEield AI** c
 - **Output**: `{ user, preferences, journeys, reports, notifications }`
 
 ### `updateUserPreferences`
+
 - **Method**: `POST`
 - **Auth Required**: Yes
 - **Input**: `{ risk_alerts: boolean, silent_guardian: boolean, location_sharing: boolean }`
@@ -65,6 +73,7 @@ This document catalogs every server function implemented in the **SHEield AI** c
 - **Output**: `{ success: true, preferences: UserPreference }`
 
 ### `triggerSosAlert`
+
 - **Method**: `POST`
 - **Auth Required**: Yes
 - **Input**: None
@@ -72,6 +81,7 @@ This document catalogs every server function implemented in the **SHEield AI** c
 - **Output**: `{ success: true, report: Report }`
 
 ### `saveRideVerification`
+
 - **Method**: `POST`
 - **Auth Required**: Yes
 - **Input**: `{ vehicle_number, driver_name, ride_provider, verification_status, safety_score, pickup_location?, destination? }`
@@ -79,6 +89,7 @@ This document catalogs every server function implemented in the **SHEield AI** c
 - **Output**: `{ success: true, verification: RideVerification }`
 
 ### `getRideVerifications`
+
 - **Method**: `GET`
 - **Auth Required**: Yes
 - **Input**: None
@@ -90,18 +101,21 @@ This document catalogs every server function implemented in the **SHEield AI** c
 ## 3. Profile Server Functions (`src/lib/profile.server.ts`)
 
 ### `updatePersonalDetails`
+
 - **Method**: `POST`
 - **Auth Required**: Yes
 - **Input**: `{ full_name, username?, email, phone, dob?, gender? }`
 - **Database Effect**: Updates core personal details with uniqueness checks.
 
 ### `updateAddressDetails`
+
 - **Method**: `POST`
 - **Auth Required**: Yes
 - **Input**: `{ address_location?, address_city?, address_state?, address_country?, address_pincode? }`
 - **Database Effect**: Updates address columns on `User`.
 
 ### `updateEmergencyContacts`
+
 - **Method**: `POST`
 - **Auth Required**: Yes
 - **Input**: `{ emergency_contacts: Array<{ id, name, relationship, phone, avatar? }> }`
@@ -109,24 +123,28 @@ This document catalogs every server function implemented in the **SHEield AI** c
 - **Database Effect**: Persists JSON array and syncs primary contact.
 
 ### `updateMedicalInfo`
+
 - **Method**: `POST`
 - **Auth Required**: Yes
 - **Input**: `{ medical_blood_group?, medical_allergies?, medical_conditions?, medical_notes? }`
 - **Database Effect**: Updates medical attributes on `User`.
 
 ### `changeUserPassword`
+
 - **Method**: `POST`
 - **Auth Required**: Yes
 - **Input**: `{ currentPassword, newPassword, confirmPassword }`
 - **Database Effect**: Validates current password, hashes new password via PBKDF2, updates `last_password_change`.
 
 ### `updateNotificationPreferences` & `updatePrivacySettings`
+
 - **Method**: `POST`
 - **Auth Required**: Yes
 - **Input**: Respective boolean preference flags.
 - **Database Effect**: Updates notification and privacy columns on `User`.
 
 ### `deleteUserAccount`
+
 - **Method**: `POST`
 - **Auth Required**: Yes
 - **Input**: None

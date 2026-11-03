@@ -16,18 +16,18 @@ The safety score is evaluated dynamically on every community query in [`src/lib/
 ```mermaid
 flowchart TD
     Base[Base Safety Score: 95]
-    
+
     Sub1["- 5 × High / Critical Severity Reports"]
     Sub2["- 2 × (Total Reports - Verified Reports)"]
     Add1["+ 3 × Resolved Incidents"]
-    
+
     Clamp["Bounded Clamping: Math.max(65, Math.min(98, score))"]
-    
+
     Base --> Sub1
     Sub1 --> Sub2
     Sub2 --> Add1
     Add1 --> Clamp
-    
+
     Clamp --> Classify{Score Evaluation}
     Classify -->|Score >= 80| Good[GOOD: Safe for Solo Commuting]
     Classify -->|70 <= Score < 80| Mod[MODERATE: Exercise Standard Vigilance]
@@ -41,15 +41,17 @@ flowchart TD
 ```typescript
 // 1. Extract category counts
 const totalReports = reports.length;
-const highRiskCount = reports.filter(r => r.severity === "HIGH" || r.severity === "CRITICAL").length;
-const verifiedCount = reports.filter(r => r.status === "VERIFIED" || r.status === "RESOLVED").length;
-const resolvedCount = reports.filter(r => r.status === "RESOLVED").length;
+const highRiskCount = reports.filter(
+  (r) => r.severity === "HIGH" || r.severity === "CRITICAL",
+).length;
+const verifiedCount = reports.filter(
+  (r) => r.status === "VERIFIED" || r.status === "RESOLVED",
+).length;
+const resolvedCount = reports.filter((r) => r.status === "RESOLVED").length;
 
 // 2. Compute dynamic penalty and boost values
-let calculatedScore = 95
-  - (highRiskCount * 5)
-  - (Math.max(0, totalReports - verifiedCount) * 2)
-  + (resolvedCount * 3);
+let calculatedScore =
+  95 - highRiskCount * 5 - Math.max(0, totalReports - verifiedCount) * 2 + resolvedCount * 3;
 
 // 3. Bound score to prevent artificial extremes
 calculatedScore = Math.max(65, Math.min(98, calculatedScore));
@@ -67,8 +69,8 @@ calculatedScore = Math.max(65, Math.min(98, calculatedScore));
 
 ## 5. Commuter Safety Status Levels
 
-| Status Badge | Score Range | Color Token | Interpretation |
-| :--- | :---: | :---: | :--- |
-| **GOOD** | $80 - 98$ | Emerald / Green | Well-lit routes, active safe havens, few or no active severe alerts. |
-| **MODERATE** | $70 - 79$ | Amber / Orange | Minor transit disruptions or street light outages reported; stick to main avenues. |
-| **HIGH ALERT** | $65 - 69$ | Coral / Red | Multiple high-severity or unverified hazards reported in the immediate vicinity. |
+| Status Badge   | Score Range |   Color Token   | Interpretation                                                                     |
+| :------------- | :---------: | :-------------: | :--------------------------------------------------------------------------------- |
+| **GOOD**       |  $80 - 98$  | Emerald / Green | Well-lit routes, active safe havens, few or no active severe alerts.               |
+| **MODERATE**   |  $70 - 79$  | Amber / Orange  | Minor transit disruptions or street light outages reported; stick to main avenues. |
+| **HIGH ALERT** |  $65 - 69$  |   Coral / Red   | Multiple high-severity or unverified hazards reported in the immediate vicinity.   |

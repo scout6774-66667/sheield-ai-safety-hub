@@ -15,13 +15,16 @@ This document explains how to build, sign, and generate APK / AAB artifacts for 
 ## Generating Build Artifacts
 
 ### 1. Build Debug APK
+
 ```bash
 cd mobile-android
 ./gradlew assembleDebug
 ```
+
 Output: `app/build/outputs/apk/debug/app-debug.apk`
 
 ### 2. Build Release APK / App Bundle (AAB)
+
 ```bash
 cd mobile-android
 # Generate APK
@@ -30,6 +33,7 @@ cd mobile-android
 # Generate Android App Bundle for Google Play Store
 ./gradlew bundleRelease
 ```
+
 Output: `app/build/outputs/bundle/release/app-release.aab`
 
 ---

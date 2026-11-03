@@ -79,6 +79,7 @@ Execute getCurrentUser() Server Function
 ## UI/UX Design System
 
 The visual design system utilizes tailored color palettes and frosted glassmorphism:
+
 - **Primary Burgundy**: `#6D2E5B` (Brand identity, main CTAs, active indicators)
 - **Primary Deep**: `#5C274D` (Hover states and dark accents)
 - **Warm Background**: `#FFF9F6` (Base canvas color for reduced eye fatigue)

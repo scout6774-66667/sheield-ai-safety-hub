@@ -42,6 +42,7 @@ import {
   CloudSnow,
   CloudLightning,
   CloudFog,
+  Newspaper,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import logoImg from "@/assets/logo.png";
@@ -50,6 +51,9 @@ import avatar1 from "@/assets/avatar-1.jpg";
 import avatar2 from "@/assets/avatar-2.jpg";
 import { RideVerificationView } from "../components/dashboard/RideVerificationView";
 import { CommunityView } from "../components/dashboard/CommunityView";
+import { HerCommunityView } from "../components/community/HerCommunityView";
+import { SafetyNewsTabView } from "../components/community/SafetyNewsTabView";
+import { SafetyIntelligenceView } from "../components/dashboard/SafetyIntelligenceView";
 import { Features as PremiumFeatures } from "@/components/landing/Sections";
 import avatar3 from "@/assets/avatar-3.jpg";
 
@@ -106,6 +110,7 @@ interface SidebarNavItemProps {
   isDanger?: boolean;
   isActive: boolean;
   isCompact: boolean;
+  badge?: string;
 }
 
 function SidebarNavItem({
@@ -115,26 +120,27 @@ function SidebarNavItem({
   isDanger,
   isActive,
   isCompact,
+  badge,
 }: SidebarNavItemProps) {
   const [isHovered, setIsHovered] = useState(false);
 
   const buttonClass = `group flex items-center transition-all duration-300 relative cursor-pointer ${
     isCompact
-      ? "h-12 w-12 rounded-2xl justify-center mx-auto"
-      : "w-full justify-between px-4 py-3 rounded-2xl"
+      ? "h-11 w-11 rounded-2xl justify-center mx-auto"
+      : "w-full justify-between px-3.5 py-2.5 rounded-2xl"
   } ${
     isDanger
-      ? "text-red-600 hover:bg-red-50 hover:text-red-700"
+      ? "text-red-600 hover:bg-red-50 hover:text-red-700 font-semibold"
       : isActive
-        ? "bg-gradient-to-r from-[#6D2E5B]/12 to-[#C97A72]/6 text-[#6D2D75]"
+        ? "bg-[#6E2D62] text-white font-semibold shadow-xs"
         : "text-[#5A365F] hover:bg-[#6D2E5B]/5 hover:text-[#7B3F8C]"
   }`;
 
-  const iconClass = `h-6 w-6 shrink-0 transition-colors duration-200 ${
+  const iconClass = `h-5 w-5 shrink-0 transition-colors duration-200 ${
     isDanger
       ? "text-red-600 group-hover:text-red-700"
       : isActive
-        ? "text-[#6D2D75]"
+        ? "text-white"
         : "text-[#5A365F] group-hover:text-[#7B3F8C]"
   }`;
 
@@ -146,7 +152,9 @@ function SidebarNavItem({
         onMouseLeave={() => setIsHovered(false)}
         className={buttonClass}
       >
-        <span className={`flex items-center ${isCompact ? "justify-center" : "gap-3"} w-full`}>
+        <span
+          className={`flex items-center ${isCompact ? "justify-center" : "gap-3 pl-1.5"} w-full`}
+        >
           <Icon className={iconClass} strokeWidth={2} />
           <AnimatePresence initial={false}>
             {!isCompact && (
@@ -155,13 +163,19 @@ function SidebarNavItem({
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -10 }}
                 transition={{ duration: 0.3, ease: "easeInOut" }}
-                className="whitespace-nowrap"
+                className="whitespace-nowrap text-xs md:text-[13px]"
               >
                 {label}
               </motion.span>
             )}
           </AnimatePresence>
         </span>
+
+        {!isCompact && badge && (
+          <span className="text-[10px] font-bold text-[#D0487D] bg-[#FCE7F0] px-1.5 py-0.5 rounded-full uppercase shrink-0">
+            {badge}
+          </span>
+        )}
 
         {!isCompact && label === "SOS Emergency" && (
           <span className="h-2 w-2 rounded-full bg-red-500 animate-ping shrink-0" />
@@ -206,6 +220,7 @@ function DashboardPage() {
       emergency_contact_name?: string | null;
       emergency_contact_number?: string | null;
       profile_image?: string | null;
+      membership?: string;
       preferences?: {
         risk_alerts: boolean;
         silent_guardian: boolean;
@@ -239,9 +254,26 @@ function DashboardPage() {
 
   const dbUser = loaderData.dashboardData;
 
+  const [activeTab, setActiveTab] = useState(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const tabParam = params.get("tab");
+      if (tabParam) return tabParam;
+    }
+    return "Safety Intelligence";
+  });
+
+  const handleTabChange = (newTab: string) => {
+    setActiveTab(newTab);
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      url.searchParams.set("tab", newTab);
+      window.history.replaceState({}, "", url.toString());
+    }
+  };
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState("Home");
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [intelFilter, setIntelFilter] = useState("All");
   const [isCompact, setIsCompact] = useState(false);
@@ -429,12 +461,12 @@ function DashboardPage() {
       {/* 1. Left Sidebar - Desktop View (Hidden on mobile) */}
       <motion.aside
         animate={{
-          width: isCompact ? 80 : 320,
-          paddingLeft: isCompact ? 14 : 24,
-          paddingRight: isCompact ? 14 : 24,
+          width: isCompact ? 80 : 268,
+          paddingLeft: isCompact ? 12 : 18,
+          paddingRight: isCompact ? 12 : 18,
         }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
-        className="relative bg-white border-r border-[#6D2E5B]/10 py-6 flex flex-col justify-between hidden md:flex shrink-0 overflow-visible z-30"
+        className="relative bg-white border-r border-[#6D2E5B]/10 py-5 flex flex-col justify-between hidden md:flex shrink-0 overflow-visible z-30"
       >
         {/* Background Image covering the entire sidebar */}
         <motion.div
@@ -452,36 +484,34 @@ function DashboardPage() {
           />
         </motion.div>
 
-        <div className="relative z-10 space-y-8">
+        <div className="relative z-10 space-y-6">
           {/* Logo, Tagline & Hamburger */}
           <div
-            className={`flex ${isCompact ? "flex-col items-center gap-4" : "flex-row items-center gap-3"}`}
+            className={`flex ${isCompact ? "flex-col items-center gap-4" : "flex-row items-center gap-2.5"}`}
           >
             <motion.button
               onClick={() => setIsCompact(!isCompact)}
               whileHover={{
                 scale: 1.05,
-                rotate: 5,
-                boxShadow: "0 0 15px rgba(123, 63, 140, 0.4)", // Purple Hover Glow
-                borderColor: "rgba(123, 63, 140, 0.3)",
+                boxShadow: "0 0 15px rgba(123, 63, 140, 0.4)",
               }}
               whileTap={{ scale: 0.95 }}
-              className="h-12 w-12 rounded-full flex items-center justify-center cursor-pointer bg-white/40 backdrop-blur-md border border-[#6D2E5B]/15 shadow-sm focus:outline-none shrink-0"
+              className="h-9 w-9 rounded-full flex items-center justify-center cursor-pointer bg-white/60 backdrop-blur-md border border-[#6D2E5B]/15 shadow-xs focus:outline-none shrink-0"
             >
               <motion.div
                 animate={{ rotate: isCompact ? 180 : 0 }}
                 transition={{ duration: 0.3, ease: "easeInOut" }}
                 className="flex items-center justify-center"
               >
-                <Menu className="h-6 w-6 text-[#5A365F]" strokeWidth={2} />
+                <Menu className="h-4.5 w-4.5 text-[#5A365F]" strokeWidth={2} />
               </motion.div>
             </motion.button>
 
-            <Link to="/" className="flex items-center gap-3 justify-center shrink-0">
+            <Link to="/" className="flex items-center gap-2.5 justify-center shrink-0">
               <img
                 src={logoImg}
                 alt="SHEield AI Logo"
-                className="h-10 w-10 object-contain shrink-0"
+                className="h-8 w-8 object-contain shrink-0"
               />
               <AnimatePresence initial={false}>
                 {!isCompact && (
@@ -492,10 +522,10 @@ function DashboardPage() {
                     transition={{ duration: 0.3, ease: "easeInOut" }}
                     className="leading-tight text-left overflow-hidden flex flex-col"
                   >
-                    <div className="font-display text-xl font-bold text-primary-deep tracking-tight whitespace-nowrap">
+                    <div className="font-display text-lg font-bold text-primary-deep tracking-tight whitespace-nowrap">
                       SHEield <span className="text-secondary font-bold">AI</span>
                     </div>
-                    <div className="text-[10px] tracking-wide text-muted-foreground uppercase font-semibold whitespace-nowrap">
+                    <div className="text-[9px] tracking-wide text-muted-foreground uppercase font-semibold whitespace-nowrap">
                       Your Safety, Our Priority
                     </div>
                   </motion.div>
@@ -505,7 +535,7 @@ function DashboardPage() {
           </div>
 
           {/* Navigation Links */}
-          <nav className="space-y-1.5">
+          <nav className="space-y-1">
             {[
               { label: "Home", icon: House },
               { label: "Ride Verification", icon: BadgeCheck },
@@ -515,6 +545,7 @@ function DashboardPage() {
               { label: "Safe Zones", icon: MapPin },
               { label: "Safety Intelligence", icon: Microchip },
               { label: "Community", icon: Users },
+              { label: "Safety News", icon: Newspaper, badge: "NEW" },
               { label: "My Reports", icon: FileText },
               { label: "Log Out", icon: LogOut, action: handleLogout, isDanger: true },
             ].map((item) => (
@@ -522,7 +553,8 @@ function DashboardPage() {
                 key={item.label}
                 label={item.label}
                 icon={item.icon}
-                action={item.action ? item.action : () => setActiveTab(item.label)}
+                badge={item.badge}
+                action={item.action ? item.action : () => handleTabChange(item.label)}
                 isDanger={item.isDanger}
                 isActive={activeTab === item.label && !item.action}
                 isCompact={isCompact}
@@ -531,32 +563,8 @@ function DashboardPage() {
           </nav>
         </div>
 
-        {/* Companion Illustration Card */}
-        <AnimatePresence>
-          {!isCompact && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="relative z-10 mt-8 overflow-hidden rounded-[26px] bg-primary-deep/90 backdrop-blur-md text-white p-5 border border-white/10 shadow-lg"
-            >
-              <div className="space-y-4">
-                <div className="text-xs uppercase font-extrabold tracking-wider bg-white/20 inline-block px-2.5 py-0.5 rounded-full whitespace-nowrap">
-                  AI Safety Companion
-                </div>
-                <p className="text-sm font-semibold leading-snug">Always here to keep you safe.</p>
-                <button
-                  onClick={() => toast.info("Voice assistant conversation activated.")}
-                  className="w-full bg-primary hover:bg-primary-hover text-white font-semibold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 hover:scale-[1.02] transition shadow-md"
-                >
-                  <MessageCircle className="h-3.5 w-3.5 shrink-0" />
-                  <span>Chat with SHEI</span>
-                </button>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* Space at the bottom allowing the Kolkata illustration to shine through */}
+        <div className="relative z-10 pt-20" />
       </motion.aside>
 
       {/* Mobile Drawer Navigation Sidebar */}
@@ -619,6 +627,7 @@ function DashboardPage() {
                     { label: "Safe Zones", icon: MapPin },
                     { label: "Safety Intelligence", icon: Microchip },
                     { label: "Community", icon: Users },
+                    { label: "Safety News", icon: Newspaper, badge: "NEW" },
                     { label: "My Reports", icon: FileText },
                     { label: "Log Out", icon: LogOut, action: handleLogout, isDanger: true },
                   ].map((item) => (
@@ -626,6 +635,7 @@ function DashboardPage() {
                       key={item.label}
                       label={item.label}
                       icon={item.icon}
+                      badge={item.badge}
                       action={
                         item.action
                           ? () => {
@@ -633,7 +643,7 @@ function DashboardPage() {
                               setMobileMenuOpen(false);
                             }
                           : () => {
-                              setActiveTab(item.label);
+                              handleTabChange(item.label);
                               setMobileMenuOpen(false);
                             }
                       }
@@ -673,143 +683,148 @@ function DashboardPage() {
 
       {/* 2. Main Content Wrapper */}
       <div className="flex-1 flex flex-col min-w-0 bg-[#FFF9F6]">
-        {/* Top Header / Navbar row */}
-        <header className="px-6 py-6 md:px-10 flex items-center justify-between border-b border-[#6D2E5B]/5 bg-white/40">
-          <div className="flex items-center gap-3 md:gap-0">
-            <button
-              onClick={() => setMobileMenuOpen(true)}
-              className="p-2 -ml-2 rounded-lg hover:bg-gray-100 md:hidden cursor-pointer"
-            >
-              <Menu className="h-5 w-5" />
-            </button>
-            <div>
-              <h1 className="font-serif text-2xl md:text-3xl font-semibold text-primary-deep flex items-center gap-1.5">
-                {activeTab === "Community"
-                  ? "Community Safety Network"
-                  : `${currentGreeting.text}, ${formatFirstName(dbUser.full_name)} 👋`}
-              </h1>
-              <p className="text-xs md:text-sm text-muted-foreground mt-0.5">
-                {activeTab === "Community"
-                  ? "Stay informed. Look out for each other."
-                  : currentGreeting.subtitle}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-4">
-            {/* Location widget */}
-            <div className="hidden md:flex items-center gap-2.5 bg-white/70 px-4 py-2.5 rounded-2xl border border-white/60 shadow-sm">
-              <div className="h-8 w-8 rounded-lg bg-accent/20 flex items-center justify-center text-secondary">
-                <MapPin className="h-4.5 w-4.5" />
-              </div>
-              <div className="text-left text-xs leading-none">
-                <span className="font-bold text-primary-deep block">{weather.locationName}</span>
-                <span className="text-[10px] text-muted-foreground block mt-0.5">
-                  Current Location
-                </span>
-              </div>
-            </div>
-
-            {/* Weather widget */}
-            <div className="hidden sm:flex items-center gap-2.5 bg-white/70 px-4 py-2.5 rounded-2xl border border-white/60 shadow-sm">
-              <weather.icon
-                className={`h-5 w-5 ${weather.icon === Sun ? "text-amber-500 animate-spin-slow" : "text-sky-500"}`}
-              />
-              <div className="text-left text-xs leading-none">
-                <span className="font-bold text-primary-deep block">{weather.temp}°C</span>
-                <span className="text-[10px] text-muted-foreground block mt-0.5">
-                  {weather.condition}
-                </span>
-              </div>
-            </div>
-
-            {/* Notifications Alert Bell */}
-            <div className="relative">
+        {/* Top Header / Navbar row (hidden on Her Community which provides its own dedicated authentic header) */}
+        {activeTab !== "Community" && (
+          <header className="px-6 py-4 md:px-8 flex items-center justify-between border-b border-[#6D2E5B]/5 bg-white/40">
+            <div className="flex items-center gap-3 md:gap-0">
               <button
-                onClick={() =>
-                  toast.info(`You have ${unreadNotificationsCount} unread safety alerts.`)
-                }
-                className="relative h-10 w-10 bg-white/70 rounded-full border border-white/60 shadow-sm flex items-center justify-center text-primary-deep transition hover:scale-[1.02]"
+                onClick={() => setMobileMenuOpen(true)}
+                className="p-2 -ml-2 rounded-lg hover:bg-gray-100 md:hidden cursor-pointer"
               >
-                <Bell className="h-5 w-5" />
-                {unreadNotificationsCount > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[9px] font-extrabold h-5 w-5 rounded-full flex items-center justify-center border-2 border-[#FFF9F6] animate-bounce">
-                    {unreadNotificationsCount}
-                  </span>
-                )}
+                <Menu className="h-5 w-5 text-[#54204E]" />
               </button>
+              <div>
+                <h1 className="font-serif text-xl md:text-2xl font-bold text-[#54204E] flex items-center gap-1.5">
+                  {activeTab === "Community"
+                    ? "Community Safety Network"
+                    : `${currentGreeting.text}, ${formatFirstName(dbUser.full_name)} 👋`}
+                </h1>
+                <p className="text-xs text-[#817180] mt-0.5">
+                  {activeTab === "Community"
+                    ? "Stay informed. Look out for each other."
+                    : activeTab === "Safety Intelligence"
+                      ? "Explore real-time safety intelligence to make informed and confident decisions."
+                      : currentGreeting.subtitle}
+                </p>
+              </div>
             </div>
 
-            {/* Profile Dropdown Badge */}
-            <div className="relative">
-              <button
-                onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
-                className="flex items-center gap-2 bg-white/70 border border-white/60 pl-2 pr-3 py-1.5 rounded-full shadow-sm hover:scale-[1.01] transition cursor-pointer"
-              >
-                {dbUser.profile_image ? (
-                  <img
-                    src={dbUser.profile_image}
-                    alt={dbUser.full_name}
-                    className="h-8 w-8 rounded-full object-cover object-center"
-                  />
-                ) : (
-                  <div className="h-8 w-8 rounded-full bg-gradient-to-br from-[#6D2E5B] to-[#C97A72] text-white flex items-center justify-center font-bold text-xs uppercase">
-                    {dbUser.full_name.charAt(0)}
-                  </div>
-                )}
-                <div className="hidden md:block text-left text-xs leading-none">
-                  <span className="font-bold text-primary-deep block">{dbUser.full_name}</span>
-                  <span className="text-[9px] text-muted-foreground block mt-0.5">
-                    Premium User
+            <div className="flex items-center gap-3">
+              {/* Location widget pill */}
+              <div className="hidden md:flex items-center gap-2 bg-white/80 border border-[#F0E4E9] px-3.5 py-1.5 rounded-full shadow-xs">
+                <MapPin className="h-3.5 w-3.5 text-[#8C4BB1] shrink-0" />
+                <span className="font-semibold text-xs text-[#302139] whitespace-nowrap">
+                  Kolkata, West Bengal
+                </span>
+              </div>
+
+              {/* Weather widget pill */}
+              <div className="hidden sm:flex items-center gap-2 bg-white/80 border border-[#F0E4E9] px-3.5 py-1.5 rounded-full shadow-xs">
+                <Cloud className="h-4 w-4 text-sky-500 shrink-0" />
+                <div className="flex items-center gap-1.5 text-xs">
+                  <span className="font-bold text-[#302139]">{weather.temp || 28}°C</span>
+                  <span className="text-[#817180] font-normal text-[11px] whitespace-nowrap">
+                    Overcast clouds
                   </span>
                 </div>
-                <ChevronDown className="h-3 w-3 text-muted-foreground" />
-              </button>
+              </div>
 
-              <AnimatePresence>
-                {profileDropdownOpen && (
-                  <>
-                    <div
-                      className="fixed inset-0 z-40"
-                      onClick={() => setProfileDropdownOpen(false)}
+              {/* Notifications Alert Bell */}
+              <div className="relative">
+                <button
+                  onClick={() =>
+                    toast.info(`You have ${unreadNotificationsCount} unread safety alerts.`)
+                  }
+                  className="relative h-9 w-9 bg-white/80 rounded-full border border-[#F0E4E9] shadow-xs flex items-center justify-center text-[#54204E] hover:bg-[#FDF4F7] transition cursor-pointer"
+                >
+                  <Bell className="h-4 w-4" />
+                  <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[9px] font-extrabold h-4.5 w-4.5 rounded-full flex items-center justify-center border-2 border-white">
+                    1
+                  </span>
+                </button>
+              </div>
+
+              {/* Profile Dropdown Badge */}
+              <div className="relative">
+                <button
+                  onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
+                  className="flex items-center gap-2 bg-white/80 border border-[#F0E4E9] pl-1.5 pr-3 py-1 rounded-full shadow-xs hover:bg-[#FDF4F7] transition cursor-pointer"
+                >
+                  {dbUser.profile_image ? (
+                    <img
+                      src={dbUser.profile_image}
+                      alt={dbUser.full_name}
+                      className="h-7 w-7 rounded-full object-cover object-center ring-1 ring-[#F0E4E9]"
                     />
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 10 }}
-                      className="absolute right-0 mt-2 w-48 rounded-2xl bg-white border border-[#6D2E5B]/10 shadow-lg z-50 overflow-hidden"
-                    >
-                      <div className="px-4 py-3 border-b border-gray-100 text-xs">
-                        <span className="font-bold text-primary-deep block">
-                          {dbUser.full_name}
-                        </span>
-                        <span className="text-muted-foreground mt-0.5 block">{dbUser.email}</span>
-                      </div>
-                      <Link
-                        to="/profile"
+                  ) : (
+                    <div className="h-7 w-7 rounded-full bg-gradient-to-br from-[#6D2E5B] to-[#C97A72] text-white flex items-center justify-center font-bold text-[10px] uppercase">
+                      {dbUser.full_name ? dbUser.full_name.charAt(0) : "S"}
+                    </div>
+                  )}
+                  <div className="hidden md:block text-left leading-tight">
+                    <span className="font-bold text-[#302139] text-[11px] block uppercase tracking-wider">
+                      {dbUser.full_name || "SOHAM GHOSH"}
+                    </span>
+                    <span className="text-[9px] text-[#817180] font-medium block">
+                      {dbUser.membership || "Premium User"}
+                    </span>
+                  </div>
+                  <ChevronDown className="h-3 w-3 text-[#817180] ml-0.5" />
+                </button>
+
+                <AnimatePresence>
+                  {profileDropdownOpen && (
+                    <>
+                      <div
+                        className="fixed inset-0 z-40"
                         onClick={() => setProfileDropdownOpen(false)}
-                        className="w-full text-left px-4 py-2.5 text-xs text-primary-deep hover:bg-gray-50 flex items-center gap-2 font-medium"
+                      />
+                      <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 10 }}
+                        className="absolute right-0 mt-2 w-48 rounded-2xl bg-white border border-[#6D2E5B]/10 shadow-lg z-50 overflow-hidden"
                       >
-                        <User className="h-3.5 w-3.5" /> Profile Dashboard
-                      </Link>
-                      <button
-                        onClick={handleLogout}
-                        className="w-full text-left px-4 py-2.5 text-xs text-red-600 hover:bg-red-50 flex items-center gap-2 font-semibold border-t border-gray-100 cursor-pointer"
-                      >
-                        <LogOut className="h-3.5 w-3.5" /> Log Out
-                      </button>
-                    </motion.div>
-                  </>
-                )}
-              </AnimatePresence>
+                        <div className="px-4 py-3 border-b border-gray-100 text-xs">
+                          <span className="font-bold text-primary-deep block">
+                            {dbUser.full_name}
+                          </span>
+                          <span className="text-muted-foreground mt-0.5 block">{dbUser.email}</span>
+                        </div>
+                        <Link
+                          to="/profile"
+                          onClick={() => setProfileDropdownOpen(false)}
+                          className="w-full text-left px-4 py-2.5 text-xs text-primary-deep hover:bg-gray-50 flex items-center gap-2 font-medium"
+                        >
+                          <User className="h-3.5 w-3.5" /> Profile Dashboard
+                        </Link>
+                        <button
+                          onClick={handleLogout}
+                          className="w-full text-left px-4 py-2.5 text-xs text-red-600 hover:bg-red-50 flex items-center gap-2 font-semibold border-t border-gray-100 cursor-pointer"
+                        >
+                          <LogOut className="h-3.5 w-3.5" /> Log Out
+                        </button>
+                      </motion.div>
+                    </>
+                  )}
+                </AnimatePresence>
+              </div>
             </div>
-          </div>
-        </header>
+          </header>
+        )}
 
         {/* Dashboard Panels Grid layout */}
-        <div className="p-6 lg:p-10 space-y-8 flex-1">
-          {activeTab === "Community" ? (
-            <CommunityView dbUser={dbUser} onTriggerSos={handleSosTrigger} />
+        <div className="p-6 lg:p-8 flex-1">
+          {activeTab === "Safety Intelligence" ? (
+            <SafetyIntelligenceView dbUser={dbUser} />
+          ) : activeTab === "Community" ? (
+            <HerCommunityView
+              dbUser={dbUser}
+              onNavigateSafetyNews={() => handleTabChange("Safety News")}
+              onToggleMobileMenu={() => setMobileMenuOpen(true)}
+            />
+          ) : activeTab === "Safety News" ? (
+            <SafetyNewsTabView currentUser={dbUser} />
           ) : activeTab === "Ride Verification" ? (
             <RideVerificationView dbUser={dbUser} />
           ) : activeTab === "Features" ? (

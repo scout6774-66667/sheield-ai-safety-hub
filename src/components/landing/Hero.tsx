@@ -184,7 +184,8 @@ export function Hero() {
               </DialogTitle>
             </div>
             <DialogDescription className="text-xs sm:text-sm text-pink-100/70 pt-1 text-left">
-              Discover how AI-powered protection, real-time alerts, and intelligent safety tools safeguard every journey.
+              Discover how AI-powered protection, real-time alerts, and intelligent safety tools
+              safeguard every journey.
             </DialogDescription>
           </DialogHeader>
 

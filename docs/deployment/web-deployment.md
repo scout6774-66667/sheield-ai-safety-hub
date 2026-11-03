@@ -20,6 +20,7 @@ npm run build
 ```
 
 The compiled output is placed in `.output/`:
+
 - `.output/public/`: Static client assets, fonts, media, and images.
 - `.output/server/`: Server-side JavaScript runtime files and Nitro handlers.
 
@@ -28,6 +29,7 @@ The compiled output is placed in `.output/`:
 ## Deployment Options
 
 ### 1. Node.js Server Deployment
+
 Run the compiled server bundle in a standard Node.js runtime:
 
 ```bash
@@ -36,6 +38,7 @@ node .output/server/index.mjs
 ```
 
 ### 2. Cloudflare Pages / Workers (Nitro Preset)
+
 The Nitro build system automatically generates Cloudflare worker manifests (`.output/server/wrangler.json`). Deploy using Wrangler:
 
 ```bash
@@ -43,6 +46,7 @@ npx wrangler deploy
 ```
 
 ### 3. Docker Container Deployment
+
 ```dockerfile
 FROM node:22-alpine AS builder
 WORKDIR /app

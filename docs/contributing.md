@@ -13,13 +13,16 @@ All contributors and maintainers are expected to uphold a respectful, inclusive,
 ## Development & Contribution Workflow
 
 ### 1. Fork & Clone the Repository
+
 ```bash
 git clone https://github.com/your-username/sheield-ai-safety-hub.git
 cd sheield-ai-safety-hub
 ```
 
 ### 2. Create a Topic Branch
+
 Use structured, descriptive branch names:
+
 - `feat/feature-name` (New features)
 - `fix/bug-description` (Bug fixes)
 - `docs/documentation-update` (Documentation improvements)
@@ -30,6 +33,7 @@ git checkout -b feat/dynamic-route-risk-scoring
 ```
 
 ### 3. Install Dependencies & Configure Environment
+
 ```bash
 npm install
 cp .env.example .env
@@ -38,6 +42,7 @@ npx prisma db push
 ```
 
 ### 4. Code Standards & Formatting
+
 Before committing changes, ensure your code adheres to ESLint and Prettier rules:
 
 ```bash
