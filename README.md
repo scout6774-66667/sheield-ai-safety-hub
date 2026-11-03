@@ -1,582 +1,316 @@
-# SHEield AI
+<p align="center">
+  <img src="src/assets/logo.png" alt="SHEield AI project logo" width="150" />
+</p>
 
-**AI-Powered Personal Safety and Emergency Response Platform**
+<h1 align="center">SHEield AI</h1>
 
-SHEield AI is a comprehensive women's safety ecosystem designed to bridge the gap between reactive emergency alarms and proactive personal security. Moving beyond the limitations of a standalone SOS button, SHEield AI combines predictive risk analysis, safety-aware route guidance, journey monitoring, pre-ride vehicle verification, incident reporting, community safety intelligence, and administrative analytics into a single unified platform.
+<p align="center"><strong>A personal safety platform for women</strong></p>
+<p align="center">Safety awareness · Community reporting · Emergency workflows</p>
 
-The project encompasses a full-stack web application with server-side rendering, an interactive browser-based mobile simulator, a native Android application built with Jetpack Compose, a relational PostgreSQL data store managed via Prisma ORM, and secure authentication with granular safety profiles.
+<p align="center">
+  <a href="#overview">Overview</a> ·
+  <a href="#implementation-status">Feature Status</a> ·
+  <a href="#getting-started">Getting Started</a> ·
+  <a href="#roadmap">Roadmap</a> ·
+  <a href="#contributing">Contributing</a>
+</p>
 
----
+> **Development status:** Active prototype. Database-backed features coexist with demonstration interfaces and planned integrations. The application is not a monitored emergency service, and an SOS record does not establish that a contact or emergency responder has received an alert.
 
-## Table of Contents
+## Overview
 
-- [Problem Statement](#problem-statement)
-- [Our Approach](#our-approach)
-- [Key Capabilities](#key-capabilities)
-- [How SHEield AI Works](#how-sheield-ai-works)
-- [System Architecture](#system-architecture)
-- [Technology Stack](#technology-stack)
-- [Platform Modules](#platform-modules)
-  - [Web Application](#web-application)
-  - [Native Android Application](#native-android-application)
-- [Database Schema & Data Model](#database-schema--data-model)
-- [Authentication & Security Architecture](#authentication--security-architecture)
-- [Safety Workflows](#safety-workflows)
-- [Current Implementation Status](#current-implementation-status)
-- [Installation & Local Setup](#installation--local-setup)
-- [Environment Configuration](#environment-configuration)
-- [Running the Applications](#running-the-applications)
-- [Project Structure](#project-structure)
-- [Security Considerations](#security-considerations)
-- [Engineering Limitations](#engineering-limitations)
-- [Development Roadmap](#development-roadmap)
+SHEield AI explores how personal profiles, community observations, location context, and emergency workflows can work together in a women's safety application. Its long-term goal is to support informed travel decisions, discreet requests for help, and better access to local safety information.
+
+The repository contains a full-stack web application, a browser-based mobile experience, and a native Android UI prototype. PostgreSQL and Prisma provide persistence for user profiles, community reports, notifications, journeys, and ride-verification records.
+
+The name reflects the project's AI-assisted safety vision. Validated predictive risk models, live OCR, continuous journey monitoring, and automated emergency delivery remain development goals; the current interface should not be interpreted as evidence that those services are operational.
+
+## Contents
+
+- [Overview](#overview)
+- [Problem and approach](#problem-and-approach)
+- [Implementation status](#implementation-status)
+- [Architecture](#architecture)
+- [Technology stack](#technology-stack)
+- [Getting started](#getting-started)
+- [Environment configuration](#environment-configuration)
+- [Development commands](#development-commands)
+- [Android application](#android-application)
+- [Project organization](#project-organization)
+- [Data model](#data-model)
+- [Security and privacy](#security-and-privacy)
+- [Roadmap](#roadmap)
 - [Contributing](#contributing)
 - [License](#license)
-- [Authors & Acknowledgments](#authors--acknowledgments)
+- [Maintainer and acknowledgments](#maintainer-and-acknowledgments)
 
----
+## Problem and approach
 
-## Problem Statement
+Personal safety decisions often depend on information scattered across navigation tools, local news, messaging groups, and emergency contacts. During distress, finding the right information or contacting someone can become difficult.
 
-Most personal safety solutions remain strictly reactive: they require the user to manually unlock a phone, find an application, and hold a button during an ongoing emergency. In critical moments, this workflow is often impractical or dangerous.
+SHEield AI brings these concerns into one product concept:
 
-Furthermore, traditional navigation systems prioritize travel duration and distance over environmental safety factors such as street lighting, crowd density, local crime patterns, or verified incident history. Women navigating unfamiliar areas often lack actionable safety intelligence, reliable vehicle verification methods before boarding cabs, or automated systems that detect route deviations when they cannot physically reach their device.
+| Area | Intended purpose |
+| --- | --- |
+| Safety Intelligence | Present available community observations and environmental context with clear source limitations. |
+| Safe Route | Explore route choices informed by documented safety factors alongside distance and travel time. |
+| Journey Guardian | Support check-ins and, eventually, consent-based journey monitoring. |
+| Ride Verification | Compare vehicle details with expected booking information and retain a verification history. |
+| Silent SOS | Provide discreet activation and a traceable emergency-event workflow. |
+| Community | Enable structured reporting, discussion, and moderated local awareness. |
+| Safety Profile | Keep trusted contacts, medical information, and preferences in one place. |
 
----
+## Implementation status
 
-## Our Approach
+The distinctions below describe the source reviewed for this documentation. They do not certify a deployed environment or successful end-to-end delivery.
 
-SHEield AI tackles personal security through a multi-layered, preventative approach:
+| Capability | Current state | Scope and limitations |
+| --- | --- | --- |
+| Email/password authentication | Implemented; hardening required | Registration, login, logout, signed JWT cookies, and password hashing exist. Recovery and account-linking flows require security fixes. |
+| Firebase authentication | Integrated in source | Google and phone authentication depend on valid Firebase configuration. Server verification and linking require hardening. |
+| Profile management | Database-backed | Personal details, addresses, trusted contacts, medical information, notification preferences, and privacy settings. |
+| Dashboard | Mixed implementation | Loads persisted records alongside demonstration content and placeholder actions. |
+| Community reports | Database-backed | Submission, confirmations, disputes, flags, and moderation handlers exist. Counter consistency and concurrency need improvement. |
+| Safety Intelligence | Partially integrated | Queries community reports, supports optional GPS detection, and polls for updates. A validated historical safety baseline is not connected. |
+| Weather | Optional integration | Server-side OpenWeather requests use configured credentials. Provider failures must not be presented as current conditions. |
+| Maps and routing | Prototype / partial | Safety Intelligence embeds OpenStreetMap; other map controls include demonstrations. Incident overlays and risk-aware routing are incomplete. |
+| SOS activation | Local event logging | Writes an incident and in-app notification. Contact delivery and emergency dispatch are not established by the current handler. |
+| Ride verification | Demonstration with persistence | Uses predetermined booking details and simulated OCR; saves resulting records. It does not validate a vehicle against an official registry. |
+| Journey Guardian | Prototype | Journey records and interface concepts exist. Continuous GPS monitoring and automated deviation detection are pending. |
+| Safe zones and voice assistant | Prototype | Interfaces demonstrate intended workflows; production location and speech integrations are pending. |
+| Browser mobile experience | Demonstration | Interactive screen flows primarily use local state and scripted behavior. |
+| Native Android application | UI prototype | Compose screens and navigation exist; authenticated backend workflows and device integrations are incomplete. |
+| Women-only chat and Safety News | Planned | Membership review, private conversations, and sourced news are proposed extensions, not documented here as shipped features. |
+| Institutional analytics | Planned | Operational dashboards require validated data, authorization, and production services. |
 
-1. **Preventative Intelligence**: Providing risk-weighted route planning that evaluates route safety metrics alongside transit time.
-2. **Proactive Monitoring**: Establishing automated journey tracking that monitors progress and flags unexplained deviations or stops.
-3. **Pre-Ride Verification**: Allowing instant license plate and driver verification before entering transit vehicles.
-4. **Discreet Emergency Triggers**: Enabling quick, low-profile SOS activation workflows.
-5. **Community-Driven Awareness**: Aggregating verified local incident reports into actionable security alerts.
-6. **Unified Management**: Giving users full ownership of emergency contacts, medical records, privacy controls, and journey history.
+**Demonstration data:** Some existing read handlers create sample contacts, journeys, reports, notifications, or ride history when records are empty. Treat these as fixtures, not real incidents or user activity. Removing automatic production seeding is a priority.
 
----
+## Architecture
 
-## Key Capabilities
+The connected web path uses TanStack Start server functions for application operations and Prisma for PostgreSQL access. The Android project and browser mobile demonstration are separate presentation prototypes; they do not yet establish a complete shared backend integration.
 
-### 1. AI Safe Route Planner
-Recommends transit paths based on composite safety evaluations rather than solely minimizing travel time. The planned risk model incorporates historical incident reports, street lighting conditions, foot traffic density, verified safe zones, and crowd-sourced safety flags.
-
-*Note: The current repository includes the routing interface and mock risk-evaluation heuristics. Full production deployment requires integration with commercial mapping APIs (e.g., Mapbox/Google Maps Directions) and localized crime/lighting GIS data.*
-
-### 2. Journey Guardian
-A dedicated journey tracking module designed to monitor active trips from start to destination. The guardian evaluates expected arrival times, detects significant route deviations, tracks prolonged stationary stops, and issues periodic safety check-ins to confirm user well-being.
-
-*Note: The repository implements the journey state management and database tracking. Continuous background GPS streaming and automated deviation trigger webhooks represent next-stage production services.*
-
-### 3. Silent SOS
-A fast-action emergency dispatch workflow designed for discreet activation. The concept supports multiple trigger vectors, including quick UI triggers, simulated hardware power-button sequences, emergency gesture detection, and paired wearable inputs. Activating SOS logs an emergency event, notifies trusted emergency contacts, and registers an incident in the safety hub.
-
-### 4. Ride Verification & OCR Simulation
-Allows users to verify vehicle registration plates and driver details before boarding rideshares or taxis. The system checks input details against expected booking records, calculates a composite vehicle safety score, alerts the user to vehicle mismatches, and saves the verification log to the user's audit trail.
-
-*Note: The current prototype demonstrates the verification workflow and simulated optical character recognition (OCR). Production deployment requires optical camera pipelines (e.g., Google ML Kit) and official transport database verification APIs.*
-
-### 5. Safe Zone Finder
-Locates nearby emergency infrastructure and designated safe locations, including 24/7 police stations, public hospitals, licensed pharmacies, women's shelters, and verified commercial safe havens.
-
-### 6. AI Incident Reporting
-Enables structured reporting of suspicious activity, harassment, route hazards, poor lighting, and security concerns. Incident records store title, categorization, geographical coordinates, timestamps, and severity levels to contribute to localized safety intelligence.
-
-### 7. Voice Emergency Assistant
-A voice-activated safety interface concept designed for hands-free emergency signaling, instant location broadcasts, and navigation help during situations where physical screen interaction is compromised.
-
-### 8. Community Safety Network
-Aggregates crowd-sourced safety reports and local incident alerts to create an up-to-date neighborhood risk overview. Reports undergo severity scoring to warn community members about emergent hazards in their immediate vicinity.
-
-### 9. Admin & Analytical Dashboard
-Provides operational visibility into safety metrics, emergency response logs, active journey statuses, incident category distributions, and geographical risk trends for institutional safety teams or campus administrators.
-
----
-
-## How SHEield AI Works
-
-```text
-+-------------------------------------------------------------------------------+
-|                                USER TOUCHPOINTS                               |
-|   Web Platform (TanStack / React)   |   Native Android App (Jetpack Compose)  |
-+-------------------------------------+-----------------------------------------+
-                                  |
-                                  v
-+-------------------------------------------------------------------------------+
-|                              APPLICATION LAYER                                |
-|   - Route Risk Evaluation           - Ride Verification Workflow              |
-|   - Journey State Engine            - SOS Event Dispatch                      |
-|   - Incident Ingestion              - User Profile & Emergency Store          |
-+-------------------------------------------------------------------------------+
-                                  |
-                                  v
-+-------------------------------------------------------------------------------+
-|                            SERVER FUNCTION HANDLERS                           |
-|   - TanStack Start Server Functions                                           |
-|   - Session & JWT Validation (Jose / Web Crypto)                              |
-|   - Data Validation & Sanitization (Zod Schemas)                              |
-+-------------------------------------------------------------------------------+
-                                  |
-                                  v
-+-------------------------------------------------------------------------------+
-|                            DATA & PERSISTENCE LAYER                           |
-|   - Prisma ORM 6.x                                                            |
-|   - PostgreSQL Relational Database                                            |
-+-------------------------------------------------------------------------------+
+```mermaid
+flowchart TD
+    Web["Web application"] --> Server["TanStack Start server functions"]
+    Server --> Auth["JWT sessions and Firebase verification"]
+    Server --> ORM["Prisma data access"]
+    ORM --> DB[("PostgreSQL")]
+    Server --> Weather["OpenWeather: optional"]
+    Web --> Map["OpenStreetMap embed"]
 ```
 
----
+External data availability and successful database writes are separate concerns. In particular, writing an SOS event does not imply outbound notification delivery, and storing a ride result does not imply independent vehicle verification.
 
-## System Architecture
+## Technology stack
 
-```text
-                           SHEield AI Platform
-                                    |
-             +----------------------+----------------------+
-             |                                             |
-    Web Application                               Native Android App
-(React 19 / TanStack Start)                      (Kotlin / Jetpack Compose)
-             |                                             |
-             +----------------------+----------------------+
-                                    |
-                              HTTP / JSON
-                                    |
-                                    v
-                       TanStack Start Server Layer
-                                    |
-            +-----------------------+-----------------------+
-            |                       |                       |
-     Authentication            Safety Engine           Data Access
-     (JWT + PBKDF2)          (SOS / Journeys)         (Prisma Client)
-            |                       |                       |
-            +-----------------------+-----------------------+
-                                    |
-                                    v
-                         PostgreSQL Database
-  (Users, Sessions, Journeys, Reports, RideVerifications, Preferences)
-```
+| Layer | Technologies |
+| --- | --- |
+| Web framework | React 19, TypeScript, TanStack Start, TanStack Router |
+| Data fetching | TanStack Query |
+| Styling and UI | Tailwind CSS 4, shadcn/ui and Radix UI primitives |
+| Forms and validation | React Hook Form, Zod |
+| Animation and charts | Motion, Recharts |
+| Existing application icons | Lucide React |
+| Server and build | TanStack Start server functions, Nitro, Vite |
+| Persistence | PostgreSQL, Prisma 6 |
+| Authentication | Firebase, jose, HTTP-only cookies, Web Crypto |
+| Android | Kotlin, Jetpack Compose, Material 3, Navigation Compose |
+| Code quality | ESLint, Prettier, TypeScript |
 
----
+See [package.json](package.json) and the committed lockfile for dependency versions. This README uses the repository's existing logo; it adds no generated icons or decorative icon sets.
 
-## Technology Stack
-
-### Web Frontend & Full-Stack Core
-- **Framework**: React 19.2, TanStack Start 1.168 (SSR & Server Functions)
-- **Routing**: TanStack Router 1.170 (Type-safe file-based routing)
-- **State & Data Fetching**: TanStack Query 5.101
-- **Styling & Design System**: Tailwind CSS 4.x, shadcn/ui (Radix UI primitives)
-- **Animations**: Motion 12.x (Framer Motion)
-- **Forms & Validation**: React Hook Form 7.71, Zod 3.24
-- **Data Visualization**: Recharts 2.15
-- **Icons**: Lucide React
-
-### Backend & Persistence
-- **Runtime / Server**: TanStack Start Server Functions, Nitro SSR engine
-- **Database**: PostgreSQL
-- **ORM**: Prisma Client 6.19
-- **Authentication**: Stateless JSON Web Tokens (`jose` HS256), Cookie-based sessions
-- **Cryptography**: Web Crypto API (PBKDF2-SHA256 password hashing with salt)
-
-### Android Native Application
-- **Language**: Kotlin
-- **UI Toolkit**: Jetpack Compose with Material Design 3
-- **Navigation**: Jetpack Navigation Compose
-- **Target SDK**: Android SDK 34 (Android 14)
-- **Minimum SDK**: Android SDK 24 (Android 7.0)
-- **Architecture**: Single-Activity Compose application (`MainActivity.kt`)
-
-### Tooling & Code Quality
-- **Build System**: Vite 8.x
-- **Linter & Formatter**: ESLint 9.x, Prettier 3.x, TypeScript 5.8
-- **Android Build**: Gradle Kotlin DSL (`build.gradle.kts`)
-
----
-
-## Platform Modules
-
-### Web Application
-The web client serves both end users and administrative coordinators. It provides:
-- **Landing Page (`src/routes/index.tsx`)**: Product overview, interactive feature breakdown, statistics counter, and embedded video presentation.
-- **Authentication Hub (`src/routes/login.tsx`, `src/routes/signup.tsx`, `src/routes/forgot-password.tsx`)**: User registration, credential validation, emergency contact setup, and password recovery.
-- **Safety Hub Dashboard (`src/routes/dashboard.tsx`)**: Real-time safety status score, one-click SOS dispatcher, active journeys feed, recent community incident logs, vehicle verification panel, and safety preference toggles.
-- **User Safety Profile (`src/routes/profile.tsx`)**: Profile management covering address details, multiple trusted emergency contacts, medical information (blood group, allergies, conditions), notification preferences, privacy switches, and security login logs.
-- **Mobile Experience Simulator (`src/routes/mobile.tsx`)**: A fully interactive, in-browser mobile phone simulator showcasing the responsive mobile UI, screen transitions, and simulation tools.
-
-### Native Android Application
-Located in the `mobile-android/` directory, the Android project delivers a dedicated native mobile experience:
-- Structured onboarding and authentication flow.
-- Native Compose bottom-sheet and navigation components.
-- Dedicated screens for SOS emergency triggering, safe route lookup, ride verification, community incident feeds, and profile management.
-- Pre-configured permissions for location services, camera access (for OCR), and telephony/SMS integration.
-
----
-
-## Database Schema & Data Model
-
-The persistence layer uses a normalized relational PostgreSQL schema managed by Prisma:
-
-```text
-+------------------+         +----------------------+
-|       User       | 1 --- * |     LoginHistory     |
-+------------------+         +----------------------+
-| id (UUID) [PK]   |
-| email (Unique)   |         +----------------------+
-| phone (Unique)   | 1 --- * |       Journey        |
-| password_hash    |         +----------------------+
-| safety_score     |
-| username         |         +----------------------+
-| address_*        | 1 --- * |        Report        |
-| emergency_cont.. |         +----------------------+
-| medical_*        |
-| notif_* / priv_* |         +----------------------+
-| membership       | 1 --- * |     Notification     |
-+------------------+         +----------------------+
-         |
-         | 1                 +----------------------+
-         +-----------------1 |    UserPreference    |
-         |                   +----------------------+
-         | 1
-         +-----------------* +----------------------+
-                             |   RideVerification   |
-                             +----------------------+
-```
-
-### Key Models (`prisma/schema.prisma`)
-- `User`: Central identity record holding profile credentials, safety score, medical info, notification settings, and privacy preferences.
-- `Session`: Token-backed user sessions with expiration tracking.
-- `LoginHistory`: Audit log capturing IP addresses, browser agents, devices, and timestamps.
-- `Journey`: Tracks route segments, origins, destinations, distance, duration, risk classification, and completion status.
-- `Report`: Community and personal safety incidents with severity rankings, locations, and time markers.
-- `Notification`: In-app safety notices, security alerts, and system broadcasts.
-- `UserPreference`: Toggle settings for real-time risk alerts, silent guardian mode, and live location sharing.
-- `RideVerification`: Audit trail of checked vehicle numbers, drivers, ride providers, safety scores, and verification results.
-
----
-
-## Authentication & Security Architecture
-
-```text
-User Submits Credentials
-          |
-          v
-Zod Schema Validation (Input Sanitization)
-          |
-          v
-Password Verification (Web Crypto PBKDF2 with SHA-256 & Salt)
-          |
-          v
-Generate Signed JWT (jose - HS256, 7-Day Expiry)
-          |
-          v
-Set HTTP-Only Secure Cookie ("sheield_session")
-          |
-          v
-Authorized Access to Dashboard & Profile Server Functions
-```
-
-1. **Password Security**: Passwords are never stored in plaintext. They are hashed using the Web Crypto API utilizing PBKDF2 with 100,000 iterations of SHA-256 and a dedicated salt.
-2. **Session Integrity**: Authenticated requests rely on signed JWTs stored in secure, HTTP-only session cookies (`sheield_session`).
-3. **Route Protection**: Server-side route handlers extract and verify the session JWT before resolving user data or executing database operations.
-4. **Input Sanitization**: All incoming payloads are strictly validated using Zod schemas on both client and server boundaries.
-
----
-
-## Safety Workflows
-
-```text
-User Actions & Safety Pathways
- |
- +---> Route Planning ---------> Risk Analysis Engine --------> Safer Route Selected
- |
- +---> Journey Guardian -------> Periodic Check-In Monitoring -> Alert on Route Deviation
- |
- +---> Ride Verification ------> Vehicle / Plate Verification -> Safety Score & Match Result
- |
- +---> Incident Report --------> Database Ingestion -----------> Community Alert Broadcast
- |
- +---> Emergency SOS Trigger --> Event Logging + Dispatch -----> Contact & Dispatch Alert
-```
-
----
-
-## Current Implementation Status
-
-To ensure complete technical transparency, the table below delineates genuinely implemented code from prototype demonstrations and planned production infrastructure:
-
-| Capability | Status | Implementation Details |
-|---|---|---|
-| User Authentication | Implemented | JWT cookie sessions, PBKDF2 password hashing, registration, login, logout. |
-| User Safety Profile | Implemented | Full CRUD for personal details, medical data, contacts JSON, privacy controls. |
-| Emergency Contacts Management | Implemented | Multi-contact storage with relationship, priority, and phone attributes. |
-| Dashboard Interface | Implemented | Safety score cards, journey feeds, incident logs, quick-action panels. |
-| Database Layer | Implemented | PostgreSQL via Prisma ORM 6.x with auto-seeding for initial data. |
-| Ride Verification UI & Store | Implemented (Workflow) | UI check, database verification logging, and score generation. |
-| Camera OCR for License Plates | Prototype | Interface workflow with simulated text recognition pipeline. |
-| AI Safe Route Calculation | Prototype | Demonstration routing interface with composite risk-scoring logic. |
-| Journey Deviation Monitoring | Prototype | Active trip session tracking; continuous background GPS worker pending. |
-| Silent SOS Trigger | Implemented (Local) | Database incident logging, notification emission, and UI emergency states. |
-| Production Emergency Dispatch | Planned | Integration with telecommunications gateway (Twilio/SMS) and PSAP APIs. |
-| Safe Zone Locator | Prototype | Safe zone category indexing; production Google Places/OSM API pending. |
-| Voice Emergency Assistant | Prototype | Concept UI and voice trigger event workflow; speech model integration pending. |
-| Community Incident Aggregator | Implemented (Database) | Incident ingestion, severity ranking, and database persistence. |
-| Android Native Client | Prototype | Jetpack Compose app structure with screens for onboarding, SOS, and rides. |
-
----
-
-## Screenshots
-
-> Screenshot assets can be placed in `docs/screenshots/` for repository presentation.
-
-| Safety Hub Dashboard | Ride Verification |
-|---|---|
-| `docs/screenshots/dashboard.png` | `docs/screenshots/ride-verification.png` |
-
-| Safe Route Planner | Mobile Experience Simulator |
-|---|---|
-| `docs/screenshots/safe-route.png` | `docs/screenshots/mobile-simulator.png` |
-
----
-
-## Installation & Local Setup
+## Getting started
 
 ### Prerequisites
-- **Node.js**: `v20.x` or higher (Node 22 LTS recommended)
-- **Package Manager**: `npm` (or `bun` / `pnpm`)
-- **Database**: PostgreSQL 14+ instance running locally or via a cloud provider (e.g., Supabase, Neon, AWS RDS)
-- **Android Studio** (Optional, for native mobile development): Hedgehog | 2023.1.1+ with Android SDK 34
 
-### 1. Clone the Repository
+- A recent Node.js 22 release compatible with the pinned dependencies; Node.js 22.12 or newer is a suitable starting point for Vite 8.
+- npm.
+- A PostgreSQL database and permission to create the development schema.
+- Firebase project configuration to exercise Google or phone sign-in.
+- Android Studio and SDK 34 if working on the Android prototype.
+
+### 1. Clone and install
+
+Repository access is required if the project is private.
+
 ```bash
-git clone https://github.com/your-username/sheield-ai-safety-hub.git
+git clone https://github.com/sohamghosh1762-max/sheield-ai-safety-hub.git
 cd sheield-ai-safety-hub
+npm ci
 ```
 
-### 2. Install Dependencies
-```bash
-npm install
-```
-
----
-
-## Environment Configuration
-
-Create a `.env` file in the project root based on the configuration below:
-
-```env
-# Database Configuration (PostgreSQL)
-DATABASE_URL="postgresql://username:password@localhost:5432/sheield_safety_db?schema=public"
-
-# Authentication Secrets
-JWT_SECRET="your-secure-random-jwt-secret-key-min-32-chars"
-
-# Optional External API Keys (Future Integration)
-# OPENWEATHER_API_KEY="your_openweather_key"
-```
-
-> **Important**: Never commit real database credentials or secret keys to version control. Keep `.env` included in `.gitignore`.
-
----
-
-## Running the Applications
-
-### 1. Database Setup (Prisma)
-Generate the Prisma Client and run migrations against your PostgreSQL instance:
+### 2. Configure the environment
 
 ```bash
-# Generate Prisma Client types
+cp .env.example .env
+```
+
+Set `DATABASE_URL` and a unique, high-entropy `JWT_SECRET`. Configure Firebase and optional weather credentials as described below. Never commit the populated `.env` file.
+
+### 3. Prepare a development database
+
+```bash
 npx prisma generate
-
-# Apply migrations / sync database schema
 npx prisma db push
 ```
 
-### 2. Start the Full-Stack Web Application
+`prisma generate` builds the client. `prisma db push` synchronizes the schema with the selected database; it does **not** create a versioned migration history. Use a disposable development database for this workflow. Review schema changes and establish reviewed migrations before production deployment.
+
+### 4. Start the web application
+
 ```bash
 npm run dev
 ```
-The application will be accessible at `http://localhost:3000` (or the port indicated in your console output).
 
-### 3. Build for Production
-```bash
-# Typecheck and build SSR production bundle
-npm run build
+Open the URL printed by Vite. Use the reported port rather than assuming a fixed port.
 
-# Preview production build locally
-npm run preview
-```
+## Environment configuration
 
-### 4. Code Quality Checks
-```bash
-# Run ESLint
-npm run lint
+The repository's [.env.example](.env.example) is the configuration template.
 
-# Format codebase with Prettier
-npm run format
-```
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | PostgreSQL connection string used by Prisma. |
+| `JWT_SECRET` | Server-side signing secret; configure explicitly and never rely on a source-code fallback. |
+| `VITE_FIREBASE_API_KEY` | Firebase web application configuration. |
+| `VITE_FIREBASE_AUTH_DOMAIN` | Firebase authentication domain. |
+| `VITE_FIREBASE_PROJECT_ID` | Firebase project identifier for the web client. |
+| `VITE_FIREBASE_STORAGE_BUCKET` | Firebase storage bucket configuration. |
+| `VITE_FIREBASE_MESSAGING_SENDER_ID` | Firebase messaging sender identifier. |
+| `VITE_FIREBASE_APP_ID` | Firebase web application identifier. |
+| `VITE_FIREBASE_MEASUREMENT_ID` | Firebase measurement configuration, when used. |
+| `FIREBASE_PROJECT_ID` | Firebase project identifier on the server. |
+| `FIREBASE_CLIENT_EMAIL` / `FIREBASE_PRIVATE_KEY` | Server-side service-account configuration. |
+| `FIREBASE_SERVICE_ACCOUNT_KEY` | Alternative service-account JSON or Base64 configuration supported by the source. |
+| `OPENWEATHER_API_KEY` | Optional server-side credential for current weather conditions. |
 
----
+`VITE_*` values can be included in browser bundles. Never place database credentials, JWT secrets, Firebase private keys, or server-only provider secrets in those variables. Firebase web configuration does not replace backend token verification or access controls.
 
-## Running the Android Application
+## Development commands
 
-1. Open **Android Studio**.
-2. Select **File > Open** and choose the `mobile-android/` directory.
-3. Allow Gradle to sync dependencies defined in `settings.gradle.kts` and `app/build.gradle.kts`.
-4. Ensure the Android SDK Platform 34 is installed via **Tools > SDK Manager**.
-5. Select a connected physical device with USB debugging enabled or launch an Android Virtual Device (AVD running API 24+).
-6. Click **Run > Run 'app'** (`Shift + F10`).
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server. |
+| `npm run build` | Build the production application. |
+| `npm run build:dev` | Build using development mode. |
+| `npm run preview` | Preview the build locally. |
+| `npx tsc --noEmit` | Run TypeScript checks separately. |
+| `npm run lint` | Run ESLint. |
+| `npm run format` | Format files with Prettier; modifies source files. |
 
----
+The build script runs Vite; it is not a substitute for a separate TypeScript check. An automated test suite and CI checks remain priorities. Build and runtime success are not asserted by this document.
 
-## Project Structure
+## Android application
 
-```text
-sheield-ai-safety-hub/
-├── .github/                     # Continuous integration workflows (optional)
-├── mobile-android/              # Native Android application
-│   ├── app/
-│   │   ├── src/main/
-│   │   │   ├── java/com/sheield/ai/
-│   │   │   │   ├── MainActivity.kt         # Android entry activity & navigation host
-│   │   │   │   ├── ui/screens/Screens.kt   # Jetpack Compose screen definitions
-│   │   │   │   └── ui/theme/               # Color, Typography, and Theme setup
-│   │   │   ├── AndroidManifest.xml         # Android manifest and permissions
-│   │   │   └── res/                        # App drawables, mipmaps, and values
-│   │   └── build.gradle.kts                # App-level Gradle build script
-│   ├── build.gradle.kts                    # Root Gradle configuration
-│   └── settings.gradle.kts                 # Gradle project and plugin repository settings
-├── prisma/
-│   └── schema.prisma            # Relational database models and connection specs
-├── public/                      # Static assets, icons, video assets, and metadata
-├── src/
-│   ├── assets/                  # Images, branding graphics, and illustration assets
-│   ├── components/              # Modular UI components
-│   │   ├── landing/             # Hero, Navbar, Sections, Feature showcases
-│   │   └── ui/                  # shadcn / Radix UI component library
-│   ├── generated/               # Generated Prisma Client outputs
-│   ├── hooks/                   # Custom React hooks (counters, viewport, state)
-│   ├── lib/                     # Server functions and shared utilities
-│   │   ├── auth-schemas.ts      # Zod validation schemas for auth payloads
-│   │   ├── auth.server.ts       # JWT signing, PBKDF2 hashing, session helpers
-│   │   ├── dashboard.server.ts  # Dashboard queries, SOS triggers, ride verifications
-│   │   ├── db.ts                # Prisma client singleton instance
-│   │   ├── profile.server.ts    # Profile mutation and query server handlers
-│   │   └── utils.ts             # Tailwind CSS class merger utility
-│   ├── routes/                  # TanStack Router file-based route tree
-│   │   ├── __root.tsx           # Application root layout and head definitions
-│   │   ├── index.tsx            # Main landing page
-│   │   ├── dashboard.tsx        # Safety Hub Dashboard
-│   │   ├── profile.tsx          # User Profile and Emergency Configuration
-│   │   ├── mobile.tsx           # Browser-based interactive mobile simulator
-│   │   ├── login.tsx            # User sign-in interface
-│   │   ├── signup.tsx           # User registration flow
-│   │   ├── forgot-password.tsx  # Account recovery workflow
-│   │   ├── about.tsx            # About SHEield AI page
-│   │   └── features.tsx         # Comprehensive feature index
-│   ├── router.tsx               # TanStack Router instantiation
-│   ├── server.ts                # SSR server entry point
-│   ├── start.ts                 # TanStack Start framework initialization
-│   └── styles.css               # Global CSS rules, theme variables, animations
-├── package.json                 # Node dependencies and execution scripts
-├── tsconfig.json                # TypeScript compiler configuration
-├── vite.config.ts               # Vite bundler, plugins, and SSR configuration
-└── README.md                    # Project documentation
-```
+The [mobile-android](mobile-android/) directory contains the native Compose prototype.
 
----
+1. Open `mobile-android/` in Android Studio.
+2. Install Android SDK Platform 34 and use the JDK required by the project's Gradle configuration.
+3. Sync the Gradle project.
+4. Select an emulator or device running Android API 24 or later.
+5. Build and run the `app` configuration after resolving project resource and dependency requirements.
 
-## Security Considerations
+The declared target/compile SDK is 34 and the minimum SDK is 24. Manifest permissions express intended capabilities; they do not prove that runtime permission handling, camera processing, SMS delivery, or background tracking is implemented. Release signing and referenced launcher resources need review before distributing an APK.
 
-Safety platforms handle sensitive personal and location data. Security hardening is an essential step before production deployment:
+## Project organization
 
-- **Credential Hashing**: User passwords utilize PBKDF2-SHA256 with distinct salt derivations. Production deployments should transition to Argon2id or bcrypt with cost scaling.
-- **Session Tokens**: JWTs are signed using HS256 with 7-day lifespans and delivered over secure HTTP-only cookies to mitigate XSS exposure.
-- **Sensitive Data Storage**: Emergency contact details, medical conditions, and address information require strict column-level database encryption at rest.
-- **Location Privacy**: GPS telemetry data must be ephemeral, masked, and transmitted exclusively over HTTPS/WSS with explicit user consent.
-- **Access Authorization**: Server functions must validate ownership on every entity mutation (e.g., ensuring a user can only alter their own profile or journey records).
-- **Mobile Sandboxing**: The Android application adheres to the principle of least privilege, requesting runtime permissions for location and camera only when explicitly invoked.
+| Path | Responsibility |
+| --- | --- |
+| `src/assets/` | Existing project logo, imagery, and illustrations. |
+| `src/components/landing/` | Landing-page sections and navigation. |
+| `src/components/dashboard/` | Community, ride verification, and Safety Intelligence views. |
+| `src/components/ui/` | Shared UI primitives. |
+| `src/routes/` | File-based web routes, layouts, and page components. |
+| `src/lib/auth.server.ts` | Application authentication and session functions. |
+| `src/lib/firebase-admin.server.ts` | Server-side Firebase token verification. |
+| `src/lib/dashboard.server.ts` | Dashboard queries, SOS logging, and ride history. |
+| `src/lib/community.server.ts` | Community reports and moderation operations. |
+| `src/lib/safety-intelligence.server.ts` | Nearby-report queries and optional weather retrieval. |
+| `src/lib/profile.server.ts` | Profile and preference mutations. |
+| `src/lib/db.ts` | Prisma client access. |
+| `src/generated/prisma/` | Generated Prisma client files. |
+| `prisma/schema.prisma` | Database schema. |
+| `mobile-android/` | Native Android UI prototype and Gradle configuration. |
+| `public/` | Static assets. |
+| `docs/` | Architecture, feature, API, and deployment documentation. |
+| `.env.example` | Environment-variable template. |
 
----
+Key web routes include `/`, `/login`, `/signup`, `/forgot-password`, `/dashboard`, `/profile`, and `/mobile`. Community and Safety Intelligence are dashboard views in the reviewed implementation.
 
-## Engineering Limitations
+## Data model
 
-As an active innovation prototype, several real-world requirements remain to be connected for production readiness:
+The authoritative model definitions are in [prisma/schema.prisma](prisma/schema.prisma).
 
-1. **Mapping Infrastructure**: Real-time turn-by-turn routing with dynamic street risk weighting requires dedicated integration with GIS mapping providers and real-time transit data.
-2. **Emergency Gateway Integration**: The current SOS system logs events to the database and alerts active sessions; true production deployment requires integration with telecommunications SMS gateways (e.g., Twilio/AWS SNS) and Emergency Services IP Networks (NG911/PSAP dispatch).
-3. **Hardware-Level OCR**: Plate scanning currently operates on prototype matching workflows; live mobile scanning requires an on-device computer vision pipeline such as Google ML Kit Text Recognition.
-4. **Continuous Background Telemetry**: Journey deviation detection requires an Android Foreground Service managing high-accuracy GPS polling with power-efficient geofencing.
+| Model | Responsibility |
+| --- | --- |
+| `User` | Identity, profile fields, contacts, medical details, role, and preferences. |
+| `LoginHistory` | Login-history records; some current metadata is placeholder text. |
+| `PasswordReset` | Recovery tokens and expiration records. |
+| `Session` | Session-shaped storage model; application authentication currently uses signed JWT cookies. |
+| `Journey` | Persisted origin, destination, duration, distance, risk label, and status. |
+| `Report` | Legacy dashboard and SOS incident records. |
+| `Notification` | Persisted in-app notices. |
+| `UserPreference` | Dashboard safety and location-sharing toggles. |
+| `RideVerification` | Stored ride comparison results and history. |
+| `CommunityReport` | Categorized community observations with location, severity, status, and counters. |
+| `CommunityVerification` | Per-user report confirmations. |
+| `CommunityDispute` | Per-user disputes. |
+| `CommunityFlag` | Content flagged for moderation. |
 
----
+A stored score or status is an application field, not evidence of a validated prediction or a guaranteed outcome. Community observations require source context and review.
 
-## Development Roadmap
+## Security and privacy
 
-```text
-+--------------------------------------------------------------------------------+
-| Phase 1: Foundation (Completed)                                                |
-| - TanStack Start web architecture, PostgreSQL schema, JWT session auth,        |
-|   interactive dashboard, profile management, and Android Compose prototype.    |
-+--------------------------------------------------------------------------------+
-                                       |
-                                       v
-+--------------------------------------------------------------------------------+
-| Phase 2: Live Spatial Intelligence                                             |
-| - Commercial map SDK integration (Mapbox / Google Maps).                       |
-| - GIS lighting and incident dataset integration for dynamic safe routing.       |
-+--------------------------------------------------------------------------------+
-                                       |
-                                       v
-+--------------------------------------------------------------------------------+
-| Phase 3: Telecommunications & Dispatch                                         |
-| - Direct SMS & voice call escalation via cellular networks.                    |
-| - Automated trusted contact broadcast with live tracking link.                 |
-+--------------------------------------------------------------------------------+
-                                       |
-                                       v
-+--------------------------------------------------------------------------------+
-| Phase 4: Mobile Computer Vision & Sensors                                      |
-| - On-device ML Kit OCR for real-time license plate detection.                  |
-| - Accelerometer-assisted fall and impact detection algorithms.                 |
-+--------------------------------------------------------------------------------+
-                                       |
-                                       v
-+--------------------------------------------------------------------------------+
-| Phase 5: Municipal & Institutional Portal                                      |
-| - Secure jurisdictional dashboard for campus security and emergency teams.     |
-| - Anonymized aggregate risk heatmaps and response telemetry metrics.           |
-+--------------------------------------------------------------------------------+
-```
+The source includes JWT verification, HTTP-only session cookies, server functions, and Zod validation. These are foundations, not a production security certification. Validation also does not replace authorization or output filtering.
 
----
+Priority hardening work identified during source review:
+
+- Stop returning password-reset tokens to unauthenticated requesters; use secure, single-use recovery delivered through a verified channel.
+- Link Firebase accounts only through verified identity claims and an ownership-verification process; remove unsigned development-token acceptance.
+- Require a configured JWT signing secret and use a unique salt per password rather than the current fixed salt.
+- Return explicitly selected client-safe fields, excluding password hashes and private identity attributes.
+- Add session revocation, rate limiting, and tests for ownership and role checks.
+- Correct community confirmation/dispute counters and concurrent updates.
+- Replace demonstration fixtures and success messages with actual data and delivery outcomes.
+- Review sensitive-data retention, encryption, permissions, consent, and incident-report privacy before deployment.
+
+Do not commit credentials, private keys, personal medical data, exact location histories, or identifying incident details. Report security concerns privately to the maintainer rather than opening a public issue containing sensitive information.
+
+## Roadmap
+
+- [ ] Harden authentication, recovery, response filtering, and authorization.
+- [ ] Remove automatic demo seeding and provide clear empty/error states.
+- [ ] Add reviewed migrations, automated tests, and CI build/type/lint checks.
+- [ ] Implement SOS contact delivery with retries, delivery status, and escalation rules.
+- [ ] Integrate interactive maps, incident overlays, and documented geographic datasets.
+- [ ] Develop and evaluate a reproducible safety-scoring methodology before displaying predictive claims.
+- [ ] Add consent-based journey telemetry and device-side background monitoring.
+- [ ] Replace simulated OCR with camera capture and measured plate-recognition performance.
+- [ ] Build reviewed women-only membership, moderated chat, and privacy-preserving groups.
+- [ ] Add sourced Safety News with publication dates, corrections, and moderation.
+- [ ] Connect the Android client to authenticated backend workflows and prepare release signing.
+- [ ] Develop role-based institutional analytics using appropriately anonymized data.
 
 ## Contributing
 
-Contributions from the developer and safety engineering community are welcome. To contribute:
+Contributions should address a defined problem and include verification proportional to the change.
 
-1. Fork the repository.
-2. Create a feature branch:
-   ```bash
-   git checkout -b feature/improved-risk-model
-   ```
-3. Commit your changes with clear, descriptive commit messages:
-   ```bash
-   git commit -m "feat: add route danger score heuristic calculation"
-   ```
-4. Push your branch to your fork:
-   ```bash
-   git push origin feature/improved-risk-model
-   ```
-5. Open a Pull Request detailing the problem solved, testing steps taken, and architectural impact.
+1. Obtain repository access and read [AGENTS.md](AGENTS.md).
+2. Create a feature branch from the current main branch.
+3. Keep changes focused and document schema or configuration changes.
+4. Run the applicable build, TypeScript, and lint checks; include meaningful tests for security-sensitive behavior.
+5. Open a pull request explaining the resulting behavior, verification performed, and remaining limitations.
 
----
+This repository is connected to Lovable. Follow its repository instructions and avoid rewriting published Git history.
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for complete details.
+The supplied draft mentions MIT licensing, but a license grant must be established by the repository's actual license file and the rights holder. Do not assume MIT or other reuse permissions until the maintainer confirms and includes the applicable license.
 
----
+## Maintainer and acknowledgments
 
-## Authors & Acknowledgments
+**Repository maintainer:** [Soham Ghosh](https://github.com/sohamghosh1762-max)
 
-- **SHEield AI Engineering Team** — System design, full-stack web implementation, and Android architecture.
-- Developed as an open innovation prototype for intelligent women's safety technology.
+**Repository:** [sohamghosh1762-max/sheield-ai-safety-hub](https://github.com/sohamghosh1762-max/sheield-ai-safety-hub)
+
+Thanks to the contributors and maintainers of the open-source frameworks and libraries used in this project. The existing SHEield AI branding is retained as a project asset; no new logo or AI-generated icons are introduced in this README.
