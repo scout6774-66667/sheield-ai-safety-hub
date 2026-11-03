@@ -2,6 +2,7 @@ import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-ro
 import { getCurrentUser, logoutUser } from "@/lib/auth.server";
 import { firebaseSignOutUser } from "@/lib/firebase";
 import { getDashboardData, updateUserPreferences, triggerSosAlert } from "@/lib/dashboard.server";
+import { getSafetyIntelligenceData } from "@/lib/safety-intelligence.server";
 import { motion, AnimatePresence } from "motion/react";
 import { toast } from "sonner";
 import {
@@ -309,70 +310,49 @@ function DashboardPage() {
   });
 
   useEffect(() => {
-    const API_KEY = "7c1a1ac3c39cc7838f76042deb720dd7";
+    let cancelled = false;
     const defaultLat = 22.5726;
     const defaultLon = 88.3639;
 
     const fetchWeather = async (lat: number, lon: number) => {
       try {
-        const response = await fetch(
-          `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`,
-        );
-        if (!response.ok) throw new Error("Failed to fetch weather data");
-        const data = await response.json();
-
-        const temp = Math.round(data.main.temp);
-        const conditionText = data.weather[0]?.main || "Clear";
-        const desc = data.weather[0]?.description || "Clear sky";
-        const formattedDesc = desc.charAt(0).toUpperCase() + desc.slice(1);
-        const locationName = data.name || "Kolkata";
-
-        // Map condition to appropriate Lucide icon
-        let WeatherIcon = Sun;
-        const mainCond = conditionText.toLowerCase();
-        if (mainCond.includes("cloud")) {
-          WeatherIcon = Cloud;
-        } else if (mainCond.includes("rain") || mainCond.includes("drizzle")) {
-          WeatherIcon = CloudRain;
-        } else if (mainCond.includes("thunderstorm")) {
-          WeatherIcon = CloudLightning;
-        } else if (mainCond.includes("snow")) {
-          WeatherIcon = CloudSnow;
-        } else if (
-          mainCond.includes("mist") ||
-          mainCond.includes("fog") ||
-          mainCond.includes("haze")
-        ) {
-          WeatherIcon = CloudFog;
+        const result = await getSafetyIntelligenceData({
+          data: { lat, lng: lon, radiusKm: 5 },
+        });
+        if (cancelled) return;
+        const current = result.currentConditions;
+        if (current.availability === "unavailable" || current.temperature === null) {
+          setWeather((prev) => ({ ...prev, loading: false }));
+          return;
         }
 
+        const conditionText = current.conditionText || "Conditions available";
+        const mainCond = conditionText.toLowerCase();
+        let WeatherIcon = Sun;
+        if (mainCond.includes("cloud")) WeatherIcon = Cloud;
+        else if (mainCond.includes("rain") || mainCond.includes("drizzle")) WeatherIcon = CloudRain;
+        else if (mainCond.includes("thunderstorm")) WeatherIcon = CloudLightning;
+        else if (mainCond.includes("snow")) WeatherIcon = CloudSnow;
+        else if (mainCond.includes("mist") || mainCond.includes("fog") || mainCond.includes("haze"))
+          WeatherIcon = CloudFog;
+
         setWeather({
-          temp,
-          condition: formattedDesc,
+          temp: Math.round(current.temperature),
+          condition: conditionText.charAt(0).toUpperCase() + conditionText.slice(1),
           icon: WeatherIcon,
-          locationName,
+          locationName: "Kolkata",
           loading: false,
         });
-      } catch (error) {
-        console.error("Weather fetch failed:", error);
-        setWeather((prev) => ({ ...prev, loading: false }));
+      } catch {
+        if (!cancelled) setWeather((prev) => ({ ...prev, loading: false }));
       }
     };
 
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          fetchWeather(position.coords.latitude, position.coords.longitude);
-        },
-        (error) => {
-          console.warn("Geolocation denied or failed, falling back to Kolkata:", error);
-          fetchWeather(defaultLat, defaultLon);
-        },
-        { timeout: 8000 },
-      );
-    } else {
-      fetchWeather(defaultLat, defaultLon);
-    }
+    // Use the default city view without requesting precise location automatically.
+    void fetchWeather(defaultLat, defaultLon);
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // Dynamic state loaded from PostgreSQL
