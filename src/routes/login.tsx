@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { loginSchema } from "@/lib/auth-schemas";
 import { loginUser } from "@/lib/auth.server";
-import { Shield, Mail, Lock, ArrowRight } from "lucide-react";
+import { Mail, Lock, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import logoImg from "@/assets/logo.png";
 import { SocialAuthButtons } from "@/components/auth/SocialAuthButtons";
@@ -88,30 +88,6 @@ function LoginPage() {
             backdropFilter: "blur(20px)",
           }}
         >
-          {/* Demo Account Quick Fill Card */}
-          <div className="mb-6 p-4 rounded-2xl bg-white/80 border border-[#6D2E5B]/15 shadow-xs text-xs space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="font-bold text-[#6D2E5B] flex items-center gap-1.5">
-                <Shield className="h-4 w-4" /> Dummy / Demo Account
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  setValue("email", "demo@sheield.ai");
-                  setValue("password", "Password123!");
-                  toast.success("Demo credentials filled! Click Sign In.");
-                }}
-                className="px-2.5 py-1 bg-[#6D2E5B] text-white text-[10px] font-bold rounded-lg hover:bg-[#582449] transition cursor-pointer"
-              >
-                Auto-Fill
-              </button>
-            </div>
-            <div className="text-[11px] text-gray-600 font-mono space-y-0.5">
-              <div><strong>Email:</strong> demo@sheield.ai</div>
-              <div><strong>Password:</strong> Password123!</div>
-            </div>
-          </div>
-
           <form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
             <div>
               <label className="block text-xs font-semibold text-primary-deep uppercase tracking-wider">
