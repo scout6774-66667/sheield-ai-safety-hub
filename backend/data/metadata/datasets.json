@@ -1,0 +1,53 @@
+{
+  "updated_at": "2026-11-05T20:49:12.566067",
+  "total_datasets": 2,
+  "datasets": [
+    {
+      "name": "ncrb_urban_safety_benchmark.csv",
+      "category": "crime_records",
+      "file_path": "crime_records/ncrb_urban_safety_benchmark.csv",
+      "format": "CSV",
+      "size_bytes": 777,
+      "row_count": 15,
+      "columns": [
+        "city_district",
+        "state",
+        "year",
+        "violent_crime_rate_per_lakh",
+        "crimes_against_women_rate",
+        "kidnapping_rate",
+        "baseline_safety_index"
+      ],
+      "is_training_eligible": false,
+      "last_scanned": "2026-11-05T20:49:12.561194"
+    },
+    {
+      "name": "contextual_commute_incidents.csv",
+      "category": "historical_safety",
+      "file_path": "historical_safety/contextual_commute_incidents.csv",
+      "format": "CSV",
+      "size_bytes": 80768,
+      "row_count": 1200,
+      "columns": [
+        "crime_rate_benchmark",
+        "crimes_against_women_rate",
+        "hour_of_day",
+        "is_night",
+        "weather_severity",
+        "visibility_km",
+        "precipitation_prob",
+        "traffic_congestion_level",
+        "lighting_score",
+        "crowd_density_score",
+        "nearby_active_hazards",
+        "nearby_critical_incidents",
+        "safe_havens_proximity_km",
+        "transport_hubs_proximity_km",
+        "numerical_risk_score",
+        "risk_category"
+      ],
+      "is_training_eligible": true,
+      "last_scanned": "2026-11-05T20:49:12.566067"
+    }
+  ]
+}

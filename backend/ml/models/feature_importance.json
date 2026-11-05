@@ -1,0 +1,16 @@
+{
+  "nearby_critical_incidents": 0.1375774489455382,
+  "is_night": 0.1325127642640677,
+  "crimes_against_women_rate": 0.12708814335662066,
+  "crime_rate_benchmark": 0.11165855125454088,
+  "hour_of_day": 0.08976017372627892,
+  "crowd_density_score": 0.08493712603627168,
+  "lighting_score": 0.08322294221407127,
+  "safe_havens_proximity_km": 0.05127258050160463,
+  "nearby_active_hazards": 0.03915528969258847,
+  "transport_hubs_proximity_km": 0.036045898893589196,
+  "precipitation_prob": 0.03366260377169397,
+  "traffic_congestion_level": 0.032542611055417614,
+  "visibility_km": 0.03138161636691657,
+  "weather_severity": 0.009182249920800382
+}

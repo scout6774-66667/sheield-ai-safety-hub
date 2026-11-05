@@ -1,0 +1,119 @@
+# ==============================================================================
+# SHEield AI - Git Ignore Configuration
+# ==============================================================================
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+!.env.example.*
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+secrets/
+credentials/
+.dev.vars
+service-account*.json
+firebase-adminsdk*.json
+*-firebase-adminsdk*.json
+
+# Firebase local files
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+
+# Node.js & Package Managers
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.npm/
+
+# Build & Compiler Outputs
+dist/
+dist-ssr/
+build/
+out/
+.output/
+.tanstack/
+.vinxi/
+.nitro/
+.vercel/
+.wrangler/
+.cache/
+coverage/
+
+# Android Native Build & Cache
+.gradle/
+**/.gradle/
+**/build/
+local.properties
+*.apk
+*.aab
+*.apks
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE & Editor Directories
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.iml
+*.ipr
+*.iws
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local Databases & Dynamic Engine Binaries
+*.db
+*.sqlite
+*.sqlite3
+*.local
+*.node
+*.dylib.node
+*.so.node
+*.dll.node
+
+# Temporary & Backup Files
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*.orig
+
+# Additional local secrets and Android signing files
+.dev.vars.*
+!.dev.vars.example
+.envrc
+*.jks
+*.keystore
+key.properties
+keystore.properties
+serviceAccountKey.json
+serviceAccount*.json
+application_default_credentials.json
+
+# Local database exports and test/tool caches
+backups/
+dumps/
+*.sql.gz
+*.sql.dump
+*.tsbuildinfo
+.eslintcache
+.prettiercache
+playwright-report/
+test-results/

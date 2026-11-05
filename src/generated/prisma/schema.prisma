@@ -1,0 +1,812 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+model User {
+  id                       String             @id @default(uuid())
+  firebase_uid             String?            @unique
+  auth_provider            String?            @default("email")
+  full_name                String
+  email                    String?            @unique
+  phone                    String?            @unique
+  password_hash            String?
+  emergency_contact_name   String?
+  emergency_contact_number String?
+  profile_image            String?
+  safety_score             Int                @default(92)
+  created_at               DateTime           @default(now())
+  updated_at               DateTime           @updatedAt
+  login_histories          LoginHistory[]
+  journeys                 Journey[]
+  reports                  Report[]
+  notifications            Notification[]
+  preferences              UserPreference?
+  ride_verifications       RideVerification[]
+  sos_alerts               SosAlert[]
+  ml_predictions           MLPredictionLog[]
+  admin_audit_logs         AdminAuditLog[]
+
+  // New Profile Fields
+  username String? @unique
+  dob      String?
+  gender   String?
+
+  // Address Details
+  address_location String?
+  address_city     String?
+  address_state    String?
+  address_country  String?
+  address_pincode  String?
+
+  // Emergency Contacts JSON List
+  emergency_contacts Json?
+
+  // Medical Information
+  medical_blood_group String?
+  medical_allergies   String?
+  medical_conditions  String?
+  medical_notes       String?
+
+  // Notification Preferences
+  notif_journey_alerts      Boolean @default(true)
+  notif_emergency_notifs    Boolean @default(true)
+  notif_community_updates   Boolean @default(true)
+  notif_email_notifications Boolean @default(true)
+  notif_sms_alerts          Boolean @default(true)
+  notif_push_notifications  Boolean @default(true)
+
+  // Privacy Settings
+  priv_location_sharing   Boolean @default(true)
+  priv_trusted_contacts   Boolean @default(true)
+  priv_journey_history    Boolean @default(true)
+  priv_anonymous_reports  Boolean @default(true)
+  priv_profile_visibility Boolean @default(true)
+
+  // Membership & Security Details
+  membership           String    @default("Premium User")
+  role                 String    @default("USER")
+  last_password_change DateTime? @default(now())
+
+  // Community Safety Network Relations
+  community_reports       CommunityReport[]
+  community_verifications CommunityVerification[]
+  community_disputes      CommunityDispute[]
+  community_flags         CommunityFlag[]
+
+  // Her Community Relations
+  community_profile        CommunityMemberProfile?
+  created_community_groups CommunityGroup[]         @relation("CreatedGroups")
+  group_memberships        CommunityGroupMember[]
+  community_posts          CommunityPost[]
+  post_comments            CommunityPostComment[]
+  post_reactions           CommunityPostReaction[]
+  post_bookmarks           CommunityPostBookmark[]
+  following_relations      CommunityFollow[]        @relation("Following")
+  follower_relations       CommunityFollow[]        @relation("Followers")
+  sent_chat_messages       CommunityChatMessage[]
+  chat_read_states         CommunityChatReadState[]
+  blocked_users            CommunityBlock[]         @relation("BlockerUsers")
+  blocked_by_users         CommunityBlock[]         @relation("BlockedUsers")
+  filed_content_reports    CommunityContentReport[] @relation("ContentReporter")
+  news_bookmarks           SafetyNewsBookmark[]
+}
+
+enum CommunityReportCategory {
+  POOR_LIGHTING
+  SUSPICIOUS_ACTIVITY
+  HARASSMENT
+  UNSAFE_ROAD
+  TRANSPORT_ISSUE
+  CROWDED_AREA
+  MISSING_PERSON
+  INFRASTRUCTURE
+  SAFE_HAVEN
+  OTHER
+}
+
+enum CommunityReportStatus {
+  PENDING
+  UNDER_REVIEW
+  VERIFIED
+  RESOLVED
+  REJECTED
+}
+
+enum CommunityReportSeverity {
+  LOW
+  MODERATE
+  HIGH
+  CRITICAL
+}
+
+model CommunityReport {
+  id                 String                  @id @default(uuid())
+  user_id            String
+  category           CommunityReportCategory @default(OTHER)
+  title              String
+  description        String
+  location_name      String?
+  latitude           Float?
+  longitude          Float?
+  status             CommunityReportStatus   @default(PENDING)
+  severity           CommunityReportSeverity @default(MODERATE)
+  verification_count Int                     @default(0)
+  dispute_count      Int                     @default(0)
+  evidence_url       String?
+  created_at         DateTime                @default(now())
+  updated_at         DateTime                @updatedAt
+  resolved_at        DateTime?
+
+  user          User                    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  verifications CommunityVerification[]
+  disputes      CommunityDispute[]
+  flags         CommunityFlag[]
+
+  @@index([user_id])
+  @@index([status])
+  @@index([category])
+  @@index([created_at])
+  @@index([severity])
+}
+
+model CommunityVerification {
+  id         String   @id @default(uuid())
+  report_id  String
+  user_id    String
+  created_at DateTime @default(now())
+
+  report CommunityReport @relation(fields: [report_id], references: [id], onDelete: Cascade)
+  user   User            @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@unique([report_id, user_id])
+  @@index([report_id])
+  @@index([user_id])
+}
+
+model CommunityDispute {
+  id         String   @id @default(uuid())
+  report_id  String
+  user_id    String
+  reason     String?
+  created_at DateTime @default(now())
+
+  report CommunityReport @relation(fields: [report_id], references: [id], onDelete: Cascade)
+  user   User            @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@unique([report_id, user_id])
+  @@index([report_id])
+  @@index([user_id])
+}
+
+model CommunityFlag {
+  id         String   @id @default(uuid())
+  report_id  String
+  user_id    String
+  reason     String
+  details    String?
+  created_at DateTime @default(now())
+
+  report CommunityReport @relation(fields: [report_id], references: [id], onDelete: Cascade)
+  user   User            @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@unique([report_id, user_id])
+  @@index([report_id])
+  @@index([user_id])
+}
+
+model Session {
+  id         String   @id @default(uuid())
+  user_id    String
+  token      String   @unique
+  expires    DateTime
+  created_at DateTime @default(now())
+}
+
+model LoginHistory {
+  id         String   @id @default(uuid())
+  user_id    String
+  ip_address String?
+  device     String?
+  browser    String?
+  location   String?
+  login_time DateTime @default(now())
+  user       User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+model PasswordReset {
+  id         String   @id @default(uuid())
+  email      String
+  token      String   @unique
+  expires    DateTime
+  created_at DateTime @default(now())
+}
+
+model Journey {
+  id               String    @id @default(uuid())
+  user_id          String
+  from_name        String
+  to_name          String
+  duration         Int // in minutes
+  distance         Float // in km
+  risk_level       String // Safe, Moderate, High Risk
+  status           String // Active, Completed, Cancelled
+  start_lat        Float?
+  start_lng        Float?
+  dest_lat         Float?
+  dest_lng         Float?
+  current_lat      Float?
+  current_lng      Float?
+  last_ping_at     DateTime?
+  checkin_status   String    @default("NORMAL") // NORMAL, AWAITING_CHECKIN, SAFE, MISSED
+  checkin_interval Int       @default(15) // in minutes
+  deviation_count  Int       @default(0)
+  completed_at     DateTime?
+  created_at       DateTime  @default(now())
+
+  user   User           @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  events JourneyEvent[]
+
+  @@index([user_id])
+  @@index([status])
+  @@index([created_at])
+}
+
+model JourneyEvent {
+  id         String   @id @default(uuid())
+  journey_id String
+  event_type String // STARTED, LOCATION_PING, CHECKIN_PROMPT, CHECKIN_SAFE, CHECKIN_MISSED, DEVIATION_ALERT, STOP_DETECTED, DELAY_ALERT, COMPLETED, ESCALATED_SOS
+  latitude   Float?
+  longitude  Float?
+  details    String?
+  created_at DateTime @default(now())
+
+  journey Journey @relation(fields: [journey_id], references: [id], onDelete: Cascade)
+
+  @@index([journey_id])
+  @@index([created_at])
+}
+
+model Report {
+  id            String   @id @default(uuid())
+  user_id       String
+  title         String
+  location      String
+  time_ago      String
+  distance_away String
+  risk_level    String // High Risk, Important, Moderate
+  created_at    DateTime @default(now())
+  user          User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id         String   @id @default(uuid())
+  user_id    String
+  title      String
+  message    String
+  read       Boolean  @default(false)
+  created_at DateTime @default(now())
+  user       User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+model UserPreference {
+  id               String  @id @default(uuid())
+  user_id          String  @unique
+  risk_alerts      Boolean @default(true)
+  silent_guardian  Boolean @default(true)
+  location_sharing Boolean @default(true)
+  user             User    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+model RideVerification {
+  id                  String   @id @default(uuid())
+  user_id             String
+  vehicle_number      String
+  driver_name         String
+  ride_provider       String
+  verification_status String
+  safety_score        Int
+  verification_time   DateTime @default(now())
+  pickup_location     String?
+  destination         String?
+  created_at          DateTime @default(now())
+  user                User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+model HistoricalCrimeRecord {
+  id                    String   @id @default(uuid())
+  state_ut              String
+  district_city         String
+  geographic_level      String // "METROPOLITAN", "DISTRICT", "STATE"
+  year                  Int
+  violent_crime_count   Int      @default(0)
+  crimes_against_women  Int      @default(0)
+  kidnapping_abduction  Int      @default(0)
+  population_benchmark  Float? // in lakhs
+  rate_per_lakh         Float?
+  safety_index_baseline Float    @default(75.0) // 0-100 baseline
+  source_attribution    String   @default("NCRB Crime in India (CII)")
+  created_at            DateTime @default(now())
+  updated_at            DateTime @updatedAt
+
+  @@unique([district_city, year, geographic_level])
+  @@index([district_city])
+  @@index([state_ut])
+  @@index([geographic_level])
+}
+
+model SafetyAssessmentSnapshot {
+  id                  String   @id @default(uuid())
+  area_name           String
+  latitude            Float?
+  longitude           Float?
+  score               Int
+  status              String
+  methodology_version String
+  availability        String   @default("available") // "available", "partial", "unavailable"
+  factors_json        Json?
+  created_at          DateTime @default(now())
+  expires_at          DateTime
+
+  @@index([area_name])
+  @@index([created_at])
+  @@index([expires_at])
+}
+
+enum CommunityMembershipStatus {
+  NOT_APPLIED
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum CommunityPostType {
+  DISCUSSION
+  SAFETY_REPORT
+  NEWS_SHARE
+}
+
+enum CommunityPostStatus {
+  PUBLISHED
+  PENDING_REVIEW
+  REMOVED
+}
+
+enum CommunityReportTargetType {
+  POST
+  COMMENT
+  MESSAGE
+  USER
+}
+
+enum CommunityContentReportStatus {
+  PENDING
+  REVIEWED
+  DISMISSED
+  ACTION_TAKEN
+}
+
+enum SafetyNewsCategory {
+  BRIEFING
+  LEGAL_RIGHTS
+  TRANSIT
+  ADVISORY
+  POLICY
+  COMMUNITY
+}
+
+enum SafetyNewsStatus {
+  PUBLISHED
+  DRAFT
+  ARCHIVED
+}
+
+model CommunityMemberProfile {
+  id                  String                    @id @default(uuid())
+  user_id             String                    @unique
+  status              CommunityMembershipStatus @default(NOT_APPLIED)
+  display_name        String
+  avatar_url          String?
+  bio                 String?
+  statement           String?
+  guidelines_accepted Boolean                   @default(false)
+  is_moderator        Boolean                   @default(false)
+  reviewed_by_id      String?
+  reviewed_at         DateTime?
+  review_notes        String?
+  created_at          DateTime                  @default(now())
+  updated_at          DateTime                  @updatedAt
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@index([user_id])
+}
+
+model CommunityGroup {
+  id            String   @id @default(uuid())
+  name          String
+  slug          String   @unique
+  description   String
+  image_url     String?
+  is_private    Boolean  @default(true)
+  created_by_id String
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+
+  creator     User                     @relation("CreatedGroups", fields: [created_by_id], references: [id], onDelete: Cascade)
+  members     CommunityGroupMember[]
+  posts       CommunityPost[]
+  messages    CommunityChatMessage[]
+  read_states CommunityChatReadState[]
+
+  @@index([slug])
+  @@index([created_by_id])
+}
+
+model CommunityGroupMember {
+  id        String   @id @default(uuid())
+  group_id  String
+  user_id   String
+  role      String   @default("MEMBER") // "MEMBER", "MODERATOR", "ADMIN"
+  joined_at DateTime @default(now())
+
+  group CommunityGroup @relation(fields: [group_id], references: [id], onDelete: Cascade)
+  user  User           @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@unique([group_id, user_id])
+  @@index([group_id])
+  @@index([user_id])
+}
+
+model CommunityPost {
+  id                  String              @id @default(uuid())
+  user_id             String
+  group_id            String?
+  community_report_id String?
+  post_type           CommunityPostType   @default(DISCUSSION)
+  title               String?
+  content             String
+  category            String              @default("Local update")
+  location_name       String?
+  latitude            Float?
+  longitude           Float?
+  incident_time       DateTime?
+  evidence_url        String?
+  news_url            String?
+  news_title          String?
+  news_source         String?
+  status              CommunityPostStatus @default(PUBLISHED)
+  verification_status String              @default("UNVERIFIED") // "UNVERIFIED", "VERIFIED", "RESOLVED"
+  is_pinned           Boolean             @default(false)
+  pinned_at           DateTime?
+  pinned_by_id        String?
+  support_count       Int                 @default(0)
+  comment_count       Int                 @default(0)
+  created_at          DateTime            @default(now())
+  updated_at          DateTime            @updatedAt
+
+  user      User                    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  group     CommunityGroup?         @relation(fields: [group_id], references: [id], onDelete: SetNull)
+  comments  CommunityPostComment[]
+  reactions CommunityPostReaction[]
+  bookmarks CommunityPostBookmark[]
+
+  @@index([user_id])
+  @@index([group_id])
+  @@index([post_type])
+  @@index([status])
+  @@index([created_at])
+  @@index([is_pinned])
+}
+
+model CommunityPostComment {
+  id         String   @id @default(uuid())
+  post_id    String
+  user_id    String
+  content    String
+  status     String   @default("ACTIVE") // "ACTIVE", "REMOVED"
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  post CommunityPost @relation(fields: [post_id], references: [id], onDelete: Cascade)
+  user User          @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([post_id])
+  @@index([user_id])
+  @@index([created_at])
+}
+
+model CommunityPostReaction {
+  id            String   @id @default(uuid())
+  post_id       String
+  user_id       String
+  reaction_type String   @default("SUPPORT") // "SUPPORT"
+  created_at    DateTime @default(now())
+
+  post CommunityPost @relation(fields: [post_id], references: [id], onDelete: Cascade)
+  user User          @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@unique([post_id, user_id, reaction_type])
+  @@index([post_id])
+  @@index([user_id])
+}
+
+model CommunityPostBookmark {
+  id         String   @id @default(uuid())
+  post_id    String
+  user_id    String
+  created_at DateTime @default(now())
+
+  post CommunityPost @relation(fields: [post_id], references: [id], onDelete: Cascade)
+  user User          @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@unique([post_id, user_id])
+  @@index([post_id])
+  @@index([user_id])
+}
+
+model CommunityFollow {
+  id           String   @id @default(uuid())
+  follower_id  String
+  following_id String
+  created_at   DateTime @default(now())
+
+  follower  User @relation("Followers", fields: [follower_id], references: [id], onDelete: Cascade)
+  following User @relation("Following", fields: [following_id], references: [id], onDelete: Cascade)
+
+  @@unique([follower_id, following_id])
+  @@index([follower_id])
+  @@index([following_id])
+}
+
+model CommunityChatMessage {
+  id         String   @id @default(uuid())
+  group_id   String
+  sender_id  String
+  content    String
+  status     String   @default("ACTIVE") // "ACTIVE", "REMOVED"
+  created_at DateTime @default(now())
+
+  group  CommunityGroup @relation(fields: [group_id], references: [id], onDelete: Cascade)
+  sender User           @relation(fields: [sender_id], references: [id], onDelete: Cascade)
+
+  @@index([group_id, created_at])
+  @@index([sender_id])
+}
+
+model CommunityChatReadState {
+  id                   String   @id @default(uuid())
+  group_id             String
+  user_id              String
+  last_read_message_id String?
+  last_read_at         DateTime @default(now())
+
+  group CommunityGroup @relation(fields: [group_id], references: [id], onDelete: Cascade)
+  user  User           @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@unique([group_id, user_id])
+  @@index([group_id])
+  @@index([user_id])
+}
+
+model CommunityBlock {
+  id         String   @id @default(uuid())
+  blocker_id String
+  blocked_id String
+  reason     String?
+  created_at DateTime @default(now())
+
+  blocker User @relation("BlockerUsers", fields: [blocker_id], references: [id], onDelete: Cascade)
+  blocked User @relation("BlockedUsers", fields: [blocked_id], references: [id], onDelete: Cascade)
+
+  @@unique([blocker_id, blocked_id])
+  @@index([blocker_id])
+  @@index([blocked_id])
+}
+
+model CommunityContentReport {
+  id             String                       @id @default(uuid())
+  reporter_id    String
+  target_type    CommunityReportTargetType
+  target_id      String
+  reason         String
+  details        String?
+  status         CommunityContentReportStatus @default(PENDING)
+  reviewed_by_id String?
+  action_taken   String?
+  created_at     DateTime                     @default(now())
+  updated_at     DateTime                     @updatedAt
+
+  reporter User @relation("ContentReporter", fields: [reporter_id], references: [id], onDelete: Cascade)
+
+  @@index([reporter_id])
+  @@index([target_type, target_id])
+  @@index([status])
+}
+
+model SafetyNewsArticle {
+  id              String             @id @default(uuid())
+  title           String
+  summary         String
+  content         String?
+  source_name     String
+  source_url      String
+  thumbnail_url   String?
+  location_tag    String             @default("National")
+  category        SafetyNewsCategory @default(BRIEFING)
+  status          SafetyNewsStatus   @default(PUBLISHED)
+  content_warning String?
+  source_type     String             @default("VERIFIED_PRESS")
+  published_at    DateTime           @default(now())
+  created_at      DateTime           @default(now())
+  updated_at      DateTime           @updatedAt
+
+  bookmarks SafetyNewsBookmark[]
+
+  @@index([status])
+  @@index([category])
+  @@index([published_at])
+  @@index([location_tag])
+}
+
+model SafetyNewsBookmark {
+  id         String   @id @default(uuid())
+  article_id String
+  user_id    String
+  created_at DateTime @default(now())
+
+  article SafetyNewsArticle @relation(fields: [article_id], references: [id], onDelete: Cascade)
+  user    User              @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@unique([article_id, user_id])
+  @@index([article_id])
+  @@index([user_id])
+}
+
+enum SosStatus {
+  ACTIVE
+  RESOLVED
+  CANCELLED
+  ESCALATED
+}
+
+enum SosTriggerType {
+  STANDARD
+  SILENT
+  VOICE
+  GESTURE
+  CHECKIN_ESCALATION
+}
+
+model SosAlert {
+  id                   String         @id @default(uuid())
+  user_id              String
+  status               SosStatus      @default(ACTIVE)
+  trigger_type         SosTriggerType @default(STANDARD)
+  latitude             Float?
+  longitude            Float?
+  location_address     String?
+  sms_dispatched_count Int            @default(0)
+  contacts_notified    Json?
+  delivery_status      String         @default("SENT") // PENDING, SENT, DELIVERED, FAILED
+  cancellation_reason  String?
+  escalation_tier      Int            @default(1)
+  resolved_at          DateTime?
+  created_at           DateTime       @default(now())
+  updated_at           DateTime       @updatedAt
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id])
+  @@index([status])
+  @@index([created_at])
+}
+
+enum FacilityCategory {
+  POLICE_STATION
+  HOSPITAL
+  EMERGENCY_CLINIC
+  WOMENS_SHELTER
+  PHARMACY
+  SAFE_HAVEN
+}
+
+model SafetyFacility {
+  id                  String           @id @default(uuid())
+  name                String
+  category            FacilityCategory @default(POLICE_STATION)
+  address             String
+  contact_phone       String
+  operating_hours     String           @default("24/7")
+  latitude            Float
+  longitude           Float
+  verification_status String           @default("VERIFIED") // VERIFIED, PENDING
+  notes               String?
+  created_at          DateTime         @default(now())
+  updated_at          DateTime         @updatedAt
+
+  @@index([category])
+  @@index([latitude, longitude])
+  @@index([verification_status])
+}
+
+model DatasetMetadata {
+  id                   String   @id @default(uuid())
+  name                 String
+  category             String // crime_records, weather, traffic, street_lighting, crowd_density, community_incidents, historical_safety
+  file_name            String
+  file_path            String
+  file_format          String // CSV, JSON, PARQUET, XLSX
+  file_size_bytes      Int      @default(0)
+  record_count         Int      @default(0)
+  feature_columns      Json?
+  is_processed         Boolean  @default(false)
+  processed_path       String?
+  is_training_eligible Boolean  @default(false)
+  uploaded_by_id       String?
+  created_at           DateTime @default(now())
+  updated_at           DateTime @updatedAt
+
+  @@index([category])
+  @@index([is_training_eligible])
+}
+
+model MLTrainingRun {
+  id                      String   @id @default(uuid())
+  model_name              String
+  model_version           String
+  algorithm               String // RandomForestClassifier, GradientBoostingClassifier, Ensemble
+  status                  String   @default("COMPLETED") // RUNNING, COMPLETED, FAILED
+  training_metrics_json   Json?
+  evaluation_metrics_json Json?
+  artifact_path           String?
+  trained_by_id           String?
+  created_at              DateTime @default(now())
+
+  @@index([model_version])
+  @@index([status])
+}
+
+model MLPredictionLog {
+  id                   String   @id @default(uuid())
+  user_id              String?
+  latitude             Float?
+  longitude            Float?
+  location_name        String?
+  predicted_risk_level String // Low, Moderate, High, Critical
+  numerical_score      Int
+  confidence           Float
+  contributing_factors Json?
+  model_version        String
+  created_at           DateTime @default(now())
+
+  user User? @relation(fields: [user_id], references: [id], onDelete: SetNull)
+
+  @@index([user_id])
+  @@index([predicted_risk_level])
+  @@index([created_at])
+}
+
+model AdminAuditLog {
+  id            String   @id @default(uuid())
+  admin_user_id String
+  action        String
+  target_type   String
+  target_id     String?
+  details_json  Json?
+  ip_address    String?
+  created_at    DateTime @default(now())
+
+  admin_user User @relation(fields: [admin_user_id], references: [id], onDelete: Cascade)
+
+  @@index([admin_user_id])
+  @@index([action])
+  @@index([created_at])
+}
