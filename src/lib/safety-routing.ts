@@ -1,7 +1,22 @@
-import type { RouteOption, TravelMode, DataAvailability } from "./safety-intelligence-types.ts";
+import type {
+  RouteOption,
+  TravelMode,
+  DataAvailability,
+  PlaceCandidate,
+  JourneyPlanningResult,
+} from "./safety-intelligence-types.ts";
 import { calculateHaversineDistance } from "./safety-community-context.ts";
+import {
+  matchIncidentsToRouteGeometry,
+  compareRouteAlternatives,
+  MATCHING_POLICY_VERSION,
+  DEFAULT_PROXIMITY_THRESHOLD_METERS,
+  MAX_INCIDENT_AGE_DAYS_DEFAULT,
+  type IncidentRecordForMatching,
+  type MatchedRouteIncident,
+} from "./route-incident-matcher.service.ts";
 
-interface GeocodeResult {
+export interface GeocodeResult {
   lat: number;
   lng: number;
   displayName: string;
@@ -10,8 +25,28 @@ interface GeocodeResult {
 // In-memory geocode cache
 const geocodeCache = new Map<string, GeocodeResult>();
 
+// In-memory route plan cache with bounded capacity and incident revision invalidation
+interface CachedJourneyPlan {
+  timestamp: number;
+  incidentRevision: number;
+  result: JourneyPlanningResult;
+}
+const routePlanCache = new Map<string, CachedJourneyPlan>();
+const MAX_CACHE_CAPACITY = 50;
+const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
+
+export let incidentStoreRevision = Date.now();
+
+/**
+ * Invalidates cached journey plans whenever incident data is modified, reviewed, or confirmed.
+ */
+export function invalidateRouteCache() {
+  incidentStoreRevision = Date.now();
+  routePlanCache.clear();
+}
+
 // Known local fallback coordinates for common Kolkata & Indian landmarks (instant resolution)
-const KNOWN_LANDMARKS: Record<string, { lat: number; lng: number; displayName: string }> = {
+export const KNOWN_LANDMARKS: Record<string, { lat: number; lng: number; displayName: string }> = {
   "salt lake, sector v, kolkata": {
     lat: 22.5735,
     lng: 88.4331,
@@ -37,7 +72,11 @@ const KNOWN_LANDMARKS: Record<string, { lat: number; lng: number; displayName: s
     lng: 88.3512,
     displayName: "Park Street, Kolkata, West Bengal",
   },
-  "park street": { lat: 22.5532, lng: 88.3512, displayName: "Park Street, Kolkata, West Bengal" },
+  "park street": {
+    lat: 22.5532,
+    lng: 88.3512,
+    displayName: "Park Street, Kolkata, West Bengal",
+  },
   "howrah station": {
     lat: 22.584,
     lng: 88.3426,
@@ -73,13 +112,88 @@ const KNOWN_LANDMARKS: Record<string, { lat: number; lng: number; displayName: s
     lng: 77.2167,
     displayName: "Connaught Place, New Delhi, Delhi",
   },
-  "bandra, mumbai": { lat: 19.0596, lng: 72.8295, displayName: "Bandra West, Mumbai, Maharashtra" },
+  "bandra, mumbai": {
+    lat: 19.0596,
+    lng: 72.8295,
+    displayName: "Bandra West, Mumbai, Maharashtra",
+  },
   "koramangala, bengaluru": {
     lat: 12.9352,
     lng: 77.6245,
     displayName: "Koramangala, Bengaluru, Karnataka",
   },
 };
+
+/**
+ * Searches and resolves ambiguous location names into candidate place matches.
+ */
+export async function resolvePlaceCandidates(query: string): Promise<PlaceCandidate[]> {
+  const normalized = query.toLowerCase().trim();
+  if (!normalized) return [];
+
+  const candidates: PlaceCandidate[] = [];
+
+  // 1. Check known landmark database
+  for (const [key, val] of Object.entries(KNOWN_LANDMARKS)) {
+    if (key.includes(normalized) || normalized.includes(key)) {
+      candidates.push({
+        displayName: val.displayName,
+        lat: val.lat,
+        lng: val.lng,
+        type: "landmark",
+        importance: 0.95,
+      });
+    }
+  }
+
+  // 2. Query Nominatim geocoder with timeout & India countrycode filter
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 3500);
+
+  try {
+    const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(
+      query,
+    )}&format=json&limit=5&countrycodes=in&addressdetails=1`;
+    const res = await fetch(url, {
+      signal: controller.signal,
+      headers: {
+        Accept: "application/json",
+        "User-Agent": "SHEieldAI-SafetyIntelligence/2.0 (safety@sheield-ai.local)",
+      },
+    });
+    clearTimeout(timeoutId);
+
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data)) {
+        for (const item of data) {
+          const lat = parseFloat(item.lat);
+          const lng = parseFloat(item.lon);
+          if (isNaN(lat) || isNaN(lng)) continue;
+
+          // Deduplicate against already added landmark candidates
+          const exists = candidates.some(
+            (c) => Math.abs(c.lat - lat) < 0.002 && Math.abs(c.lng - lng) < 0.002,
+          );
+          if (!exists) {
+            candidates.push({
+              displayName: item.display_name,
+              lat,
+              lng,
+              type: item.type || "place",
+              importance: item.importance ? parseFloat(item.importance) : 0.5,
+            });
+          }
+        }
+      }
+    }
+  } catch (err) {
+    clearTimeout(timeoutId);
+    console.warn("Place candidate resolution notice:", err);
+  }
+
+  return candidates.slice(0, 5);
+}
 
 /**
  * Geocodes an address string to latitude/longitude coordinates.
@@ -100,7 +214,9 @@ export async function geocodeLocation(query: string): Promise<GeocodeResult | nu
   const timeoutId = setTimeout(() => controller.abort(), 3000);
 
   try {
-    const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&limit=1`;
+    const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(
+      query,
+    )}&format=json&limit=1&countrycodes=in`;
     const res = await fetch(url, {
       signal: controller.signal,
       headers: {
@@ -141,6 +257,8 @@ export async function geocodeLocation(query: string): Promise<GeocodeResult | nu
 
 /**
  * Maps TravelMode to OSRM routing profile.
+ * OSRM public demo server supports foot, bike, and driving.
+ * Transit schedules (GTFS/metro) are not supported by OSRM demo; we query driving/foot corridor with honest transit disclosure.
  */
 function getOsrmProfile(mode: TravelMode): string {
   switch (mode) {
@@ -149,6 +267,7 @@ function getOsrmProfile(mode: TravelMode): string {
     case "bike":
       return "bike";
     case "car":
+      return "driving";
     case "transit":
     default:
       return "driving";
@@ -156,191 +275,68 @@ function getOsrmProfile(mode: TravelMode): string {
 }
 
 /**
- * Discretizes or samples coordinates along a polyline to assess spatial corridor risk.
- */
-function samplePolylineCoordinates(
-  geometry: [number, number][],
-  stepMeters: number = 250,
-): [number, number][] {
-  if (geometry.length <= 2) return geometry;
-  const samples: [number, number][] = [geometry[0]];
-  let accumulatedDist = 0;
-
-  for (let i = 1; i < geometry.length; i++) {
-    const [lon1, lat1] = geometry[i - 1];
-    const [lon2, lat2] = geometry[i];
-    const segDist = calculateHaversineDistance(lat1, lon1, lat2, lon2);
-    accumulatedDist += segDist;
-
-    if (accumulatedDist >= stepMeters) {
-      samples.push(geometry[i]);
-      accumulatedDist = 0;
-    }
-  }
-
-  if (samples[samples.length - 1] !== geometry[geometry.length - 1]) {
-    samples.push(geometry[geometry.length - 1]);
-  }
-
-  return samples;
-}
-
-/**
- * Calculates safety score for a route candidate following docs/ai/route-scoring.md formula.
- */
-async function scoreRouteCandidate(params: {
-  geometry: [number, number][];
-  distanceMeters: number;
-  durationSeconds: number;
-  mode: TravelMode;
-  routeIndex: number;
-}): Promise<{
-  score: number;
-  badgeLabel: "Safest" | "Moderate" | "Higher Risk";
-  badgeVariant: "green" | "amber" | "red";
-  factors: string[];
-  limitations: string[];
-}> {
-  const { db } = await import("./db.ts");
-
-  // Sample corridor coordinates
-  const samples = samplePolylineCoordinates(params.geometry, 300);
-
-  // Query active community reports in the database
-  const activeReports = await db.communityReport.findMany({
-    where: {
-      status: { not: "REJECTED" },
-      latitude: { not: null },
-      longitude: { not: null },
-    },
-    select: {
-      id: true,
-      category: true,
-      title: true,
-      severity: true,
-      status: true,
-      latitude: true,
-      longitude: true,
-    },
-  });
-
-  let hazardPenalty = 0;
-  let lightingOutageCount = 0;
-  let safeZoneCount = 0;
-  let severeAlertsCount = 0;
-
-  // Check proximity of corridor samples to community reports
-  for (const report of activeReports) {
-    if (report.latitude === null || report.longitude === null) continue;
-
-    for (const [lng, lat] of samples) {
-      const dist = calculateHaversineDistance(lat, lng, report.latitude, report.longitude);
-
-      // Within 200m of route corridor
-      if (dist <= 200) {
-        if (report.category === "SAFE_HAVEN" || report.status === "RESOLVED") {
-          safeZoneCount++;
-        } else if (report.category === "POOR_LIGHTING") {
-          lightingOutageCount++;
-          hazardPenalty += 6;
-        } else if (report.severity === "CRITICAL" || report.severity === "HIGH") {
-          severeAlertsCount++;
-          hazardPenalty += 14;
-        } else {
-          hazardPenalty += 5;
-        }
-        break; // Count once per report
-      }
-    }
-  }
-
-  // Base score according to mode and candidate ranking
-  let baseScore = 88;
-  const isWalking = params.mode === "walking";
-  const isNight = new Date().getHours() >= 21 || new Date().getHours() < 5;
-
-  if (isNight && isWalking) {
-    baseScore -= 10;
-  }
-
-  // Slight variance for alternative paths based on distance efficiency
-  if (params.routeIndex === 1) baseScore -= 8;
-  if (params.routeIndex >= 2) baseScore -= 18;
-
-  // Apply corridor deductions and safe zone stabilizer
-  const rawScore = baseScore - hazardPenalty + safeZoneCount * 3;
-  const finalScore = Math.max(25, Math.min(94, Math.round(rawScore)));
-
-  // Generate factors & badge
-  const factors: string[] = [];
-  let badgeLabel: "Safest" | "Moderate" | "Higher Risk" = "Safest";
-  let badgeVariant: "green" | "amber" | "red" = "green";
-
-  if (finalScore >= 74) {
-    badgeLabel = "Safest";
-    badgeVariant = "green";
-    factors.push(
-      isWalking ? "Well lit sidewalks & main avenues" : "Primary illuminated arterial roads",
-    );
-    factors.push("Higher public activity along corridor");
-    if (safeZoneCount > 0) factors.push(`${safeZoneCount} verified 24/7 safe zone(s) nearby`);
-    else factors.push("Near public transport hubs");
-  } else if (finalScore >= 55) {
-    badgeLabel = "Moderate";
-    badgeVariant = "amber";
-    if (lightingOutageCount > 0)
-      factors.push(`${lightingOutageCount} street lighting outage(s) reported`);
-    else factors.push("Some secondary roads with variable lighting");
-    factors.push("Moderate traffic flow");
-    if (isNight) factors.push("Reduced pedestrian density after 10 PM");
-  } else {
-    badgeLabel = "Higher Risk";
-    badgeVariant = "red";
-    if (severeAlertsCount > 0)
-      factors.push(`${severeAlertsCount} active high-risk alert(s) near path`);
-    factors.push("Isolated stretches with limited CCTV coverage");
-    factors.push("Alternative route recommended for solo commuters");
-  }
-
-  return {
-    score: finalScore,
-    badgeLabel,
-    badgeVariant,
-    factors,
-    limitations: [
-      "Corridor safety score is a heuristic contextual evaluation; it does not guarantee absolute safety.",
-      "Travel times and routes reflect public road network topologies.",
-    ],
-  };
-}
-
-/**
- * Plans safer routes between origin and destination with real GIS routing & safety scoring.
+ * Plans safer routes between origin and destination with real GIS routing & Stage 3 incident matching.
  */
 export async function planSaferRouteWithContext(params: {
   from: string;
   to: string;
   travelMode: TravelMode;
-}): Promise<{
-  success: boolean;
-  from: string;
-  to: string;
-  travelMode: TravelMode;
-  routes: RouteOption[];
-  dataAvailability: DataAvailability;
-  limitations: string[];
-}> {
-  // 1. Geocode origin and destination
-  const fromGeo = await geocodeLocation(params.from);
-  const toGeo = await geocodeLocation(params.to);
+  fromCoords?: { lat: number; lng: number };
+  toCoords?: { lat: number; lng: number };
+  proximityThresholdMeters?: number;
+  maxAgeDays?: number;
+}): Promise<JourneyPlanningResult> {
+  const {
+    from,
+    to,
+    travelMode,
+    fromCoords,
+    toCoords,
+    proximityThresholdMeters = DEFAULT_PROXIMITY_THRESHOLD_METERS,
+    maxAgeDays = MAX_INCIDENT_AGE_DAYS_DEFAULT,
+  } = params;
+
+  // 1. Check in-memory route plan cache
+  const cacheKey = `${from.toLowerCase().trim()}|${to.toLowerCase().trim()}|${travelMode}|${proximityThresholdMeters}|${maxAgeDays}`;
+  const cached = routePlanCache.get(cacheKey);
+  if (
+    cached &&
+    cached.incidentRevision === incidentStoreRevision &&
+    Date.now() - cached.timestamp < CACHE_TTL_MS
+  ) {
+    return cached.result;
+  }
+
+  // 2. Geocode origin and destination (or use provided coordinates)
+  let fromGeo: GeocodeResult | null = null;
+  if (fromCoords && !isNaN(fromCoords.lat) && !isNaN(fromCoords.lng)) {
+    fromGeo = {
+      lat: fromCoords.lat,
+      lng: fromCoords.lng,
+      displayName: from,
+    };
+  } else {
+    fromGeo = await geocodeLocation(from);
+  }
+
+  let toGeo: GeocodeResult | null = null;
+  if (toCoords && !isNaN(toCoords.lat) && !isNaN(toCoords.lng)) {
+    toGeo = {
+      lat: toCoords.lat,
+      lng: toCoords.lng,
+      displayName: to,
+    };
+  } else {
+    toGeo = await geocodeLocation(to);
+  }
 
   if (!fromGeo || !toGeo) {
     throw new Error(
-      `Unable to locate ${!fromGeo ? `origin "${params.from}"` : `destination "${params.to}"`}. Please verify the address or landmark name.`,
+      `Unable to locate ${!fromGeo ? `origin "${from}"` : `destination "${to}"`}. Please verify the address or landmark name.`,
     );
   }
 
-  const profile = getOsrmProfile(params.travelMode);
+  const profile = getOsrmProfile(travelMode);
   const coordinates = `${fromGeo.lng},${fromGeo.lat};${toGeo.lng},${toGeo.lat}`;
   const osrmUrl = `https://router.project-osrm.org/route/v1/${profile}/${coordinates}?overview=full&alternatives=true&steps=true&geometries=geojson`;
 
@@ -349,12 +345,21 @@ export async function planSaferRouteWithContext(params: {
     duration: number;
     geometry?: { coordinates: [number, number][] };
   }> = [];
-  let isDemonstration = false;
-  const limitations: string[] = [];
 
-  // 2. Fetch real routes from OSRM engine with 4s timeout
+  const limitations: string[] = [
+    "Rule-based advisory based on verified public news reports; does not predict future crime, compute criminal probabilities, or guarantee safety.",
+    "News media coverage is inherently incomplete; the absence of reports along this corridor does not establish zero risk.",
+  ];
+
+  if (travelMode === "transit") {
+    limitations.push(
+      "Public transit timetable routing (buses/metro schedules) is not supplied by the public routing engine. Showing road corridor with transit hub indicators.",
+    );
+  }
+
+  // 3. Fetch real routes from OSRM engine with 5s timeout
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 4000);
+  const timeoutId = setTimeout(() => controller.abort(), 5000);
 
   try {
     const res = await fetch(osrmUrl, {
@@ -375,107 +380,301 @@ export async function planSaferRouteWithContext(params: {
     console.warn("OSRM routing service notice:", msg);
   }
 
-  // 3. Fallback: If external routing engine is unreachable or blocked
+  // 4. If routing engine is unreachable, fail honestly without fabricating fake geometry
   if (osrmRoutes.length === 0) {
-    isDemonstration = true;
-    limitations.push("Public routing engine timed out; estimated geometric corridor used.");
-
-    // Generate basic direct geometric polyline between coordinates
-    const directDistMeters = calculateHaversineDistance(
-      fromGeo.lat,
-      fromGeo.lng,
-      toGeo.lat,
-      toGeo.lng,
-    );
-    const speedMps =
-      params.travelMode === "walking" ? 1.3 : params.travelMode === "bike" ? 4.0 : 8.5;
-    const directDurationSec = Math.round(directDistMeters / speedMps);
-
-    // Create 3 geometric corridor paths
-    osrmRoutes = [
-      {
-        distance: directDistMeters * 1.15,
-        duration: directDurationSec * 1.15,
-        geometry: {
-          coordinates: [
-            [fromGeo.lng, fromGeo.lat],
-            [(fromGeo.lng + toGeo.lng) / 2 + 0.005, (fromGeo.lat + toGeo.lat) / 2 + 0.003],
-            [toGeo.lng, toGeo.lat],
-          ],
-        },
+    return {
+      success: false,
+      from: fromGeo.displayName,
+      to: toGeo.displayName,
+      resolvedFrom: { displayName: fromGeo.displayName, lat: fromGeo.lat, lng: fromGeo.lng },
+      resolvedTo: { displayName: toGeo.displayName, lat: toGeo.lat, lng: toGeo.lng },
+      travelMode,
+      routes: [],
+      fastestRouteId: "",
+      recommendedRouteId: "",
+      tradeoffExplanation:
+        "Public routing service is temporarily unreachable; road network navigation is currently unavailable.",
+      regionalAdvisories: [],
+      incidentFreshnessTimestamp: new Date().toISOString(),
+      dataAvailability: "unavailable",
+      incidentServiceStatus: "error",
+      incidentServiceNotice: "Routing engine unreachable.",
+      limitations: [
+        "Public routing engine timed out or was unreachable; road network navigation is currently unavailable.",
+      ],
+      rankingPolicy: {
+        version: MATCHING_POLICY_VERSION,
+        description: "Deterministic trade-off comparison against fastest baseline",
       },
-      {
-        distance: directDistMeters * 1.25,
-        duration: directDurationSec * 1.25,
-        geometry: {
-          coordinates: [
-            [fromGeo.lng, fromGeo.lat],
-            [(fromGeo.lng + toGeo.lng) / 2 - 0.006, (fromGeo.lat + toGeo.lat) / 2 - 0.004],
-            [toGeo.lng, toGeo.lat],
-          ],
-        },
-      },
-    ];
+    };
   }
 
-  // 4. Score each route alternative
-  const routeOptions: RouteOption[] = [];
-  const strokeColors = ["#6E2D62", "#8C4BB1", "#F35B63"];
+  if (osrmRoutes.length === 1) {
+    limitations.push(
+      "Only one navigable route alternative was provided by the routing engine for this mode and corridor.",
+    );
+  }
+
+  // 5. Query eligible verified NewsIncident records from database
+  let dbIncidents: IncidentRecordForMatching[] = [];
+  let incidentServiceStatus: "ok" | "empty" | "error" = "ok";
+  let incidentServiceNotice: string | undefined = undefined;
+
+  try {
+    const { db } = await import("./db.ts");
+    const rawIncidents = await db.newsIncident.findMany({
+      where: {
+        review_status: "APPROVED",
+        geocoding_status: "CONFIRMED",
+        latitude: { not: null },
+        longitude: { not: null },
+      },
+      select: {
+        id: true,
+        category: true,
+        summary: true,
+        locality: true,
+        city: true,
+        district: true,
+        state: true,
+        location_precision: true,
+        latitude: true,
+        longitude: true,
+        geocoding_status: true,
+        geocoding_bbox: true,
+        geocoding_label: true,
+        review_status: true,
+        incident_date_start: true,
+        incident_date_end: true,
+        incident_date_inferred: true,
+        date_wording: true,
+        article_published_at: true,
+        primary_source_name: true,
+        primary_source_url: true,
+        confidence_score: true,
+      },
+    });
+
+    dbIncidents = rawIncidents.map((i) => ({
+      id: i.id,
+      category: i.category,
+      categoryLabel: i.category.replace(/_/g, " "),
+      summary: i.summary,
+      locality: i.locality,
+      city: i.city,
+      district: i.district,
+      state: i.state,
+      locationPrecision: i.location_precision as any,
+      latitude: i.latitude,
+      longitude: i.longitude,
+      geocodingStatus: i.geocoding_status,
+      geocodingBbox: i.geocoding_bbox,
+      geocodingLabel: i.geocoding_label,
+      reviewStatus: i.review_status,
+      incidentDateStart: i.incident_date_start,
+      incidentDateEnd: i.incident_date_end,
+      incidentDateInferred: i.incident_date_inferred,
+      dateWording: i.date_wording,
+      articlePublishedAt: i.article_published_at || new Date(),
+      primarySourceName: i.primary_source_name,
+      primarySourceUrl: i.primary_source_url,
+      confidenceScore: i.confidence_score,
+    }));
+
+    if (dbIncidents.length === 0) {
+      incidentServiceStatus = "empty";
+    }
+  } catch (dbErr) {
+    console.warn("Notice: News incident database lookup failed:", dbErr);
+    incidentServiceStatus = "error";
+    incidentServiceNotice =
+      "Incident advisory data is currently unavailable. Routes calculated without news incident cross-matching.";
+    limitations.push(
+      "Incident advisory data could not be retrieved from the database. Absence of displayed advisories does not indicate zero incidents.",
+    );
+  }
+
+  // 6. Match incidents against each returned route geometry
+  const matchesByRouteId = new Map<string, MatchedRouteIncident[]>();
+  let allRegionalAdvisories: MatchedRouteIncident[] = [];
+
+  const rawRouteCandidates: Array<{
+    id: string;
+    distanceMeters: number;
+    durationSeconds: number;
+    geometry: [number, number][];
+  }> = [];
 
   for (let i = 0; i < Math.min(3, osrmRoutes.length); i++) {
     const r = osrmRoutes[i];
-    const distanceMeters = Math.round(r.distance);
-    const durationSeconds = Math.round(r.duration);
-    const geometry: [number, number][] = r.geometry?.coordinates ?? [];
+    const routeId = i === 0 ? "fastest-baseline" : `alternative-${i}`;
+    const geometry = r.geometry?.coordinates || [];
 
-    const distKm = (distanceMeters / 1000).toFixed(1);
-    const durationMins = Math.max(1, Math.round(durationSeconds / 60));
-
-    const scored = await scoreRouteCandidate({
+    rawRouteCandidates.push({
+      id: routeId,
+      distanceMeters: Math.round(r.distance),
+      durationSeconds: Math.round(r.duration),
       geometry,
-      distanceMeters,
-      durationSeconds,
-      mode: params.travelMode,
-      routeIndex: i,
     });
 
-    const routeTitle = i === 0 ? "Recommended Route" : `Alternative Route ${i}`;
+    if (incidentServiceStatus === "ok") {
+      const matchResult = matchIncidentsToRouteGeometry({
+        routeId,
+        routeGeometry: geometry,
+        incidents: dbIncidents,
+        proximityThresholdMeters,
+        maxAgeDays,
+      });
 
-    routeOptions.push({
-      id: i === 0 ? "recommended-safest" : `alternative-${i}`,
+      matchesByRouteId.set(routeId, matchResult.matchedIncidents);
+      if (i === 0) {
+        allRegionalAdvisories = matchResult.regionalIncidents;
+      }
+    } else {
+      matchesByRouteId.set(routeId, []);
+    }
+  }
+
+  // 7. Perform deterministic, versioned route comparison
+  const comparisonResults = compareRouteAlternatives(
+    rawRouteCandidates,
+    matchesByRouteId,
+    allRegionalAdvisories.length,
+  );
+
+  const strokeColors = ["#6E2D62", "#8C4BB1", "#F35B63"];
+  const formattedRoutes: RouteOption[] = [];
+
+  const fastestRouteId = rawRouteCandidates[0]?.id || "";
+  let recommendedRouteId = fastestRouteId;
+
+  for (let i = 0; i < rawRouteCandidates.length; i++) {
+    const raw = rawRouteCandidates[i];
+    const comp = comparisonResults[i];
+
+    const distKm = (raw.distanceMeters / 1000).toFixed(1);
+    const durationMins = Math.max(1, Math.round(raw.durationSeconds / 60));
+
+    // Explainable contextual factor list
+    const factors: string[] = [];
+    if (comp.isFastest) {
+      factors.push(`Fastest route (${durationMins} mins)`);
+    } else {
+      factors.push(comp.timeDeltaFormatted);
+    }
+    factors.push(`Distance: ${distKm} km`);
+
+    if (incidentServiceStatus === "error") {
+      factors.push("Incident advisory data unavailable");
+    } else if (comp.matchedIncidentsCount === 0) {
+      factors.push("0 nearby reported incidents identified");
+    } else {
+      factors.push(
+        `${comp.matchedIncidentsCount} recently reported incident${
+          comp.matchedIncidentsCount === 1 ? "" : "s"
+        } near corridor`,
+      );
+    }
+
+    // Badge styling
+    let badgeLabel: "Safest" | "Moderate" | "Higher Risk" = "Safest";
+    let badgeVariant: "green" | "amber" | "red" = "green";
+
+    if (comp.matchedIncidentsCount === 0) {
+      badgeLabel = "Safest";
+      badgeVariant = "green";
+    } else if (comp.matchedIncidentsCount <= 2) {
+      badgeLabel = "Moderate";
+      badgeVariant = "amber";
+    } else {
+      badgeLabel = "Higher Risk";
+      badgeVariant = "red";
+    }
+
+    const routeTitle = comp.isFastest
+      ? "Fastest Route"
+      : `Alternative Route ${i} (${comp.timeDeltaFormatted})`;
+
+    if (comp.recommendationBadge === "Recommended") {
+      recommendedRouteId = raw.id;
+    }
+
+    formattedRoutes.push({
+      id: raw.id,
       title: routeTitle,
-      badgeLabel: scored.badgeLabel,
-      badgeVariant: scored.badgeVariant,
-      score: scored.score,
+      badgeLabel,
+      badgeVariant,
+      score: Math.max(30, 95 - comp.matchedIncidentsCount * 12),
       distance: `${distKm} km`,
-      distanceMeters,
+      distanceMeters: raw.distanceMeters,
       duration: `${durationMins} mins`,
-      durationSeconds,
-      factors: scored.factors,
+      durationSeconds: raw.durationSeconds,
+      factors,
       strokeColor: strokeColors[i % strokeColors.length],
       strokeDash: i > 0,
-      geometry,
-      dataAvailability: isDemonstration ? "partial" : "available",
-      limitations: scored.limitations,
+      geometry: raw.geometry,
+      dataAvailability: incidentServiceStatus === "ok" ? "available" : "partial",
+      limitations,
+
+      // Stage 3 Explainable Fields
+      isFastest: comp.isFastest,
+      timeDeltaSeconds: comp.timeDeltaSeconds,
+      timeDeltaFormatted: comp.timeDeltaFormatted,
+      distanceDeltaMeters: comp.distanceDeltaMeters,
+      distanceDeltaFormatted: comp.distanceDeltaFormatted,
+      matchedIncidentsCount: comp.matchedIncidentsCount,
+      matchedAdvisories: comp.matchedIncidents,
+      recommendationBadge: comp.recommendationBadge,
+      recommendationReason: comp.recommendationReason,
+      advisorySummary: comp.advisorySummary,
     });
   }
 
-  // Sort so highest safety score is recommended first
-  routeOptions.sort((a, b) => b.score - a.score);
-  routeOptions[0].id = "recommended-safest";
-  routeOptions[0].title = "Recommended Route";
-  routeOptions[0].badgeLabel = "Safest";
-  routeOptions[0].badgeVariant = "green";
-  routeOptions[0].strokeColor = "#6E2D62";
-  routeOptions[0].strokeDash = false;
+  // Generate overall trade-off summary
+  let tradeoffExplanation = "";
+  if (formattedRoutes.length === 1) {
+    tradeoffExplanation =
+      "Single route returned by routing engine. Review nearby reported advisories.";
+  } else {
+    const recRoute = formattedRoutes.find((r) => r.id === recommendedRouteId) || formattedRoutes[0];
+    tradeoffExplanation =
+      recRoute.recommendationReason ||
+      "Compare alternatives by travel time, distance, and reported advisories.";
+  }
 
-  return {
+  const result: JourneyPlanningResult = {
     success: true,
     from: fromGeo.displayName,
     to: toGeo.displayName,
-    travelMode: params.travelMode,
-    routes: routeOptions,
-    dataAvailability: isDemonstration ? "partial" : "available",
+    resolvedFrom: { displayName: fromGeo.displayName, lat: fromGeo.lat, lng: fromGeo.lng },
+    resolvedTo: { displayName: toGeo.displayName, lat: toGeo.lat, lng: toGeo.lng },
+    travelMode,
+    routes: formattedRoutes,
+    fastestRouteId,
+    recommendedRouteId,
+    tradeoffExplanation,
+    regionalAdvisories: allRegionalAdvisories,
+    incidentFreshnessTimestamp: new Date().toISOString(),
+    dataAvailability: incidentServiceStatus === "ok" ? "available" : "partial",
+    incidentServiceStatus,
+    incidentServiceNotice,
     limitations,
+    rankingPolicy: {
+      version: MATCHING_POLICY_VERSION,
+      description: "Deterministic trade-off comparison against fastest baseline",
+    },
   };
+
+  // Cache result
+  if (routePlanCache.size >= MAX_CACHE_CAPACITY) {
+    const oldestKey = routePlanCache.keys().next().value;
+    if (oldestKey) routePlanCache.delete(oldestKey);
+  }
+  routePlanCache.set(cacheKey, {
+    timestamp: Date.now(),
+    incidentRevision: incidentStoreRevision,
+    result,
+  });
+
+  return result;
 }

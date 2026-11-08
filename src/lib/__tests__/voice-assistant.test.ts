@@ -26,4 +26,3 @@ test("processVoiceCommand parses Safe Zones and Journey Guardian queries", () =>
   const journeyRes = processVoiceCommand("Start my journey guardian tracking");
   assert.equal(journeyRes.action, "JOURNEY");
 });
-

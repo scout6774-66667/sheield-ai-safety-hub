@@ -1,4 +1,15 @@
-import { lookup } from "node:dns/promises";
+async function resolveDnsAddresses(hostname: string): Promise<Array<{ address: string }>> {
+  if (typeof window !== "undefined") {
+    return [];
+  }
+  try {
+    const moduleName = "node:dns/promises";
+    const dns = await import(/* @vite-ignore */ moduleName);
+    return await dns.lookup(hostname, { all: true });
+  } catch {
+    return [];
+  }
+}
 
 function isPrivateIp(ip: string): boolean {
   // IPv4 checks
@@ -67,7 +78,7 @@ export async function validateSafeUrl(
 
     // Resolve DNS to verify IP addresses if network is reachable
     try {
-      const addresses = await lookup(hostname, { all: true });
+      const addresses = await resolveDnsAddresses(hostname);
       for (const addr of addresses) {
         if (isPrivateIp(addr.address)) {
           return {

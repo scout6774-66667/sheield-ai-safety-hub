@@ -117,3 +117,23 @@ dumps/
 .prettiercache
 playwright-report/
 test-results/
+
+# Python Virtual Environments & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+
+# ML Checkpoints, Raw Training Data Exports & Large Model Binaries
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.pkl
+*.joblib
+backend/ml/datasets/exports/
+backend/ml/checkpoints/

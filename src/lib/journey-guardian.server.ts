@@ -8,23 +8,21 @@ import {
   type LatLng,
 } from "./journey-telemetry.ts";
 
-export {
-  calculateHaversineDistance,
-  calculateCorridorDeviation,
-  detectProlongedStop,
-  type LatLng,
-};
+export { calculateHaversineDistance, calculateCorridorDeviation, detectProlongedStop, type LatLng };
 
-export async function executeStartJourney(userId: string, input: {
-  fromName: string;
-  toName: string;
-  startLat?: number;
-  startLng?: number;
-  destLat?: number;
-  destLng?: number;
-  checkinInterval?: number;
-  expectedDurationMin?: number;
-}) {
+export async function executeStartJourney(
+  userId: string,
+  input: {
+    fromName: string;
+    toName: string;
+    startLat?: number;
+    startLng?: number;
+    destLat?: number;
+    destLng?: number;
+    checkinInterval?: number;
+    expectedDurationMin?: number;
+  },
+) {
   const startLat = input.startLat ?? 22.5726;
   const startLng = input.startLng ?? 88.3639;
   const destLat = input.destLat ?? 22.5855;
@@ -76,7 +74,12 @@ export async function executeStartJourney(userId: string, input: {
   return journey;
 }
 
-export async function executePingLocation(userId: string, journeyId: string, lat: number, lng: number) {
+export async function executePingLocation(
+  userId: string,
+  journeyId: string,
+  lat: number,
+  lng: number,
+) {
   const journey = await prisma.journey.findFirst({
     where: { id: journeyId, user_id: userId, status: "Active" },
   });
@@ -93,7 +96,7 @@ export async function executePingLocation(userId: string, journeyId: string, lat
           journey.start_lat,
           journey.start_lng,
           journey.dest_lat,
-          journey.dest_lng
+          journey.dest_lng,
         )
       : 0;
 
@@ -104,7 +107,7 @@ export async function executePingLocation(userId: string, journeyId: string, lat
     lat,
     lng,
     new Date(),
-    10
+    10,
   );
 
   const isDeviated = deviationKm > 1.5;
@@ -214,21 +217,22 @@ export async function executeEscalateMissedCheckin(userId: string, journeyId: st
     },
   });
 
-  const contacts = journey.user.emergency_contact_name && journey.user.emergency_contact_number
-    ? [
-        {
-          name: journey.user.emergency_contact_name,
-          phone: journey.user.emergency_contact_number,
-          relation: "Primary Emergency Contact",
-        },
-      ]
-    : [
-        {
-          name: "National Emergency Helpline",
-          phone: "112",
-          relation: "Institutional Helpline",
-        },
-      ];
+  const contacts =
+    journey.user.emergency_contact_name && journey.user.emergency_contact_number
+      ? [
+          {
+            name: journey.user.emergency_contact_name,
+            phone: journey.user.emergency_contact_number,
+            relation: "Primary Emergency Contact",
+          },
+        ]
+      : [
+          {
+            name: "National Emergency Helpline",
+            phone: "112",
+            relation: "Institutional Helpline",
+          },
+        ];
 
   // Create SOS Alert
   const sosAlert = await prisma.sosAlert.create({
@@ -285,16 +289,18 @@ export async function executeCompleteJourney(userId: string, journeyId: string) 
 
 // TanStack Start Server Functions
 export const startJourney = createServerFn({ method: "POST" })
-  .validator((d: {
-    fromName: string;
-    toName: string;
-    startLat?: number;
-    startLng?: number;
-    destLat?: number;
-    destLng?: number;
-    checkinInterval?: number;
-    expectedDurationMin?: number;
-  }) => d)
+  .validator(
+    (d: {
+      fromName: string;
+      toName: string;
+      startLat?: number;
+      startLng?: number;
+      destLat?: number;
+      destLng?: number;
+      checkinInterval?: number;
+      expectedDurationMin?: number;
+    }) => d,
+  )
   .handler(async ({ data }) => {
     const auth = await getCurrentUser();
     if (!auth.user) throw new Error("Unauthorized");

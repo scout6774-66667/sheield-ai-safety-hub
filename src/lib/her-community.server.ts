@@ -1,7 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getCookie } from "@tanstack/react-start/server";
 import { verifyJWT } from "./auth.server";
-import { validateSafeUrl } from "./ssrf";
 import { z } from "zod";
 
 const COOKIE_NAME = "sheield_session";
@@ -50,6 +49,7 @@ async function getAuthUserWithCommunity(db: any, userId: string) {
           reputation_score: 98,
           is_verified: true,
           badges: ["ADMIN", "FOUNDER", "SAFETY_HERO"],
+          status: "APPROVED",
         },
       },
       profile: {
@@ -60,10 +60,12 @@ async function getAuthUserWithCommunity(db: any, userId: string) {
         reputation_score: 98,
         is_verified: true,
         badges: ["ADMIN", "FOUNDER", "SAFETY_HERO"],
+        status: "APPROVED",
       },
       displayName: "Ananya S.",
       isModerator: true,
       city: "Kolkata",
+      status: "APPROVED",
     };
   }
 
@@ -138,7 +140,29 @@ async function requireModerator(db: any, userId: string) {
   return auth;
 }
 
-// 5. Get membership status, notification count, and current location for Her Community header
+// 5. Get dedicated membership status for client authorization gates
+export const getHerCommunityMembershipStatus = createServerFn({ method: "GET" }).handler(
+  async () => {
+    const { db } = await import("./db");
+    const userId = await getAuthUserId();
+    const auth = await getAuthUserWithCommunity(db, userId);
+
+    return {
+      success: true,
+      userId: auth.user.id,
+      displayName: auth.displayName,
+      membershipStatus: auth.status,
+      isModerator: auth.isModerator,
+      statement: auth.profile?.statement || null,
+      reviewNotes: auth.profile?.review_notes || null,
+      reviewedAt: auth.profile?.reviewed_at ? auth.profile.reviewed_at.toISOString() : null,
+      createdAt: auth.profile?.created_at ? auth.profile.created_at.toISOString() : null,
+      guidelinesAccepted: auth.profile?.guidelines_accepted || false,
+    };
+  },
+);
+
+// 6. Get membership status, notification count, and current location for Her Community header
 export const getHerCommunityHeaderData = createServerFn({ method: "GET" }).handler(async () => {
   const { db } = await import("./db");
   const userId = await getAuthUserId();
@@ -167,12 +191,15 @@ export const getHerCommunityHeaderData = createServerFn({ method: "GET" }).handl
     isModerator: auth.isModerator,
     pendingApplicationsCount,
     statement: auth.profile?.statement || null,
+    reviewNotes: auth.profile?.review_notes || null,
+    reviewedAt: auth.profile?.reviewed_at ? auth.profile.reviewed_at.toISOString() : null,
+    createdAt: auth.profile?.created_at ? auth.profile.created_at.toISOString() : null,
     guidelinesAccepted: auth.profile?.guidelines_accepted || false,
     bio: auth.profile?.bio || null,
   };
 });
 
-// 6. Apply for Her Community Membership
+// 7. Apply for Her Community Membership
 export const applyForHerCommunity = createServerFn({ method: "POST" })
   .validator((data: unknown) => {
     const payload = data && typeof data === "object" && "data" in data ? (data as any).data : data;
@@ -188,6 +215,11 @@ export const applyForHerCommunity = createServerFn({ method: "POST" })
         .max(1000),
       guidelinesAccepted: z.literal(true, {
         errorMap: () => ({ message: "You must review and agree to community safety guidelines." }),
+      }),
+      eligibilityDeclared: z.literal(true, {
+        errorMap: () => ({
+          message: "You must confirm the community eligibility declaration.",
+        }),
       }),
     });
     const parsed = schema.safeParse(payload);
@@ -208,8 +240,18 @@ export const applyForHerCommunity = createServerFn({ method: "POST" })
       return { success: true, status: "APPROVED", message: "You are already an approved member." };
     }
 
+    if (existing && existing.status === "PENDING") {
+      return {
+        success: true,
+        status: "PENDING",
+        message: "Your application is already submitted and under moderator review.",
+      };
+    }
+
     if (existing && existing.status === "SUSPENDED") {
-      throw new Error("Your account has been suspended from Her Community. Contact support.");
+      throw new Error(
+        "Your account has been suspended from Her Community. Contact safety support.",
+      );
     }
 
     const updated = await db.communityMemberProfile.upsert({
@@ -238,14 +280,14 @@ export const applyForHerCommunity = createServerFn({ method: "POST" })
     };
   });
 
-// 7. Moderator review of application
+// 8. Moderator review of application (with audit log recording)
 export const reviewCommunityApplication = createServerFn({ method: "POST" })
   .validator((data: unknown) => {
     const payload = data && typeof data === "object" && "data" in data ? (data as any).data : data;
     const schema = z.object({
       targetUserId: z.string().uuid(),
       decision: z.enum(["APPROVED", "REJECTED", "SUSPENDED"]),
-      notes: z.string().optional(),
+      notes: z.string().max(500).optional(),
     });
     const parsed = schema.safeParse(payload);
     if (!parsed.success) {
@@ -258,13 +300,38 @@ export const reviewCommunityApplication = createServerFn({ method: "POST" })
     const userId = await getAuthUserId();
     await requireModerator(db, userId);
 
+    if (data.targetUserId === userId) {
+      throw new Error("Moderators cannot modify their own membership record.");
+    }
+
+    const currentProfile = await db.communityMemberProfile.findUnique({
+      where: { user_id: data.targetUserId },
+    });
+    if (!currentProfile) {
+      throw new Error("Target user profile not found.");
+    }
+
+    const previousStatus = currentProfile.status;
+
     const updated = await db.communityMemberProfile.update({
       where: { user_id: data.targetUserId },
       data: {
         status: data.decision,
         reviewed_by_id: userId,
         reviewed_at: new Date(),
-        review_notes: data.notes || null,
+        review_notes: data.notes?.trim() || null,
+      },
+    });
+
+    // Write persistent audit log record
+    await db.communityMembershipAuditLog.create({
+      data: {
+        profile_id: updated.id,
+        user_id: data.targetUserId,
+        reviewer_id: userId,
+        previous_status: previousStatus,
+        new_status: data.decision,
+        notes: data.notes?.trim() || null,
       },
     });
 
@@ -275,15 +342,17 @@ export const reviewCommunityApplication = createServerFn({ method: "POST" })
         title: `Her Community: Application ${data.decision.toLowerCase()}`,
         message:
           data.decision === "APPROVED"
-            ? "Welcome to Her Community! You now have full access to groups, discussions, and chat rooms."
-            : `Your Her Community application status has been updated to ${data.decision.toLowerCase()}.`,
+            ? "Welcome to Her Community! You now have verified access to circles, discussions, and chat rooms."
+            : data.decision === "SUSPENDED"
+              ? `Your Her Community access has been suspended: ${data.notes || "Guidelines violation"}`
+              : `Your Her Community application status has been updated: ${data.notes || "Not approved at this time"}`,
       },
     });
 
     return { success: true, updatedStatus: updated.status };
   });
 
-// 8. List pending applications for moderators
+// 9. List applications for moderators
 export const listCommunityApplications = createServerFn({ method: "GET" })
   .validator((d: { status?: string } | undefined) => d || {})
   .handler(async ({ data }) => {
@@ -316,6 +385,40 @@ export const listCommunityApplications = createServerFn({ method: "GET" })
 
     return { success: true, applications };
   });
+
+// 10. List moderation audit logs
+export const listCommunityMembershipAuditLogs = createServerFn({ method: "GET" }).handler(
+  async () => {
+    const { db } = await import("./db");
+    const userId = await getAuthUserId();
+    await requireModerator(db, userId);
+
+    const logs = await db.communityMembershipAuditLog.findMany({
+      orderBy: { created_at: "desc" },
+      take: 50,
+      include: {
+        reviewer: { select: { id: true, full_name: true, email: true } },
+        user: { select: { id: true, full_name: true, address_city: true } },
+      },
+    });
+
+    return {
+      success: true,
+      logs: logs.map((l: any) => ({
+        id: l.id,
+        userId: l.user_id,
+        userName: l.user?.full_name || "Unknown",
+        userCity: l.user?.address_city || "Not specified",
+        reviewerId: l.reviewer_id,
+        reviewerName: l.reviewer?.full_name || "Moderator",
+        previousStatus: l.previous_status,
+        newStatus: l.new_status,
+        notes: l.notes,
+        createdAt: l.created_at.toISOString(),
+      })),
+    };
+  },
+);
 
 // 9. Update privacy settings / community display name
 export const updateCommunityPrivacy = createServerFn({ method: "POST" })
@@ -755,14 +858,14 @@ export const getCommunityFeed = createServerFn({ method: "GET" })
     (
       d:
         | {
-          filter?: "ALL" | "FOLLOWING" | "NEARBY";
-          tab?: "FEED" | "SAVED" | "MY_POSTS";
-          groupId?: string;
-          userLat?: number;
-          userLng?: number;
-          cursor?: string;
-          limit?: number;
-        }
+            filter?: "ALL" | "FOLLOWING" | "NEARBY";
+            tab?: "FEED" | "SAVED" | "MY_POSTS";
+            groupId?: string;
+            userLat?: number;
+            userLng?: number;
+            cursor?: string;
+            limit?: number;
+          }
         | undefined,
     ) => d || {},
   )
@@ -970,6 +1073,7 @@ export const createCommunityPost = createServerFn({ method: "POST" })
       if (!data.newsUrl) {
         throw new Error("Source URL is required to share news.");
       }
+      const { validateSafeUrl } = await import("./ssrf");
       const safe = await validateSafeUrl(data.newsUrl);
       if (!safe.valid) {
         throw new Error(safe.error || "Invalid or restricted news URL.");
@@ -1000,7 +1104,7 @@ export const createCommunityPost = createServerFn({ method: "POST" })
             user_id: userId,
             category: "OTHER",
             title: data.title || "Community Safety Report",
-            description: data.content,
+            description: effectiveContent,
             location_name: data.locationName || null,
             latitude: data.latitude || null,
             longitude: data.longitude || null,

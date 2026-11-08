@@ -29,6 +29,11 @@ export type CommunityReport = $Result.DefaultSelection<Prisma.$CommunityReportPa
  */
 export type CommunityVerification = $Result.DefaultSelection<Prisma.$CommunityVerificationPayload>
 /**
+ * Model CommunityMembershipAuditLog
+ * 
+ */
+export type CommunityMembershipAuditLog = $Result.DefaultSelection<Prisma.$CommunityMembershipAuditLogPayload>
+/**
  * Model CommunityDispute
  * 
  */
@@ -159,10 +164,25 @@ export type CommunityContentReport = $Result.DefaultSelection<Prisma.$CommunityC
  */
 export type SafetyNewsArticle = $Result.DefaultSelection<Prisma.$SafetyNewsArticlePayload>
 /**
+ * Model SafetyNewsSyncState
+ * 
+ */
+export type SafetyNewsSyncState = $Result.DefaultSelection<Prisma.$SafetyNewsSyncStatePayload>
+/**
  * Model SafetyNewsBookmark
  * 
  */
 export type SafetyNewsBookmark = $Result.DefaultSelection<Prisma.$SafetyNewsBookmarkPayload>
+/**
+ * Model NewsIncident
+ * 
+ */
+export type NewsIncident = $Result.DefaultSelection<Prisma.$NewsIncidentPayload>
+/**
+ * Model NewsIncidentArticle
+ * 
+ */
+export type NewsIncidentArticle = $Result.DefaultSelection<Prisma.$NewsIncidentArticlePayload>
 /**
  * Model SosAlert
  * 
@@ -299,10 +319,60 @@ export type SafetyNewsCategory = (typeof SafetyNewsCategory)[keyof typeof Safety
 export const SafetyNewsStatus: {
   PUBLISHED: 'PUBLISHED',
   DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  REJECTED: 'REJECTED',
   ARCHIVED: 'ARCHIVED'
 };
 
 export type SafetyNewsStatus = (typeof SafetyNewsStatus)[keyof typeof SafetyNewsStatus]
+
+
+export const IncidentReviewStatus: {
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  INSUFFICIENT_INFO: 'INSUFFICIENT_INFO'
+};
+
+export type IncidentReviewStatus = (typeof IncidentReviewStatus)[keyof typeof IncidentReviewStatus]
+
+
+export const ExtractedIncidentCategory: {
+  SEXUAL_ASSAULT: 'SEXUAL_ASSAULT',
+  HARASSMENT_STALKING: 'HARASSMENT_STALKING',
+  DOMESTIC_DOWRY: 'DOMESTIC_DOWRY',
+  KIDNAPPING_TRAFFICKING: 'KIDNAPPING_TRAFFICKING',
+  HOMICIDE_VIOLENCE: 'HOMICIDE_VIOLENCE',
+  CYBER_HARASSMENT: 'CYBER_HARASSMENT',
+  OTHER: 'OTHER'
+};
+
+export type ExtractedIncidentCategory = (typeof ExtractedIncidentCategory)[keyof typeof ExtractedIncidentCategory]
+
+
+export const LocationPrecision: {
+  LOCALITY: 'LOCALITY',
+  CITY: 'CITY',
+  DISTRICT: 'DISTRICT',
+  STATE: 'STATE',
+  UNKNOWN: 'UNKNOWN'
+};
+
+export type LocationPrecision = (typeof LocationPrecision)[keyof typeof LocationPrecision]
+
+
+export const IncidentGeocodingStatus: {
+  NOT_REQUESTED: 'NOT_REQUESTED',
+  PENDING: 'PENDING',
+  MATCHED_PENDING_REVIEW: 'MATCHED_PENDING_REVIEW',
+  CONFIRMED: 'CONFIRMED',
+  AMBIGUOUS: 'AMBIGUOUS',
+  NOT_FOUND: 'NOT_FOUND',
+  FAILED: 'FAILED',
+  STALE: 'STALE'
+};
+
+export type IncidentGeocodingStatus = (typeof IncidentGeocodingStatus)[keyof typeof IncidentGeocodingStatus]
 
 
 export const SosStatus: {
@@ -378,6 +448,22 @@ export const SafetyNewsCategory: typeof $Enums.SafetyNewsCategory
 export type SafetyNewsStatus = $Enums.SafetyNewsStatus
 
 export const SafetyNewsStatus: typeof $Enums.SafetyNewsStatus
+
+export type IncidentReviewStatus = $Enums.IncidentReviewStatus
+
+export const IncidentReviewStatus: typeof $Enums.IncidentReviewStatus
+
+export type ExtractedIncidentCategory = $Enums.ExtractedIncidentCategory
+
+export const ExtractedIncidentCategory: typeof $Enums.ExtractedIncidentCategory
+
+export type LocationPrecision = $Enums.LocationPrecision
+
+export const LocationPrecision: typeof $Enums.LocationPrecision
+
+export type IncidentGeocodingStatus = $Enums.IncidentGeocodingStatus
+
+export const IncidentGeocodingStatus: typeof $Enums.IncidentGeocodingStatus
 
 export type SosStatus = $Enums.SosStatus
 
@@ -538,6 +624,16 @@ export class PrismaClient<
     * ```
     */
   get communityVerification(): Prisma.CommunityVerificationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.communityMembershipAuditLog`: Exposes CRUD operations for the **CommunityMembershipAuditLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CommunityMembershipAuditLogs
+    * const communityMembershipAuditLogs = await prisma.communityMembershipAuditLog.findMany()
+    * ```
+    */
+  get communityMembershipAuditLog(): Prisma.CommunityMembershipAuditLogDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.communityDispute`: Exposes CRUD operations for the **CommunityDispute** model.
@@ -800,6 +896,16 @@ export class PrismaClient<
   get safetyNewsArticle(): Prisma.SafetyNewsArticleDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.safetyNewsSyncState`: Exposes CRUD operations for the **SafetyNewsSyncState** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SafetyNewsSyncStates
+    * const safetyNewsSyncStates = await prisma.safetyNewsSyncState.findMany()
+    * ```
+    */
+  get safetyNewsSyncState(): Prisma.SafetyNewsSyncStateDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.safetyNewsBookmark`: Exposes CRUD operations for the **SafetyNewsBookmark** model.
     * Example usage:
     * ```ts
@@ -808,6 +914,26 @@ export class PrismaClient<
     * ```
     */
   get safetyNewsBookmark(): Prisma.SafetyNewsBookmarkDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.newsIncident`: Exposes CRUD operations for the **NewsIncident** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more NewsIncidents
+    * const newsIncidents = await prisma.newsIncident.findMany()
+    * ```
+    */
+  get newsIncident(): Prisma.NewsIncidentDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.newsIncidentArticle`: Exposes CRUD operations for the **NewsIncidentArticle** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more NewsIncidentArticles
+    * const newsIncidentArticles = await prisma.newsIncidentArticle.findMany()
+    * ```
+    */
+  get newsIncidentArticle(): Prisma.NewsIncidentArticleDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.sosAlert`: Exposes CRUD operations for the **SosAlert** model.
@@ -1312,6 +1438,7 @@ export namespace Prisma {
     User: 'User',
     CommunityReport: 'CommunityReport',
     CommunityVerification: 'CommunityVerification',
+    CommunityMembershipAuditLog: 'CommunityMembershipAuditLog',
     CommunityDispute: 'CommunityDispute',
     CommunityFlag: 'CommunityFlag',
     Session: 'Session',
@@ -1338,7 +1465,10 @@ export namespace Prisma {
     CommunityBlock: 'CommunityBlock',
     CommunityContentReport: 'CommunityContentReport',
     SafetyNewsArticle: 'SafetyNewsArticle',
+    SafetyNewsSyncState: 'SafetyNewsSyncState',
     SafetyNewsBookmark: 'SafetyNewsBookmark',
+    NewsIncident: 'NewsIncident',
+    NewsIncidentArticle: 'NewsIncidentArticle',
     SosAlert: 'SosAlert',
     SafetyFacility: 'SafetyFacility',
     DatasetMetadata: 'DatasetMetadata',
@@ -1363,7 +1493,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "communityReport" | "communityVerification" | "communityDispute" | "communityFlag" | "session" | "loginHistory" | "passwordReset" | "journey" | "journeyEvent" | "report" | "notification" | "userPreference" | "rideVerification" | "historicalCrimeRecord" | "safetyAssessmentSnapshot" | "communityMemberProfile" | "communityGroup" | "communityGroupMember" | "communityPost" | "communityPostComment" | "communityPostReaction" | "communityPostBookmark" | "communityFollow" | "communityChatMessage" | "communityChatReadState" | "communityBlock" | "communityContentReport" | "safetyNewsArticle" | "safetyNewsBookmark" | "sosAlert" | "safetyFacility" | "datasetMetadata" | "mLTrainingRun" | "mLPredictionLog" | "adminAuditLog"
+      modelProps: "user" | "communityReport" | "communityVerification" | "communityMembershipAuditLog" | "communityDispute" | "communityFlag" | "session" | "loginHistory" | "passwordReset" | "journey" | "journeyEvent" | "report" | "notification" | "userPreference" | "rideVerification" | "historicalCrimeRecord" | "safetyAssessmentSnapshot" | "communityMemberProfile" | "communityGroup" | "communityGroupMember" | "communityPost" | "communityPostComment" | "communityPostReaction" | "communityPostBookmark" | "communityFollow" | "communityChatMessage" | "communityChatReadState" | "communityBlock" | "communityContentReport" | "safetyNewsArticle" | "safetyNewsSyncState" | "safetyNewsBookmark" | "newsIncident" | "newsIncidentArticle" | "sosAlert" | "safetyFacility" | "datasetMetadata" | "mLTrainingRun" | "mLPredictionLog" | "adminAuditLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1586,6 +1716,80 @@ export namespace Prisma {
           count: {
             args: Prisma.CommunityVerificationCountArgs<ExtArgs>
             result: $Utils.Optional<CommunityVerificationCountAggregateOutputType> | number
+          }
+        }
+      }
+      CommunityMembershipAuditLog: {
+        payload: Prisma.$CommunityMembershipAuditLogPayload<ExtArgs>
+        fields: Prisma.CommunityMembershipAuditLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CommunityMembershipAuditLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityMembershipAuditLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CommunityMembershipAuditLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityMembershipAuditLogPayload>
+          }
+          findFirst: {
+            args: Prisma.CommunityMembershipAuditLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityMembershipAuditLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CommunityMembershipAuditLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityMembershipAuditLogPayload>
+          }
+          findMany: {
+            args: Prisma.CommunityMembershipAuditLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityMembershipAuditLogPayload>[]
+          }
+          create: {
+            args: Prisma.CommunityMembershipAuditLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityMembershipAuditLogPayload>
+          }
+          createMany: {
+            args: Prisma.CommunityMembershipAuditLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CommunityMembershipAuditLogCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityMembershipAuditLogPayload>[]
+          }
+          delete: {
+            args: Prisma.CommunityMembershipAuditLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityMembershipAuditLogPayload>
+          }
+          update: {
+            args: Prisma.CommunityMembershipAuditLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityMembershipAuditLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.CommunityMembershipAuditLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CommunityMembershipAuditLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CommunityMembershipAuditLogUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityMembershipAuditLogPayload>[]
+          }
+          upsert: {
+            args: Prisma.CommunityMembershipAuditLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityMembershipAuditLogPayload>
+          }
+          aggregate: {
+            args: Prisma.CommunityMembershipAuditLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCommunityMembershipAuditLog>
+          }
+          groupBy: {
+            args: Prisma.CommunityMembershipAuditLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CommunityMembershipAuditLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CommunityMembershipAuditLogCountArgs<ExtArgs>
+            result: $Utils.Optional<CommunityMembershipAuditLogCountAggregateOutputType> | number
           }
         }
       }
@@ -3513,6 +3717,80 @@ export namespace Prisma {
           }
         }
       }
+      SafetyNewsSyncState: {
+        payload: Prisma.$SafetyNewsSyncStatePayload<ExtArgs>
+        fields: Prisma.SafetyNewsSyncStateFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SafetyNewsSyncStateFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SafetyNewsSyncStatePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SafetyNewsSyncStateFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SafetyNewsSyncStatePayload>
+          }
+          findFirst: {
+            args: Prisma.SafetyNewsSyncStateFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SafetyNewsSyncStatePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SafetyNewsSyncStateFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SafetyNewsSyncStatePayload>
+          }
+          findMany: {
+            args: Prisma.SafetyNewsSyncStateFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SafetyNewsSyncStatePayload>[]
+          }
+          create: {
+            args: Prisma.SafetyNewsSyncStateCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SafetyNewsSyncStatePayload>
+          }
+          createMany: {
+            args: Prisma.SafetyNewsSyncStateCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SafetyNewsSyncStateCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SafetyNewsSyncStatePayload>[]
+          }
+          delete: {
+            args: Prisma.SafetyNewsSyncStateDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SafetyNewsSyncStatePayload>
+          }
+          update: {
+            args: Prisma.SafetyNewsSyncStateUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SafetyNewsSyncStatePayload>
+          }
+          deleteMany: {
+            args: Prisma.SafetyNewsSyncStateDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SafetyNewsSyncStateUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SafetyNewsSyncStateUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SafetyNewsSyncStatePayload>[]
+          }
+          upsert: {
+            args: Prisma.SafetyNewsSyncStateUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SafetyNewsSyncStatePayload>
+          }
+          aggregate: {
+            args: Prisma.SafetyNewsSyncStateAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSafetyNewsSyncState>
+          }
+          groupBy: {
+            args: Prisma.SafetyNewsSyncStateGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SafetyNewsSyncStateGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SafetyNewsSyncStateCountArgs<ExtArgs>
+            result: $Utils.Optional<SafetyNewsSyncStateCountAggregateOutputType> | number
+          }
+        }
+      }
       SafetyNewsBookmark: {
         payload: Prisma.$SafetyNewsBookmarkPayload<ExtArgs>
         fields: Prisma.SafetyNewsBookmarkFieldRefs
@@ -3584,6 +3862,154 @@ export namespace Prisma {
           count: {
             args: Prisma.SafetyNewsBookmarkCountArgs<ExtArgs>
             result: $Utils.Optional<SafetyNewsBookmarkCountAggregateOutputType> | number
+          }
+        }
+      }
+      NewsIncident: {
+        payload: Prisma.$NewsIncidentPayload<ExtArgs>
+        fields: Prisma.NewsIncidentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.NewsIncidentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsIncidentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.NewsIncidentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsIncidentPayload>
+          }
+          findFirst: {
+            args: Prisma.NewsIncidentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsIncidentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.NewsIncidentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsIncidentPayload>
+          }
+          findMany: {
+            args: Prisma.NewsIncidentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsIncidentPayload>[]
+          }
+          create: {
+            args: Prisma.NewsIncidentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsIncidentPayload>
+          }
+          createMany: {
+            args: Prisma.NewsIncidentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.NewsIncidentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsIncidentPayload>[]
+          }
+          delete: {
+            args: Prisma.NewsIncidentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsIncidentPayload>
+          }
+          update: {
+            args: Prisma.NewsIncidentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsIncidentPayload>
+          }
+          deleteMany: {
+            args: Prisma.NewsIncidentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.NewsIncidentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.NewsIncidentUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsIncidentPayload>[]
+          }
+          upsert: {
+            args: Prisma.NewsIncidentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsIncidentPayload>
+          }
+          aggregate: {
+            args: Prisma.NewsIncidentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateNewsIncident>
+          }
+          groupBy: {
+            args: Prisma.NewsIncidentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<NewsIncidentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.NewsIncidentCountArgs<ExtArgs>
+            result: $Utils.Optional<NewsIncidentCountAggregateOutputType> | number
+          }
+        }
+      }
+      NewsIncidentArticle: {
+        payload: Prisma.$NewsIncidentArticlePayload<ExtArgs>
+        fields: Prisma.NewsIncidentArticleFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.NewsIncidentArticleFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsIncidentArticlePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.NewsIncidentArticleFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsIncidentArticlePayload>
+          }
+          findFirst: {
+            args: Prisma.NewsIncidentArticleFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsIncidentArticlePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.NewsIncidentArticleFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsIncidentArticlePayload>
+          }
+          findMany: {
+            args: Prisma.NewsIncidentArticleFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsIncidentArticlePayload>[]
+          }
+          create: {
+            args: Prisma.NewsIncidentArticleCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsIncidentArticlePayload>
+          }
+          createMany: {
+            args: Prisma.NewsIncidentArticleCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.NewsIncidentArticleCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsIncidentArticlePayload>[]
+          }
+          delete: {
+            args: Prisma.NewsIncidentArticleDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsIncidentArticlePayload>
+          }
+          update: {
+            args: Prisma.NewsIncidentArticleUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsIncidentArticlePayload>
+          }
+          deleteMany: {
+            args: Prisma.NewsIncidentArticleDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.NewsIncidentArticleUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.NewsIncidentArticleUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsIncidentArticlePayload>[]
+          }
+          upsert: {
+            args: Prisma.NewsIncidentArticleUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsIncidentArticlePayload>
+          }
+          aggregate: {
+            args: Prisma.NewsIncidentArticleAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateNewsIncidentArticle>
+          }
+          groupBy: {
+            args: Prisma.NewsIncidentArticleGroupByArgs<ExtArgs>
+            result: $Utils.Optional<NewsIncidentArticleGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.NewsIncidentArticleCountArgs<ExtArgs>
+            result: $Utils.Optional<NewsIncidentArticleCountAggregateOutputType> | number
           }
         }
       }
@@ -4130,6 +4556,7 @@ export namespace Prisma {
     user?: UserOmit
     communityReport?: CommunityReportOmit
     communityVerification?: CommunityVerificationOmit
+    communityMembershipAuditLog?: CommunityMembershipAuditLogOmit
     communityDispute?: CommunityDisputeOmit
     communityFlag?: CommunityFlagOmit
     session?: SessionOmit
@@ -4156,7 +4583,10 @@ export namespace Prisma {
     communityBlock?: CommunityBlockOmit
     communityContentReport?: CommunityContentReportOmit
     safetyNewsArticle?: SafetyNewsArticleOmit
+    safetyNewsSyncState?: SafetyNewsSyncStateOmit
     safetyNewsBookmark?: SafetyNewsBookmarkOmit
+    newsIncident?: NewsIncidentOmit
+    newsIncidentArticle?: NewsIncidentArticleOmit
     sosAlert?: SosAlertOmit
     safetyFacility?: SafetyFacilityOmit
     datasetMetadata?: DatasetMetadataOmit
@@ -4269,6 +4699,10 @@ export namespace Prisma {
     blocked_by_users: number
     filed_content_reports: number
     news_bookmarks: number
+    membership_audits_performed: number
+    membership_audits_received: number
+    reviewed_incidents: number
+    location_confirmed_incidents: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4298,6 +4732,10 @@ export namespace Prisma {
     blocked_by_users?: boolean | UserCountOutputTypeCountBlocked_by_usersArgs
     filed_content_reports?: boolean | UserCountOutputTypeCountFiled_content_reportsArgs
     news_bookmarks?: boolean | UserCountOutputTypeCountNews_bookmarksArgs
+    membership_audits_performed?: boolean | UserCountOutputTypeCountMembership_audits_performedArgs
+    membership_audits_received?: boolean | UserCountOutputTypeCountMembership_audits_receivedArgs
+    reviewed_incidents?: boolean | UserCountOutputTypeCountReviewed_incidentsArgs
+    location_confirmed_incidents?: boolean | UserCountOutputTypeCountLocation_confirmed_incidentsArgs
   }
 
   // Custom InputTypes
@@ -4491,6 +4929,34 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountNews_bookmarksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SafetyNewsBookmarkWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountMembership_audits_performedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommunityMembershipAuditLogWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountMembership_audits_receivedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommunityMembershipAuditLogWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountReviewed_incidentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NewsIncidentWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountLocation_confirmed_incidentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NewsIncidentWhereInput
   }
 
 
@@ -4709,6 +5175,46 @@ export namespace Prisma {
    */
   export type SafetyNewsArticleCountOutputTypeCountBookmarksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SafetyNewsBookmarkWhereInput
+  }
+
+
+  /**
+   * Count Type NewsIncidentCountOutputType
+   */
+
+  export type NewsIncidentCountOutputType = {
+    articles: number
+    linked_sources: number
+  }
+
+  export type NewsIncidentCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    articles?: boolean | NewsIncidentCountOutputTypeCountArticlesArgs
+    linked_sources?: boolean | NewsIncidentCountOutputTypeCountLinked_sourcesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * NewsIncidentCountOutputType without action
+   */
+  export type NewsIncidentCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncidentCountOutputType
+     */
+    select?: NewsIncidentCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * NewsIncidentCountOutputType without action
+   */
+  export type NewsIncidentCountOutputTypeCountArticlesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SafetyNewsArticleWhereInput
+  }
+
+  /**
+   * NewsIncidentCountOutputType without action
+   */
+  export type NewsIncidentCountOutputTypeCountLinked_sourcesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NewsIncidentArticleWhereInput
   }
 
 
@@ -5218,6 +5724,10 @@ export namespace Prisma {
     blocked_by_users?: boolean | User$blocked_by_usersArgs<ExtArgs>
     filed_content_reports?: boolean | User$filed_content_reportsArgs<ExtArgs>
     news_bookmarks?: boolean | User$news_bookmarksArgs<ExtArgs>
+    membership_audits_performed?: boolean | User$membership_audits_performedArgs<ExtArgs>
+    membership_audits_received?: boolean | User$membership_audits_receivedArgs<ExtArgs>
+    reviewed_incidents?: boolean | User$reviewed_incidentsArgs<ExtArgs>
+    location_confirmed_incidents?: boolean | User$location_confirmed_incidentsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -5380,6 +5890,10 @@ export namespace Prisma {
     blocked_by_users?: boolean | User$blocked_by_usersArgs<ExtArgs>
     filed_content_reports?: boolean | User$filed_content_reportsArgs<ExtArgs>
     news_bookmarks?: boolean | User$news_bookmarksArgs<ExtArgs>
+    membership_audits_performed?: boolean | User$membership_audits_performedArgs<ExtArgs>
+    membership_audits_received?: boolean | User$membership_audits_receivedArgs<ExtArgs>
+    reviewed_incidents?: boolean | User$reviewed_incidentsArgs<ExtArgs>
+    location_confirmed_incidents?: boolean | User$location_confirmed_incidentsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -5416,6 +5930,10 @@ export namespace Prisma {
       blocked_by_users: Prisma.$CommunityBlockPayload<ExtArgs>[]
       filed_content_reports: Prisma.$CommunityContentReportPayload<ExtArgs>[]
       news_bookmarks: Prisma.$SafetyNewsBookmarkPayload<ExtArgs>[]
+      membership_audits_performed: Prisma.$CommunityMembershipAuditLogPayload<ExtArgs>[]
+      membership_audits_received: Prisma.$CommunityMembershipAuditLogPayload<ExtArgs>[]
+      reviewed_incidents: Prisma.$NewsIncidentPayload<ExtArgs>[]
+      location_confirmed_incidents: Prisma.$NewsIncidentPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -5880,6 +6398,10 @@ export namespace Prisma {
     blocked_by_users<T extends User$blocked_by_usersArgs<ExtArgs> = {}>(args?: Subset<T, User$blocked_by_usersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityBlockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     filed_content_reports<T extends User$filed_content_reportsArgs<ExtArgs> = {}>(args?: Subset<T, User$filed_content_reportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityContentReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     news_bookmarks<T extends User$news_bookmarksArgs<ExtArgs> = {}>(args?: Subset<T, User$news_bookmarksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SafetyNewsBookmarkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    membership_audits_performed<T extends User$membership_audits_performedArgs<ExtArgs> = {}>(args?: Subset<T, User$membership_audits_performedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityMembershipAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    membership_audits_received<T extends User$membership_audits_receivedArgs<ExtArgs> = {}>(args?: Subset<T, User$membership_audits_receivedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityMembershipAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    reviewed_incidents<T extends User$reviewed_incidentsArgs<ExtArgs> = {}>(args?: Subset<T, User$reviewed_incidentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NewsIncidentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    location_confirmed_incidents<T extends User$location_confirmed_incidentsArgs<ExtArgs> = {}>(args?: Subset<T, User$location_confirmed_incidentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NewsIncidentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6996,6 +7518,102 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: SafetyNewsBookmarkScalarFieldEnum | SafetyNewsBookmarkScalarFieldEnum[]
+  }
+
+  /**
+   * User.membership_audits_performed
+   */
+  export type User$membership_audits_performedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityMembershipAuditLog
+     */
+    select?: CommunityMembershipAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityMembershipAuditLog
+     */
+    omit?: CommunityMembershipAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityMembershipAuditLogInclude<ExtArgs> | null
+    where?: CommunityMembershipAuditLogWhereInput
+    orderBy?: CommunityMembershipAuditLogOrderByWithRelationInput | CommunityMembershipAuditLogOrderByWithRelationInput[]
+    cursor?: CommunityMembershipAuditLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CommunityMembershipAuditLogScalarFieldEnum | CommunityMembershipAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * User.membership_audits_received
+   */
+  export type User$membership_audits_receivedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityMembershipAuditLog
+     */
+    select?: CommunityMembershipAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityMembershipAuditLog
+     */
+    omit?: CommunityMembershipAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityMembershipAuditLogInclude<ExtArgs> | null
+    where?: CommunityMembershipAuditLogWhereInput
+    orderBy?: CommunityMembershipAuditLogOrderByWithRelationInput | CommunityMembershipAuditLogOrderByWithRelationInput[]
+    cursor?: CommunityMembershipAuditLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CommunityMembershipAuditLogScalarFieldEnum | CommunityMembershipAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * User.reviewed_incidents
+   */
+  export type User$reviewed_incidentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncident
+     */
+    select?: NewsIncidentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncident
+     */
+    omit?: NewsIncidentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentInclude<ExtArgs> | null
+    where?: NewsIncidentWhereInput
+    orderBy?: NewsIncidentOrderByWithRelationInput | NewsIncidentOrderByWithRelationInput[]
+    cursor?: NewsIncidentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: NewsIncidentScalarFieldEnum | NewsIncidentScalarFieldEnum[]
+  }
+
+  /**
+   * User.location_confirmed_incidents
+   */
+  export type User$location_confirmed_incidentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncident
+     */
+    select?: NewsIncidentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncident
+     */
+    omit?: NewsIncidentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentInclude<ExtArgs> | null
+    where?: NewsIncidentWhereInput
+    orderBy?: NewsIncidentOrderByWithRelationInput | NewsIncidentOrderByWithRelationInput[]
+    cursor?: NewsIncidentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: NewsIncidentScalarFieldEnum | NewsIncidentScalarFieldEnum[]
   }
 
   /**
@@ -9400,6 +10018,1111 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: CommunityVerificationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CommunityMembershipAuditLog
+   */
+
+  export type AggregateCommunityMembershipAuditLog = {
+    _count: CommunityMembershipAuditLogCountAggregateOutputType | null
+    _min: CommunityMembershipAuditLogMinAggregateOutputType | null
+    _max: CommunityMembershipAuditLogMaxAggregateOutputType | null
+  }
+
+  export type CommunityMembershipAuditLogMinAggregateOutputType = {
+    id: string | null
+    profile_id: string | null
+    user_id: string | null
+    reviewer_id: string | null
+    previous_status: $Enums.CommunityMembershipStatus | null
+    new_status: $Enums.CommunityMembershipStatus | null
+    notes: string | null
+    created_at: Date | null
+  }
+
+  export type CommunityMembershipAuditLogMaxAggregateOutputType = {
+    id: string | null
+    profile_id: string | null
+    user_id: string | null
+    reviewer_id: string | null
+    previous_status: $Enums.CommunityMembershipStatus | null
+    new_status: $Enums.CommunityMembershipStatus | null
+    notes: string | null
+    created_at: Date | null
+  }
+
+  export type CommunityMembershipAuditLogCountAggregateOutputType = {
+    id: number
+    profile_id: number
+    user_id: number
+    reviewer_id: number
+    previous_status: number
+    new_status: number
+    notes: number
+    created_at: number
+    _all: number
+  }
+
+
+  export type CommunityMembershipAuditLogMinAggregateInputType = {
+    id?: true
+    profile_id?: true
+    user_id?: true
+    reviewer_id?: true
+    previous_status?: true
+    new_status?: true
+    notes?: true
+    created_at?: true
+  }
+
+  export type CommunityMembershipAuditLogMaxAggregateInputType = {
+    id?: true
+    profile_id?: true
+    user_id?: true
+    reviewer_id?: true
+    previous_status?: true
+    new_status?: true
+    notes?: true
+    created_at?: true
+  }
+
+  export type CommunityMembershipAuditLogCountAggregateInputType = {
+    id?: true
+    profile_id?: true
+    user_id?: true
+    reviewer_id?: true
+    previous_status?: true
+    new_status?: true
+    notes?: true
+    created_at?: true
+    _all?: true
+  }
+
+  export type CommunityMembershipAuditLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CommunityMembershipAuditLog to aggregate.
+     */
+    where?: CommunityMembershipAuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityMembershipAuditLogs to fetch.
+     */
+    orderBy?: CommunityMembershipAuditLogOrderByWithRelationInput | CommunityMembershipAuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CommunityMembershipAuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityMembershipAuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityMembershipAuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CommunityMembershipAuditLogs
+    **/
+    _count?: true | CommunityMembershipAuditLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CommunityMembershipAuditLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CommunityMembershipAuditLogMaxAggregateInputType
+  }
+
+  export type GetCommunityMembershipAuditLogAggregateType<T extends CommunityMembershipAuditLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateCommunityMembershipAuditLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCommunityMembershipAuditLog[P]>
+      : GetScalarType<T[P], AggregateCommunityMembershipAuditLog[P]>
+  }
+
+
+
+
+  export type CommunityMembershipAuditLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommunityMembershipAuditLogWhereInput
+    orderBy?: CommunityMembershipAuditLogOrderByWithAggregationInput | CommunityMembershipAuditLogOrderByWithAggregationInput[]
+    by: CommunityMembershipAuditLogScalarFieldEnum[] | CommunityMembershipAuditLogScalarFieldEnum
+    having?: CommunityMembershipAuditLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CommunityMembershipAuditLogCountAggregateInputType | true
+    _min?: CommunityMembershipAuditLogMinAggregateInputType
+    _max?: CommunityMembershipAuditLogMaxAggregateInputType
+  }
+
+  export type CommunityMembershipAuditLogGroupByOutputType = {
+    id: string
+    profile_id: string
+    user_id: string
+    reviewer_id: string
+    previous_status: $Enums.CommunityMembershipStatus
+    new_status: $Enums.CommunityMembershipStatus
+    notes: string | null
+    created_at: Date
+    _count: CommunityMembershipAuditLogCountAggregateOutputType | null
+    _min: CommunityMembershipAuditLogMinAggregateOutputType | null
+    _max: CommunityMembershipAuditLogMaxAggregateOutputType | null
+  }
+
+  type GetCommunityMembershipAuditLogGroupByPayload<T extends CommunityMembershipAuditLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CommunityMembershipAuditLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CommunityMembershipAuditLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CommunityMembershipAuditLogGroupByOutputType[P]>
+            : GetScalarType<T[P], CommunityMembershipAuditLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CommunityMembershipAuditLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    profile_id?: boolean
+    user_id?: boolean
+    reviewer_id?: boolean
+    previous_status?: boolean
+    new_status?: boolean
+    notes?: boolean
+    created_at?: boolean
+    reviewer?: boolean | UserDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["communityMembershipAuditLog"]>
+
+  export type CommunityMembershipAuditLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    profile_id?: boolean
+    user_id?: boolean
+    reviewer_id?: boolean
+    previous_status?: boolean
+    new_status?: boolean
+    notes?: boolean
+    created_at?: boolean
+    reviewer?: boolean | UserDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["communityMembershipAuditLog"]>
+
+  export type CommunityMembershipAuditLogSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    profile_id?: boolean
+    user_id?: boolean
+    reviewer_id?: boolean
+    previous_status?: boolean
+    new_status?: boolean
+    notes?: boolean
+    created_at?: boolean
+    reviewer?: boolean | UserDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["communityMembershipAuditLog"]>
+
+  export type CommunityMembershipAuditLogSelectScalar = {
+    id?: boolean
+    profile_id?: boolean
+    user_id?: boolean
+    reviewer_id?: boolean
+    previous_status?: boolean
+    new_status?: boolean
+    notes?: boolean
+    created_at?: boolean
+  }
+
+  export type CommunityMembershipAuditLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "profile_id" | "user_id" | "reviewer_id" | "previous_status" | "new_status" | "notes" | "created_at", ExtArgs["result"]["communityMembershipAuditLog"]>
+  export type CommunityMembershipAuditLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    reviewer?: boolean | UserDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CommunityMembershipAuditLogIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    reviewer?: boolean | UserDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CommunityMembershipAuditLogIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    reviewer?: boolean | UserDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $CommunityMembershipAuditLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CommunityMembershipAuditLog"
+    objects: {
+      reviewer: Prisma.$UserPayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      profile_id: string
+      user_id: string
+      reviewer_id: string
+      previous_status: $Enums.CommunityMembershipStatus
+      new_status: $Enums.CommunityMembershipStatus
+      notes: string | null
+      created_at: Date
+    }, ExtArgs["result"]["communityMembershipAuditLog"]>
+    composites: {}
+  }
+
+  type CommunityMembershipAuditLogGetPayload<S extends boolean | null | undefined | CommunityMembershipAuditLogDefaultArgs> = $Result.GetResult<Prisma.$CommunityMembershipAuditLogPayload, S>
+
+  type CommunityMembershipAuditLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CommunityMembershipAuditLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CommunityMembershipAuditLogCountAggregateInputType | true
+    }
+
+  export interface CommunityMembershipAuditLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CommunityMembershipAuditLog'], meta: { name: 'CommunityMembershipAuditLog' } }
+    /**
+     * Find zero or one CommunityMembershipAuditLog that matches the filter.
+     * @param {CommunityMembershipAuditLogFindUniqueArgs} args - Arguments to find a CommunityMembershipAuditLog
+     * @example
+     * // Get one CommunityMembershipAuditLog
+     * const communityMembershipAuditLog = await prisma.communityMembershipAuditLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CommunityMembershipAuditLogFindUniqueArgs>(args: SelectSubset<T, CommunityMembershipAuditLogFindUniqueArgs<ExtArgs>>): Prisma__CommunityMembershipAuditLogClient<$Result.GetResult<Prisma.$CommunityMembershipAuditLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CommunityMembershipAuditLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CommunityMembershipAuditLogFindUniqueOrThrowArgs} args - Arguments to find a CommunityMembershipAuditLog
+     * @example
+     * // Get one CommunityMembershipAuditLog
+     * const communityMembershipAuditLog = await prisma.communityMembershipAuditLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CommunityMembershipAuditLogFindUniqueOrThrowArgs>(args: SelectSubset<T, CommunityMembershipAuditLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CommunityMembershipAuditLogClient<$Result.GetResult<Prisma.$CommunityMembershipAuditLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CommunityMembershipAuditLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityMembershipAuditLogFindFirstArgs} args - Arguments to find a CommunityMembershipAuditLog
+     * @example
+     * // Get one CommunityMembershipAuditLog
+     * const communityMembershipAuditLog = await prisma.communityMembershipAuditLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CommunityMembershipAuditLogFindFirstArgs>(args?: SelectSubset<T, CommunityMembershipAuditLogFindFirstArgs<ExtArgs>>): Prisma__CommunityMembershipAuditLogClient<$Result.GetResult<Prisma.$CommunityMembershipAuditLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CommunityMembershipAuditLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityMembershipAuditLogFindFirstOrThrowArgs} args - Arguments to find a CommunityMembershipAuditLog
+     * @example
+     * // Get one CommunityMembershipAuditLog
+     * const communityMembershipAuditLog = await prisma.communityMembershipAuditLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CommunityMembershipAuditLogFindFirstOrThrowArgs>(args?: SelectSubset<T, CommunityMembershipAuditLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__CommunityMembershipAuditLogClient<$Result.GetResult<Prisma.$CommunityMembershipAuditLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CommunityMembershipAuditLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityMembershipAuditLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CommunityMembershipAuditLogs
+     * const communityMembershipAuditLogs = await prisma.communityMembershipAuditLog.findMany()
+     * 
+     * // Get first 10 CommunityMembershipAuditLogs
+     * const communityMembershipAuditLogs = await prisma.communityMembershipAuditLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const communityMembershipAuditLogWithIdOnly = await prisma.communityMembershipAuditLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CommunityMembershipAuditLogFindManyArgs>(args?: SelectSubset<T, CommunityMembershipAuditLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityMembershipAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CommunityMembershipAuditLog.
+     * @param {CommunityMembershipAuditLogCreateArgs} args - Arguments to create a CommunityMembershipAuditLog.
+     * @example
+     * // Create one CommunityMembershipAuditLog
+     * const CommunityMembershipAuditLog = await prisma.communityMembershipAuditLog.create({
+     *   data: {
+     *     // ... data to create a CommunityMembershipAuditLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends CommunityMembershipAuditLogCreateArgs>(args: SelectSubset<T, CommunityMembershipAuditLogCreateArgs<ExtArgs>>): Prisma__CommunityMembershipAuditLogClient<$Result.GetResult<Prisma.$CommunityMembershipAuditLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CommunityMembershipAuditLogs.
+     * @param {CommunityMembershipAuditLogCreateManyArgs} args - Arguments to create many CommunityMembershipAuditLogs.
+     * @example
+     * // Create many CommunityMembershipAuditLogs
+     * const communityMembershipAuditLog = await prisma.communityMembershipAuditLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CommunityMembershipAuditLogCreateManyArgs>(args?: SelectSubset<T, CommunityMembershipAuditLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CommunityMembershipAuditLogs and returns the data saved in the database.
+     * @param {CommunityMembershipAuditLogCreateManyAndReturnArgs} args - Arguments to create many CommunityMembershipAuditLogs.
+     * @example
+     * // Create many CommunityMembershipAuditLogs
+     * const communityMembershipAuditLog = await prisma.communityMembershipAuditLog.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CommunityMembershipAuditLogs and only return the `id`
+     * const communityMembershipAuditLogWithIdOnly = await prisma.communityMembershipAuditLog.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CommunityMembershipAuditLogCreateManyAndReturnArgs>(args?: SelectSubset<T, CommunityMembershipAuditLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityMembershipAuditLogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CommunityMembershipAuditLog.
+     * @param {CommunityMembershipAuditLogDeleteArgs} args - Arguments to delete one CommunityMembershipAuditLog.
+     * @example
+     * // Delete one CommunityMembershipAuditLog
+     * const CommunityMembershipAuditLog = await prisma.communityMembershipAuditLog.delete({
+     *   where: {
+     *     // ... filter to delete one CommunityMembershipAuditLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CommunityMembershipAuditLogDeleteArgs>(args: SelectSubset<T, CommunityMembershipAuditLogDeleteArgs<ExtArgs>>): Prisma__CommunityMembershipAuditLogClient<$Result.GetResult<Prisma.$CommunityMembershipAuditLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CommunityMembershipAuditLog.
+     * @param {CommunityMembershipAuditLogUpdateArgs} args - Arguments to update one CommunityMembershipAuditLog.
+     * @example
+     * // Update one CommunityMembershipAuditLog
+     * const communityMembershipAuditLog = await prisma.communityMembershipAuditLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CommunityMembershipAuditLogUpdateArgs>(args: SelectSubset<T, CommunityMembershipAuditLogUpdateArgs<ExtArgs>>): Prisma__CommunityMembershipAuditLogClient<$Result.GetResult<Prisma.$CommunityMembershipAuditLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CommunityMembershipAuditLogs.
+     * @param {CommunityMembershipAuditLogDeleteManyArgs} args - Arguments to filter CommunityMembershipAuditLogs to delete.
+     * @example
+     * // Delete a few CommunityMembershipAuditLogs
+     * const { count } = await prisma.communityMembershipAuditLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CommunityMembershipAuditLogDeleteManyArgs>(args?: SelectSubset<T, CommunityMembershipAuditLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CommunityMembershipAuditLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityMembershipAuditLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CommunityMembershipAuditLogs
+     * const communityMembershipAuditLog = await prisma.communityMembershipAuditLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CommunityMembershipAuditLogUpdateManyArgs>(args: SelectSubset<T, CommunityMembershipAuditLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CommunityMembershipAuditLogs and returns the data updated in the database.
+     * @param {CommunityMembershipAuditLogUpdateManyAndReturnArgs} args - Arguments to update many CommunityMembershipAuditLogs.
+     * @example
+     * // Update many CommunityMembershipAuditLogs
+     * const communityMembershipAuditLog = await prisma.communityMembershipAuditLog.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CommunityMembershipAuditLogs and only return the `id`
+     * const communityMembershipAuditLogWithIdOnly = await prisma.communityMembershipAuditLog.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CommunityMembershipAuditLogUpdateManyAndReturnArgs>(args: SelectSubset<T, CommunityMembershipAuditLogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityMembershipAuditLogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CommunityMembershipAuditLog.
+     * @param {CommunityMembershipAuditLogUpsertArgs} args - Arguments to update or create a CommunityMembershipAuditLog.
+     * @example
+     * // Update or create a CommunityMembershipAuditLog
+     * const communityMembershipAuditLog = await prisma.communityMembershipAuditLog.upsert({
+     *   create: {
+     *     // ... data to create a CommunityMembershipAuditLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CommunityMembershipAuditLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CommunityMembershipAuditLogUpsertArgs>(args: SelectSubset<T, CommunityMembershipAuditLogUpsertArgs<ExtArgs>>): Prisma__CommunityMembershipAuditLogClient<$Result.GetResult<Prisma.$CommunityMembershipAuditLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CommunityMembershipAuditLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityMembershipAuditLogCountArgs} args - Arguments to filter CommunityMembershipAuditLogs to count.
+     * @example
+     * // Count the number of CommunityMembershipAuditLogs
+     * const count = await prisma.communityMembershipAuditLog.count({
+     *   where: {
+     *     // ... the filter for the CommunityMembershipAuditLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends CommunityMembershipAuditLogCountArgs>(
+      args?: Subset<T, CommunityMembershipAuditLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CommunityMembershipAuditLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CommunityMembershipAuditLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityMembershipAuditLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CommunityMembershipAuditLogAggregateArgs>(args: Subset<T, CommunityMembershipAuditLogAggregateArgs>): Prisma.PrismaPromise<GetCommunityMembershipAuditLogAggregateType<T>>
+
+    /**
+     * Group by CommunityMembershipAuditLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityMembershipAuditLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CommunityMembershipAuditLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CommunityMembershipAuditLogGroupByArgs['orderBy'] }
+        : { orderBy?: CommunityMembershipAuditLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CommunityMembershipAuditLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCommunityMembershipAuditLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CommunityMembershipAuditLog model
+   */
+  readonly fields: CommunityMembershipAuditLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CommunityMembershipAuditLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CommunityMembershipAuditLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    reviewer<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CommunityMembershipAuditLog model
+   */
+  interface CommunityMembershipAuditLogFieldRefs {
+    readonly id: FieldRef<"CommunityMembershipAuditLog", 'String'>
+    readonly profile_id: FieldRef<"CommunityMembershipAuditLog", 'String'>
+    readonly user_id: FieldRef<"CommunityMembershipAuditLog", 'String'>
+    readonly reviewer_id: FieldRef<"CommunityMembershipAuditLog", 'String'>
+    readonly previous_status: FieldRef<"CommunityMembershipAuditLog", 'CommunityMembershipStatus'>
+    readonly new_status: FieldRef<"CommunityMembershipAuditLog", 'CommunityMembershipStatus'>
+    readonly notes: FieldRef<"CommunityMembershipAuditLog", 'String'>
+    readonly created_at: FieldRef<"CommunityMembershipAuditLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CommunityMembershipAuditLog findUnique
+   */
+  export type CommunityMembershipAuditLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityMembershipAuditLog
+     */
+    select?: CommunityMembershipAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityMembershipAuditLog
+     */
+    omit?: CommunityMembershipAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityMembershipAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityMembershipAuditLog to fetch.
+     */
+    where: CommunityMembershipAuditLogWhereUniqueInput
+  }
+
+  /**
+   * CommunityMembershipAuditLog findUniqueOrThrow
+   */
+  export type CommunityMembershipAuditLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityMembershipAuditLog
+     */
+    select?: CommunityMembershipAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityMembershipAuditLog
+     */
+    omit?: CommunityMembershipAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityMembershipAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityMembershipAuditLog to fetch.
+     */
+    where: CommunityMembershipAuditLogWhereUniqueInput
+  }
+
+  /**
+   * CommunityMembershipAuditLog findFirst
+   */
+  export type CommunityMembershipAuditLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityMembershipAuditLog
+     */
+    select?: CommunityMembershipAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityMembershipAuditLog
+     */
+    omit?: CommunityMembershipAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityMembershipAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityMembershipAuditLog to fetch.
+     */
+    where?: CommunityMembershipAuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityMembershipAuditLogs to fetch.
+     */
+    orderBy?: CommunityMembershipAuditLogOrderByWithRelationInput | CommunityMembershipAuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CommunityMembershipAuditLogs.
+     */
+    cursor?: CommunityMembershipAuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityMembershipAuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityMembershipAuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CommunityMembershipAuditLogs.
+     */
+    distinct?: CommunityMembershipAuditLogScalarFieldEnum | CommunityMembershipAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityMembershipAuditLog findFirstOrThrow
+   */
+  export type CommunityMembershipAuditLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityMembershipAuditLog
+     */
+    select?: CommunityMembershipAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityMembershipAuditLog
+     */
+    omit?: CommunityMembershipAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityMembershipAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityMembershipAuditLog to fetch.
+     */
+    where?: CommunityMembershipAuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityMembershipAuditLogs to fetch.
+     */
+    orderBy?: CommunityMembershipAuditLogOrderByWithRelationInput | CommunityMembershipAuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CommunityMembershipAuditLogs.
+     */
+    cursor?: CommunityMembershipAuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityMembershipAuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityMembershipAuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CommunityMembershipAuditLogs.
+     */
+    distinct?: CommunityMembershipAuditLogScalarFieldEnum | CommunityMembershipAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityMembershipAuditLog findMany
+   */
+  export type CommunityMembershipAuditLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityMembershipAuditLog
+     */
+    select?: CommunityMembershipAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityMembershipAuditLog
+     */
+    omit?: CommunityMembershipAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityMembershipAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityMembershipAuditLogs to fetch.
+     */
+    where?: CommunityMembershipAuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityMembershipAuditLogs to fetch.
+     */
+    orderBy?: CommunityMembershipAuditLogOrderByWithRelationInput | CommunityMembershipAuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CommunityMembershipAuditLogs.
+     */
+    cursor?: CommunityMembershipAuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityMembershipAuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityMembershipAuditLogs.
+     */
+    skip?: number
+    distinct?: CommunityMembershipAuditLogScalarFieldEnum | CommunityMembershipAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityMembershipAuditLog create
+   */
+  export type CommunityMembershipAuditLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityMembershipAuditLog
+     */
+    select?: CommunityMembershipAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityMembershipAuditLog
+     */
+    omit?: CommunityMembershipAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityMembershipAuditLogInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CommunityMembershipAuditLog.
+     */
+    data: XOR<CommunityMembershipAuditLogCreateInput, CommunityMembershipAuditLogUncheckedCreateInput>
+  }
+
+  /**
+   * CommunityMembershipAuditLog createMany
+   */
+  export type CommunityMembershipAuditLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CommunityMembershipAuditLogs.
+     */
+    data: CommunityMembershipAuditLogCreateManyInput | CommunityMembershipAuditLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CommunityMembershipAuditLog createManyAndReturn
+   */
+  export type CommunityMembershipAuditLogCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityMembershipAuditLog
+     */
+    select?: CommunityMembershipAuditLogSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityMembershipAuditLog
+     */
+    omit?: CommunityMembershipAuditLogOmit<ExtArgs> | null
+    /**
+     * The data used to create many CommunityMembershipAuditLogs.
+     */
+    data: CommunityMembershipAuditLogCreateManyInput | CommunityMembershipAuditLogCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityMembershipAuditLogIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CommunityMembershipAuditLog update
+   */
+  export type CommunityMembershipAuditLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityMembershipAuditLog
+     */
+    select?: CommunityMembershipAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityMembershipAuditLog
+     */
+    omit?: CommunityMembershipAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityMembershipAuditLogInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CommunityMembershipAuditLog.
+     */
+    data: XOR<CommunityMembershipAuditLogUpdateInput, CommunityMembershipAuditLogUncheckedUpdateInput>
+    /**
+     * Choose, which CommunityMembershipAuditLog to update.
+     */
+    where: CommunityMembershipAuditLogWhereUniqueInput
+  }
+
+  /**
+   * CommunityMembershipAuditLog updateMany
+   */
+  export type CommunityMembershipAuditLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CommunityMembershipAuditLogs.
+     */
+    data: XOR<CommunityMembershipAuditLogUpdateManyMutationInput, CommunityMembershipAuditLogUncheckedUpdateManyInput>
+    /**
+     * Filter which CommunityMembershipAuditLogs to update
+     */
+    where?: CommunityMembershipAuditLogWhereInput
+    /**
+     * Limit how many CommunityMembershipAuditLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CommunityMembershipAuditLog updateManyAndReturn
+   */
+  export type CommunityMembershipAuditLogUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityMembershipAuditLog
+     */
+    select?: CommunityMembershipAuditLogSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityMembershipAuditLog
+     */
+    omit?: CommunityMembershipAuditLogOmit<ExtArgs> | null
+    /**
+     * The data used to update CommunityMembershipAuditLogs.
+     */
+    data: XOR<CommunityMembershipAuditLogUpdateManyMutationInput, CommunityMembershipAuditLogUncheckedUpdateManyInput>
+    /**
+     * Filter which CommunityMembershipAuditLogs to update
+     */
+    where?: CommunityMembershipAuditLogWhereInput
+    /**
+     * Limit how many CommunityMembershipAuditLogs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityMembershipAuditLogIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CommunityMembershipAuditLog upsert
+   */
+  export type CommunityMembershipAuditLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityMembershipAuditLog
+     */
+    select?: CommunityMembershipAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityMembershipAuditLog
+     */
+    omit?: CommunityMembershipAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityMembershipAuditLogInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CommunityMembershipAuditLog to update in case it exists.
+     */
+    where: CommunityMembershipAuditLogWhereUniqueInput
+    /**
+     * In case the CommunityMembershipAuditLog found by the `where` argument doesn't exist, create a new CommunityMembershipAuditLog with this data.
+     */
+    create: XOR<CommunityMembershipAuditLogCreateInput, CommunityMembershipAuditLogUncheckedCreateInput>
+    /**
+     * In case the CommunityMembershipAuditLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CommunityMembershipAuditLogUpdateInput, CommunityMembershipAuditLogUncheckedUpdateInput>
+  }
+
+  /**
+   * CommunityMembershipAuditLog delete
+   */
+  export type CommunityMembershipAuditLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityMembershipAuditLog
+     */
+    select?: CommunityMembershipAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityMembershipAuditLog
+     */
+    omit?: CommunityMembershipAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityMembershipAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter which CommunityMembershipAuditLog to delete.
+     */
+    where: CommunityMembershipAuditLogWhereUniqueInput
+  }
+
+  /**
+   * CommunityMembershipAuditLog deleteMany
+   */
+  export type CommunityMembershipAuditLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CommunityMembershipAuditLogs to delete
+     */
+    where?: CommunityMembershipAuditLogWhereInput
+    /**
+     * Limit how many CommunityMembershipAuditLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CommunityMembershipAuditLog without action
+   */
+  export type CommunityMembershipAuditLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityMembershipAuditLog
+     */
+    select?: CommunityMembershipAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityMembershipAuditLog
+     */
+    omit?: CommunityMembershipAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityMembershipAuditLogInclude<ExtArgs> | null
   }
 
 
@@ -37350,6 +39073,8 @@ export namespace Prisma {
     status: $Enums.SafetyNewsStatus | null
     content_warning: string | null
     source_type: string | null
+    provider_id: string | null
+    incident_id: string | null
     published_at: Date | null
     created_at: Date | null
     updated_at: Date | null
@@ -37368,6 +39093,8 @@ export namespace Prisma {
     status: $Enums.SafetyNewsStatus | null
     content_warning: string | null
     source_type: string | null
+    provider_id: string | null
+    incident_id: string | null
     published_at: Date | null
     created_at: Date | null
     updated_at: Date | null
@@ -37386,6 +39113,8 @@ export namespace Prisma {
     status: number
     content_warning: number
     source_type: number
+    provider_id: number
+    incident_id: number
     published_at: number
     created_at: number
     updated_at: number
@@ -37406,6 +39135,8 @@ export namespace Prisma {
     status?: true
     content_warning?: true
     source_type?: true
+    provider_id?: true
+    incident_id?: true
     published_at?: true
     created_at?: true
     updated_at?: true
@@ -37424,6 +39155,8 @@ export namespace Prisma {
     status?: true
     content_warning?: true
     source_type?: true
+    provider_id?: true
+    incident_id?: true
     published_at?: true
     created_at?: true
     updated_at?: true
@@ -37442,6 +39175,8 @@ export namespace Prisma {
     status?: true
     content_warning?: true
     source_type?: true
+    provider_id?: true
+    incident_id?: true
     published_at?: true
     created_at?: true
     updated_at?: true
@@ -37533,6 +39268,8 @@ export namespace Prisma {
     status: $Enums.SafetyNewsStatus
     content_warning: string | null
     source_type: string
+    provider_id: string | null
+    incident_id: string | null
     published_at: Date
     created_at: Date
     updated_at: Date
@@ -37568,9 +39305,12 @@ export namespace Prisma {
     status?: boolean
     content_warning?: boolean
     source_type?: boolean
+    provider_id?: boolean
+    incident_id?: boolean
     published_at?: boolean
     created_at?: boolean
     updated_at?: boolean
+    incident?: boolean | SafetyNewsArticle$incidentArgs<ExtArgs>
     bookmarks?: boolean | SafetyNewsArticle$bookmarksArgs<ExtArgs>
     _count?: boolean | SafetyNewsArticleCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["safetyNewsArticle"]>
@@ -37588,9 +39328,12 @@ export namespace Prisma {
     status?: boolean
     content_warning?: boolean
     source_type?: boolean
+    provider_id?: boolean
+    incident_id?: boolean
     published_at?: boolean
     created_at?: boolean
     updated_at?: boolean
+    incident?: boolean | SafetyNewsArticle$incidentArgs<ExtArgs>
   }, ExtArgs["result"]["safetyNewsArticle"]>
 
   export type SafetyNewsArticleSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -37606,9 +39349,12 @@ export namespace Prisma {
     status?: boolean
     content_warning?: boolean
     source_type?: boolean
+    provider_id?: boolean
+    incident_id?: boolean
     published_at?: boolean
     created_at?: boolean
     updated_at?: boolean
+    incident?: boolean | SafetyNewsArticle$incidentArgs<ExtArgs>
   }, ExtArgs["result"]["safetyNewsArticle"]>
 
   export type SafetyNewsArticleSelectScalar = {
@@ -37624,22 +39370,30 @@ export namespace Prisma {
     status?: boolean
     content_warning?: boolean
     source_type?: boolean
+    provider_id?: boolean
+    incident_id?: boolean
     published_at?: boolean
     created_at?: boolean
     updated_at?: boolean
   }
 
-  export type SafetyNewsArticleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "summary" | "content" | "source_name" | "source_url" | "thumbnail_url" | "location_tag" | "category" | "status" | "content_warning" | "source_type" | "published_at" | "created_at" | "updated_at", ExtArgs["result"]["safetyNewsArticle"]>
+  export type SafetyNewsArticleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "summary" | "content" | "source_name" | "source_url" | "thumbnail_url" | "location_tag" | "category" | "status" | "content_warning" | "source_type" | "provider_id" | "incident_id" | "published_at" | "created_at" | "updated_at", ExtArgs["result"]["safetyNewsArticle"]>
   export type SafetyNewsArticleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    incident?: boolean | SafetyNewsArticle$incidentArgs<ExtArgs>
     bookmarks?: boolean | SafetyNewsArticle$bookmarksArgs<ExtArgs>
     _count?: boolean | SafetyNewsArticleCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type SafetyNewsArticleIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
-  export type SafetyNewsArticleIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type SafetyNewsArticleIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    incident?: boolean | SafetyNewsArticle$incidentArgs<ExtArgs>
+  }
+  export type SafetyNewsArticleIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    incident?: boolean | SafetyNewsArticle$incidentArgs<ExtArgs>
+  }
 
   export type $SafetyNewsArticlePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "SafetyNewsArticle"
     objects: {
+      incident: Prisma.$NewsIncidentPayload<ExtArgs> | null
       bookmarks: Prisma.$SafetyNewsBookmarkPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -37655,6 +39409,8 @@ export namespace Prisma {
       status: $Enums.SafetyNewsStatus
       content_warning: string | null
       source_type: string
+      provider_id: string | null
+      incident_id: string | null
       published_at: Date
       created_at: Date
       updated_at: Date
@@ -38052,6 +39808,7 @@ export namespace Prisma {
    */
   export interface Prisma__SafetyNewsArticleClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    incident<T extends SafetyNewsArticle$incidentArgs<ExtArgs> = {}>(args?: Subset<T, SafetyNewsArticle$incidentArgs<ExtArgs>>): Prisma__NewsIncidentClient<$Result.GetResult<Prisma.$NewsIncidentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     bookmarks<T extends SafetyNewsArticle$bookmarksArgs<ExtArgs> = {}>(args?: Subset<T, SafetyNewsArticle$bookmarksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SafetyNewsBookmarkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -38094,6 +39851,8 @@ export namespace Prisma {
     readonly status: FieldRef<"SafetyNewsArticle", 'SafetyNewsStatus'>
     readonly content_warning: FieldRef<"SafetyNewsArticle", 'String'>
     readonly source_type: FieldRef<"SafetyNewsArticle", 'String'>
+    readonly provider_id: FieldRef<"SafetyNewsArticle", 'String'>
+    readonly incident_id: FieldRef<"SafetyNewsArticle", 'String'>
     readonly published_at: FieldRef<"SafetyNewsArticle", 'DateTime'>
     readonly created_at: FieldRef<"SafetyNewsArticle", 'DateTime'>
     readonly updated_at: FieldRef<"SafetyNewsArticle", 'DateTime'>
@@ -38346,6 +40105,10 @@ export namespace Prisma {
      */
     data: SafetyNewsArticleCreateManyInput | SafetyNewsArticleCreateManyInput[]
     skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SafetyNewsArticleIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -38416,6 +40179,10 @@ export namespace Prisma {
      * Limit how many SafetyNewsArticles to update.
      */
     limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SafetyNewsArticleIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -38485,6 +40252,25 @@ export namespace Prisma {
   }
 
   /**
+   * SafetyNewsArticle.incident
+   */
+  export type SafetyNewsArticle$incidentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncident
+     */
+    select?: NewsIncidentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncident
+     */
+    omit?: NewsIncidentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentInclude<ExtArgs> | null
+    where?: NewsIncidentWhereInput
+  }
+
+  /**
    * SafetyNewsArticle.bookmarks
    */
   export type SafetyNewsArticle$bookmarksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -38524,6 +40310,1048 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: SafetyNewsArticleInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SafetyNewsSyncState
+   */
+
+  export type AggregateSafetyNewsSyncState = {
+    _count: SafetyNewsSyncStateCountAggregateOutputType | null
+    _avg: SafetyNewsSyncStateAvgAggregateOutputType | null
+    _sum: SafetyNewsSyncStateSumAggregateOutputType | null
+    _min: SafetyNewsSyncStateMinAggregateOutputType | null
+    _max: SafetyNewsSyncStateMaxAggregateOutputType | null
+  }
+
+  export type SafetyNewsSyncStateAvgAggregateOutputType = {
+    articles_ingested: number | null
+  }
+
+  export type SafetyNewsSyncStateSumAggregateOutputType = {
+    articles_ingested: number | null
+  }
+
+  export type SafetyNewsSyncStateMinAggregateOutputType = {
+    id: string | null
+    last_synced_at: Date | null
+    last_status: string | null
+    last_error: string | null
+    articles_ingested: number | null
+    updated_at: Date | null
+  }
+
+  export type SafetyNewsSyncStateMaxAggregateOutputType = {
+    id: string | null
+    last_synced_at: Date | null
+    last_status: string | null
+    last_error: string | null
+    articles_ingested: number | null
+    updated_at: Date | null
+  }
+
+  export type SafetyNewsSyncStateCountAggregateOutputType = {
+    id: number
+    last_synced_at: number
+    last_status: number
+    last_error: number
+    articles_ingested: number
+    updated_at: number
+    _all: number
+  }
+
+
+  export type SafetyNewsSyncStateAvgAggregateInputType = {
+    articles_ingested?: true
+  }
+
+  export type SafetyNewsSyncStateSumAggregateInputType = {
+    articles_ingested?: true
+  }
+
+  export type SafetyNewsSyncStateMinAggregateInputType = {
+    id?: true
+    last_synced_at?: true
+    last_status?: true
+    last_error?: true
+    articles_ingested?: true
+    updated_at?: true
+  }
+
+  export type SafetyNewsSyncStateMaxAggregateInputType = {
+    id?: true
+    last_synced_at?: true
+    last_status?: true
+    last_error?: true
+    articles_ingested?: true
+    updated_at?: true
+  }
+
+  export type SafetyNewsSyncStateCountAggregateInputType = {
+    id?: true
+    last_synced_at?: true
+    last_status?: true
+    last_error?: true
+    articles_ingested?: true
+    updated_at?: true
+    _all?: true
+  }
+
+  export type SafetyNewsSyncStateAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SafetyNewsSyncState to aggregate.
+     */
+    where?: SafetyNewsSyncStateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SafetyNewsSyncStates to fetch.
+     */
+    orderBy?: SafetyNewsSyncStateOrderByWithRelationInput | SafetyNewsSyncStateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SafetyNewsSyncStateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SafetyNewsSyncStates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SafetyNewsSyncStates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SafetyNewsSyncStates
+    **/
+    _count?: true | SafetyNewsSyncStateCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SafetyNewsSyncStateAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SafetyNewsSyncStateSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SafetyNewsSyncStateMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SafetyNewsSyncStateMaxAggregateInputType
+  }
+
+  export type GetSafetyNewsSyncStateAggregateType<T extends SafetyNewsSyncStateAggregateArgs> = {
+        [P in keyof T & keyof AggregateSafetyNewsSyncState]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSafetyNewsSyncState[P]>
+      : GetScalarType<T[P], AggregateSafetyNewsSyncState[P]>
+  }
+
+
+
+
+  export type SafetyNewsSyncStateGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SafetyNewsSyncStateWhereInput
+    orderBy?: SafetyNewsSyncStateOrderByWithAggregationInput | SafetyNewsSyncStateOrderByWithAggregationInput[]
+    by: SafetyNewsSyncStateScalarFieldEnum[] | SafetyNewsSyncStateScalarFieldEnum
+    having?: SafetyNewsSyncStateScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SafetyNewsSyncStateCountAggregateInputType | true
+    _avg?: SafetyNewsSyncStateAvgAggregateInputType
+    _sum?: SafetyNewsSyncStateSumAggregateInputType
+    _min?: SafetyNewsSyncStateMinAggregateInputType
+    _max?: SafetyNewsSyncStateMaxAggregateInputType
+  }
+
+  export type SafetyNewsSyncStateGroupByOutputType = {
+    id: string
+    last_synced_at: Date | null
+    last_status: string
+    last_error: string | null
+    articles_ingested: number
+    updated_at: Date
+    _count: SafetyNewsSyncStateCountAggregateOutputType | null
+    _avg: SafetyNewsSyncStateAvgAggregateOutputType | null
+    _sum: SafetyNewsSyncStateSumAggregateOutputType | null
+    _min: SafetyNewsSyncStateMinAggregateOutputType | null
+    _max: SafetyNewsSyncStateMaxAggregateOutputType | null
+  }
+
+  type GetSafetyNewsSyncStateGroupByPayload<T extends SafetyNewsSyncStateGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SafetyNewsSyncStateGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SafetyNewsSyncStateGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SafetyNewsSyncStateGroupByOutputType[P]>
+            : GetScalarType<T[P], SafetyNewsSyncStateGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SafetyNewsSyncStateSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    last_synced_at?: boolean
+    last_status?: boolean
+    last_error?: boolean
+    articles_ingested?: boolean
+    updated_at?: boolean
+  }, ExtArgs["result"]["safetyNewsSyncState"]>
+
+  export type SafetyNewsSyncStateSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    last_synced_at?: boolean
+    last_status?: boolean
+    last_error?: boolean
+    articles_ingested?: boolean
+    updated_at?: boolean
+  }, ExtArgs["result"]["safetyNewsSyncState"]>
+
+  export type SafetyNewsSyncStateSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    last_synced_at?: boolean
+    last_status?: boolean
+    last_error?: boolean
+    articles_ingested?: boolean
+    updated_at?: boolean
+  }, ExtArgs["result"]["safetyNewsSyncState"]>
+
+  export type SafetyNewsSyncStateSelectScalar = {
+    id?: boolean
+    last_synced_at?: boolean
+    last_status?: boolean
+    last_error?: boolean
+    articles_ingested?: boolean
+    updated_at?: boolean
+  }
+
+  export type SafetyNewsSyncStateOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "last_synced_at" | "last_status" | "last_error" | "articles_ingested" | "updated_at", ExtArgs["result"]["safetyNewsSyncState"]>
+
+  export type $SafetyNewsSyncStatePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SafetyNewsSyncState"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      last_synced_at: Date | null
+      last_status: string
+      last_error: string | null
+      articles_ingested: number
+      updated_at: Date
+    }, ExtArgs["result"]["safetyNewsSyncState"]>
+    composites: {}
+  }
+
+  type SafetyNewsSyncStateGetPayload<S extends boolean | null | undefined | SafetyNewsSyncStateDefaultArgs> = $Result.GetResult<Prisma.$SafetyNewsSyncStatePayload, S>
+
+  type SafetyNewsSyncStateCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SafetyNewsSyncStateFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SafetyNewsSyncStateCountAggregateInputType | true
+    }
+
+  export interface SafetyNewsSyncStateDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SafetyNewsSyncState'], meta: { name: 'SafetyNewsSyncState' } }
+    /**
+     * Find zero or one SafetyNewsSyncState that matches the filter.
+     * @param {SafetyNewsSyncStateFindUniqueArgs} args - Arguments to find a SafetyNewsSyncState
+     * @example
+     * // Get one SafetyNewsSyncState
+     * const safetyNewsSyncState = await prisma.safetyNewsSyncState.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SafetyNewsSyncStateFindUniqueArgs>(args: SelectSubset<T, SafetyNewsSyncStateFindUniqueArgs<ExtArgs>>): Prisma__SafetyNewsSyncStateClient<$Result.GetResult<Prisma.$SafetyNewsSyncStatePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SafetyNewsSyncState that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SafetyNewsSyncStateFindUniqueOrThrowArgs} args - Arguments to find a SafetyNewsSyncState
+     * @example
+     * // Get one SafetyNewsSyncState
+     * const safetyNewsSyncState = await prisma.safetyNewsSyncState.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SafetyNewsSyncStateFindUniqueOrThrowArgs>(args: SelectSubset<T, SafetyNewsSyncStateFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SafetyNewsSyncStateClient<$Result.GetResult<Prisma.$SafetyNewsSyncStatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SafetyNewsSyncState that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SafetyNewsSyncStateFindFirstArgs} args - Arguments to find a SafetyNewsSyncState
+     * @example
+     * // Get one SafetyNewsSyncState
+     * const safetyNewsSyncState = await prisma.safetyNewsSyncState.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SafetyNewsSyncStateFindFirstArgs>(args?: SelectSubset<T, SafetyNewsSyncStateFindFirstArgs<ExtArgs>>): Prisma__SafetyNewsSyncStateClient<$Result.GetResult<Prisma.$SafetyNewsSyncStatePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SafetyNewsSyncState that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SafetyNewsSyncStateFindFirstOrThrowArgs} args - Arguments to find a SafetyNewsSyncState
+     * @example
+     * // Get one SafetyNewsSyncState
+     * const safetyNewsSyncState = await prisma.safetyNewsSyncState.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SafetyNewsSyncStateFindFirstOrThrowArgs>(args?: SelectSubset<T, SafetyNewsSyncStateFindFirstOrThrowArgs<ExtArgs>>): Prisma__SafetyNewsSyncStateClient<$Result.GetResult<Prisma.$SafetyNewsSyncStatePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SafetyNewsSyncStates that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SafetyNewsSyncStateFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SafetyNewsSyncStates
+     * const safetyNewsSyncStates = await prisma.safetyNewsSyncState.findMany()
+     * 
+     * // Get first 10 SafetyNewsSyncStates
+     * const safetyNewsSyncStates = await prisma.safetyNewsSyncState.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const safetyNewsSyncStateWithIdOnly = await prisma.safetyNewsSyncState.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SafetyNewsSyncStateFindManyArgs>(args?: SelectSubset<T, SafetyNewsSyncStateFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SafetyNewsSyncStatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SafetyNewsSyncState.
+     * @param {SafetyNewsSyncStateCreateArgs} args - Arguments to create a SafetyNewsSyncState.
+     * @example
+     * // Create one SafetyNewsSyncState
+     * const SafetyNewsSyncState = await prisma.safetyNewsSyncState.create({
+     *   data: {
+     *     // ... data to create a SafetyNewsSyncState
+     *   }
+     * })
+     * 
+     */
+    create<T extends SafetyNewsSyncStateCreateArgs>(args: SelectSubset<T, SafetyNewsSyncStateCreateArgs<ExtArgs>>): Prisma__SafetyNewsSyncStateClient<$Result.GetResult<Prisma.$SafetyNewsSyncStatePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SafetyNewsSyncStates.
+     * @param {SafetyNewsSyncStateCreateManyArgs} args - Arguments to create many SafetyNewsSyncStates.
+     * @example
+     * // Create many SafetyNewsSyncStates
+     * const safetyNewsSyncState = await prisma.safetyNewsSyncState.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SafetyNewsSyncStateCreateManyArgs>(args?: SelectSubset<T, SafetyNewsSyncStateCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SafetyNewsSyncStates and returns the data saved in the database.
+     * @param {SafetyNewsSyncStateCreateManyAndReturnArgs} args - Arguments to create many SafetyNewsSyncStates.
+     * @example
+     * // Create many SafetyNewsSyncStates
+     * const safetyNewsSyncState = await prisma.safetyNewsSyncState.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SafetyNewsSyncStates and only return the `id`
+     * const safetyNewsSyncStateWithIdOnly = await prisma.safetyNewsSyncState.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SafetyNewsSyncStateCreateManyAndReturnArgs>(args?: SelectSubset<T, SafetyNewsSyncStateCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SafetyNewsSyncStatePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SafetyNewsSyncState.
+     * @param {SafetyNewsSyncStateDeleteArgs} args - Arguments to delete one SafetyNewsSyncState.
+     * @example
+     * // Delete one SafetyNewsSyncState
+     * const SafetyNewsSyncState = await prisma.safetyNewsSyncState.delete({
+     *   where: {
+     *     // ... filter to delete one SafetyNewsSyncState
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SafetyNewsSyncStateDeleteArgs>(args: SelectSubset<T, SafetyNewsSyncStateDeleteArgs<ExtArgs>>): Prisma__SafetyNewsSyncStateClient<$Result.GetResult<Prisma.$SafetyNewsSyncStatePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SafetyNewsSyncState.
+     * @param {SafetyNewsSyncStateUpdateArgs} args - Arguments to update one SafetyNewsSyncState.
+     * @example
+     * // Update one SafetyNewsSyncState
+     * const safetyNewsSyncState = await prisma.safetyNewsSyncState.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SafetyNewsSyncStateUpdateArgs>(args: SelectSubset<T, SafetyNewsSyncStateUpdateArgs<ExtArgs>>): Prisma__SafetyNewsSyncStateClient<$Result.GetResult<Prisma.$SafetyNewsSyncStatePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SafetyNewsSyncStates.
+     * @param {SafetyNewsSyncStateDeleteManyArgs} args - Arguments to filter SafetyNewsSyncStates to delete.
+     * @example
+     * // Delete a few SafetyNewsSyncStates
+     * const { count } = await prisma.safetyNewsSyncState.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SafetyNewsSyncStateDeleteManyArgs>(args?: SelectSubset<T, SafetyNewsSyncStateDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SafetyNewsSyncStates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SafetyNewsSyncStateUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SafetyNewsSyncStates
+     * const safetyNewsSyncState = await prisma.safetyNewsSyncState.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SafetyNewsSyncStateUpdateManyArgs>(args: SelectSubset<T, SafetyNewsSyncStateUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SafetyNewsSyncStates and returns the data updated in the database.
+     * @param {SafetyNewsSyncStateUpdateManyAndReturnArgs} args - Arguments to update many SafetyNewsSyncStates.
+     * @example
+     * // Update many SafetyNewsSyncStates
+     * const safetyNewsSyncState = await prisma.safetyNewsSyncState.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SafetyNewsSyncStates and only return the `id`
+     * const safetyNewsSyncStateWithIdOnly = await prisma.safetyNewsSyncState.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SafetyNewsSyncStateUpdateManyAndReturnArgs>(args: SelectSubset<T, SafetyNewsSyncStateUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SafetyNewsSyncStatePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SafetyNewsSyncState.
+     * @param {SafetyNewsSyncStateUpsertArgs} args - Arguments to update or create a SafetyNewsSyncState.
+     * @example
+     * // Update or create a SafetyNewsSyncState
+     * const safetyNewsSyncState = await prisma.safetyNewsSyncState.upsert({
+     *   create: {
+     *     // ... data to create a SafetyNewsSyncState
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SafetyNewsSyncState we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SafetyNewsSyncStateUpsertArgs>(args: SelectSubset<T, SafetyNewsSyncStateUpsertArgs<ExtArgs>>): Prisma__SafetyNewsSyncStateClient<$Result.GetResult<Prisma.$SafetyNewsSyncStatePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SafetyNewsSyncStates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SafetyNewsSyncStateCountArgs} args - Arguments to filter SafetyNewsSyncStates to count.
+     * @example
+     * // Count the number of SafetyNewsSyncStates
+     * const count = await prisma.safetyNewsSyncState.count({
+     *   where: {
+     *     // ... the filter for the SafetyNewsSyncStates we want to count
+     *   }
+     * })
+    **/
+    count<T extends SafetyNewsSyncStateCountArgs>(
+      args?: Subset<T, SafetyNewsSyncStateCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SafetyNewsSyncStateCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SafetyNewsSyncState.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SafetyNewsSyncStateAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SafetyNewsSyncStateAggregateArgs>(args: Subset<T, SafetyNewsSyncStateAggregateArgs>): Prisma.PrismaPromise<GetSafetyNewsSyncStateAggregateType<T>>
+
+    /**
+     * Group by SafetyNewsSyncState.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SafetyNewsSyncStateGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SafetyNewsSyncStateGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SafetyNewsSyncStateGroupByArgs['orderBy'] }
+        : { orderBy?: SafetyNewsSyncStateGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SafetyNewsSyncStateGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSafetyNewsSyncStateGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SafetyNewsSyncState model
+   */
+  readonly fields: SafetyNewsSyncStateFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SafetyNewsSyncState.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SafetyNewsSyncStateClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SafetyNewsSyncState model
+   */
+  interface SafetyNewsSyncStateFieldRefs {
+    readonly id: FieldRef<"SafetyNewsSyncState", 'String'>
+    readonly last_synced_at: FieldRef<"SafetyNewsSyncState", 'DateTime'>
+    readonly last_status: FieldRef<"SafetyNewsSyncState", 'String'>
+    readonly last_error: FieldRef<"SafetyNewsSyncState", 'String'>
+    readonly articles_ingested: FieldRef<"SafetyNewsSyncState", 'Int'>
+    readonly updated_at: FieldRef<"SafetyNewsSyncState", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SafetyNewsSyncState findUnique
+   */
+  export type SafetyNewsSyncStateFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SafetyNewsSyncState
+     */
+    select?: SafetyNewsSyncStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SafetyNewsSyncState
+     */
+    omit?: SafetyNewsSyncStateOmit<ExtArgs> | null
+    /**
+     * Filter, which SafetyNewsSyncState to fetch.
+     */
+    where: SafetyNewsSyncStateWhereUniqueInput
+  }
+
+  /**
+   * SafetyNewsSyncState findUniqueOrThrow
+   */
+  export type SafetyNewsSyncStateFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SafetyNewsSyncState
+     */
+    select?: SafetyNewsSyncStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SafetyNewsSyncState
+     */
+    omit?: SafetyNewsSyncStateOmit<ExtArgs> | null
+    /**
+     * Filter, which SafetyNewsSyncState to fetch.
+     */
+    where: SafetyNewsSyncStateWhereUniqueInput
+  }
+
+  /**
+   * SafetyNewsSyncState findFirst
+   */
+  export type SafetyNewsSyncStateFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SafetyNewsSyncState
+     */
+    select?: SafetyNewsSyncStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SafetyNewsSyncState
+     */
+    omit?: SafetyNewsSyncStateOmit<ExtArgs> | null
+    /**
+     * Filter, which SafetyNewsSyncState to fetch.
+     */
+    where?: SafetyNewsSyncStateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SafetyNewsSyncStates to fetch.
+     */
+    orderBy?: SafetyNewsSyncStateOrderByWithRelationInput | SafetyNewsSyncStateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SafetyNewsSyncStates.
+     */
+    cursor?: SafetyNewsSyncStateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SafetyNewsSyncStates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SafetyNewsSyncStates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SafetyNewsSyncStates.
+     */
+    distinct?: SafetyNewsSyncStateScalarFieldEnum | SafetyNewsSyncStateScalarFieldEnum[]
+  }
+
+  /**
+   * SafetyNewsSyncState findFirstOrThrow
+   */
+  export type SafetyNewsSyncStateFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SafetyNewsSyncState
+     */
+    select?: SafetyNewsSyncStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SafetyNewsSyncState
+     */
+    omit?: SafetyNewsSyncStateOmit<ExtArgs> | null
+    /**
+     * Filter, which SafetyNewsSyncState to fetch.
+     */
+    where?: SafetyNewsSyncStateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SafetyNewsSyncStates to fetch.
+     */
+    orderBy?: SafetyNewsSyncStateOrderByWithRelationInput | SafetyNewsSyncStateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SafetyNewsSyncStates.
+     */
+    cursor?: SafetyNewsSyncStateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SafetyNewsSyncStates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SafetyNewsSyncStates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SafetyNewsSyncStates.
+     */
+    distinct?: SafetyNewsSyncStateScalarFieldEnum | SafetyNewsSyncStateScalarFieldEnum[]
+  }
+
+  /**
+   * SafetyNewsSyncState findMany
+   */
+  export type SafetyNewsSyncStateFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SafetyNewsSyncState
+     */
+    select?: SafetyNewsSyncStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SafetyNewsSyncState
+     */
+    omit?: SafetyNewsSyncStateOmit<ExtArgs> | null
+    /**
+     * Filter, which SafetyNewsSyncStates to fetch.
+     */
+    where?: SafetyNewsSyncStateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SafetyNewsSyncStates to fetch.
+     */
+    orderBy?: SafetyNewsSyncStateOrderByWithRelationInput | SafetyNewsSyncStateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SafetyNewsSyncStates.
+     */
+    cursor?: SafetyNewsSyncStateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SafetyNewsSyncStates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SafetyNewsSyncStates.
+     */
+    skip?: number
+    distinct?: SafetyNewsSyncStateScalarFieldEnum | SafetyNewsSyncStateScalarFieldEnum[]
+  }
+
+  /**
+   * SafetyNewsSyncState create
+   */
+  export type SafetyNewsSyncStateCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SafetyNewsSyncState
+     */
+    select?: SafetyNewsSyncStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SafetyNewsSyncState
+     */
+    omit?: SafetyNewsSyncStateOmit<ExtArgs> | null
+    /**
+     * The data needed to create a SafetyNewsSyncState.
+     */
+    data: XOR<SafetyNewsSyncStateCreateInput, SafetyNewsSyncStateUncheckedCreateInput>
+  }
+
+  /**
+   * SafetyNewsSyncState createMany
+   */
+  export type SafetyNewsSyncStateCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SafetyNewsSyncStates.
+     */
+    data: SafetyNewsSyncStateCreateManyInput | SafetyNewsSyncStateCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SafetyNewsSyncState createManyAndReturn
+   */
+  export type SafetyNewsSyncStateCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SafetyNewsSyncState
+     */
+    select?: SafetyNewsSyncStateSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SafetyNewsSyncState
+     */
+    omit?: SafetyNewsSyncStateOmit<ExtArgs> | null
+    /**
+     * The data used to create many SafetyNewsSyncStates.
+     */
+    data: SafetyNewsSyncStateCreateManyInput | SafetyNewsSyncStateCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SafetyNewsSyncState update
+   */
+  export type SafetyNewsSyncStateUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SafetyNewsSyncState
+     */
+    select?: SafetyNewsSyncStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SafetyNewsSyncState
+     */
+    omit?: SafetyNewsSyncStateOmit<ExtArgs> | null
+    /**
+     * The data needed to update a SafetyNewsSyncState.
+     */
+    data: XOR<SafetyNewsSyncStateUpdateInput, SafetyNewsSyncStateUncheckedUpdateInput>
+    /**
+     * Choose, which SafetyNewsSyncState to update.
+     */
+    where: SafetyNewsSyncStateWhereUniqueInput
+  }
+
+  /**
+   * SafetyNewsSyncState updateMany
+   */
+  export type SafetyNewsSyncStateUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SafetyNewsSyncStates.
+     */
+    data: XOR<SafetyNewsSyncStateUpdateManyMutationInput, SafetyNewsSyncStateUncheckedUpdateManyInput>
+    /**
+     * Filter which SafetyNewsSyncStates to update
+     */
+    where?: SafetyNewsSyncStateWhereInput
+    /**
+     * Limit how many SafetyNewsSyncStates to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SafetyNewsSyncState updateManyAndReturn
+   */
+  export type SafetyNewsSyncStateUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SafetyNewsSyncState
+     */
+    select?: SafetyNewsSyncStateSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SafetyNewsSyncState
+     */
+    omit?: SafetyNewsSyncStateOmit<ExtArgs> | null
+    /**
+     * The data used to update SafetyNewsSyncStates.
+     */
+    data: XOR<SafetyNewsSyncStateUpdateManyMutationInput, SafetyNewsSyncStateUncheckedUpdateManyInput>
+    /**
+     * Filter which SafetyNewsSyncStates to update
+     */
+    where?: SafetyNewsSyncStateWhereInput
+    /**
+     * Limit how many SafetyNewsSyncStates to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SafetyNewsSyncState upsert
+   */
+  export type SafetyNewsSyncStateUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SafetyNewsSyncState
+     */
+    select?: SafetyNewsSyncStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SafetyNewsSyncState
+     */
+    omit?: SafetyNewsSyncStateOmit<ExtArgs> | null
+    /**
+     * The filter to search for the SafetyNewsSyncState to update in case it exists.
+     */
+    where: SafetyNewsSyncStateWhereUniqueInput
+    /**
+     * In case the SafetyNewsSyncState found by the `where` argument doesn't exist, create a new SafetyNewsSyncState with this data.
+     */
+    create: XOR<SafetyNewsSyncStateCreateInput, SafetyNewsSyncStateUncheckedCreateInput>
+    /**
+     * In case the SafetyNewsSyncState was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SafetyNewsSyncStateUpdateInput, SafetyNewsSyncStateUncheckedUpdateInput>
+  }
+
+  /**
+   * SafetyNewsSyncState delete
+   */
+  export type SafetyNewsSyncStateDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SafetyNewsSyncState
+     */
+    select?: SafetyNewsSyncStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SafetyNewsSyncState
+     */
+    omit?: SafetyNewsSyncStateOmit<ExtArgs> | null
+    /**
+     * Filter which SafetyNewsSyncState to delete.
+     */
+    where: SafetyNewsSyncStateWhereUniqueInput
+  }
+
+  /**
+   * SafetyNewsSyncState deleteMany
+   */
+  export type SafetyNewsSyncStateDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SafetyNewsSyncStates to delete
+     */
+    where?: SafetyNewsSyncStateWhereInput
+    /**
+     * Limit how many SafetyNewsSyncStates to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SafetyNewsSyncState without action
+   */
+  export type SafetyNewsSyncStateDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SafetyNewsSyncState
+     */
+    select?: SafetyNewsSyncStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SafetyNewsSyncState
+     */
+    omit?: SafetyNewsSyncStateOmit<ExtArgs> | null
   }
 
 
@@ -39577,6 +42405,2871 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: SafetyNewsBookmarkInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model NewsIncident
+   */
+
+  export type AggregateNewsIncident = {
+    _count: NewsIncidentCountAggregateOutputType | null
+    _avg: NewsIncidentAvgAggregateOutputType | null
+    _sum: NewsIncidentSumAggregateOutputType | null
+    _min: NewsIncidentMinAggregateOutputType | null
+    _max: NewsIncidentMaxAggregateOutputType | null
+  }
+
+  export type NewsIncidentAvgAggregateOutputType = {
+    latitude: number | null
+    longitude: number | null
+    geocoding_bbox: number | null
+    confidence_score: number | null
+  }
+
+  export type NewsIncidentSumAggregateOutputType = {
+    latitude: number | null
+    longitude: number | null
+    geocoding_bbox: number[]
+    confidence_score: number | null
+  }
+
+  export type NewsIncidentMinAggregateOutputType = {
+    id: string | null
+    category: $Enums.ExtractedIncidentCategory | null
+    summary: string | null
+    location_wording: string | null
+    locality: string | null
+    city: string | null
+    district: string | null
+    state: string | null
+    location_precision: $Enums.LocationPrecision | null
+    latitude: number | null
+    longitude: number | null
+    geocoding_provenance: string | null
+    geocoding_status: $Enums.IncidentGeocodingStatus | null
+    geocoding_provider: string | null
+    geocoding_place_id: string | null
+    geocoding_query: string | null
+    geocoding_label: string | null
+    geocoding_uncertainty_source: string | null
+    geocoded_at: Date | null
+    location_input_hash: string | null
+    location_confirmed_at: Date | null
+    location_confirmed_by_id: string | null
+    location_failure_reason: string | null
+    location_correction_reason: string | null
+    incident_date_start: Date | null
+    incident_date_end: Date | null
+    incident_date_inferred: boolean | null
+    date_wording: string | null
+    article_published_at: Date | null
+    primary_source_name: string | null
+    primary_source_url: string | null
+    ingested_at: Date | null
+    updated_at: Date | null
+    location_excerpt: string | null
+    date_excerpt: string | null
+    category_excerpt: string | null
+    extraction_method: string | null
+    confidence_score: number | null
+    confidence_is_calibrated: boolean | null
+    review_status: $Enums.IncidentReviewStatus | null
+    reviewed_by_id: string | null
+    reviewed_at: Date | null
+    review_notes: string | null
+    rejection_reason: string | null
+    is_manually_edited: boolean | null
+  }
+
+  export type NewsIncidentMaxAggregateOutputType = {
+    id: string | null
+    category: $Enums.ExtractedIncidentCategory | null
+    summary: string | null
+    location_wording: string | null
+    locality: string | null
+    city: string | null
+    district: string | null
+    state: string | null
+    location_precision: $Enums.LocationPrecision | null
+    latitude: number | null
+    longitude: number | null
+    geocoding_provenance: string | null
+    geocoding_status: $Enums.IncidentGeocodingStatus | null
+    geocoding_provider: string | null
+    geocoding_place_id: string | null
+    geocoding_query: string | null
+    geocoding_label: string | null
+    geocoding_uncertainty_source: string | null
+    geocoded_at: Date | null
+    location_input_hash: string | null
+    location_confirmed_at: Date | null
+    location_confirmed_by_id: string | null
+    location_failure_reason: string | null
+    location_correction_reason: string | null
+    incident_date_start: Date | null
+    incident_date_end: Date | null
+    incident_date_inferred: boolean | null
+    date_wording: string | null
+    article_published_at: Date | null
+    primary_source_name: string | null
+    primary_source_url: string | null
+    ingested_at: Date | null
+    updated_at: Date | null
+    location_excerpt: string | null
+    date_excerpt: string | null
+    category_excerpt: string | null
+    extraction_method: string | null
+    confidence_score: number | null
+    confidence_is_calibrated: boolean | null
+    review_status: $Enums.IncidentReviewStatus | null
+    reviewed_by_id: string | null
+    reviewed_at: Date | null
+    review_notes: string | null
+    rejection_reason: string | null
+    is_manually_edited: boolean | null
+  }
+
+  export type NewsIncidentCountAggregateOutputType = {
+    id: number
+    category: number
+    summary: number
+    location_wording: number
+    locality: number
+    city: number
+    district: number
+    state: number
+    location_precision: number
+    latitude: number
+    longitude: number
+    geocoding_provenance: number
+    geocoding_status: number
+    geocoding_provider: number
+    geocoding_place_id: number
+    geocoding_query: number
+    geocoding_label: number
+    geocoding_bbox: number
+    geocoding_candidates: number
+    geocoding_uncertainty_source: number
+    geocoded_at: number
+    location_input_hash: number
+    location_confirmed_at: number
+    location_confirmed_by_id: number
+    location_failure_reason: number
+    location_correction_reason: number
+    incident_date_start: number
+    incident_date_end: number
+    incident_date_inferred: number
+    date_wording: number
+    article_published_at: number
+    primary_source_name: number
+    primary_source_url: number
+    ingested_at: number
+    updated_at: number
+    location_excerpt: number
+    date_excerpt: number
+    category_excerpt: number
+    extraction_method: number
+    confidence_score: number
+    confidence_is_calibrated: number
+    review_status: number
+    reviewed_by_id: number
+    reviewed_at: number
+    review_notes: number
+    rejection_reason: number
+    review_reasons: number
+    is_manually_edited: number
+    _all: number
+  }
+
+
+  export type NewsIncidentAvgAggregateInputType = {
+    latitude?: true
+    longitude?: true
+    geocoding_bbox?: true
+    confidence_score?: true
+  }
+
+  export type NewsIncidentSumAggregateInputType = {
+    latitude?: true
+    longitude?: true
+    geocoding_bbox?: true
+    confidence_score?: true
+  }
+
+  export type NewsIncidentMinAggregateInputType = {
+    id?: true
+    category?: true
+    summary?: true
+    location_wording?: true
+    locality?: true
+    city?: true
+    district?: true
+    state?: true
+    location_precision?: true
+    latitude?: true
+    longitude?: true
+    geocoding_provenance?: true
+    geocoding_status?: true
+    geocoding_provider?: true
+    geocoding_place_id?: true
+    geocoding_query?: true
+    geocoding_label?: true
+    geocoding_uncertainty_source?: true
+    geocoded_at?: true
+    location_input_hash?: true
+    location_confirmed_at?: true
+    location_confirmed_by_id?: true
+    location_failure_reason?: true
+    location_correction_reason?: true
+    incident_date_start?: true
+    incident_date_end?: true
+    incident_date_inferred?: true
+    date_wording?: true
+    article_published_at?: true
+    primary_source_name?: true
+    primary_source_url?: true
+    ingested_at?: true
+    updated_at?: true
+    location_excerpt?: true
+    date_excerpt?: true
+    category_excerpt?: true
+    extraction_method?: true
+    confidence_score?: true
+    confidence_is_calibrated?: true
+    review_status?: true
+    reviewed_by_id?: true
+    reviewed_at?: true
+    review_notes?: true
+    rejection_reason?: true
+    is_manually_edited?: true
+  }
+
+  export type NewsIncidentMaxAggregateInputType = {
+    id?: true
+    category?: true
+    summary?: true
+    location_wording?: true
+    locality?: true
+    city?: true
+    district?: true
+    state?: true
+    location_precision?: true
+    latitude?: true
+    longitude?: true
+    geocoding_provenance?: true
+    geocoding_status?: true
+    geocoding_provider?: true
+    geocoding_place_id?: true
+    geocoding_query?: true
+    geocoding_label?: true
+    geocoding_uncertainty_source?: true
+    geocoded_at?: true
+    location_input_hash?: true
+    location_confirmed_at?: true
+    location_confirmed_by_id?: true
+    location_failure_reason?: true
+    location_correction_reason?: true
+    incident_date_start?: true
+    incident_date_end?: true
+    incident_date_inferred?: true
+    date_wording?: true
+    article_published_at?: true
+    primary_source_name?: true
+    primary_source_url?: true
+    ingested_at?: true
+    updated_at?: true
+    location_excerpt?: true
+    date_excerpt?: true
+    category_excerpt?: true
+    extraction_method?: true
+    confidence_score?: true
+    confidence_is_calibrated?: true
+    review_status?: true
+    reviewed_by_id?: true
+    reviewed_at?: true
+    review_notes?: true
+    rejection_reason?: true
+    is_manually_edited?: true
+  }
+
+  export type NewsIncidentCountAggregateInputType = {
+    id?: true
+    category?: true
+    summary?: true
+    location_wording?: true
+    locality?: true
+    city?: true
+    district?: true
+    state?: true
+    location_precision?: true
+    latitude?: true
+    longitude?: true
+    geocoding_provenance?: true
+    geocoding_status?: true
+    geocoding_provider?: true
+    geocoding_place_id?: true
+    geocoding_query?: true
+    geocoding_label?: true
+    geocoding_bbox?: true
+    geocoding_candidates?: true
+    geocoding_uncertainty_source?: true
+    geocoded_at?: true
+    location_input_hash?: true
+    location_confirmed_at?: true
+    location_confirmed_by_id?: true
+    location_failure_reason?: true
+    location_correction_reason?: true
+    incident_date_start?: true
+    incident_date_end?: true
+    incident_date_inferred?: true
+    date_wording?: true
+    article_published_at?: true
+    primary_source_name?: true
+    primary_source_url?: true
+    ingested_at?: true
+    updated_at?: true
+    location_excerpt?: true
+    date_excerpt?: true
+    category_excerpt?: true
+    extraction_method?: true
+    confidence_score?: true
+    confidence_is_calibrated?: true
+    review_status?: true
+    reviewed_by_id?: true
+    reviewed_at?: true
+    review_notes?: true
+    rejection_reason?: true
+    review_reasons?: true
+    is_manually_edited?: true
+    _all?: true
+  }
+
+  export type NewsIncidentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which NewsIncident to aggregate.
+     */
+    where?: NewsIncidentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NewsIncidents to fetch.
+     */
+    orderBy?: NewsIncidentOrderByWithRelationInput | NewsIncidentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: NewsIncidentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NewsIncidents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NewsIncidents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned NewsIncidents
+    **/
+    _count?: true | NewsIncidentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: NewsIncidentAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: NewsIncidentSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: NewsIncidentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: NewsIncidentMaxAggregateInputType
+  }
+
+  export type GetNewsIncidentAggregateType<T extends NewsIncidentAggregateArgs> = {
+        [P in keyof T & keyof AggregateNewsIncident]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateNewsIncident[P]>
+      : GetScalarType<T[P], AggregateNewsIncident[P]>
+  }
+
+
+
+
+  export type NewsIncidentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NewsIncidentWhereInput
+    orderBy?: NewsIncidentOrderByWithAggregationInput | NewsIncidentOrderByWithAggregationInput[]
+    by: NewsIncidentScalarFieldEnum[] | NewsIncidentScalarFieldEnum
+    having?: NewsIncidentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: NewsIncidentCountAggregateInputType | true
+    _avg?: NewsIncidentAvgAggregateInputType
+    _sum?: NewsIncidentSumAggregateInputType
+    _min?: NewsIncidentMinAggregateInputType
+    _max?: NewsIncidentMaxAggregateInputType
+  }
+
+  export type NewsIncidentGroupByOutputType = {
+    id: string
+    category: $Enums.ExtractedIncidentCategory
+    summary: string
+    location_wording: string | null
+    locality: string | null
+    city: string | null
+    district: string | null
+    state: string | null
+    location_precision: $Enums.LocationPrecision
+    latitude: number | null
+    longitude: number | null
+    geocoding_provenance: string | null
+    geocoding_status: $Enums.IncidentGeocodingStatus
+    geocoding_provider: string | null
+    geocoding_place_id: string | null
+    geocoding_query: string | null
+    geocoding_label: string | null
+    geocoding_bbox: number[]
+    geocoding_candidates: JsonValue | null
+    geocoding_uncertainty_source: string | null
+    geocoded_at: Date | null
+    location_input_hash: string | null
+    location_confirmed_at: Date | null
+    location_confirmed_by_id: string | null
+    location_failure_reason: string | null
+    location_correction_reason: string | null
+    incident_date_start: Date | null
+    incident_date_end: Date | null
+    incident_date_inferred: boolean
+    date_wording: string | null
+    article_published_at: Date | null
+    primary_source_name: string
+    primary_source_url: string
+    ingested_at: Date
+    updated_at: Date
+    location_excerpt: string | null
+    date_excerpt: string | null
+    category_excerpt: string | null
+    extraction_method: string
+    confidence_score: number | null
+    confidence_is_calibrated: boolean
+    review_status: $Enums.IncidentReviewStatus
+    reviewed_by_id: string | null
+    reviewed_at: Date | null
+    review_notes: string | null
+    rejection_reason: string | null
+    review_reasons: string[]
+    is_manually_edited: boolean
+    _count: NewsIncidentCountAggregateOutputType | null
+    _avg: NewsIncidentAvgAggregateOutputType | null
+    _sum: NewsIncidentSumAggregateOutputType | null
+    _min: NewsIncidentMinAggregateOutputType | null
+    _max: NewsIncidentMaxAggregateOutputType | null
+  }
+
+  type GetNewsIncidentGroupByPayload<T extends NewsIncidentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<NewsIncidentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof NewsIncidentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], NewsIncidentGroupByOutputType[P]>
+            : GetScalarType<T[P], NewsIncidentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type NewsIncidentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    category?: boolean
+    summary?: boolean
+    location_wording?: boolean
+    locality?: boolean
+    city?: boolean
+    district?: boolean
+    state?: boolean
+    location_precision?: boolean
+    latitude?: boolean
+    longitude?: boolean
+    geocoding_provenance?: boolean
+    geocoding_status?: boolean
+    geocoding_provider?: boolean
+    geocoding_place_id?: boolean
+    geocoding_query?: boolean
+    geocoding_label?: boolean
+    geocoding_bbox?: boolean
+    geocoding_candidates?: boolean
+    geocoding_uncertainty_source?: boolean
+    geocoded_at?: boolean
+    location_input_hash?: boolean
+    location_confirmed_at?: boolean
+    location_confirmed_by_id?: boolean
+    location_failure_reason?: boolean
+    location_correction_reason?: boolean
+    incident_date_start?: boolean
+    incident_date_end?: boolean
+    incident_date_inferred?: boolean
+    date_wording?: boolean
+    article_published_at?: boolean
+    primary_source_name?: boolean
+    primary_source_url?: boolean
+    ingested_at?: boolean
+    updated_at?: boolean
+    location_excerpt?: boolean
+    date_excerpt?: boolean
+    category_excerpt?: boolean
+    extraction_method?: boolean
+    confidence_score?: boolean
+    confidence_is_calibrated?: boolean
+    review_status?: boolean
+    reviewed_by_id?: boolean
+    reviewed_at?: boolean
+    review_notes?: boolean
+    rejection_reason?: boolean
+    review_reasons?: boolean
+    is_manually_edited?: boolean
+    reviewed_by?: boolean | NewsIncident$reviewed_byArgs<ExtArgs>
+    location_confirmed_by?: boolean | NewsIncident$location_confirmed_byArgs<ExtArgs>
+    articles?: boolean | NewsIncident$articlesArgs<ExtArgs>
+    linked_sources?: boolean | NewsIncident$linked_sourcesArgs<ExtArgs>
+    _count?: boolean | NewsIncidentCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["newsIncident"]>
+
+  export type NewsIncidentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    category?: boolean
+    summary?: boolean
+    location_wording?: boolean
+    locality?: boolean
+    city?: boolean
+    district?: boolean
+    state?: boolean
+    location_precision?: boolean
+    latitude?: boolean
+    longitude?: boolean
+    geocoding_provenance?: boolean
+    geocoding_status?: boolean
+    geocoding_provider?: boolean
+    geocoding_place_id?: boolean
+    geocoding_query?: boolean
+    geocoding_label?: boolean
+    geocoding_bbox?: boolean
+    geocoding_candidates?: boolean
+    geocoding_uncertainty_source?: boolean
+    geocoded_at?: boolean
+    location_input_hash?: boolean
+    location_confirmed_at?: boolean
+    location_confirmed_by_id?: boolean
+    location_failure_reason?: boolean
+    location_correction_reason?: boolean
+    incident_date_start?: boolean
+    incident_date_end?: boolean
+    incident_date_inferred?: boolean
+    date_wording?: boolean
+    article_published_at?: boolean
+    primary_source_name?: boolean
+    primary_source_url?: boolean
+    ingested_at?: boolean
+    updated_at?: boolean
+    location_excerpt?: boolean
+    date_excerpt?: boolean
+    category_excerpt?: boolean
+    extraction_method?: boolean
+    confidence_score?: boolean
+    confidence_is_calibrated?: boolean
+    review_status?: boolean
+    reviewed_by_id?: boolean
+    reviewed_at?: boolean
+    review_notes?: boolean
+    rejection_reason?: boolean
+    review_reasons?: boolean
+    is_manually_edited?: boolean
+    reviewed_by?: boolean | NewsIncident$reviewed_byArgs<ExtArgs>
+    location_confirmed_by?: boolean | NewsIncident$location_confirmed_byArgs<ExtArgs>
+  }, ExtArgs["result"]["newsIncident"]>
+
+  export type NewsIncidentSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    category?: boolean
+    summary?: boolean
+    location_wording?: boolean
+    locality?: boolean
+    city?: boolean
+    district?: boolean
+    state?: boolean
+    location_precision?: boolean
+    latitude?: boolean
+    longitude?: boolean
+    geocoding_provenance?: boolean
+    geocoding_status?: boolean
+    geocoding_provider?: boolean
+    geocoding_place_id?: boolean
+    geocoding_query?: boolean
+    geocoding_label?: boolean
+    geocoding_bbox?: boolean
+    geocoding_candidates?: boolean
+    geocoding_uncertainty_source?: boolean
+    geocoded_at?: boolean
+    location_input_hash?: boolean
+    location_confirmed_at?: boolean
+    location_confirmed_by_id?: boolean
+    location_failure_reason?: boolean
+    location_correction_reason?: boolean
+    incident_date_start?: boolean
+    incident_date_end?: boolean
+    incident_date_inferred?: boolean
+    date_wording?: boolean
+    article_published_at?: boolean
+    primary_source_name?: boolean
+    primary_source_url?: boolean
+    ingested_at?: boolean
+    updated_at?: boolean
+    location_excerpt?: boolean
+    date_excerpt?: boolean
+    category_excerpt?: boolean
+    extraction_method?: boolean
+    confidence_score?: boolean
+    confidence_is_calibrated?: boolean
+    review_status?: boolean
+    reviewed_by_id?: boolean
+    reviewed_at?: boolean
+    review_notes?: boolean
+    rejection_reason?: boolean
+    review_reasons?: boolean
+    is_manually_edited?: boolean
+    reviewed_by?: boolean | NewsIncident$reviewed_byArgs<ExtArgs>
+    location_confirmed_by?: boolean | NewsIncident$location_confirmed_byArgs<ExtArgs>
+  }, ExtArgs["result"]["newsIncident"]>
+
+  export type NewsIncidentSelectScalar = {
+    id?: boolean
+    category?: boolean
+    summary?: boolean
+    location_wording?: boolean
+    locality?: boolean
+    city?: boolean
+    district?: boolean
+    state?: boolean
+    location_precision?: boolean
+    latitude?: boolean
+    longitude?: boolean
+    geocoding_provenance?: boolean
+    geocoding_status?: boolean
+    geocoding_provider?: boolean
+    geocoding_place_id?: boolean
+    geocoding_query?: boolean
+    geocoding_label?: boolean
+    geocoding_bbox?: boolean
+    geocoding_candidates?: boolean
+    geocoding_uncertainty_source?: boolean
+    geocoded_at?: boolean
+    location_input_hash?: boolean
+    location_confirmed_at?: boolean
+    location_confirmed_by_id?: boolean
+    location_failure_reason?: boolean
+    location_correction_reason?: boolean
+    incident_date_start?: boolean
+    incident_date_end?: boolean
+    incident_date_inferred?: boolean
+    date_wording?: boolean
+    article_published_at?: boolean
+    primary_source_name?: boolean
+    primary_source_url?: boolean
+    ingested_at?: boolean
+    updated_at?: boolean
+    location_excerpt?: boolean
+    date_excerpt?: boolean
+    category_excerpt?: boolean
+    extraction_method?: boolean
+    confidence_score?: boolean
+    confidence_is_calibrated?: boolean
+    review_status?: boolean
+    reviewed_by_id?: boolean
+    reviewed_at?: boolean
+    review_notes?: boolean
+    rejection_reason?: boolean
+    review_reasons?: boolean
+    is_manually_edited?: boolean
+  }
+
+  export type NewsIncidentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "category" | "summary" | "location_wording" | "locality" | "city" | "district" | "state" | "location_precision" | "latitude" | "longitude" | "geocoding_provenance" | "geocoding_status" | "geocoding_provider" | "geocoding_place_id" | "geocoding_query" | "geocoding_label" | "geocoding_bbox" | "geocoding_candidates" | "geocoding_uncertainty_source" | "geocoded_at" | "location_input_hash" | "location_confirmed_at" | "location_confirmed_by_id" | "location_failure_reason" | "location_correction_reason" | "incident_date_start" | "incident_date_end" | "incident_date_inferred" | "date_wording" | "article_published_at" | "primary_source_name" | "primary_source_url" | "ingested_at" | "updated_at" | "location_excerpt" | "date_excerpt" | "category_excerpt" | "extraction_method" | "confidence_score" | "confidence_is_calibrated" | "review_status" | "reviewed_by_id" | "reviewed_at" | "review_notes" | "rejection_reason" | "review_reasons" | "is_manually_edited", ExtArgs["result"]["newsIncident"]>
+  export type NewsIncidentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    reviewed_by?: boolean | NewsIncident$reviewed_byArgs<ExtArgs>
+    location_confirmed_by?: boolean | NewsIncident$location_confirmed_byArgs<ExtArgs>
+    articles?: boolean | NewsIncident$articlesArgs<ExtArgs>
+    linked_sources?: boolean | NewsIncident$linked_sourcesArgs<ExtArgs>
+    _count?: boolean | NewsIncidentCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type NewsIncidentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    reviewed_by?: boolean | NewsIncident$reviewed_byArgs<ExtArgs>
+    location_confirmed_by?: boolean | NewsIncident$location_confirmed_byArgs<ExtArgs>
+  }
+  export type NewsIncidentIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    reviewed_by?: boolean | NewsIncident$reviewed_byArgs<ExtArgs>
+    location_confirmed_by?: boolean | NewsIncident$location_confirmed_byArgs<ExtArgs>
+  }
+
+  export type $NewsIncidentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "NewsIncident"
+    objects: {
+      reviewed_by: Prisma.$UserPayload<ExtArgs> | null
+      location_confirmed_by: Prisma.$UserPayload<ExtArgs> | null
+      articles: Prisma.$SafetyNewsArticlePayload<ExtArgs>[]
+      linked_sources: Prisma.$NewsIncidentArticlePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      category: $Enums.ExtractedIncidentCategory
+      summary: string
+      location_wording: string | null
+      locality: string | null
+      city: string | null
+      district: string | null
+      state: string | null
+      location_precision: $Enums.LocationPrecision
+      latitude: number | null
+      longitude: number | null
+      geocoding_provenance: string | null
+      geocoding_status: $Enums.IncidentGeocodingStatus
+      geocoding_provider: string | null
+      geocoding_place_id: string | null
+      geocoding_query: string | null
+      geocoding_label: string | null
+      geocoding_bbox: number[]
+      geocoding_candidates: Prisma.JsonValue | null
+      geocoding_uncertainty_source: string | null
+      geocoded_at: Date | null
+      location_input_hash: string | null
+      location_confirmed_at: Date | null
+      location_confirmed_by_id: string | null
+      location_failure_reason: string | null
+      location_correction_reason: string | null
+      incident_date_start: Date | null
+      incident_date_end: Date | null
+      incident_date_inferred: boolean
+      date_wording: string | null
+      article_published_at: Date | null
+      primary_source_name: string
+      primary_source_url: string
+      ingested_at: Date
+      updated_at: Date
+      location_excerpt: string | null
+      date_excerpt: string | null
+      category_excerpt: string | null
+      extraction_method: string
+      confidence_score: number | null
+      confidence_is_calibrated: boolean
+      review_status: $Enums.IncidentReviewStatus
+      reviewed_by_id: string | null
+      reviewed_at: Date | null
+      review_notes: string | null
+      rejection_reason: string | null
+      review_reasons: string[]
+      is_manually_edited: boolean
+    }, ExtArgs["result"]["newsIncident"]>
+    composites: {}
+  }
+
+  type NewsIncidentGetPayload<S extends boolean | null | undefined | NewsIncidentDefaultArgs> = $Result.GetResult<Prisma.$NewsIncidentPayload, S>
+
+  type NewsIncidentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<NewsIncidentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: NewsIncidentCountAggregateInputType | true
+    }
+
+  export interface NewsIncidentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['NewsIncident'], meta: { name: 'NewsIncident' } }
+    /**
+     * Find zero or one NewsIncident that matches the filter.
+     * @param {NewsIncidentFindUniqueArgs} args - Arguments to find a NewsIncident
+     * @example
+     * // Get one NewsIncident
+     * const newsIncident = await prisma.newsIncident.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends NewsIncidentFindUniqueArgs>(args: SelectSubset<T, NewsIncidentFindUniqueArgs<ExtArgs>>): Prisma__NewsIncidentClient<$Result.GetResult<Prisma.$NewsIncidentPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one NewsIncident that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {NewsIncidentFindUniqueOrThrowArgs} args - Arguments to find a NewsIncident
+     * @example
+     * // Get one NewsIncident
+     * const newsIncident = await prisma.newsIncident.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends NewsIncidentFindUniqueOrThrowArgs>(args: SelectSubset<T, NewsIncidentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__NewsIncidentClient<$Result.GetResult<Prisma.$NewsIncidentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first NewsIncident that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsIncidentFindFirstArgs} args - Arguments to find a NewsIncident
+     * @example
+     * // Get one NewsIncident
+     * const newsIncident = await prisma.newsIncident.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends NewsIncidentFindFirstArgs>(args?: SelectSubset<T, NewsIncidentFindFirstArgs<ExtArgs>>): Prisma__NewsIncidentClient<$Result.GetResult<Prisma.$NewsIncidentPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first NewsIncident that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsIncidentFindFirstOrThrowArgs} args - Arguments to find a NewsIncident
+     * @example
+     * // Get one NewsIncident
+     * const newsIncident = await prisma.newsIncident.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends NewsIncidentFindFirstOrThrowArgs>(args?: SelectSubset<T, NewsIncidentFindFirstOrThrowArgs<ExtArgs>>): Prisma__NewsIncidentClient<$Result.GetResult<Prisma.$NewsIncidentPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more NewsIncidents that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsIncidentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all NewsIncidents
+     * const newsIncidents = await prisma.newsIncident.findMany()
+     * 
+     * // Get first 10 NewsIncidents
+     * const newsIncidents = await prisma.newsIncident.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const newsIncidentWithIdOnly = await prisma.newsIncident.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends NewsIncidentFindManyArgs>(args?: SelectSubset<T, NewsIncidentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NewsIncidentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a NewsIncident.
+     * @param {NewsIncidentCreateArgs} args - Arguments to create a NewsIncident.
+     * @example
+     * // Create one NewsIncident
+     * const NewsIncident = await prisma.newsIncident.create({
+     *   data: {
+     *     // ... data to create a NewsIncident
+     *   }
+     * })
+     * 
+     */
+    create<T extends NewsIncidentCreateArgs>(args: SelectSubset<T, NewsIncidentCreateArgs<ExtArgs>>): Prisma__NewsIncidentClient<$Result.GetResult<Prisma.$NewsIncidentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many NewsIncidents.
+     * @param {NewsIncidentCreateManyArgs} args - Arguments to create many NewsIncidents.
+     * @example
+     * // Create many NewsIncidents
+     * const newsIncident = await prisma.newsIncident.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends NewsIncidentCreateManyArgs>(args?: SelectSubset<T, NewsIncidentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many NewsIncidents and returns the data saved in the database.
+     * @param {NewsIncidentCreateManyAndReturnArgs} args - Arguments to create many NewsIncidents.
+     * @example
+     * // Create many NewsIncidents
+     * const newsIncident = await prisma.newsIncident.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many NewsIncidents and only return the `id`
+     * const newsIncidentWithIdOnly = await prisma.newsIncident.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends NewsIncidentCreateManyAndReturnArgs>(args?: SelectSubset<T, NewsIncidentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NewsIncidentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a NewsIncident.
+     * @param {NewsIncidentDeleteArgs} args - Arguments to delete one NewsIncident.
+     * @example
+     * // Delete one NewsIncident
+     * const NewsIncident = await prisma.newsIncident.delete({
+     *   where: {
+     *     // ... filter to delete one NewsIncident
+     *   }
+     * })
+     * 
+     */
+    delete<T extends NewsIncidentDeleteArgs>(args: SelectSubset<T, NewsIncidentDeleteArgs<ExtArgs>>): Prisma__NewsIncidentClient<$Result.GetResult<Prisma.$NewsIncidentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one NewsIncident.
+     * @param {NewsIncidentUpdateArgs} args - Arguments to update one NewsIncident.
+     * @example
+     * // Update one NewsIncident
+     * const newsIncident = await prisma.newsIncident.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends NewsIncidentUpdateArgs>(args: SelectSubset<T, NewsIncidentUpdateArgs<ExtArgs>>): Prisma__NewsIncidentClient<$Result.GetResult<Prisma.$NewsIncidentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more NewsIncidents.
+     * @param {NewsIncidentDeleteManyArgs} args - Arguments to filter NewsIncidents to delete.
+     * @example
+     * // Delete a few NewsIncidents
+     * const { count } = await prisma.newsIncident.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends NewsIncidentDeleteManyArgs>(args?: SelectSubset<T, NewsIncidentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more NewsIncidents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsIncidentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many NewsIncidents
+     * const newsIncident = await prisma.newsIncident.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends NewsIncidentUpdateManyArgs>(args: SelectSubset<T, NewsIncidentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more NewsIncidents and returns the data updated in the database.
+     * @param {NewsIncidentUpdateManyAndReturnArgs} args - Arguments to update many NewsIncidents.
+     * @example
+     * // Update many NewsIncidents
+     * const newsIncident = await prisma.newsIncident.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more NewsIncidents and only return the `id`
+     * const newsIncidentWithIdOnly = await prisma.newsIncident.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends NewsIncidentUpdateManyAndReturnArgs>(args: SelectSubset<T, NewsIncidentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NewsIncidentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one NewsIncident.
+     * @param {NewsIncidentUpsertArgs} args - Arguments to update or create a NewsIncident.
+     * @example
+     * // Update or create a NewsIncident
+     * const newsIncident = await prisma.newsIncident.upsert({
+     *   create: {
+     *     // ... data to create a NewsIncident
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the NewsIncident we want to update
+     *   }
+     * })
+     */
+    upsert<T extends NewsIncidentUpsertArgs>(args: SelectSubset<T, NewsIncidentUpsertArgs<ExtArgs>>): Prisma__NewsIncidentClient<$Result.GetResult<Prisma.$NewsIncidentPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of NewsIncidents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsIncidentCountArgs} args - Arguments to filter NewsIncidents to count.
+     * @example
+     * // Count the number of NewsIncidents
+     * const count = await prisma.newsIncident.count({
+     *   where: {
+     *     // ... the filter for the NewsIncidents we want to count
+     *   }
+     * })
+    **/
+    count<T extends NewsIncidentCountArgs>(
+      args?: Subset<T, NewsIncidentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], NewsIncidentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a NewsIncident.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsIncidentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends NewsIncidentAggregateArgs>(args: Subset<T, NewsIncidentAggregateArgs>): Prisma.PrismaPromise<GetNewsIncidentAggregateType<T>>
+
+    /**
+     * Group by NewsIncident.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsIncidentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends NewsIncidentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: NewsIncidentGroupByArgs['orderBy'] }
+        : { orderBy?: NewsIncidentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, NewsIncidentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetNewsIncidentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the NewsIncident model
+   */
+  readonly fields: NewsIncidentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for NewsIncident.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__NewsIncidentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    reviewed_by<T extends NewsIncident$reviewed_byArgs<ExtArgs> = {}>(args?: Subset<T, NewsIncident$reviewed_byArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    location_confirmed_by<T extends NewsIncident$location_confirmed_byArgs<ExtArgs> = {}>(args?: Subset<T, NewsIncident$location_confirmed_byArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    articles<T extends NewsIncident$articlesArgs<ExtArgs> = {}>(args?: Subset<T, NewsIncident$articlesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SafetyNewsArticlePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    linked_sources<T extends NewsIncident$linked_sourcesArgs<ExtArgs> = {}>(args?: Subset<T, NewsIncident$linked_sourcesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NewsIncidentArticlePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the NewsIncident model
+   */
+  interface NewsIncidentFieldRefs {
+    readonly id: FieldRef<"NewsIncident", 'String'>
+    readonly category: FieldRef<"NewsIncident", 'ExtractedIncidentCategory'>
+    readonly summary: FieldRef<"NewsIncident", 'String'>
+    readonly location_wording: FieldRef<"NewsIncident", 'String'>
+    readonly locality: FieldRef<"NewsIncident", 'String'>
+    readonly city: FieldRef<"NewsIncident", 'String'>
+    readonly district: FieldRef<"NewsIncident", 'String'>
+    readonly state: FieldRef<"NewsIncident", 'String'>
+    readonly location_precision: FieldRef<"NewsIncident", 'LocationPrecision'>
+    readonly latitude: FieldRef<"NewsIncident", 'Float'>
+    readonly longitude: FieldRef<"NewsIncident", 'Float'>
+    readonly geocoding_provenance: FieldRef<"NewsIncident", 'String'>
+    readonly geocoding_status: FieldRef<"NewsIncident", 'IncidentGeocodingStatus'>
+    readonly geocoding_provider: FieldRef<"NewsIncident", 'String'>
+    readonly geocoding_place_id: FieldRef<"NewsIncident", 'String'>
+    readonly geocoding_query: FieldRef<"NewsIncident", 'String'>
+    readonly geocoding_label: FieldRef<"NewsIncident", 'String'>
+    readonly geocoding_bbox: FieldRef<"NewsIncident", 'Float[]'>
+    readonly geocoding_candidates: FieldRef<"NewsIncident", 'Json'>
+    readonly geocoding_uncertainty_source: FieldRef<"NewsIncident", 'String'>
+    readonly geocoded_at: FieldRef<"NewsIncident", 'DateTime'>
+    readonly location_input_hash: FieldRef<"NewsIncident", 'String'>
+    readonly location_confirmed_at: FieldRef<"NewsIncident", 'DateTime'>
+    readonly location_confirmed_by_id: FieldRef<"NewsIncident", 'String'>
+    readonly location_failure_reason: FieldRef<"NewsIncident", 'String'>
+    readonly location_correction_reason: FieldRef<"NewsIncident", 'String'>
+    readonly incident_date_start: FieldRef<"NewsIncident", 'DateTime'>
+    readonly incident_date_end: FieldRef<"NewsIncident", 'DateTime'>
+    readonly incident_date_inferred: FieldRef<"NewsIncident", 'Boolean'>
+    readonly date_wording: FieldRef<"NewsIncident", 'String'>
+    readonly article_published_at: FieldRef<"NewsIncident", 'DateTime'>
+    readonly primary_source_name: FieldRef<"NewsIncident", 'String'>
+    readonly primary_source_url: FieldRef<"NewsIncident", 'String'>
+    readonly ingested_at: FieldRef<"NewsIncident", 'DateTime'>
+    readonly updated_at: FieldRef<"NewsIncident", 'DateTime'>
+    readonly location_excerpt: FieldRef<"NewsIncident", 'String'>
+    readonly date_excerpt: FieldRef<"NewsIncident", 'String'>
+    readonly category_excerpt: FieldRef<"NewsIncident", 'String'>
+    readonly extraction_method: FieldRef<"NewsIncident", 'String'>
+    readonly confidence_score: FieldRef<"NewsIncident", 'Float'>
+    readonly confidence_is_calibrated: FieldRef<"NewsIncident", 'Boolean'>
+    readonly review_status: FieldRef<"NewsIncident", 'IncidentReviewStatus'>
+    readonly reviewed_by_id: FieldRef<"NewsIncident", 'String'>
+    readonly reviewed_at: FieldRef<"NewsIncident", 'DateTime'>
+    readonly review_notes: FieldRef<"NewsIncident", 'String'>
+    readonly rejection_reason: FieldRef<"NewsIncident", 'String'>
+    readonly review_reasons: FieldRef<"NewsIncident", 'String[]'>
+    readonly is_manually_edited: FieldRef<"NewsIncident", 'Boolean'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * NewsIncident findUnique
+   */
+  export type NewsIncidentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncident
+     */
+    select?: NewsIncidentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncident
+     */
+    omit?: NewsIncidentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentInclude<ExtArgs> | null
+    /**
+     * Filter, which NewsIncident to fetch.
+     */
+    where: NewsIncidentWhereUniqueInput
+  }
+
+  /**
+   * NewsIncident findUniqueOrThrow
+   */
+  export type NewsIncidentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncident
+     */
+    select?: NewsIncidentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncident
+     */
+    omit?: NewsIncidentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentInclude<ExtArgs> | null
+    /**
+     * Filter, which NewsIncident to fetch.
+     */
+    where: NewsIncidentWhereUniqueInput
+  }
+
+  /**
+   * NewsIncident findFirst
+   */
+  export type NewsIncidentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncident
+     */
+    select?: NewsIncidentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncident
+     */
+    omit?: NewsIncidentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentInclude<ExtArgs> | null
+    /**
+     * Filter, which NewsIncident to fetch.
+     */
+    where?: NewsIncidentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NewsIncidents to fetch.
+     */
+    orderBy?: NewsIncidentOrderByWithRelationInput | NewsIncidentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for NewsIncidents.
+     */
+    cursor?: NewsIncidentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NewsIncidents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NewsIncidents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of NewsIncidents.
+     */
+    distinct?: NewsIncidentScalarFieldEnum | NewsIncidentScalarFieldEnum[]
+  }
+
+  /**
+   * NewsIncident findFirstOrThrow
+   */
+  export type NewsIncidentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncident
+     */
+    select?: NewsIncidentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncident
+     */
+    omit?: NewsIncidentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentInclude<ExtArgs> | null
+    /**
+     * Filter, which NewsIncident to fetch.
+     */
+    where?: NewsIncidentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NewsIncidents to fetch.
+     */
+    orderBy?: NewsIncidentOrderByWithRelationInput | NewsIncidentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for NewsIncidents.
+     */
+    cursor?: NewsIncidentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NewsIncidents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NewsIncidents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of NewsIncidents.
+     */
+    distinct?: NewsIncidentScalarFieldEnum | NewsIncidentScalarFieldEnum[]
+  }
+
+  /**
+   * NewsIncident findMany
+   */
+  export type NewsIncidentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncident
+     */
+    select?: NewsIncidentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncident
+     */
+    omit?: NewsIncidentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentInclude<ExtArgs> | null
+    /**
+     * Filter, which NewsIncidents to fetch.
+     */
+    where?: NewsIncidentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NewsIncidents to fetch.
+     */
+    orderBy?: NewsIncidentOrderByWithRelationInput | NewsIncidentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing NewsIncidents.
+     */
+    cursor?: NewsIncidentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NewsIncidents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NewsIncidents.
+     */
+    skip?: number
+    distinct?: NewsIncidentScalarFieldEnum | NewsIncidentScalarFieldEnum[]
+  }
+
+  /**
+   * NewsIncident create
+   */
+  export type NewsIncidentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncident
+     */
+    select?: NewsIncidentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncident
+     */
+    omit?: NewsIncidentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a NewsIncident.
+     */
+    data: XOR<NewsIncidentCreateInput, NewsIncidentUncheckedCreateInput>
+  }
+
+  /**
+   * NewsIncident createMany
+   */
+  export type NewsIncidentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many NewsIncidents.
+     */
+    data: NewsIncidentCreateManyInput | NewsIncidentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * NewsIncident createManyAndReturn
+   */
+  export type NewsIncidentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncident
+     */
+    select?: NewsIncidentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncident
+     */
+    omit?: NewsIncidentOmit<ExtArgs> | null
+    /**
+     * The data used to create many NewsIncidents.
+     */
+    data: NewsIncidentCreateManyInput | NewsIncidentCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * NewsIncident update
+   */
+  export type NewsIncidentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncident
+     */
+    select?: NewsIncidentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncident
+     */
+    omit?: NewsIncidentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a NewsIncident.
+     */
+    data: XOR<NewsIncidentUpdateInput, NewsIncidentUncheckedUpdateInput>
+    /**
+     * Choose, which NewsIncident to update.
+     */
+    where: NewsIncidentWhereUniqueInput
+  }
+
+  /**
+   * NewsIncident updateMany
+   */
+  export type NewsIncidentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update NewsIncidents.
+     */
+    data: XOR<NewsIncidentUpdateManyMutationInput, NewsIncidentUncheckedUpdateManyInput>
+    /**
+     * Filter which NewsIncidents to update
+     */
+    where?: NewsIncidentWhereInput
+    /**
+     * Limit how many NewsIncidents to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * NewsIncident updateManyAndReturn
+   */
+  export type NewsIncidentUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncident
+     */
+    select?: NewsIncidentSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncident
+     */
+    omit?: NewsIncidentOmit<ExtArgs> | null
+    /**
+     * The data used to update NewsIncidents.
+     */
+    data: XOR<NewsIncidentUpdateManyMutationInput, NewsIncidentUncheckedUpdateManyInput>
+    /**
+     * Filter which NewsIncidents to update
+     */
+    where?: NewsIncidentWhereInput
+    /**
+     * Limit how many NewsIncidents to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * NewsIncident upsert
+   */
+  export type NewsIncidentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncident
+     */
+    select?: NewsIncidentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncident
+     */
+    omit?: NewsIncidentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the NewsIncident to update in case it exists.
+     */
+    where: NewsIncidentWhereUniqueInput
+    /**
+     * In case the NewsIncident found by the `where` argument doesn't exist, create a new NewsIncident with this data.
+     */
+    create: XOR<NewsIncidentCreateInput, NewsIncidentUncheckedCreateInput>
+    /**
+     * In case the NewsIncident was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<NewsIncidentUpdateInput, NewsIncidentUncheckedUpdateInput>
+  }
+
+  /**
+   * NewsIncident delete
+   */
+  export type NewsIncidentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncident
+     */
+    select?: NewsIncidentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncident
+     */
+    omit?: NewsIncidentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentInclude<ExtArgs> | null
+    /**
+     * Filter which NewsIncident to delete.
+     */
+    where: NewsIncidentWhereUniqueInput
+  }
+
+  /**
+   * NewsIncident deleteMany
+   */
+  export type NewsIncidentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which NewsIncidents to delete
+     */
+    where?: NewsIncidentWhereInput
+    /**
+     * Limit how many NewsIncidents to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * NewsIncident.reviewed_by
+   */
+  export type NewsIncident$reviewed_byArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * NewsIncident.location_confirmed_by
+   */
+  export type NewsIncident$location_confirmed_byArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * NewsIncident.articles
+   */
+  export type NewsIncident$articlesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SafetyNewsArticle
+     */
+    select?: SafetyNewsArticleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SafetyNewsArticle
+     */
+    omit?: SafetyNewsArticleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SafetyNewsArticleInclude<ExtArgs> | null
+    where?: SafetyNewsArticleWhereInput
+    orderBy?: SafetyNewsArticleOrderByWithRelationInput | SafetyNewsArticleOrderByWithRelationInput[]
+    cursor?: SafetyNewsArticleWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SafetyNewsArticleScalarFieldEnum | SafetyNewsArticleScalarFieldEnum[]
+  }
+
+  /**
+   * NewsIncident.linked_sources
+   */
+  export type NewsIncident$linked_sourcesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncidentArticle
+     */
+    select?: NewsIncidentArticleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncidentArticle
+     */
+    omit?: NewsIncidentArticleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentArticleInclude<ExtArgs> | null
+    where?: NewsIncidentArticleWhereInput
+    orderBy?: NewsIncidentArticleOrderByWithRelationInput | NewsIncidentArticleOrderByWithRelationInput[]
+    cursor?: NewsIncidentArticleWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: NewsIncidentArticleScalarFieldEnum | NewsIncidentArticleScalarFieldEnum[]
+  }
+
+  /**
+   * NewsIncident without action
+   */
+  export type NewsIncidentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncident
+     */
+    select?: NewsIncidentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncident
+     */
+    omit?: NewsIncidentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model NewsIncidentArticle
+   */
+
+  export type AggregateNewsIncidentArticle = {
+    _count: NewsIncidentArticleCountAggregateOutputType | null
+    _min: NewsIncidentArticleMinAggregateOutputType | null
+    _max: NewsIncidentArticleMaxAggregateOutputType | null
+  }
+
+  export type NewsIncidentArticleMinAggregateOutputType = {
+    id: string | null
+    incident_id: string | null
+    article_id: string | null
+    source_name: string | null
+    source_url: string | null
+    title: string | null
+    published_at: Date | null
+    linked_at: Date | null
+    linked_by: string | null
+  }
+
+  export type NewsIncidentArticleMaxAggregateOutputType = {
+    id: string | null
+    incident_id: string | null
+    article_id: string | null
+    source_name: string | null
+    source_url: string | null
+    title: string | null
+    published_at: Date | null
+    linked_at: Date | null
+    linked_by: string | null
+  }
+
+  export type NewsIncidentArticleCountAggregateOutputType = {
+    id: number
+    incident_id: number
+    article_id: number
+    source_name: number
+    source_url: number
+    title: number
+    published_at: number
+    linked_at: number
+    linked_by: number
+    _all: number
+  }
+
+
+  export type NewsIncidentArticleMinAggregateInputType = {
+    id?: true
+    incident_id?: true
+    article_id?: true
+    source_name?: true
+    source_url?: true
+    title?: true
+    published_at?: true
+    linked_at?: true
+    linked_by?: true
+  }
+
+  export type NewsIncidentArticleMaxAggregateInputType = {
+    id?: true
+    incident_id?: true
+    article_id?: true
+    source_name?: true
+    source_url?: true
+    title?: true
+    published_at?: true
+    linked_at?: true
+    linked_by?: true
+  }
+
+  export type NewsIncidentArticleCountAggregateInputType = {
+    id?: true
+    incident_id?: true
+    article_id?: true
+    source_name?: true
+    source_url?: true
+    title?: true
+    published_at?: true
+    linked_at?: true
+    linked_by?: true
+    _all?: true
+  }
+
+  export type NewsIncidentArticleAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which NewsIncidentArticle to aggregate.
+     */
+    where?: NewsIncidentArticleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NewsIncidentArticles to fetch.
+     */
+    orderBy?: NewsIncidentArticleOrderByWithRelationInput | NewsIncidentArticleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: NewsIncidentArticleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NewsIncidentArticles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NewsIncidentArticles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned NewsIncidentArticles
+    **/
+    _count?: true | NewsIncidentArticleCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: NewsIncidentArticleMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: NewsIncidentArticleMaxAggregateInputType
+  }
+
+  export type GetNewsIncidentArticleAggregateType<T extends NewsIncidentArticleAggregateArgs> = {
+        [P in keyof T & keyof AggregateNewsIncidentArticle]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateNewsIncidentArticle[P]>
+      : GetScalarType<T[P], AggregateNewsIncidentArticle[P]>
+  }
+
+
+
+
+  export type NewsIncidentArticleGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NewsIncidentArticleWhereInput
+    orderBy?: NewsIncidentArticleOrderByWithAggregationInput | NewsIncidentArticleOrderByWithAggregationInput[]
+    by: NewsIncidentArticleScalarFieldEnum[] | NewsIncidentArticleScalarFieldEnum
+    having?: NewsIncidentArticleScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: NewsIncidentArticleCountAggregateInputType | true
+    _min?: NewsIncidentArticleMinAggregateInputType
+    _max?: NewsIncidentArticleMaxAggregateInputType
+  }
+
+  export type NewsIncidentArticleGroupByOutputType = {
+    id: string
+    incident_id: string
+    article_id: string | null
+    source_name: string
+    source_url: string
+    title: string
+    published_at: Date | null
+    linked_at: Date
+    linked_by: string
+    _count: NewsIncidentArticleCountAggregateOutputType | null
+    _min: NewsIncidentArticleMinAggregateOutputType | null
+    _max: NewsIncidentArticleMaxAggregateOutputType | null
+  }
+
+  type GetNewsIncidentArticleGroupByPayload<T extends NewsIncidentArticleGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<NewsIncidentArticleGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof NewsIncidentArticleGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], NewsIncidentArticleGroupByOutputType[P]>
+            : GetScalarType<T[P], NewsIncidentArticleGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type NewsIncidentArticleSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    incident_id?: boolean
+    article_id?: boolean
+    source_name?: boolean
+    source_url?: boolean
+    title?: boolean
+    published_at?: boolean
+    linked_at?: boolean
+    linked_by?: boolean
+    incident?: boolean | NewsIncidentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["newsIncidentArticle"]>
+
+  export type NewsIncidentArticleSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    incident_id?: boolean
+    article_id?: boolean
+    source_name?: boolean
+    source_url?: boolean
+    title?: boolean
+    published_at?: boolean
+    linked_at?: boolean
+    linked_by?: boolean
+    incident?: boolean | NewsIncidentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["newsIncidentArticle"]>
+
+  export type NewsIncidentArticleSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    incident_id?: boolean
+    article_id?: boolean
+    source_name?: boolean
+    source_url?: boolean
+    title?: boolean
+    published_at?: boolean
+    linked_at?: boolean
+    linked_by?: boolean
+    incident?: boolean | NewsIncidentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["newsIncidentArticle"]>
+
+  export type NewsIncidentArticleSelectScalar = {
+    id?: boolean
+    incident_id?: boolean
+    article_id?: boolean
+    source_name?: boolean
+    source_url?: boolean
+    title?: boolean
+    published_at?: boolean
+    linked_at?: boolean
+    linked_by?: boolean
+  }
+
+  export type NewsIncidentArticleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "incident_id" | "article_id" | "source_name" | "source_url" | "title" | "published_at" | "linked_at" | "linked_by", ExtArgs["result"]["newsIncidentArticle"]>
+  export type NewsIncidentArticleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    incident?: boolean | NewsIncidentDefaultArgs<ExtArgs>
+  }
+  export type NewsIncidentArticleIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    incident?: boolean | NewsIncidentDefaultArgs<ExtArgs>
+  }
+  export type NewsIncidentArticleIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    incident?: boolean | NewsIncidentDefaultArgs<ExtArgs>
+  }
+
+  export type $NewsIncidentArticlePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "NewsIncidentArticle"
+    objects: {
+      incident: Prisma.$NewsIncidentPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      incident_id: string
+      article_id: string | null
+      source_name: string
+      source_url: string
+      title: string
+      published_at: Date | null
+      linked_at: Date
+      linked_by: string
+    }, ExtArgs["result"]["newsIncidentArticle"]>
+    composites: {}
+  }
+
+  type NewsIncidentArticleGetPayload<S extends boolean | null | undefined | NewsIncidentArticleDefaultArgs> = $Result.GetResult<Prisma.$NewsIncidentArticlePayload, S>
+
+  type NewsIncidentArticleCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<NewsIncidentArticleFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: NewsIncidentArticleCountAggregateInputType | true
+    }
+
+  export interface NewsIncidentArticleDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['NewsIncidentArticle'], meta: { name: 'NewsIncidentArticle' } }
+    /**
+     * Find zero or one NewsIncidentArticle that matches the filter.
+     * @param {NewsIncidentArticleFindUniqueArgs} args - Arguments to find a NewsIncidentArticle
+     * @example
+     * // Get one NewsIncidentArticle
+     * const newsIncidentArticle = await prisma.newsIncidentArticle.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends NewsIncidentArticleFindUniqueArgs>(args: SelectSubset<T, NewsIncidentArticleFindUniqueArgs<ExtArgs>>): Prisma__NewsIncidentArticleClient<$Result.GetResult<Prisma.$NewsIncidentArticlePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one NewsIncidentArticle that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {NewsIncidentArticleFindUniqueOrThrowArgs} args - Arguments to find a NewsIncidentArticle
+     * @example
+     * // Get one NewsIncidentArticle
+     * const newsIncidentArticle = await prisma.newsIncidentArticle.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends NewsIncidentArticleFindUniqueOrThrowArgs>(args: SelectSubset<T, NewsIncidentArticleFindUniqueOrThrowArgs<ExtArgs>>): Prisma__NewsIncidentArticleClient<$Result.GetResult<Prisma.$NewsIncidentArticlePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first NewsIncidentArticle that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsIncidentArticleFindFirstArgs} args - Arguments to find a NewsIncidentArticle
+     * @example
+     * // Get one NewsIncidentArticle
+     * const newsIncidentArticle = await prisma.newsIncidentArticle.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends NewsIncidentArticleFindFirstArgs>(args?: SelectSubset<T, NewsIncidentArticleFindFirstArgs<ExtArgs>>): Prisma__NewsIncidentArticleClient<$Result.GetResult<Prisma.$NewsIncidentArticlePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first NewsIncidentArticle that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsIncidentArticleFindFirstOrThrowArgs} args - Arguments to find a NewsIncidentArticle
+     * @example
+     * // Get one NewsIncidentArticle
+     * const newsIncidentArticle = await prisma.newsIncidentArticle.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends NewsIncidentArticleFindFirstOrThrowArgs>(args?: SelectSubset<T, NewsIncidentArticleFindFirstOrThrowArgs<ExtArgs>>): Prisma__NewsIncidentArticleClient<$Result.GetResult<Prisma.$NewsIncidentArticlePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more NewsIncidentArticles that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsIncidentArticleFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all NewsIncidentArticles
+     * const newsIncidentArticles = await prisma.newsIncidentArticle.findMany()
+     * 
+     * // Get first 10 NewsIncidentArticles
+     * const newsIncidentArticles = await prisma.newsIncidentArticle.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const newsIncidentArticleWithIdOnly = await prisma.newsIncidentArticle.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends NewsIncidentArticleFindManyArgs>(args?: SelectSubset<T, NewsIncidentArticleFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NewsIncidentArticlePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a NewsIncidentArticle.
+     * @param {NewsIncidentArticleCreateArgs} args - Arguments to create a NewsIncidentArticle.
+     * @example
+     * // Create one NewsIncidentArticle
+     * const NewsIncidentArticle = await prisma.newsIncidentArticle.create({
+     *   data: {
+     *     // ... data to create a NewsIncidentArticle
+     *   }
+     * })
+     * 
+     */
+    create<T extends NewsIncidentArticleCreateArgs>(args: SelectSubset<T, NewsIncidentArticleCreateArgs<ExtArgs>>): Prisma__NewsIncidentArticleClient<$Result.GetResult<Prisma.$NewsIncidentArticlePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many NewsIncidentArticles.
+     * @param {NewsIncidentArticleCreateManyArgs} args - Arguments to create many NewsIncidentArticles.
+     * @example
+     * // Create many NewsIncidentArticles
+     * const newsIncidentArticle = await prisma.newsIncidentArticle.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends NewsIncidentArticleCreateManyArgs>(args?: SelectSubset<T, NewsIncidentArticleCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many NewsIncidentArticles and returns the data saved in the database.
+     * @param {NewsIncidentArticleCreateManyAndReturnArgs} args - Arguments to create many NewsIncidentArticles.
+     * @example
+     * // Create many NewsIncidentArticles
+     * const newsIncidentArticle = await prisma.newsIncidentArticle.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many NewsIncidentArticles and only return the `id`
+     * const newsIncidentArticleWithIdOnly = await prisma.newsIncidentArticle.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends NewsIncidentArticleCreateManyAndReturnArgs>(args?: SelectSubset<T, NewsIncidentArticleCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NewsIncidentArticlePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a NewsIncidentArticle.
+     * @param {NewsIncidentArticleDeleteArgs} args - Arguments to delete one NewsIncidentArticle.
+     * @example
+     * // Delete one NewsIncidentArticle
+     * const NewsIncidentArticle = await prisma.newsIncidentArticle.delete({
+     *   where: {
+     *     // ... filter to delete one NewsIncidentArticle
+     *   }
+     * })
+     * 
+     */
+    delete<T extends NewsIncidentArticleDeleteArgs>(args: SelectSubset<T, NewsIncidentArticleDeleteArgs<ExtArgs>>): Prisma__NewsIncidentArticleClient<$Result.GetResult<Prisma.$NewsIncidentArticlePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one NewsIncidentArticle.
+     * @param {NewsIncidentArticleUpdateArgs} args - Arguments to update one NewsIncidentArticle.
+     * @example
+     * // Update one NewsIncidentArticle
+     * const newsIncidentArticle = await prisma.newsIncidentArticle.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends NewsIncidentArticleUpdateArgs>(args: SelectSubset<T, NewsIncidentArticleUpdateArgs<ExtArgs>>): Prisma__NewsIncidentArticleClient<$Result.GetResult<Prisma.$NewsIncidentArticlePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more NewsIncidentArticles.
+     * @param {NewsIncidentArticleDeleteManyArgs} args - Arguments to filter NewsIncidentArticles to delete.
+     * @example
+     * // Delete a few NewsIncidentArticles
+     * const { count } = await prisma.newsIncidentArticle.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends NewsIncidentArticleDeleteManyArgs>(args?: SelectSubset<T, NewsIncidentArticleDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more NewsIncidentArticles.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsIncidentArticleUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many NewsIncidentArticles
+     * const newsIncidentArticle = await prisma.newsIncidentArticle.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends NewsIncidentArticleUpdateManyArgs>(args: SelectSubset<T, NewsIncidentArticleUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more NewsIncidentArticles and returns the data updated in the database.
+     * @param {NewsIncidentArticleUpdateManyAndReturnArgs} args - Arguments to update many NewsIncidentArticles.
+     * @example
+     * // Update many NewsIncidentArticles
+     * const newsIncidentArticle = await prisma.newsIncidentArticle.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more NewsIncidentArticles and only return the `id`
+     * const newsIncidentArticleWithIdOnly = await prisma.newsIncidentArticle.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends NewsIncidentArticleUpdateManyAndReturnArgs>(args: SelectSubset<T, NewsIncidentArticleUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NewsIncidentArticlePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one NewsIncidentArticle.
+     * @param {NewsIncidentArticleUpsertArgs} args - Arguments to update or create a NewsIncidentArticle.
+     * @example
+     * // Update or create a NewsIncidentArticle
+     * const newsIncidentArticle = await prisma.newsIncidentArticle.upsert({
+     *   create: {
+     *     // ... data to create a NewsIncidentArticle
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the NewsIncidentArticle we want to update
+     *   }
+     * })
+     */
+    upsert<T extends NewsIncidentArticleUpsertArgs>(args: SelectSubset<T, NewsIncidentArticleUpsertArgs<ExtArgs>>): Prisma__NewsIncidentArticleClient<$Result.GetResult<Prisma.$NewsIncidentArticlePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of NewsIncidentArticles.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsIncidentArticleCountArgs} args - Arguments to filter NewsIncidentArticles to count.
+     * @example
+     * // Count the number of NewsIncidentArticles
+     * const count = await prisma.newsIncidentArticle.count({
+     *   where: {
+     *     // ... the filter for the NewsIncidentArticles we want to count
+     *   }
+     * })
+    **/
+    count<T extends NewsIncidentArticleCountArgs>(
+      args?: Subset<T, NewsIncidentArticleCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], NewsIncidentArticleCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a NewsIncidentArticle.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsIncidentArticleAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends NewsIncidentArticleAggregateArgs>(args: Subset<T, NewsIncidentArticleAggregateArgs>): Prisma.PrismaPromise<GetNewsIncidentArticleAggregateType<T>>
+
+    /**
+     * Group by NewsIncidentArticle.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsIncidentArticleGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends NewsIncidentArticleGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: NewsIncidentArticleGroupByArgs['orderBy'] }
+        : { orderBy?: NewsIncidentArticleGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, NewsIncidentArticleGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetNewsIncidentArticleGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the NewsIncidentArticle model
+   */
+  readonly fields: NewsIncidentArticleFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for NewsIncidentArticle.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__NewsIncidentArticleClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    incident<T extends NewsIncidentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, NewsIncidentDefaultArgs<ExtArgs>>): Prisma__NewsIncidentClient<$Result.GetResult<Prisma.$NewsIncidentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the NewsIncidentArticle model
+   */
+  interface NewsIncidentArticleFieldRefs {
+    readonly id: FieldRef<"NewsIncidentArticle", 'String'>
+    readonly incident_id: FieldRef<"NewsIncidentArticle", 'String'>
+    readonly article_id: FieldRef<"NewsIncidentArticle", 'String'>
+    readonly source_name: FieldRef<"NewsIncidentArticle", 'String'>
+    readonly source_url: FieldRef<"NewsIncidentArticle", 'String'>
+    readonly title: FieldRef<"NewsIncidentArticle", 'String'>
+    readonly published_at: FieldRef<"NewsIncidentArticle", 'DateTime'>
+    readonly linked_at: FieldRef<"NewsIncidentArticle", 'DateTime'>
+    readonly linked_by: FieldRef<"NewsIncidentArticle", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * NewsIncidentArticle findUnique
+   */
+  export type NewsIncidentArticleFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncidentArticle
+     */
+    select?: NewsIncidentArticleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncidentArticle
+     */
+    omit?: NewsIncidentArticleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentArticleInclude<ExtArgs> | null
+    /**
+     * Filter, which NewsIncidentArticle to fetch.
+     */
+    where: NewsIncidentArticleWhereUniqueInput
+  }
+
+  /**
+   * NewsIncidentArticle findUniqueOrThrow
+   */
+  export type NewsIncidentArticleFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncidentArticle
+     */
+    select?: NewsIncidentArticleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncidentArticle
+     */
+    omit?: NewsIncidentArticleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentArticleInclude<ExtArgs> | null
+    /**
+     * Filter, which NewsIncidentArticle to fetch.
+     */
+    where: NewsIncidentArticleWhereUniqueInput
+  }
+
+  /**
+   * NewsIncidentArticle findFirst
+   */
+  export type NewsIncidentArticleFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncidentArticle
+     */
+    select?: NewsIncidentArticleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncidentArticle
+     */
+    omit?: NewsIncidentArticleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentArticleInclude<ExtArgs> | null
+    /**
+     * Filter, which NewsIncidentArticle to fetch.
+     */
+    where?: NewsIncidentArticleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NewsIncidentArticles to fetch.
+     */
+    orderBy?: NewsIncidentArticleOrderByWithRelationInput | NewsIncidentArticleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for NewsIncidentArticles.
+     */
+    cursor?: NewsIncidentArticleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NewsIncidentArticles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NewsIncidentArticles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of NewsIncidentArticles.
+     */
+    distinct?: NewsIncidentArticleScalarFieldEnum | NewsIncidentArticleScalarFieldEnum[]
+  }
+
+  /**
+   * NewsIncidentArticle findFirstOrThrow
+   */
+  export type NewsIncidentArticleFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncidentArticle
+     */
+    select?: NewsIncidentArticleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncidentArticle
+     */
+    omit?: NewsIncidentArticleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentArticleInclude<ExtArgs> | null
+    /**
+     * Filter, which NewsIncidentArticle to fetch.
+     */
+    where?: NewsIncidentArticleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NewsIncidentArticles to fetch.
+     */
+    orderBy?: NewsIncidentArticleOrderByWithRelationInput | NewsIncidentArticleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for NewsIncidentArticles.
+     */
+    cursor?: NewsIncidentArticleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NewsIncidentArticles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NewsIncidentArticles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of NewsIncidentArticles.
+     */
+    distinct?: NewsIncidentArticleScalarFieldEnum | NewsIncidentArticleScalarFieldEnum[]
+  }
+
+  /**
+   * NewsIncidentArticle findMany
+   */
+  export type NewsIncidentArticleFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncidentArticle
+     */
+    select?: NewsIncidentArticleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncidentArticle
+     */
+    omit?: NewsIncidentArticleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentArticleInclude<ExtArgs> | null
+    /**
+     * Filter, which NewsIncidentArticles to fetch.
+     */
+    where?: NewsIncidentArticleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NewsIncidentArticles to fetch.
+     */
+    orderBy?: NewsIncidentArticleOrderByWithRelationInput | NewsIncidentArticleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing NewsIncidentArticles.
+     */
+    cursor?: NewsIncidentArticleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NewsIncidentArticles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NewsIncidentArticles.
+     */
+    skip?: number
+    distinct?: NewsIncidentArticleScalarFieldEnum | NewsIncidentArticleScalarFieldEnum[]
+  }
+
+  /**
+   * NewsIncidentArticle create
+   */
+  export type NewsIncidentArticleCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncidentArticle
+     */
+    select?: NewsIncidentArticleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncidentArticle
+     */
+    omit?: NewsIncidentArticleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentArticleInclude<ExtArgs> | null
+    /**
+     * The data needed to create a NewsIncidentArticle.
+     */
+    data: XOR<NewsIncidentArticleCreateInput, NewsIncidentArticleUncheckedCreateInput>
+  }
+
+  /**
+   * NewsIncidentArticle createMany
+   */
+  export type NewsIncidentArticleCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many NewsIncidentArticles.
+     */
+    data: NewsIncidentArticleCreateManyInput | NewsIncidentArticleCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * NewsIncidentArticle createManyAndReturn
+   */
+  export type NewsIncidentArticleCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncidentArticle
+     */
+    select?: NewsIncidentArticleSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncidentArticle
+     */
+    omit?: NewsIncidentArticleOmit<ExtArgs> | null
+    /**
+     * The data used to create many NewsIncidentArticles.
+     */
+    data: NewsIncidentArticleCreateManyInput | NewsIncidentArticleCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentArticleIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * NewsIncidentArticle update
+   */
+  export type NewsIncidentArticleUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncidentArticle
+     */
+    select?: NewsIncidentArticleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncidentArticle
+     */
+    omit?: NewsIncidentArticleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentArticleInclude<ExtArgs> | null
+    /**
+     * The data needed to update a NewsIncidentArticle.
+     */
+    data: XOR<NewsIncidentArticleUpdateInput, NewsIncidentArticleUncheckedUpdateInput>
+    /**
+     * Choose, which NewsIncidentArticle to update.
+     */
+    where: NewsIncidentArticleWhereUniqueInput
+  }
+
+  /**
+   * NewsIncidentArticle updateMany
+   */
+  export type NewsIncidentArticleUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update NewsIncidentArticles.
+     */
+    data: XOR<NewsIncidentArticleUpdateManyMutationInput, NewsIncidentArticleUncheckedUpdateManyInput>
+    /**
+     * Filter which NewsIncidentArticles to update
+     */
+    where?: NewsIncidentArticleWhereInput
+    /**
+     * Limit how many NewsIncidentArticles to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * NewsIncidentArticle updateManyAndReturn
+   */
+  export type NewsIncidentArticleUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncidentArticle
+     */
+    select?: NewsIncidentArticleSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncidentArticle
+     */
+    omit?: NewsIncidentArticleOmit<ExtArgs> | null
+    /**
+     * The data used to update NewsIncidentArticles.
+     */
+    data: XOR<NewsIncidentArticleUpdateManyMutationInput, NewsIncidentArticleUncheckedUpdateManyInput>
+    /**
+     * Filter which NewsIncidentArticles to update
+     */
+    where?: NewsIncidentArticleWhereInput
+    /**
+     * Limit how many NewsIncidentArticles to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentArticleIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * NewsIncidentArticle upsert
+   */
+  export type NewsIncidentArticleUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncidentArticle
+     */
+    select?: NewsIncidentArticleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncidentArticle
+     */
+    omit?: NewsIncidentArticleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentArticleInclude<ExtArgs> | null
+    /**
+     * The filter to search for the NewsIncidentArticle to update in case it exists.
+     */
+    where: NewsIncidentArticleWhereUniqueInput
+    /**
+     * In case the NewsIncidentArticle found by the `where` argument doesn't exist, create a new NewsIncidentArticle with this data.
+     */
+    create: XOR<NewsIncidentArticleCreateInput, NewsIncidentArticleUncheckedCreateInput>
+    /**
+     * In case the NewsIncidentArticle was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<NewsIncidentArticleUpdateInput, NewsIncidentArticleUncheckedUpdateInput>
+  }
+
+  /**
+   * NewsIncidentArticle delete
+   */
+  export type NewsIncidentArticleDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncidentArticle
+     */
+    select?: NewsIncidentArticleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncidentArticle
+     */
+    omit?: NewsIncidentArticleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentArticleInclude<ExtArgs> | null
+    /**
+     * Filter which NewsIncidentArticle to delete.
+     */
+    where: NewsIncidentArticleWhereUniqueInput
+  }
+
+  /**
+   * NewsIncidentArticle deleteMany
+   */
+  export type NewsIncidentArticleDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which NewsIncidentArticles to delete
+     */
+    where?: NewsIncidentArticleWhereInput
+    /**
+     * Limit how many NewsIncidentArticles to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * NewsIncidentArticle without action
+   */
+  export type NewsIncidentArticleDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsIncidentArticle
+     */
+    select?: NewsIncidentArticleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsIncidentArticle
+     */
+    omit?: NewsIncidentArticleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsIncidentArticleInclude<ExtArgs> | null
   }
 
 
@@ -46527,6 +52220,20 @@ export namespace Prisma {
   export type CommunityVerificationScalarFieldEnum = (typeof CommunityVerificationScalarFieldEnum)[keyof typeof CommunityVerificationScalarFieldEnum]
 
 
+  export const CommunityMembershipAuditLogScalarFieldEnum: {
+    id: 'id',
+    profile_id: 'profile_id',
+    user_id: 'user_id',
+    reviewer_id: 'reviewer_id',
+    previous_status: 'previous_status',
+    new_status: 'new_status',
+    notes: 'notes',
+    created_at: 'created_at'
+  };
+
+  export type CommunityMembershipAuditLogScalarFieldEnum = (typeof CommunityMembershipAuditLogScalarFieldEnum)[keyof typeof CommunityMembershipAuditLogScalarFieldEnum]
+
+
   export const CommunityDisputeScalarFieldEnum: {
     id: 'id',
     report_id: 'report_id',
@@ -46900,12 +52607,26 @@ export namespace Prisma {
     status: 'status',
     content_warning: 'content_warning',
     source_type: 'source_type',
+    provider_id: 'provider_id',
+    incident_id: 'incident_id',
     published_at: 'published_at',
     created_at: 'created_at',
     updated_at: 'updated_at'
   };
 
   export type SafetyNewsArticleScalarFieldEnum = (typeof SafetyNewsArticleScalarFieldEnum)[keyof typeof SafetyNewsArticleScalarFieldEnum]
+
+
+  export const SafetyNewsSyncStateScalarFieldEnum: {
+    id: 'id',
+    last_synced_at: 'last_synced_at',
+    last_status: 'last_status',
+    last_error: 'last_error',
+    articles_ingested: 'articles_ingested',
+    updated_at: 'updated_at'
+  };
+
+  export type SafetyNewsSyncStateScalarFieldEnum = (typeof SafetyNewsSyncStateScalarFieldEnum)[keyof typeof SafetyNewsSyncStateScalarFieldEnum]
 
 
   export const SafetyNewsBookmarkScalarFieldEnum: {
@@ -46916,6 +52637,75 @@ export namespace Prisma {
   };
 
   export type SafetyNewsBookmarkScalarFieldEnum = (typeof SafetyNewsBookmarkScalarFieldEnum)[keyof typeof SafetyNewsBookmarkScalarFieldEnum]
+
+
+  export const NewsIncidentScalarFieldEnum: {
+    id: 'id',
+    category: 'category',
+    summary: 'summary',
+    location_wording: 'location_wording',
+    locality: 'locality',
+    city: 'city',
+    district: 'district',
+    state: 'state',
+    location_precision: 'location_precision',
+    latitude: 'latitude',
+    longitude: 'longitude',
+    geocoding_provenance: 'geocoding_provenance',
+    geocoding_status: 'geocoding_status',
+    geocoding_provider: 'geocoding_provider',
+    geocoding_place_id: 'geocoding_place_id',
+    geocoding_query: 'geocoding_query',
+    geocoding_label: 'geocoding_label',
+    geocoding_bbox: 'geocoding_bbox',
+    geocoding_candidates: 'geocoding_candidates',
+    geocoding_uncertainty_source: 'geocoding_uncertainty_source',
+    geocoded_at: 'geocoded_at',
+    location_input_hash: 'location_input_hash',
+    location_confirmed_at: 'location_confirmed_at',
+    location_confirmed_by_id: 'location_confirmed_by_id',
+    location_failure_reason: 'location_failure_reason',
+    location_correction_reason: 'location_correction_reason',
+    incident_date_start: 'incident_date_start',
+    incident_date_end: 'incident_date_end',
+    incident_date_inferred: 'incident_date_inferred',
+    date_wording: 'date_wording',
+    article_published_at: 'article_published_at',
+    primary_source_name: 'primary_source_name',
+    primary_source_url: 'primary_source_url',
+    ingested_at: 'ingested_at',
+    updated_at: 'updated_at',
+    location_excerpt: 'location_excerpt',
+    date_excerpt: 'date_excerpt',
+    category_excerpt: 'category_excerpt',
+    extraction_method: 'extraction_method',
+    confidence_score: 'confidence_score',
+    confidence_is_calibrated: 'confidence_is_calibrated',
+    review_status: 'review_status',
+    reviewed_by_id: 'reviewed_by_id',
+    reviewed_at: 'reviewed_at',
+    review_notes: 'review_notes',
+    rejection_reason: 'rejection_reason',
+    review_reasons: 'review_reasons',
+    is_manually_edited: 'is_manually_edited'
+  };
+
+  export type NewsIncidentScalarFieldEnum = (typeof NewsIncidentScalarFieldEnum)[keyof typeof NewsIncidentScalarFieldEnum]
+
+
+  export const NewsIncidentArticleScalarFieldEnum: {
+    id: 'id',
+    incident_id: 'incident_id',
+    article_id: 'article_id',
+    source_name: 'source_name',
+    source_url: 'source_url',
+    title: 'title',
+    published_at: 'published_at',
+    linked_at: 'linked_at',
+    linked_by: 'linked_by'
+  };
+
+  export type NewsIncidentArticleScalarFieldEnum = (typeof NewsIncidentArticleScalarFieldEnum)[keyof typeof NewsIncidentArticleScalarFieldEnum]
 
 
   export const SosAlertScalarFieldEnum: {
@@ -47289,6 +53079,62 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'ExtractedIncidentCategory'
+   */
+  export type EnumExtractedIncidentCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ExtractedIncidentCategory'>
+    
+
+
+  /**
+   * Reference to a field of type 'ExtractedIncidentCategory[]'
+   */
+  export type ListEnumExtractedIncidentCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ExtractedIncidentCategory[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'LocationPrecision'
+   */
+  export type EnumLocationPrecisionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LocationPrecision'>
+    
+
+
+  /**
+   * Reference to a field of type 'LocationPrecision[]'
+   */
+  export type ListEnumLocationPrecisionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LocationPrecision[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'IncidentGeocodingStatus'
+   */
+  export type EnumIncidentGeocodingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IncidentGeocodingStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'IncidentGeocodingStatus[]'
+   */
+  export type ListEnumIncidentGeocodingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IncidentGeocodingStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'IncidentReviewStatus'
+   */
+  export type EnumIncidentReviewStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IncidentReviewStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'IncidentReviewStatus[]'
+   */
+  export type ListEnumIncidentReviewStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IncidentReviewStatus[]'>
+    
+
+
+  /**
    * Reference to a field of type 'SosStatus'
    */
   export type EnumSosStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SosStatus'>
@@ -47405,6 +53251,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockListRelationFilter
     filed_content_reports?: CommunityContentReportListRelationFilter
     news_bookmarks?: SafetyNewsBookmarkListRelationFilter
+    membership_audits_performed?: CommunityMembershipAuditLogListRelationFilter
+    membership_audits_received?: CommunityMembershipAuditLogListRelationFilter
+    reviewed_incidents?: NewsIncidentListRelationFilter
+    location_confirmed_incidents?: NewsIncidentListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -47476,6 +53326,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockOrderByRelationAggregateInput
     filed_content_reports?: CommunityContentReportOrderByRelationAggregateInput
     news_bookmarks?: SafetyNewsBookmarkOrderByRelationAggregateInput
+    membership_audits_performed?: CommunityMembershipAuditLogOrderByRelationAggregateInput
+    membership_audits_received?: CommunityMembershipAuditLogOrderByRelationAggregateInput
+    reviewed_incidents?: NewsIncidentOrderByRelationAggregateInput
+    location_confirmed_incidents?: NewsIncidentOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -47550,6 +53404,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockListRelationFilter
     filed_content_reports?: CommunityContentReportListRelationFilter
     news_bookmarks?: SafetyNewsBookmarkListRelationFilter
+    membership_audits_performed?: CommunityMembershipAuditLogListRelationFilter
+    membership_audits_received?: CommunityMembershipAuditLogListRelationFilter
+    reviewed_incidents?: NewsIncidentListRelationFilter
+    location_confirmed_incidents?: NewsIncidentListRelationFilter
   }, "id" | "firebase_uid" | "email" | "phone" | "username">
 
   export type UserOrderByWithAggregationInput = {
@@ -47819,6 +53677,79 @@ export namespace Prisma {
     report_id?: StringWithAggregatesFilter<"CommunityVerification"> | string
     user_id?: StringWithAggregatesFilter<"CommunityVerification"> | string
     created_at?: DateTimeWithAggregatesFilter<"CommunityVerification"> | Date | string
+  }
+
+  export type CommunityMembershipAuditLogWhereInput = {
+    AND?: CommunityMembershipAuditLogWhereInput | CommunityMembershipAuditLogWhereInput[]
+    OR?: CommunityMembershipAuditLogWhereInput[]
+    NOT?: CommunityMembershipAuditLogWhereInput | CommunityMembershipAuditLogWhereInput[]
+    id?: StringFilter<"CommunityMembershipAuditLog"> | string
+    profile_id?: StringFilter<"CommunityMembershipAuditLog"> | string
+    user_id?: StringFilter<"CommunityMembershipAuditLog"> | string
+    reviewer_id?: StringFilter<"CommunityMembershipAuditLog"> | string
+    previous_status?: EnumCommunityMembershipStatusFilter<"CommunityMembershipAuditLog"> | $Enums.CommunityMembershipStatus
+    new_status?: EnumCommunityMembershipStatusFilter<"CommunityMembershipAuditLog"> | $Enums.CommunityMembershipStatus
+    notes?: StringNullableFilter<"CommunityMembershipAuditLog"> | string | null
+    created_at?: DateTimeFilter<"CommunityMembershipAuditLog"> | Date | string
+    reviewer?: XOR<UserScalarRelationFilter, UserWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type CommunityMembershipAuditLogOrderByWithRelationInput = {
+    id?: SortOrder
+    profile_id?: SortOrder
+    user_id?: SortOrder
+    reviewer_id?: SortOrder
+    previous_status?: SortOrder
+    new_status?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    reviewer?: UserOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type CommunityMembershipAuditLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: CommunityMembershipAuditLogWhereInput | CommunityMembershipAuditLogWhereInput[]
+    OR?: CommunityMembershipAuditLogWhereInput[]
+    NOT?: CommunityMembershipAuditLogWhereInput | CommunityMembershipAuditLogWhereInput[]
+    profile_id?: StringFilter<"CommunityMembershipAuditLog"> | string
+    user_id?: StringFilter<"CommunityMembershipAuditLog"> | string
+    reviewer_id?: StringFilter<"CommunityMembershipAuditLog"> | string
+    previous_status?: EnumCommunityMembershipStatusFilter<"CommunityMembershipAuditLog"> | $Enums.CommunityMembershipStatus
+    new_status?: EnumCommunityMembershipStatusFilter<"CommunityMembershipAuditLog"> | $Enums.CommunityMembershipStatus
+    notes?: StringNullableFilter<"CommunityMembershipAuditLog"> | string | null
+    created_at?: DateTimeFilter<"CommunityMembershipAuditLog"> | Date | string
+    reviewer?: XOR<UserScalarRelationFilter, UserWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type CommunityMembershipAuditLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    profile_id?: SortOrder
+    user_id?: SortOrder
+    reviewer_id?: SortOrder
+    previous_status?: SortOrder
+    new_status?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    _count?: CommunityMembershipAuditLogCountOrderByAggregateInput
+    _max?: CommunityMembershipAuditLogMaxOrderByAggregateInput
+    _min?: CommunityMembershipAuditLogMinOrderByAggregateInput
+  }
+
+  export type CommunityMembershipAuditLogScalarWhereWithAggregatesInput = {
+    AND?: CommunityMembershipAuditLogScalarWhereWithAggregatesInput | CommunityMembershipAuditLogScalarWhereWithAggregatesInput[]
+    OR?: CommunityMembershipAuditLogScalarWhereWithAggregatesInput[]
+    NOT?: CommunityMembershipAuditLogScalarWhereWithAggregatesInput | CommunityMembershipAuditLogScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CommunityMembershipAuditLog"> | string
+    profile_id?: StringWithAggregatesFilter<"CommunityMembershipAuditLog"> | string
+    user_id?: StringWithAggregatesFilter<"CommunityMembershipAuditLog"> | string
+    reviewer_id?: StringWithAggregatesFilter<"CommunityMembershipAuditLog"> | string
+    previous_status?: EnumCommunityMembershipStatusWithAggregatesFilter<"CommunityMembershipAuditLog"> | $Enums.CommunityMembershipStatus
+    new_status?: EnumCommunityMembershipStatusWithAggregatesFilter<"CommunityMembershipAuditLog"> | $Enums.CommunityMembershipStatus
+    notes?: StringNullableWithAggregatesFilter<"CommunityMembershipAuditLog"> | string | null
+    created_at?: DateTimeWithAggregatesFilter<"CommunityMembershipAuditLog"> | Date | string
   }
 
   export type CommunityDisputeWhereInput = {
@@ -49703,9 +55634,12 @@ export namespace Prisma {
     status?: EnumSafetyNewsStatusFilter<"SafetyNewsArticle"> | $Enums.SafetyNewsStatus
     content_warning?: StringNullableFilter<"SafetyNewsArticle"> | string | null
     source_type?: StringFilter<"SafetyNewsArticle"> | string
+    provider_id?: StringNullableFilter<"SafetyNewsArticle"> | string | null
+    incident_id?: StringNullableFilter<"SafetyNewsArticle"> | string | null
     published_at?: DateTimeFilter<"SafetyNewsArticle"> | Date | string
     created_at?: DateTimeFilter<"SafetyNewsArticle"> | Date | string
     updated_at?: DateTimeFilter<"SafetyNewsArticle"> | Date | string
+    incident?: XOR<NewsIncidentNullableScalarRelationFilter, NewsIncidentWhereInput> | null
     bookmarks?: SafetyNewsBookmarkListRelationFilter
   }
 
@@ -49722,14 +55656,18 @@ export namespace Prisma {
     status?: SortOrder
     content_warning?: SortOrderInput | SortOrder
     source_type?: SortOrder
+    provider_id?: SortOrderInput | SortOrder
+    incident_id?: SortOrderInput | SortOrder
     published_at?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
+    incident?: NewsIncidentOrderByWithRelationInput
     bookmarks?: SafetyNewsBookmarkOrderByRelationAggregateInput
   }
 
   export type SafetyNewsArticleWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    source_url?: string
     AND?: SafetyNewsArticleWhereInput | SafetyNewsArticleWhereInput[]
     OR?: SafetyNewsArticleWhereInput[]
     NOT?: SafetyNewsArticleWhereInput | SafetyNewsArticleWhereInput[]
@@ -49737,18 +55675,20 @@ export namespace Prisma {
     summary?: StringFilter<"SafetyNewsArticle"> | string
     content?: StringNullableFilter<"SafetyNewsArticle"> | string | null
     source_name?: StringFilter<"SafetyNewsArticle"> | string
-    source_url?: StringFilter<"SafetyNewsArticle"> | string
     thumbnail_url?: StringNullableFilter<"SafetyNewsArticle"> | string | null
     location_tag?: StringFilter<"SafetyNewsArticle"> | string
     category?: EnumSafetyNewsCategoryFilter<"SafetyNewsArticle"> | $Enums.SafetyNewsCategory
     status?: EnumSafetyNewsStatusFilter<"SafetyNewsArticle"> | $Enums.SafetyNewsStatus
     content_warning?: StringNullableFilter<"SafetyNewsArticle"> | string | null
     source_type?: StringFilter<"SafetyNewsArticle"> | string
+    provider_id?: StringNullableFilter<"SafetyNewsArticle"> | string | null
+    incident_id?: StringNullableFilter<"SafetyNewsArticle"> | string | null
     published_at?: DateTimeFilter<"SafetyNewsArticle"> | Date | string
     created_at?: DateTimeFilter<"SafetyNewsArticle"> | Date | string
     updated_at?: DateTimeFilter<"SafetyNewsArticle"> | Date | string
+    incident?: XOR<NewsIncidentNullableScalarRelationFilter, NewsIncidentWhereInput> | null
     bookmarks?: SafetyNewsBookmarkListRelationFilter
-  }, "id">
+  }, "id" | "source_url">
 
   export type SafetyNewsArticleOrderByWithAggregationInput = {
     id?: SortOrder
@@ -49763,6 +55703,8 @@ export namespace Prisma {
     status?: SortOrder
     content_warning?: SortOrderInput | SortOrder
     source_type?: SortOrder
+    provider_id?: SortOrderInput | SortOrder
+    incident_id?: SortOrderInput | SortOrder
     published_at?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
@@ -49787,9 +55729,70 @@ export namespace Prisma {
     status?: EnumSafetyNewsStatusWithAggregatesFilter<"SafetyNewsArticle"> | $Enums.SafetyNewsStatus
     content_warning?: StringNullableWithAggregatesFilter<"SafetyNewsArticle"> | string | null
     source_type?: StringWithAggregatesFilter<"SafetyNewsArticle"> | string
+    provider_id?: StringNullableWithAggregatesFilter<"SafetyNewsArticle"> | string | null
+    incident_id?: StringNullableWithAggregatesFilter<"SafetyNewsArticle"> | string | null
     published_at?: DateTimeWithAggregatesFilter<"SafetyNewsArticle"> | Date | string
     created_at?: DateTimeWithAggregatesFilter<"SafetyNewsArticle"> | Date | string
     updated_at?: DateTimeWithAggregatesFilter<"SafetyNewsArticle"> | Date | string
+  }
+
+  export type SafetyNewsSyncStateWhereInput = {
+    AND?: SafetyNewsSyncStateWhereInput | SafetyNewsSyncStateWhereInput[]
+    OR?: SafetyNewsSyncStateWhereInput[]
+    NOT?: SafetyNewsSyncStateWhereInput | SafetyNewsSyncStateWhereInput[]
+    id?: StringFilter<"SafetyNewsSyncState"> | string
+    last_synced_at?: DateTimeNullableFilter<"SafetyNewsSyncState"> | Date | string | null
+    last_status?: StringFilter<"SafetyNewsSyncState"> | string
+    last_error?: StringNullableFilter<"SafetyNewsSyncState"> | string | null
+    articles_ingested?: IntFilter<"SafetyNewsSyncState"> | number
+    updated_at?: DateTimeFilter<"SafetyNewsSyncState"> | Date | string
+  }
+
+  export type SafetyNewsSyncStateOrderByWithRelationInput = {
+    id?: SortOrder
+    last_synced_at?: SortOrderInput | SortOrder
+    last_status?: SortOrder
+    last_error?: SortOrderInput | SortOrder
+    articles_ingested?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type SafetyNewsSyncStateWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SafetyNewsSyncStateWhereInput | SafetyNewsSyncStateWhereInput[]
+    OR?: SafetyNewsSyncStateWhereInput[]
+    NOT?: SafetyNewsSyncStateWhereInput | SafetyNewsSyncStateWhereInput[]
+    last_synced_at?: DateTimeNullableFilter<"SafetyNewsSyncState"> | Date | string | null
+    last_status?: StringFilter<"SafetyNewsSyncState"> | string
+    last_error?: StringNullableFilter<"SafetyNewsSyncState"> | string | null
+    articles_ingested?: IntFilter<"SafetyNewsSyncState"> | number
+    updated_at?: DateTimeFilter<"SafetyNewsSyncState"> | Date | string
+  }, "id">
+
+  export type SafetyNewsSyncStateOrderByWithAggregationInput = {
+    id?: SortOrder
+    last_synced_at?: SortOrderInput | SortOrder
+    last_status?: SortOrder
+    last_error?: SortOrderInput | SortOrder
+    articles_ingested?: SortOrder
+    updated_at?: SortOrder
+    _count?: SafetyNewsSyncStateCountOrderByAggregateInput
+    _avg?: SafetyNewsSyncStateAvgOrderByAggregateInput
+    _max?: SafetyNewsSyncStateMaxOrderByAggregateInput
+    _min?: SafetyNewsSyncStateMinOrderByAggregateInput
+    _sum?: SafetyNewsSyncStateSumOrderByAggregateInput
+  }
+
+  export type SafetyNewsSyncStateScalarWhereWithAggregatesInput = {
+    AND?: SafetyNewsSyncStateScalarWhereWithAggregatesInput | SafetyNewsSyncStateScalarWhereWithAggregatesInput[]
+    OR?: SafetyNewsSyncStateScalarWhereWithAggregatesInput[]
+    NOT?: SafetyNewsSyncStateScalarWhereWithAggregatesInput | SafetyNewsSyncStateScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SafetyNewsSyncState"> | string
+    last_synced_at?: DateTimeNullableWithAggregatesFilter<"SafetyNewsSyncState"> | Date | string | null
+    last_status?: StringWithAggregatesFilter<"SafetyNewsSyncState"> | string
+    last_error?: StringNullableWithAggregatesFilter<"SafetyNewsSyncState"> | string | null
+    articles_ingested?: IntWithAggregatesFilter<"SafetyNewsSyncState"> | number
+    updated_at?: DateTimeWithAggregatesFilter<"SafetyNewsSyncState"> | Date | string
   }
 
   export type SafetyNewsBookmarkWhereInput = {
@@ -49844,6 +55847,363 @@ export namespace Prisma {
     article_id?: StringWithAggregatesFilter<"SafetyNewsBookmark"> | string
     user_id?: StringWithAggregatesFilter<"SafetyNewsBookmark"> | string
     created_at?: DateTimeWithAggregatesFilter<"SafetyNewsBookmark"> | Date | string
+  }
+
+  export type NewsIncidentWhereInput = {
+    AND?: NewsIncidentWhereInput | NewsIncidentWhereInput[]
+    OR?: NewsIncidentWhereInput[]
+    NOT?: NewsIncidentWhereInput | NewsIncidentWhereInput[]
+    id?: StringFilter<"NewsIncident"> | string
+    category?: EnumExtractedIncidentCategoryFilter<"NewsIncident"> | $Enums.ExtractedIncidentCategory
+    summary?: StringFilter<"NewsIncident"> | string
+    location_wording?: StringNullableFilter<"NewsIncident"> | string | null
+    locality?: StringNullableFilter<"NewsIncident"> | string | null
+    city?: StringNullableFilter<"NewsIncident"> | string | null
+    district?: StringNullableFilter<"NewsIncident"> | string | null
+    state?: StringNullableFilter<"NewsIncident"> | string | null
+    location_precision?: EnumLocationPrecisionFilter<"NewsIncident"> | $Enums.LocationPrecision
+    latitude?: FloatNullableFilter<"NewsIncident"> | number | null
+    longitude?: FloatNullableFilter<"NewsIncident"> | number | null
+    geocoding_provenance?: StringNullableFilter<"NewsIncident"> | string | null
+    geocoding_status?: EnumIncidentGeocodingStatusFilter<"NewsIncident"> | $Enums.IncidentGeocodingStatus
+    geocoding_provider?: StringNullableFilter<"NewsIncident"> | string | null
+    geocoding_place_id?: StringNullableFilter<"NewsIncident"> | string | null
+    geocoding_query?: StringNullableFilter<"NewsIncident"> | string | null
+    geocoding_label?: StringNullableFilter<"NewsIncident"> | string | null
+    geocoding_bbox?: FloatNullableListFilter<"NewsIncident">
+    geocoding_candidates?: JsonNullableFilter<"NewsIncident">
+    geocoding_uncertainty_source?: StringNullableFilter<"NewsIncident"> | string | null
+    geocoded_at?: DateTimeNullableFilter<"NewsIncident"> | Date | string | null
+    location_input_hash?: StringNullableFilter<"NewsIncident"> | string | null
+    location_confirmed_at?: DateTimeNullableFilter<"NewsIncident"> | Date | string | null
+    location_confirmed_by_id?: StringNullableFilter<"NewsIncident"> | string | null
+    location_failure_reason?: StringNullableFilter<"NewsIncident"> | string | null
+    location_correction_reason?: StringNullableFilter<"NewsIncident"> | string | null
+    incident_date_start?: DateTimeNullableFilter<"NewsIncident"> | Date | string | null
+    incident_date_end?: DateTimeNullableFilter<"NewsIncident"> | Date | string | null
+    incident_date_inferred?: BoolFilter<"NewsIncident"> | boolean
+    date_wording?: StringNullableFilter<"NewsIncident"> | string | null
+    article_published_at?: DateTimeNullableFilter<"NewsIncident"> | Date | string | null
+    primary_source_name?: StringFilter<"NewsIncident"> | string
+    primary_source_url?: StringFilter<"NewsIncident"> | string
+    ingested_at?: DateTimeFilter<"NewsIncident"> | Date | string
+    updated_at?: DateTimeFilter<"NewsIncident"> | Date | string
+    location_excerpt?: StringNullableFilter<"NewsIncident"> | string | null
+    date_excerpt?: StringNullableFilter<"NewsIncident"> | string | null
+    category_excerpt?: StringNullableFilter<"NewsIncident"> | string | null
+    extraction_method?: StringFilter<"NewsIncident"> | string
+    confidence_score?: FloatNullableFilter<"NewsIncident"> | number | null
+    confidence_is_calibrated?: BoolFilter<"NewsIncident"> | boolean
+    review_status?: EnumIncidentReviewStatusFilter<"NewsIncident"> | $Enums.IncidentReviewStatus
+    reviewed_by_id?: StringNullableFilter<"NewsIncident"> | string | null
+    reviewed_at?: DateTimeNullableFilter<"NewsIncident"> | Date | string | null
+    review_notes?: StringNullableFilter<"NewsIncident"> | string | null
+    rejection_reason?: StringNullableFilter<"NewsIncident"> | string | null
+    review_reasons?: StringNullableListFilter<"NewsIncident">
+    is_manually_edited?: BoolFilter<"NewsIncident"> | boolean
+    reviewed_by?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    location_confirmed_by?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    articles?: SafetyNewsArticleListRelationFilter
+    linked_sources?: NewsIncidentArticleListRelationFilter
+  }
+
+  export type NewsIncidentOrderByWithRelationInput = {
+    id?: SortOrder
+    category?: SortOrder
+    summary?: SortOrder
+    location_wording?: SortOrderInput | SortOrder
+    locality?: SortOrderInput | SortOrder
+    city?: SortOrderInput | SortOrder
+    district?: SortOrderInput | SortOrder
+    state?: SortOrderInput | SortOrder
+    location_precision?: SortOrder
+    latitude?: SortOrderInput | SortOrder
+    longitude?: SortOrderInput | SortOrder
+    geocoding_provenance?: SortOrderInput | SortOrder
+    geocoding_status?: SortOrder
+    geocoding_provider?: SortOrderInput | SortOrder
+    geocoding_place_id?: SortOrderInput | SortOrder
+    geocoding_query?: SortOrderInput | SortOrder
+    geocoding_label?: SortOrderInput | SortOrder
+    geocoding_bbox?: SortOrder
+    geocoding_candidates?: SortOrderInput | SortOrder
+    geocoding_uncertainty_source?: SortOrderInput | SortOrder
+    geocoded_at?: SortOrderInput | SortOrder
+    location_input_hash?: SortOrderInput | SortOrder
+    location_confirmed_at?: SortOrderInput | SortOrder
+    location_confirmed_by_id?: SortOrderInput | SortOrder
+    location_failure_reason?: SortOrderInput | SortOrder
+    location_correction_reason?: SortOrderInput | SortOrder
+    incident_date_start?: SortOrderInput | SortOrder
+    incident_date_end?: SortOrderInput | SortOrder
+    incident_date_inferred?: SortOrder
+    date_wording?: SortOrderInput | SortOrder
+    article_published_at?: SortOrderInput | SortOrder
+    primary_source_name?: SortOrder
+    primary_source_url?: SortOrder
+    ingested_at?: SortOrder
+    updated_at?: SortOrder
+    location_excerpt?: SortOrderInput | SortOrder
+    date_excerpt?: SortOrderInput | SortOrder
+    category_excerpt?: SortOrderInput | SortOrder
+    extraction_method?: SortOrder
+    confidence_score?: SortOrderInput | SortOrder
+    confidence_is_calibrated?: SortOrder
+    review_status?: SortOrder
+    reviewed_by_id?: SortOrderInput | SortOrder
+    reviewed_at?: SortOrderInput | SortOrder
+    review_notes?: SortOrderInput | SortOrder
+    rejection_reason?: SortOrderInput | SortOrder
+    review_reasons?: SortOrder
+    is_manually_edited?: SortOrder
+    reviewed_by?: UserOrderByWithRelationInput
+    location_confirmed_by?: UserOrderByWithRelationInput
+    articles?: SafetyNewsArticleOrderByRelationAggregateInput
+    linked_sources?: NewsIncidentArticleOrderByRelationAggregateInput
+  }
+
+  export type NewsIncidentWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    primary_source_url?: string
+    AND?: NewsIncidentWhereInput | NewsIncidentWhereInput[]
+    OR?: NewsIncidentWhereInput[]
+    NOT?: NewsIncidentWhereInput | NewsIncidentWhereInput[]
+    category?: EnumExtractedIncidentCategoryFilter<"NewsIncident"> | $Enums.ExtractedIncidentCategory
+    summary?: StringFilter<"NewsIncident"> | string
+    location_wording?: StringNullableFilter<"NewsIncident"> | string | null
+    locality?: StringNullableFilter<"NewsIncident"> | string | null
+    city?: StringNullableFilter<"NewsIncident"> | string | null
+    district?: StringNullableFilter<"NewsIncident"> | string | null
+    state?: StringNullableFilter<"NewsIncident"> | string | null
+    location_precision?: EnumLocationPrecisionFilter<"NewsIncident"> | $Enums.LocationPrecision
+    latitude?: FloatNullableFilter<"NewsIncident"> | number | null
+    longitude?: FloatNullableFilter<"NewsIncident"> | number | null
+    geocoding_provenance?: StringNullableFilter<"NewsIncident"> | string | null
+    geocoding_status?: EnumIncidentGeocodingStatusFilter<"NewsIncident"> | $Enums.IncidentGeocodingStatus
+    geocoding_provider?: StringNullableFilter<"NewsIncident"> | string | null
+    geocoding_place_id?: StringNullableFilter<"NewsIncident"> | string | null
+    geocoding_query?: StringNullableFilter<"NewsIncident"> | string | null
+    geocoding_label?: StringNullableFilter<"NewsIncident"> | string | null
+    geocoding_bbox?: FloatNullableListFilter<"NewsIncident">
+    geocoding_candidates?: JsonNullableFilter<"NewsIncident">
+    geocoding_uncertainty_source?: StringNullableFilter<"NewsIncident"> | string | null
+    geocoded_at?: DateTimeNullableFilter<"NewsIncident"> | Date | string | null
+    location_input_hash?: StringNullableFilter<"NewsIncident"> | string | null
+    location_confirmed_at?: DateTimeNullableFilter<"NewsIncident"> | Date | string | null
+    location_confirmed_by_id?: StringNullableFilter<"NewsIncident"> | string | null
+    location_failure_reason?: StringNullableFilter<"NewsIncident"> | string | null
+    location_correction_reason?: StringNullableFilter<"NewsIncident"> | string | null
+    incident_date_start?: DateTimeNullableFilter<"NewsIncident"> | Date | string | null
+    incident_date_end?: DateTimeNullableFilter<"NewsIncident"> | Date | string | null
+    incident_date_inferred?: BoolFilter<"NewsIncident"> | boolean
+    date_wording?: StringNullableFilter<"NewsIncident"> | string | null
+    article_published_at?: DateTimeNullableFilter<"NewsIncident"> | Date | string | null
+    primary_source_name?: StringFilter<"NewsIncident"> | string
+    ingested_at?: DateTimeFilter<"NewsIncident"> | Date | string
+    updated_at?: DateTimeFilter<"NewsIncident"> | Date | string
+    location_excerpt?: StringNullableFilter<"NewsIncident"> | string | null
+    date_excerpt?: StringNullableFilter<"NewsIncident"> | string | null
+    category_excerpt?: StringNullableFilter<"NewsIncident"> | string | null
+    extraction_method?: StringFilter<"NewsIncident"> | string
+    confidence_score?: FloatNullableFilter<"NewsIncident"> | number | null
+    confidence_is_calibrated?: BoolFilter<"NewsIncident"> | boolean
+    review_status?: EnumIncidentReviewStatusFilter<"NewsIncident"> | $Enums.IncidentReviewStatus
+    reviewed_by_id?: StringNullableFilter<"NewsIncident"> | string | null
+    reviewed_at?: DateTimeNullableFilter<"NewsIncident"> | Date | string | null
+    review_notes?: StringNullableFilter<"NewsIncident"> | string | null
+    rejection_reason?: StringNullableFilter<"NewsIncident"> | string | null
+    review_reasons?: StringNullableListFilter<"NewsIncident">
+    is_manually_edited?: BoolFilter<"NewsIncident"> | boolean
+    reviewed_by?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    location_confirmed_by?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    articles?: SafetyNewsArticleListRelationFilter
+    linked_sources?: NewsIncidentArticleListRelationFilter
+  }, "id" | "primary_source_url">
+
+  export type NewsIncidentOrderByWithAggregationInput = {
+    id?: SortOrder
+    category?: SortOrder
+    summary?: SortOrder
+    location_wording?: SortOrderInput | SortOrder
+    locality?: SortOrderInput | SortOrder
+    city?: SortOrderInput | SortOrder
+    district?: SortOrderInput | SortOrder
+    state?: SortOrderInput | SortOrder
+    location_precision?: SortOrder
+    latitude?: SortOrderInput | SortOrder
+    longitude?: SortOrderInput | SortOrder
+    geocoding_provenance?: SortOrderInput | SortOrder
+    geocoding_status?: SortOrder
+    geocoding_provider?: SortOrderInput | SortOrder
+    geocoding_place_id?: SortOrderInput | SortOrder
+    geocoding_query?: SortOrderInput | SortOrder
+    geocoding_label?: SortOrderInput | SortOrder
+    geocoding_bbox?: SortOrder
+    geocoding_candidates?: SortOrderInput | SortOrder
+    geocoding_uncertainty_source?: SortOrderInput | SortOrder
+    geocoded_at?: SortOrderInput | SortOrder
+    location_input_hash?: SortOrderInput | SortOrder
+    location_confirmed_at?: SortOrderInput | SortOrder
+    location_confirmed_by_id?: SortOrderInput | SortOrder
+    location_failure_reason?: SortOrderInput | SortOrder
+    location_correction_reason?: SortOrderInput | SortOrder
+    incident_date_start?: SortOrderInput | SortOrder
+    incident_date_end?: SortOrderInput | SortOrder
+    incident_date_inferred?: SortOrder
+    date_wording?: SortOrderInput | SortOrder
+    article_published_at?: SortOrderInput | SortOrder
+    primary_source_name?: SortOrder
+    primary_source_url?: SortOrder
+    ingested_at?: SortOrder
+    updated_at?: SortOrder
+    location_excerpt?: SortOrderInput | SortOrder
+    date_excerpt?: SortOrderInput | SortOrder
+    category_excerpt?: SortOrderInput | SortOrder
+    extraction_method?: SortOrder
+    confidence_score?: SortOrderInput | SortOrder
+    confidence_is_calibrated?: SortOrder
+    review_status?: SortOrder
+    reviewed_by_id?: SortOrderInput | SortOrder
+    reviewed_at?: SortOrderInput | SortOrder
+    review_notes?: SortOrderInput | SortOrder
+    rejection_reason?: SortOrderInput | SortOrder
+    review_reasons?: SortOrder
+    is_manually_edited?: SortOrder
+    _count?: NewsIncidentCountOrderByAggregateInput
+    _avg?: NewsIncidentAvgOrderByAggregateInput
+    _max?: NewsIncidentMaxOrderByAggregateInput
+    _min?: NewsIncidentMinOrderByAggregateInput
+    _sum?: NewsIncidentSumOrderByAggregateInput
+  }
+
+  export type NewsIncidentScalarWhereWithAggregatesInput = {
+    AND?: NewsIncidentScalarWhereWithAggregatesInput | NewsIncidentScalarWhereWithAggregatesInput[]
+    OR?: NewsIncidentScalarWhereWithAggregatesInput[]
+    NOT?: NewsIncidentScalarWhereWithAggregatesInput | NewsIncidentScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"NewsIncident"> | string
+    category?: EnumExtractedIncidentCategoryWithAggregatesFilter<"NewsIncident"> | $Enums.ExtractedIncidentCategory
+    summary?: StringWithAggregatesFilter<"NewsIncident"> | string
+    location_wording?: StringNullableWithAggregatesFilter<"NewsIncident"> | string | null
+    locality?: StringNullableWithAggregatesFilter<"NewsIncident"> | string | null
+    city?: StringNullableWithAggregatesFilter<"NewsIncident"> | string | null
+    district?: StringNullableWithAggregatesFilter<"NewsIncident"> | string | null
+    state?: StringNullableWithAggregatesFilter<"NewsIncident"> | string | null
+    location_precision?: EnumLocationPrecisionWithAggregatesFilter<"NewsIncident"> | $Enums.LocationPrecision
+    latitude?: FloatNullableWithAggregatesFilter<"NewsIncident"> | number | null
+    longitude?: FloatNullableWithAggregatesFilter<"NewsIncident"> | number | null
+    geocoding_provenance?: StringNullableWithAggregatesFilter<"NewsIncident"> | string | null
+    geocoding_status?: EnumIncidentGeocodingStatusWithAggregatesFilter<"NewsIncident"> | $Enums.IncidentGeocodingStatus
+    geocoding_provider?: StringNullableWithAggregatesFilter<"NewsIncident"> | string | null
+    geocoding_place_id?: StringNullableWithAggregatesFilter<"NewsIncident"> | string | null
+    geocoding_query?: StringNullableWithAggregatesFilter<"NewsIncident"> | string | null
+    geocoding_label?: StringNullableWithAggregatesFilter<"NewsIncident"> | string | null
+    geocoding_bbox?: FloatNullableListFilter<"NewsIncident">
+    geocoding_candidates?: JsonNullableWithAggregatesFilter<"NewsIncident">
+    geocoding_uncertainty_source?: StringNullableWithAggregatesFilter<"NewsIncident"> | string | null
+    geocoded_at?: DateTimeNullableWithAggregatesFilter<"NewsIncident"> | Date | string | null
+    location_input_hash?: StringNullableWithAggregatesFilter<"NewsIncident"> | string | null
+    location_confirmed_at?: DateTimeNullableWithAggregatesFilter<"NewsIncident"> | Date | string | null
+    location_confirmed_by_id?: StringNullableWithAggregatesFilter<"NewsIncident"> | string | null
+    location_failure_reason?: StringNullableWithAggregatesFilter<"NewsIncident"> | string | null
+    location_correction_reason?: StringNullableWithAggregatesFilter<"NewsIncident"> | string | null
+    incident_date_start?: DateTimeNullableWithAggregatesFilter<"NewsIncident"> | Date | string | null
+    incident_date_end?: DateTimeNullableWithAggregatesFilter<"NewsIncident"> | Date | string | null
+    incident_date_inferred?: BoolWithAggregatesFilter<"NewsIncident"> | boolean
+    date_wording?: StringNullableWithAggregatesFilter<"NewsIncident"> | string | null
+    article_published_at?: DateTimeNullableWithAggregatesFilter<"NewsIncident"> | Date | string | null
+    primary_source_name?: StringWithAggregatesFilter<"NewsIncident"> | string
+    primary_source_url?: StringWithAggregatesFilter<"NewsIncident"> | string
+    ingested_at?: DateTimeWithAggregatesFilter<"NewsIncident"> | Date | string
+    updated_at?: DateTimeWithAggregatesFilter<"NewsIncident"> | Date | string
+    location_excerpt?: StringNullableWithAggregatesFilter<"NewsIncident"> | string | null
+    date_excerpt?: StringNullableWithAggregatesFilter<"NewsIncident"> | string | null
+    category_excerpt?: StringNullableWithAggregatesFilter<"NewsIncident"> | string | null
+    extraction_method?: StringWithAggregatesFilter<"NewsIncident"> | string
+    confidence_score?: FloatNullableWithAggregatesFilter<"NewsIncident"> | number | null
+    confidence_is_calibrated?: BoolWithAggregatesFilter<"NewsIncident"> | boolean
+    review_status?: EnumIncidentReviewStatusWithAggregatesFilter<"NewsIncident"> | $Enums.IncidentReviewStatus
+    reviewed_by_id?: StringNullableWithAggregatesFilter<"NewsIncident"> | string | null
+    reviewed_at?: DateTimeNullableWithAggregatesFilter<"NewsIncident"> | Date | string | null
+    review_notes?: StringNullableWithAggregatesFilter<"NewsIncident"> | string | null
+    rejection_reason?: StringNullableWithAggregatesFilter<"NewsIncident"> | string | null
+    review_reasons?: StringNullableListFilter<"NewsIncident">
+    is_manually_edited?: BoolWithAggregatesFilter<"NewsIncident"> | boolean
+  }
+
+  export type NewsIncidentArticleWhereInput = {
+    AND?: NewsIncidentArticleWhereInput | NewsIncidentArticleWhereInput[]
+    OR?: NewsIncidentArticleWhereInput[]
+    NOT?: NewsIncidentArticleWhereInput | NewsIncidentArticleWhereInput[]
+    id?: StringFilter<"NewsIncidentArticle"> | string
+    incident_id?: StringFilter<"NewsIncidentArticle"> | string
+    article_id?: StringNullableFilter<"NewsIncidentArticle"> | string | null
+    source_name?: StringFilter<"NewsIncidentArticle"> | string
+    source_url?: StringFilter<"NewsIncidentArticle"> | string
+    title?: StringFilter<"NewsIncidentArticle"> | string
+    published_at?: DateTimeNullableFilter<"NewsIncidentArticle"> | Date | string | null
+    linked_at?: DateTimeFilter<"NewsIncidentArticle"> | Date | string
+    linked_by?: StringFilter<"NewsIncidentArticle"> | string
+    incident?: XOR<NewsIncidentScalarRelationFilter, NewsIncidentWhereInput>
+  }
+
+  export type NewsIncidentArticleOrderByWithRelationInput = {
+    id?: SortOrder
+    incident_id?: SortOrder
+    article_id?: SortOrderInput | SortOrder
+    source_name?: SortOrder
+    source_url?: SortOrder
+    title?: SortOrder
+    published_at?: SortOrderInput | SortOrder
+    linked_at?: SortOrder
+    linked_by?: SortOrder
+    incident?: NewsIncidentOrderByWithRelationInput
+  }
+
+  export type NewsIncidentArticleWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    incident_id_source_url?: NewsIncidentArticleIncident_idSource_urlCompoundUniqueInput
+    AND?: NewsIncidentArticleWhereInput | NewsIncidentArticleWhereInput[]
+    OR?: NewsIncidentArticleWhereInput[]
+    NOT?: NewsIncidentArticleWhereInput | NewsIncidentArticleWhereInput[]
+    incident_id?: StringFilter<"NewsIncidentArticle"> | string
+    article_id?: StringNullableFilter<"NewsIncidentArticle"> | string | null
+    source_name?: StringFilter<"NewsIncidentArticle"> | string
+    source_url?: StringFilter<"NewsIncidentArticle"> | string
+    title?: StringFilter<"NewsIncidentArticle"> | string
+    published_at?: DateTimeNullableFilter<"NewsIncidentArticle"> | Date | string | null
+    linked_at?: DateTimeFilter<"NewsIncidentArticle"> | Date | string
+    linked_by?: StringFilter<"NewsIncidentArticle"> | string
+    incident?: XOR<NewsIncidentScalarRelationFilter, NewsIncidentWhereInput>
+  }, "id" | "incident_id_source_url">
+
+  export type NewsIncidentArticleOrderByWithAggregationInput = {
+    id?: SortOrder
+    incident_id?: SortOrder
+    article_id?: SortOrderInput | SortOrder
+    source_name?: SortOrder
+    source_url?: SortOrder
+    title?: SortOrder
+    published_at?: SortOrderInput | SortOrder
+    linked_at?: SortOrder
+    linked_by?: SortOrder
+    _count?: NewsIncidentArticleCountOrderByAggregateInput
+    _max?: NewsIncidentArticleMaxOrderByAggregateInput
+    _min?: NewsIncidentArticleMinOrderByAggregateInput
+  }
+
+  export type NewsIncidentArticleScalarWhereWithAggregatesInput = {
+    AND?: NewsIncidentArticleScalarWhereWithAggregatesInput | NewsIncidentArticleScalarWhereWithAggregatesInput[]
+    OR?: NewsIncidentArticleScalarWhereWithAggregatesInput[]
+    NOT?: NewsIncidentArticleScalarWhereWithAggregatesInput | NewsIncidentArticleScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"NewsIncidentArticle"> | string
+    incident_id?: StringWithAggregatesFilter<"NewsIncidentArticle"> | string
+    article_id?: StringNullableWithAggregatesFilter<"NewsIncidentArticle"> | string | null
+    source_name?: StringWithAggregatesFilter<"NewsIncidentArticle"> | string
+    source_url?: StringWithAggregatesFilter<"NewsIncidentArticle"> | string
+    title?: StringWithAggregatesFilter<"NewsIncidentArticle"> | string
+    published_at?: DateTimeNullableWithAggregatesFilter<"NewsIncidentArticle"> | Date | string | null
+    linked_at?: DateTimeWithAggregatesFilter<"NewsIncidentArticle"> | Date | string
+    linked_by?: StringWithAggregatesFilter<"NewsIncidentArticle"> | string
   }
 
   export type SosAlertWhereInput = {
@@ -50449,6 +56809,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -50520,6 +56884,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUpdateInput = {
@@ -50591,6 +56959,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -50662,6 +57034,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -50981,6 +57357,81 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     report_id?: StringFieldUpdateOperationsInput | string
     user_id?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityMembershipAuditLogCreateInput = {
+    id?: string
+    profile_id: string
+    previous_status: $Enums.CommunityMembershipStatus
+    new_status: $Enums.CommunityMembershipStatus
+    notes?: string | null
+    created_at?: Date | string
+    reviewer: UserCreateNestedOneWithoutMembership_audits_performedInput
+    user: UserCreateNestedOneWithoutMembership_audits_receivedInput
+  }
+
+  export type CommunityMembershipAuditLogUncheckedCreateInput = {
+    id?: string
+    profile_id: string
+    user_id: string
+    reviewer_id: string
+    previous_status: $Enums.CommunityMembershipStatus
+    new_status: $Enums.CommunityMembershipStatus
+    notes?: string | null
+    created_at?: Date | string
+  }
+
+  export type CommunityMembershipAuditLogUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    profile_id?: StringFieldUpdateOperationsInput | string
+    previous_status?: EnumCommunityMembershipStatusFieldUpdateOperationsInput | $Enums.CommunityMembershipStatus
+    new_status?: EnumCommunityMembershipStatusFieldUpdateOperationsInput | $Enums.CommunityMembershipStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewer?: UserUpdateOneRequiredWithoutMembership_audits_performedNestedInput
+    user?: UserUpdateOneRequiredWithoutMembership_audits_receivedNestedInput
+  }
+
+  export type CommunityMembershipAuditLogUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    profile_id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    reviewer_id?: StringFieldUpdateOperationsInput | string
+    previous_status?: EnumCommunityMembershipStatusFieldUpdateOperationsInput | $Enums.CommunityMembershipStatus
+    new_status?: EnumCommunityMembershipStatusFieldUpdateOperationsInput | $Enums.CommunityMembershipStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityMembershipAuditLogCreateManyInput = {
+    id?: string
+    profile_id: string
+    user_id: string
+    reviewer_id: string
+    previous_status: $Enums.CommunityMembershipStatus
+    new_status: $Enums.CommunityMembershipStatus
+    notes?: string | null
+    created_at?: Date | string
+  }
+
+  export type CommunityMembershipAuditLogUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    profile_id?: StringFieldUpdateOperationsInput | string
+    previous_status?: EnumCommunityMembershipStatusFieldUpdateOperationsInput | $Enums.CommunityMembershipStatus
+    new_status?: EnumCommunityMembershipStatusFieldUpdateOperationsInput | $Enums.CommunityMembershipStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityMembershipAuditLogUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    profile_id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    reviewer_id?: StringFieldUpdateOperationsInput | string
+    previous_status?: EnumCommunityMembershipStatusFieldUpdateOperationsInput | $Enums.CommunityMembershipStatus
+    new_status?: EnumCommunityMembershipStatusFieldUpdateOperationsInput | $Enums.CommunityMembershipStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -52992,9 +59443,11 @@ export namespace Prisma {
     status?: $Enums.SafetyNewsStatus
     content_warning?: string | null
     source_type?: string
+    provider_id?: string | null
     published_at?: Date | string
     created_at?: Date | string
     updated_at?: Date | string
+    incident?: NewsIncidentCreateNestedOneWithoutArticlesInput
     bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutArticleInput
   }
 
@@ -53011,6 +59464,8 @@ export namespace Prisma {
     status?: $Enums.SafetyNewsStatus
     content_warning?: string | null
     source_type?: string
+    provider_id?: string | null
+    incident_id?: string | null
     published_at?: Date | string
     created_at?: Date | string
     updated_at?: Date | string
@@ -53030,9 +59485,11 @@ export namespace Prisma {
     status?: EnumSafetyNewsStatusFieldUpdateOperationsInput | $Enums.SafetyNewsStatus
     content_warning?: NullableStringFieldUpdateOperationsInput | string | null
     source_type?: StringFieldUpdateOperationsInput | string
+    provider_id?: NullableStringFieldUpdateOperationsInput | string | null
     published_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    incident?: NewsIncidentUpdateOneWithoutArticlesNestedInput
     bookmarks?: SafetyNewsBookmarkUpdateManyWithoutArticleNestedInput
   }
 
@@ -53049,6 +59506,8 @@ export namespace Prisma {
     status?: EnumSafetyNewsStatusFieldUpdateOperationsInput | $Enums.SafetyNewsStatus
     content_warning?: NullableStringFieldUpdateOperationsInput | string | null
     source_type?: StringFieldUpdateOperationsInput | string
+    provider_id?: NullableStringFieldUpdateOperationsInput | string | null
+    incident_id?: NullableStringFieldUpdateOperationsInput | string | null
     published_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53068,6 +59527,8 @@ export namespace Prisma {
     status?: $Enums.SafetyNewsStatus
     content_warning?: string | null
     source_type?: string
+    provider_id?: string | null
+    incident_id?: string | null
     published_at?: Date | string
     created_at?: Date | string
     updated_at?: Date | string
@@ -53086,6 +59547,7 @@ export namespace Prisma {
     status?: EnumSafetyNewsStatusFieldUpdateOperationsInput | $Enums.SafetyNewsStatus
     content_warning?: NullableStringFieldUpdateOperationsInput | string | null
     source_type?: StringFieldUpdateOperationsInput | string
+    provider_id?: NullableStringFieldUpdateOperationsInput | string | null
     published_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -53104,8 +59566,73 @@ export namespace Prisma {
     status?: EnumSafetyNewsStatusFieldUpdateOperationsInput | $Enums.SafetyNewsStatus
     content_warning?: NullableStringFieldUpdateOperationsInput | string | null
     source_type?: StringFieldUpdateOperationsInput | string
+    provider_id?: NullableStringFieldUpdateOperationsInput | string | null
+    incident_id?: NullableStringFieldUpdateOperationsInput | string | null
     published_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SafetyNewsSyncStateCreateInput = {
+    id?: string
+    last_synced_at?: Date | string | null
+    last_status?: string
+    last_error?: string | null
+    articles_ingested?: number
+    updated_at?: Date | string
+  }
+
+  export type SafetyNewsSyncStateUncheckedCreateInput = {
+    id?: string
+    last_synced_at?: Date | string | null
+    last_status?: string
+    last_error?: string | null
+    articles_ingested?: number
+    updated_at?: Date | string
+  }
+
+  export type SafetyNewsSyncStateUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    last_synced_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_status?: StringFieldUpdateOperationsInput | string
+    last_error?: NullableStringFieldUpdateOperationsInput | string | null
+    articles_ingested?: IntFieldUpdateOperationsInput | number
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SafetyNewsSyncStateUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    last_synced_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_status?: StringFieldUpdateOperationsInput | string
+    last_error?: NullableStringFieldUpdateOperationsInput | string | null
+    articles_ingested?: IntFieldUpdateOperationsInput | number
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SafetyNewsSyncStateCreateManyInput = {
+    id?: string
+    last_synced_at?: Date | string | null
+    last_status?: string
+    last_error?: string | null
+    articles_ingested?: number
+    updated_at?: Date | string
+  }
+
+  export type SafetyNewsSyncStateUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    last_synced_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_status?: StringFieldUpdateOperationsInput | string
+    last_error?: NullableStringFieldUpdateOperationsInput | string | null
+    articles_ingested?: IntFieldUpdateOperationsInput | number
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SafetyNewsSyncStateUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    last_synced_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_status?: StringFieldUpdateOperationsInput | string
+    last_error?: NullableStringFieldUpdateOperationsInput | string | null
+    articles_ingested?: IntFieldUpdateOperationsInput | number
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -53154,6 +59681,452 @@ export namespace Prisma {
     article_id?: StringFieldUpdateOperationsInput | string
     user_id?: StringFieldUpdateOperationsInput | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NewsIncidentCreateInput = {
+    id?: string
+    category?: $Enums.ExtractedIncidentCategory
+    summary: string
+    location_wording?: string | null
+    locality?: string | null
+    city?: string | null
+    district?: string | null
+    state?: string | null
+    location_precision?: $Enums.LocationPrecision
+    latitude?: number | null
+    longitude?: number | null
+    geocoding_provenance?: string | null
+    geocoding_status?: $Enums.IncidentGeocodingStatus
+    geocoding_provider?: string | null
+    geocoding_place_id?: string | null
+    geocoding_query?: string | null
+    geocoding_label?: string | null
+    geocoding_bbox?: NewsIncidentCreategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: string | null
+    geocoded_at?: Date | string | null
+    location_input_hash?: string | null
+    location_confirmed_at?: Date | string | null
+    location_failure_reason?: string | null
+    location_correction_reason?: string | null
+    incident_date_start?: Date | string | null
+    incident_date_end?: Date | string | null
+    incident_date_inferred?: boolean
+    date_wording?: string | null
+    article_published_at?: Date | string | null
+    primary_source_name: string
+    primary_source_url: string
+    ingested_at?: Date | string
+    updated_at?: Date | string
+    location_excerpt?: string | null
+    date_excerpt?: string | null
+    category_excerpt?: string | null
+    extraction_method?: string
+    confidence_score?: number | null
+    confidence_is_calibrated?: boolean
+    review_status?: $Enums.IncidentReviewStatus
+    reviewed_at?: Date | string | null
+    review_notes?: string | null
+    rejection_reason?: string | null
+    review_reasons?: NewsIncidentCreatereview_reasonsInput | string[]
+    is_manually_edited?: boolean
+    reviewed_by?: UserCreateNestedOneWithoutReviewed_incidentsInput
+    location_confirmed_by?: UserCreateNestedOneWithoutLocation_confirmed_incidentsInput
+    articles?: SafetyNewsArticleCreateNestedManyWithoutIncidentInput
+    linked_sources?: NewsIncidentArticleCreateNestedManyWithoutIncidentInput
+  }
+
+  export type NewsIncidentUncheckedCreateInput = {
+    id?: string
+    category?: $Enums.ExtractedIncidentCategory
+    summary: string
+    location_wording?: string | null
+    locality?: string | null
+    city?: string | null
+    district?: string | null
+    state?: string | null
+    location_precision?: $Enums.LocationPrecision
+    latitude?: number | null
+    longitude?: number | null
+    geocoding_provenance?: string | null
+    geocoding_status?: $Enums.IncidentGeocodingStatus
+    geocoding_provider?: string | null
+    geocoding_place_id?: string | null
+    geocoding_query?: string | null
+    geocoding_label?: string | null
+    geocoding_bbox?: NewsIncidentCreategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: string | null
+    geocoded_at?: Date | string | null
+    location_input_hash?: string | null
+    location_confirmed_at?: Date | string | null
+    location_confirmed_by_id?: string | null
+    location_failure_reason?: string | null
+    location_correction_reason?: string | null
+    incident_date_start?: Date | string | null
+    incident_date_end?: Date | string | null
+    incident_date_inferred?: boolean
+    date_wording?: string | null
+    article_published_at?: Date | string | null
+    primary_source_name: string
+    primary_source_url: string
+    ingested_at?: Date | string
+    updated_at?: Date | string
+    location_excerpt?: string | null
+    date_excerpt?: string | null
+    category_excerpt?: string | null
+    extraction_method?: string
+    confidence_score?: number | null
+    confidence_is_calibrated?: boolean
+    review_status?: $Enums.IncidentReviewStatus
+    reviewed_by_id?: string | null
+    reviewed_at?: Date | string | null
+    review_notes?: string | null
+    rejection_reason?: string | null
+    review_reasons?: NewsIncidentCreatereview_reasonsInput | string[]
+    is_manually_edited?: boolean
+    articles?: SafetyNewsArticleUncheckedCreateNestedManyWithoutIncidentInput
+    linked_sources?: NewsIncidentArticleUncheckedCreateNestedManyWithoutIncidentInput
+  }
+
+  export type NewsIncidentUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumExtractedIncidentCategoryFieldUpdateOperationsInput | $Enums.ExtractedIncidentCategory
+    summary?: StringFieldUpdateOperationsInput | string
+    location_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    locality?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    location_precision?: EnumLocationPrecisionFieldUpdateOperationsInput | $Enums.LocationPrecision
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    geocoding_provenance?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_status?: EnumIncidentGeocodingStatusFieldUpdateOperationsInput | $Enums.IncidentGeocodingStatus
+    geocoding_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_place_id?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_query?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_label?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_bbox?: NewsIncidentUpdategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoded_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_input_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    location_confirmed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    location_correction_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    incident_date_start?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_end?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_inferred?: BoolFieldUpdateOperationsInput | boolean
+    date_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    article_published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    primary_source_name?: StringFieldUpdateOperationsInput | string
+    primary_source_url?: StringFieldUpdateOperationsInput | string
+    ingested_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    location_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    date_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    category_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    extraction_method?: StringFieldUpdateOperationsInput | string
+    confidence_score?: NullableFloatFieldUpdateOperationsInput | number | null
+    confidence_is_calibrated?: BoolFieldUpdateOperationsInput | boolean
+    review_status?: EnumIncidentReviewStatusFieldUpdateOperationsInput | $Enums.IncidentReviewStatus
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    review_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    rejection_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    review_reasons?: NewsIncidentUpdatereview_reasonsInput | string[]
+    is_manually_edited?: BoolFieldUpdateOperationsInput | boolean
+    reviewed_by?: UserUpdateOneWithoutReviewed_incidentsNestedInput
+    location_confirmed_by?: UserUpdateOneWithoutLocation_confirmed_incidentsNestedInput
+    articles?: SafetyNewsArticleUpdateManyWithoutIncidentNestedInput
+    linked_sources?: NewsIncidentArticleUpdateManyWithoutIncidentNestedInput
+  }
+
+  export type NewsIncidentUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumExtractedIncidentCategoryFieldUpdateOperationsInput | $Enums.ExtractedIncidentCategory
+    summary?: StringFieldUpdateOperationsInput | string
+    location_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    locality?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    location_precision?: EnumLocationPrecisionFieldUpdateOperationsInput | $Enums.LocationPrecision
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    geocoding_provenance?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_status?: EnumIncidentGeocodingStatusFieldUpdateOperationsInput | $Enums.IncidentGeocodingStatus
+    geocoding_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_place_id?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_query?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_label?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_bbox?: NewsIncidentUpdategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoded_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_input_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    location_confirmed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_confirmed_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    location_failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    location_correction_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    incident_date_start?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_end?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_inferred?: BoolFieldUpdateOperationsInput | boolean
+    date_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    article_published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    primary_source_name?: StringFieldUpdateOperationsInput | string
+    primary_source_url?: StringFieldUpdateOperationsInput | string
+    ingested_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    location_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    date_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    category_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    extraction_method?: StringFieldUpdateOperationsInput | string
+    confidence_score?: NullableFloatFieldUpdateOperationsInput | number | null
+    confidence_is_calibrated?: BoolFieldUpdateOperationsInput | boolean
+    review_status?: EnumIncidentReviewStatusFieldUpdateOperationsInput | $Enums.IncidentReviewStatus
+    reviewed_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    review_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    rejection_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    review_reasons?: NewsIncidentUpdatereview_reasonsInput | string[]
+    is_manually_edited?: BoolFieldUpdateOperationsInput | boolean
+    articles?: SafetyNewsArticleUncheckedUpdateManyWithoutIncidentNestedInput
+    linked_sources?: NewsIncidentArticleUncheckedUpdateManyWithoutIncidentNestedInput
+  }
+
+  export type NewsIncidentCreateManyInput = {
+    id?: string
+    category?: $Enums.ExtractedIncidentCategory
+    summary: string
+    location_wording?: string | null
+    locality?: string | null
+    city?: string | null
+    district?: string | null
+    state?: string | null
+    location_precision?: $Enums.LocationPrecision
+    latitude?: number | null
+    longitude?: number | null
+    geocoding_provenance?: string | null
+    geocoding_status?: $Enums.IncidentGeocodingStatus
+    geocoding_provider?: string | null
+    geocoding_place_id?: string | null
+    geocoding_query?: string | null
+    geocoding_label?: string | null
+    geocoding_bbox?: NewsIncidentCreategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: string | null
+    geocoded_at?: Date | string | null
+    location_input_hash?: string | null
+    location_confirmed_at?: Date | string | null
+    location_confirmed_by_id?: string | null
+    location_failure_reason?: string | null
+    location_correction_reason?: string | null
+    incident_date_start?: Date | string | null
+    incident_date_end?: Date | string | null
+    incident_date_inferred?: boolean
+    date_wording?: string | null
+    article_published_at?: Date | string | null
+    primary_source_name: string
+    primary_source_url: string
+    ingested_at?: Date | string
+    updated_at?: Date | string
+    location_excerpt?: string | null
+    date_excerpt?: string | null
+    category_excerpt?: string | null
+    extraction_method?: string
+    confidence_score?: number | null
+    confidence_is_calibrated?: boolean
+    review_status?: $Enums.IncidentReviewStatus
+    reviewed_by_id?: string | null
+    reviewed_at?: Date | string | null
+    review_notes?: string | null
+    rejection_reason?: string | null
+    review_reasons?: NewsIncidentCreatereview_reasonsInput | string[]
+    is_manually_edited?: boolean
+  }
+
+  export type NewsIncidentUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumExtractedIncidentCategoryFieldUpdateOperationsInput | $Enums.ExtractedIncidentCategory
+    summary?: StringFieldUpdateOperationsInput | string
+    location_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    locality?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    location_precision?: EnumLocationPrecisionFieldUpdateOperationsInput | $Enums.LocationPrecision
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    geocoding_provenance?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_status?: EnumIncidentGeocodingStatusFieldUpdateOperationsInput | $Enums.IncidentGeocodingStatus
+    geocoding_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_place_id?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_query?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_label?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_bbox?: NewsIncidentUpdategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoded_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_input_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    location_confirmed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    location_correction_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    incident_date_start?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_end?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_inferred?: BoolFieldUpdateOperationsInput | boolean
+    date_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    article_published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    primary_source_name?: StringFieldUpdateOperationsInput | string
+    primary_source_url?: StringFieldUpdateOperationsInput | string
+    ingested_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    location_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    date_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    category_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    extraction_method?: StringFieldUpdateOperationsInput | string
+    confidence_score?: NullableFloatFieldUpdateOperationsInput | number | null
+    confidence_is_calibrated?: BoolFieldUpdateOperationsInput | boolean
+    review_status?: EnumIncidentReviewStatusFieldUpdateOperationsInput | $Enums.IncidentReviewStatus
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    review_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    rejection_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    review_reasons?: NewsIncidentUpdatereview_reasonsInput | string[]
+    is_manually_edited?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type NewsIncidentUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumExtractedIncidentCategoryFieldUpdateOperationsInput | $Enums.ExtractedIncidentCategory
+    summary?: StringFieldUpdateOperationsInput | string
+    location_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    locality?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    location_precision?: EnumLocationPrecisionFieldUpdateOperationsInput | $Enums.LocationPrecision
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    geocoding_provenance?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_status?: EnumIncidentGeocodingStatusFieldUpdateOperationsInput | $Enums.IncidentGeocodingStatus
+    geocoding_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_place_id?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_query?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_label?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_bbox?: NewsIncidentUpdategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoded_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_input_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    location_confirmed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_confirmed_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    location_failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    location_correction_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    incident_date_start?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_end?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_inferred?: BoolFieldUpdateOperationsInput | boolean
+    date_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    article_published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    primary_source_name?: StringFieldUpdateOperationsInput | string
+    primary_source_url?: StringFieldUpdateOperationsInput | string
+    ingested_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    location_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    date_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    category_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    extraction_method?: StringFieldUpdateOperationsInput | string
+    confidence_score?: NullableFloatFieldUpdateOperationsInput | number | null
+    confidence_is_calibrated?: BoolFieldUpdateOperationsInput | boolean
+    review_status?: EnumIncidentReviewStatusFieldUpdateOperationsInput | $Enums.IncidentReviewStatus
+    reviewed_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    review_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    rejection_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    review_reasons?: NewsIncidentUpdatereview_reasonsInput | string[]
+    is_manually_edited?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type NewsIncidentArticleCreateInput = {
+    id?: string
+    article_id?: string | null
+    source_name: string
+    source_url: string
+    title: string
+    published_at?: Date | string | null
+    linked_at?: Date | string
+    linked_by?: string
+    incident: NewsIncidentCreateNestedOneWithoutLinked_sourcesInput
+  }
+
+  export type NewsIncidentArticleUncheckedCreateInput = {
+    id?: string
+    incident_id: string
+    article_id?: string | null
+    source_name: string
+    source_url: string
+    title: string
+    published_at?: Date | string | null
+    linked_at?: Date | string
+    linked_by?: string
+  }
+
+  export type NewsIncidentArticleUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    article_id?: NullableStringFieldUpdateOperationsInput | string | null
+    source_name?: StringFieldUpdateOperationsInput | string
+    source_url?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    linked_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    linked_by?: StringFieldUpdateOperationsInput | string
+    incident?: NewsIncidentUpdateOneRequiredWithoutLinked_sourcesNestedInput
+  }
+
+  export type NewsIncidentArticleUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    incident_id?: StringFieldUpdateOperationsInput | string
+    article_id?: NullableStringFieldUpdateOperationsInput | string | null
+    source_name?: StringFieldUpdateOperationsInput | string
+    source_url?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    linked_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    linked_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type NewsIncidentArticleCreateManyInput = {
+    id?: string
+    incident_id: string
+    article_id?: string | null
+    source_name: string
+    source_url: string
+    title: string
+    published_at?: Date | string | null
+    linked_at?: Date | string
+    linked_by?: string
+  }
+
+  export type NewsIncidentArticleUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    article_id?: NullableStringFieldUpdateOperationsInput | string | null
+    source_name?: StringFieldUpdateOperationsInput | string
+    source_url?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    linked_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    linked_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type NewsIncidentArticleUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    incident_id?: StringFieldUpdateOperationsInput | string
+    article_id?: NullableStringFieldUpdateOperationsInput | string | null
+    source_name?: StringFieldUpdateOperationsInput | string
+    source_url?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    linked_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    linked_by?: StringFieldUpdateOperationsInput | string
   }
 
   export type SosAlertCreateInput = {
@@ -54021,6 +60994,18 @@ export namespace Prisma {
     none?: SafetyNewsBookmarkWhereInput
   }
 
+  export type CommunityMembershipAuditLogListRelationFilter = {
+    every?: CommunityMembershipAuditLogWhereInput
+    some?: CommunityMembershipAuditLogWhereInput
+    none?: CommunityMembershipAuditLogWhereInput
+  }
+
+  export type NewsIncidentListRelationFilter = {
+    every?: NewsIncidentWhereInput
+    some?: NewsIncidentWhereInput
+    none?: NewsIncidentWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -54119,6 +61104,14 @@ export namespace Prisma {
   }
 
   export type SafetyNewsBookmarkOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CommunityMembershipAuditLogOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type NewsIncidentOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -54554,6 +61547,56 @@ export namespace Prisma {
     report_id?: SortOrder
     user_id?: SortOrder
     created_at?: SortOrder
+  }
+
+  export type EnumCommunityMembershipStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.CommunityMembershipStatus | EnumCommunityMembershipStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CommunityMembershipStatus[] | ListEnumCommunityMembershipStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CommunityMembershipStatus[] | ListEnumCommunityMembershipStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCommunityMembershipStatusFilter<$PrismaModel> | $Enums.CommunityMembershipStatus
+  }
+
+  export type CommunityMembershipAuditLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    profile_id?: SortOrder
+    user_id?: SortOrder
+    reviewer_id?: SortOrder
+    previous_status?: SortOrder
+    new_status?: SortOrder
+    notes?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type CommunityMembershipAuditLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    profile_id?: SortOrder
+    user_id?: SortOrder
+    reviewer_id?: SortOrder
+    previous_status?: SortOrder
+    new_status?: SortOrder
+    notes?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type CommunityMembershipAuditLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    profile_id?: SortOrder
+    user_id?: SortOrder
+    reviewer_id?: SortOrder
+    previous_status?: SortOrder
+    new_status?: SortOrder
+    notes?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type EnumCommunityMembershipStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CommunityMembershipStatus | EnumCommunityMembershipStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CommunityMembershipStatus[] | ListEnumCommunityMembershipStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CommunityMembershipStatus[] | ListEnumCommunityMembershipStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCommunityMembershipStatusWithAggregatesFilter<$PrismaModel> | $Enums.CommunityMembershipStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCommunityMembershipStatusFilter<$PrismaModel>
+    _max?: NestedEnumCommunityMembershipStatusFilter<$PrismaModel>
   }
 
   export type CommunityDisputeReport_idUser_idCompoundUniqueInput = {
@@ -55135,13 +62178,6 @@ export namespace Prisma {
     score?: SortOrder
   }
 
-  export type EnumCommunityMembershipStatusFilter<$PrismaModel = never> = {
-    equals?: $Enums.CommunityMembershipStatus | EnumCommunityMembershipStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.CommunityMembershipStatus[] | ListEnumCommunityMembershipStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.CommunityMembershipStatus[] | ListEnumCommunityMembershipStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumCommunityMembershipStatusFilter<$PrismaModel> | $Enums.CommunityMembershipStatus
-  }
-
   export type CommunityMemberProfileCountOrderByAggregateInput = {
     id?: SortOrder
     user_id?: SortOrder
@@ -55191,16 +62227,6 @@ export namespace Prisma {
     review_notes?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
-  }
-
-  export type EnumCommunityMembershipStatusWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.CommunityMembershipStatus | EnumCommunityMembershipStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.CommunityMembershipStatus[] | ListEnumCommunityMembershipStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.CommunityMembershipStatus[] | ListEnumCommunityMembershipStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumCommunityMembershipStatusWithAggregatesFilter<$PrismaModel> | $Enums.CommunityMembershipStatus
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumCommunityMembershipStatusFilter<$PrismaModel>
-    _max?: NestedEnumCommunityMembershipStatusFilter<$PrismaModel>
   }
 
   export type CommunityGroupCountOrderByAggregateInput = {
@@ -55702,6 +62728,11 @@ export namespace Prisma {
     not?: NestedEnumSafetyNewsStatusFilter<$PrismaModel> | $Enums.SafetyNewsStatus
   }
 
+  export type NewsIncidentNullableScalarRelationFilter = {
+    is?: NewsIncidentWhereInput | null
+    isNot?: NewsIncidentWhereInput | null
+  }
+
   export type SafetyNewsArticleCountOrderByAggregateInput = {
     id?: SortOrder
     title?: SortOrder
@@ -55715,6 +62746,8 @@ export namespace Prisma {
     status?: SortOrder
     content_warning?: SortOrder
     source_type?: SortOrder
+    provider_id?: SortOrder
+    incident_id?: SortOrder
     published_at?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
@@ -55733,6 +62766,8 @@ export namespace Prisma {
     status?: SortOrder
     content_warning?: SortOrder
     source_type?: SortOrder
+    provider_id?: SortOrder
+    incident_id?: SortOrder
     published_at?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
@@ -55751,6 +62786,8 @@ export namespace Prisma {
     status?: SortOrder
     content_warning?: SortOrder
     source_type?: SortOrder
+    provider_id?: SortOrder
+    incident_id?: SortOrder
     published_at?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
@@ -55774,6 +62811,41 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumSafetyNewsStatusFilter<$PrismaModel>
     _max?: NestedEnumSafetyNewsStatusFilter<$PrismaModel>
+  }
+
+  export type SafetyNewsSyncStateCountOrderByAggregateInput = {
+    id?: SortOrder
+    last_synced_at?: SortOrder
+    last_status?: SortOrder
+    last_error?: SortOrder
+    articles_ingested?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type SafetyNewsSyncStateAvgOrderByAggregateInput = {
+    articles_ingested?: SortOrder
+  }
+
+  export type SafetyNewsSyncStateMaxOrderByAggregateInput = {
+    id?: SortOrder
+    last_synced_at?: SortOrder
+    last_status?: SortOrder
+    last_error?: SortOrder
+    articles_ingested?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type SafetyNewsSyncStateMinOrderByAggregateInput = {
+    id?: SortOrder
+    last_synced_at?: SortOrder
+    last_status?: SortOrder
+    last_error?: SortOrder
+    articles_ingested?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type SafetyNewsSyncStateSumOrderByAggregateInput = {
+    articles_ingested?: SortOrder
   }
 
   export type SafetyNewsArticleScalarRelationFilter = {
@@ -55805,6 +62877,322 @@ export namespace Prisma {
     article_id?: SortOrder
     user_id?: SortOrder
     created_at?: SortOrder
+  }
+
+  export type EnumExtractedIncidentCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.ExtractedIncidentCategory | EnumExtractedIncidentCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.ExtractedIncidentCategory[] | ListEnumExtractedIncidentCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ExtractedIncidentCategory[] | ListEnumExtractedIncidentCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumExtractedIncidentCategoryFilter<$PrismaModel> | $Enums.ExtractedIncidentCategory
+  }
+
+  export type EnumLocationPrecisionFilter<$PrismaModel = never> = {
+    equals?: $Enums.LocationPrecision | EnumLocationPrecisionFieldRefInput<$PrismaModel>
+    in?: $Enums.LocationPrecision[] | ListEnumLocationPrecisionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LocationPrecision[] | ListEnumLocationPrecisionFieldRefInput<$PrismaModel>
+    not?: NestedEnumLocationPrecisionFilter<$PrismaModel> | $Enums.LocationPrecision
+  }
+
+  export type EnumIncidentGeocodingStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.IncidentGeocodingStatus | EnumIncidentGeocodingStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.IncidentGeocodingStatus[] | ListEnumIncidentGeocodingStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.IncidentGeocodingStatus[] | ListEnumIncidentGeocodingStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumIncidentGeocodingStatusFilter<$PrismaModel> | $Enums.IncidentGeocodingStatus
+  }
+
+  export type FloatNullableListFilter<$PrismaModel = never> = {
+    equals?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    has?: number | FloatFieldRefInput<$PrismaModel> | null
+    hasEvery?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    hasSome?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
+  export type EnumIncidentReviewStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.IncidentReviewStatus | EnumIncidentReviewStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.IncidentReviewStatus[] | ListEnumIncidentReviewStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.IncidentReviewStatus[] | ListEnumIncidentReviewStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumIncidentReviewStatusFilter<$PrismaModel> | $Enums.IncidentReviewStatus
+  }
+
+  export type StringNullableListFilter<$PrismaModel = never> = {
+    equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    has?: string | StringFieldRefInput<$PrismaModel> | null
+    hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
+    hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
+  export type UserNullableScalarRelationFilter = {
+    is?: UserWhereInput | null
+    isNot?: UserWhereInput | null
+  }
+
+  export type SafetyNewsArticleListRelationFilter = {
+    every?: SafetyNewsArticleWhereInput
+    some?: SafetyNewsArticleWhereInput
+    none?: SafetyNewsArticleWhereInput
+  }
+
+  export type NewsIncidentArticleListRelationFilter = {
+    every?: NewsIncidentArticleWhereInput
+    some?: NewsIncidentArticleWhereInput
+    none?: NewsIncidentArticleWhereInput
+  }
+
+  export type SafetyNewsArticleOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type NewsIncidentArticleOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type NewsIncidentCountOrderByAggregateInput = {
+    id?: SortOrder
+    category?: SortOrder
+    summary?: SortOrder
+    location_wording?: SortOrder
+    locality?: SortOrder
+    city?: SortOrder
+    district?: SortOrder
+    state?: SortOrder
+    location_precision?: SortOrder
+    latitude?: SortOrder
+    longitude?: SortOrder
+    geocoding_provenance?: SortOrder
+    geocoding_status?: SortOrder
+    geocoding_provider?: SortOrder
+    geocoding_place_id?: SortOrder
+    geocoding_query?: SortOrder
+    geocoding_label?: SortOrder
+    geocoding_bbox?: SortOrder
+    geocoding_candidates?: SortOrder
+    geocoding_uncertainty_source?: SortOrder
+    geocoded_at?: SortOrder
+    location_input_hash?: SortOrder
+    location_confirmed_at?: SortOrder
+    location_confirmed_by_id?: SortOrder
+    location_failure_reason?: SortOrder
+    location_correction_reason?: SortOrder
+    incident_date_start?: SortOrder
+    incident_date_end?: SortOrder
+    incident_date_inferred?: SortOrder
+    date_wording?: SortOrder
+    article_published_at?: SortOrder
+    primary_source_name?: SortOrder
+    primary_source_url?: SortOrder
+    ingested_at?: SortOrder
+    updated_at?: SortOrder
+    location_excerpt?: SortOrder
+    date_excerpt?: SortOrder
+    category_excerpt?: SortOrder
+    extraction_method?: SortOrder
+    confidence_score?: SortOrder
+    confidence_is_calibrated?: SortOrder
+    review_status?: SortOrder
+    reviewed_by_id?: SortOrder
+    reviewed_at?: SortOrder
+    review_notes?: SortOrder
+    rejection_reason?: SortOrder
+    review_reasons?: SortOrder
+    is_manually_edited?: SortOrder
+  }
+
+  export type NewsIncidentAvgOrderByAggregateInput = {
+    latitude?: SortOrder
+    longitude?: SortOrder
+    geocoding_bbox?: SortOrder
+    confidence_score?: SortOrder
+  }
+
+  export type NewsIncidentMaxOrderByAggregateInput = {
+    id?: SortOrder
+    category?: SortOrder
+    summary?: SortOrder
+    location_wording?: SortOrder
+    locality?: SortOrder
+    city?: SortOrder
+    district?: SortOrder
+    state?: SortOrder
+    location_precision?: SortOrder
+    latitude?: SortOrder
+    longitude?: SortOrder
+    geocoding_provenance?: SortOrder
+    geocoding_status?: SortOrder
+    geocoding_provider?: SortOrder
+    geocoding_place_id?: SortOrder
+    geocoding_query?: SortOrder
+    geocoding_label?: SortOrder
+    geocoding_uncertainty_source?: SortOrder
+    geocoded_at?: SortOrder
+    location_input_hash?: SortOrder
+    location_confirmed_at?: SortOrder
+    location_confirmed_by_id?: SortOrder
+    location_failure_reason?: SortOrder
+    location_correction_reason?: SortOrder
+    incident_date_start?: SortOrder
+    incident_date_end?: SortOrder
+    incident_date_inferred?: SortOrder
+    date_wording?: SortOrder
+    article_published_at?: SortOrder
+    primary_source_name?: SortOrder
+    primary_source_url?: SortOrder
+    ingested_at?: SortOrder
+    updated_at?: SortOrder
+    location_excerpt?: SortOrder
+    date_excerpt?: SortOrder
+    category_excerpt?: SortOrder
+    extraction_method?: SortOrder
+    confidence_score?: SortOrder
+    confidence_is_calibrated?: SortOrder
+    review_status?: SortOrder
+    reviewed_by_id?: SortOrder
+    reviewed_at?: SortOrder
+    review_notes?: SortOrder
+    rejection_reason?: SortOrder
+    is_manually_edited?: SortOrder
+  }
+
+  export type NewsIncidentMinOrderByAggregateInput = {
+    id?: SortOrder
+    category?: SortOrder
+    summary?: SortOrder
+    location_wording?: SortOrder
+    locality?: SortOrder
+    city?: SortOrder
+    district?: SortOrder
+    state?: SortOrder
+    location_precision?: SortOrder
+    latitude?: SortOrder
+    longitude?: SortOrder
+    geocoding_provenance?: SortOrder
+    geocoding_status?: SortOrder
+    geocoding_provider?: SortOrder
+    geocoding_place_id?: SortOrder
+    geocoding_query?: SortOrder
+    geocoding_label?: SortOrder
+    geocoding_uncertainty_source?: SortOrder
+    geocoded_at?: SortOrder
+    location_input_hash?: SortOrder
+    location_confirmed_at?: SortOrder
+    location_confirmed_by_id?: SortOrder
+    location_failure_reason?: SortOrder
+    location_correction_reason?: SortOrder
+    incident_date_start?: SortOrder
+    incident_date_end?: SortOrder
+    incident_date_inferred?: SortOrder
+    date_wording?: SortOrder
+    article_published_at?: SortOrder
+    primary_source_name?: SortOrder
+    primary_source_url?: SortOrder
+    ingested_at?: SortOrder
+    updated_at?: SortOrder
+    location_excerpt?: SortOrder
+    date_excerpt?: SortOrder
+    category_excerpt?: SortOrder
+    extraction_method?: SortOrder
+    confidence_score?: SortOrder
+    confidence_is_calibrated?: SortOrder
+    review_status?: SortOrder
+    reviewed_by_id?: SortOrder
+    reviewed_at?: SortOrder
+    review_notes?: SortOrder
+    rejection_reason?: SortOrder
+    is_manually_edited?: SortOrder
+  }
+
+  export type NewsIncidentSumOrderByAggregateInput = {
+    latitude?: SortOrder
+    longitude?: SortOrder
+    geocoding_bbox?: SortOrder
+    confidence_score?: SortOrder
+  }
+
+  export type EnumExtractedIncidentCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ExtractedIncidentCategory | EnumExtractedIncidentCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.ExtractedIncidentCategory[] | ListEnumExtractedIncidentCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ExtractedIncidentCategory[] | ListEnumExtractedIncidentCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumExtractedIncidentCategoryWithAggregatesFilter<$PrismaModel> | $Enums.ExtractedIncidentCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumExtractedIncidentCategoryFilter<$PrismaModel>
+    _max?: NestedEnumExtractedIncidentCategoryFilter<$PrismaModel>
+  }
+
+  export type EnumLocationPrecisionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LocationPrecision | EnumLocationPrecisionFieldRefInput<$PrismaModel>
+    in?: $Enums.LocationPrecision[] | ListEnumLocationPrecisionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LocationPrecision[] | ListEnumLocationPrecisionFieldRefInput<$PrismaModel>
+    not?: NestedEnumLocationPrecisionWithAggregatesFilter<$PrismaModel> | $Enums.LocationPrecision
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumLocationPrecisionFilter<$PrismaModel>
+    _max?: NestedEnumLocationPrecisionFilter<$PrismaModel>
+  }
+
+  export type EnumIncidentGeocodingStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.IncidentGeocodingStatus | EnumIncidentGeocodingStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.IncidentGeocodingStatus[] | ListEnumIncidentGeocodingStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.IncidentGeocodingStatus[] | ListEnumIncidentGeocodingStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumIncidentGeocodingStatusWithAggregatesFilter<$PrismaModel> | $Enums.IncidentGeocodingStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumIncidentGeocodingStatusFilter<$PrismaModel>
+    _max?: NestedEnumIncidentGeocodingStatusFilter<$PrismaModel>
+  }
+
+  export type EnumIncidentReviewStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.IncidentReviewStatus | EnumIncidentReviewStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.IncidentReviewStatus[] | ListEnumIncidentReviewStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.IncidentReviewStatus[] | ListEnumIncidentReviewStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumIncidentReviewStatusWithAggregatesFilter<$PrismaModel> | $Enums.IncidentReviewStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumIncidentReviewStatusFilter<$PrismaModel>
+    _max?: NestedEnumIncidentReviewStatusFilter<$PrismaModel>
+  }
+
+  export type NewsIncidentScalarRelationFilter = {
+    is?: NewsIncidentWhereInput
+    isNot?: NewsIncidentWhereInput
+  }
+
+  export type NewsIncidentArticleIncident_idSource_urlCompoundUniqueInput = {
+    incident_id: string
+    source_url: string
+  }
+
+  export type NewsIncidentArticleCountOrderByAggregateInput = {
+    id?: SortOrder
+    incident_id?: SortOrder
+    article_id?: SortOrder
+    source_name?: SortOrder
+    source_url?: SortOrder
+    title?: SortOrder
+    published_at?: SortOrder
+    linked_at?: SortOrder
+    linked_by?: SortOrder
+  }
+
+  export type NewsIncidentArticleMaxOrderByAggregateInput = {
+    id?: SortOrder
+    incident_id?: SortOrder
+    article_id?: SortOrder
+    source_name?: SortOrder
+    source_url?: SortOrder
+    title?: SortOrder
+    published_at?: SortOrder
+    linked_at?: SortOrder
+    linked_by?: SortOrder
+  }
+
+  export type NewsIncidentArticleMinOrderByAggregateInput = {
+    id?: SortOrder
+    incident_id?: SortOrder
+    article_id?: SortOrder
+    source_name?: SortOrder
+    source_url?: SortOrder
+    title?: SortOrder
+    published_at?: SortOrder
+    linked_at?: SortOrder
+    linked_by?: SortOrder
   }
 
   export type EnumSosStatusFilter<$PrismaModel = never> = {
@@ -56074,11 +63462,6 @@ export namespace Prisma {
     artifact_path?: SortOrder
     trained_by_id?: SortOrder
     created_at?: SortOrder
-  }
-
-  export type UserNullableScalarRelationFilter = {
-    is?: UserWhereInput | null
-    isNot?: UserWhereInput | null
   }
 
   export type MLPredictionLogCountOrderByAggregateInput = {
@@ -56360,6 +63743,34 @@ export namespace Prisma {
     connect?: SafetyNewsBookmarkWhereUniqueInput | SafetyNewsBookmarkWhereUniqueInput[]
   }
 
+  export type CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput = {
+    create?: XOR<CommunityMembershipAuditLogCreateWithoutReviewerInput, CommunityMembershipAuditLogUncheckedCreateWithoutReviewerInput> | CommunityMembershipAuditLogCreateWithoutReviewerInput[] | CommunityMembershipAuditLogUncheckedCreateWithoutReviewerInput[]
+    connectOrCreate?: CommunityMembershipAuditLogCreateOrConnectWithoutReviewerInput | CommunityMembershipAuditLogCreateOrConnectWithoutReviewerInput[]
+    createMany?: CommunityMembershipAuditLogCreateManyReviewerInputEnvelope
+    connect?: CommunityMembershipAuditLogWhereUniqueInput | CommunityMembershipAuditLogWhereUniqueInput[]
+  }
+
+  export type CommunityMembershipAuditLogCreateNestedManyWithoutUserInput = {
+    create?: XOR<CommunityMembershipAuditLogCreateWithoutUserInput, CommunityMembershipAuditLogUncheckedCreateWithoutUserInput> | CommunityMembershipAuditLogCreateWithoutUserInput[] | CommunityMembershipAuditLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CommunityMembershipAuditLogCreateOrConnectWithoutUserInput | CommunityMembershipAuditLogCreateOrConnectWithoutUserInput[]
+    createMany?: CommunityMembershipAuditLogCreateManyUserInputEnvelope
+    connect?: CommunityMembershipAuditLogWhereUniqueInput | CommunityMembershipAuditLogWhereUniqueInput[]
+  }
+
+  export type NewsIncidentCreateNestedManyWithoutReviewed_byInput = {
+    create?: XOR<NewsIncidentCreateWithoutReviewed_byInput, NewsIncidentUncheckedCreateWithoutReviewed_byInput> | NewsIncidentCreateWithoutReviewed_byInput[] | NewsIncidentUncheckedCreateWithoutReviewed_byInput[]
+    connectOrCreate?: NewsIncidentCreateOrConnectWithoutReviewed_byInput | NewsIncidentCreateOrConnectWithoutReviewed_byInput[]
+    createMany?: NewsIncidentCreateManyReviewed_byInputEnvelope
+    connect?: NewsIncidentWhereUniqueInput | NewsIncidentWhereUniqueInput[]
+  }
+
+  export type NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput = {
+    create?: XOR<NewsIncidentCreateWithoutLocation_confirmed_byInput, NewsIncidentUncheckedCreateWithoutLocation_confirmed_byInput> | NewsIncidentCreateWithoutLocation_confirmed_byInput[] | NewsIncidentUncheckedCreateWithoutLocation_confirmed_byInput[]
+    connectOrCreate?: NewsIncidentCreateOrConnectWithoutLocation_confirmed_byInput | NewsIncidentCreateOrConnectWithoutLocation_confirmed_byInput[]
+    createMany?: NewsIncidentCreateManyLocation_confirmed_byInputEnvelope
+    connect?: NewsIncidentWhereUniqueInput | NewsIncidentWhereUniqueInput[]
+  }
+
   export type LoginHistoryUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<LoginHistoryCreateWithoutUserInput, LoginHistoryUncheckedCreateWithoutUserInput> | LoginHistoryCreateWithoutUserInput[] | LoginHistoryUncheckedCreateWithoutUserInput[]
     connectOrCreate?: LoginHistoryCreateOrConnectWithoutUserInput | LoginHistoryCreateOrConnectWithoutUserInput[]
@@ -56552,6 +63963,34 @@ export namespace Prisma {
     connectOrCreate?: SafetyNewsBookmarkCreateOrConnectWithoutUserInput | SafetyNewsBookmarkCreateOrConnectWithoutUserInput[]
     createMany?: SafetyNewsBookmarkCreateManyUserInputEnvelope
     connect?: SafetyNewsBookmarkWhereUniqueInput | SafetyNewsBookmarkWhereUniqueInput[]
+  }
+
+  export type CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput = {
+    create?: XOR<CommunityMembershipAuditLogCreateWithoutReviewerInput, CommunityMembershipAuditLogUncheckedCreateWithoutReviewerInput> | CommunityMembershipAuditLogCreateWithoutReviewerInput[] | CommunityMembershipAuditLogUncheckedCreateWithoutReviewerInput[]
+    connectOrCreate?: CommunityMembershipAuditLogCreateOrConnectWithoutReviewerInput | CommunityMembershipAuditLogCreateOrConnectWithoutReviewerInput[]
+    createMany?: CommunityMembershipAuditLogCreateManyReviewerInputEnvelope
+    connect?: CommunityMembershipAuditLogWhereUniqueInput | CommunityMembershipAuditLogWhereUniqueInput[]
+  }
+
+  export type CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<CommunityMembershipAuditLogCreateWithoutUserInput, CommunityMembershipAuditLogUncheckedCreateWithoutUserInput> | CommunityMembershipAuditLogCreateWithoutUserInput[] | CommunityMembershipAuditLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CommunityMembershipAuditLogCreateOrConnectWithoutUserInput | CommunityMembershipAuditLogCreateOrConnectWithoutUserInput[]
+    createMany?: CommunityMembershipAuditLogCreateManyUserInputEnvelope
+    connect?: CommunityMembershipAuditLogWhereUniqueInput | CommunityMembershipAuditLogWhereUniqueInput[]
+  }
+
+  export type NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput = {
+    create?: XOR<NewsIncidentCreateWithoutReviewed_byInput, NewsIncidentUncheckedCreateWithoutReviewed_byInput> | NewsIncidentCreateWithoutReviewed_byInput[] | NewsIncidentUncheckedCreateWithoutReviewed_byInput[]
+    connectOrCreate?: NewsIncidentCreateOrConnectWithoutReviewed_byInput | NewsIncidentCreateOrConnectWithoutReviewed_byInput[]
+    createMany?: NewsIncidentCreateManyReviewed_byInputEnvelope
+    connect?: NewsIncidentWhereUniqueInput | NewsIncidentWhereUniqueInput[]
+  }
+
+  export type NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput = {
+    create?: XOR<NewsIncidentCreateWithoutLocation_confirmed_byInput, NewsIncidentUncheckedCreateWithoutLocation_confirmed_byInput> | NewsIncidentCreateWithoutLocation_confirmed_byInput[] | NewsIncidentUncheckedCreateWithoutLocation_confirmed_byInput[]
+    connectOrCreate?: NewsIncidentCreateOrConnectWithoutLocation_confirmed_byInput | NewsIncidentCreateOrConnectWithoutLocation_confirmed_byInput[]
+    createMany?: NewsIncidentCreateManyLocation_confirmed_byInputEnvelope
+    connect?: NewsIncidentWhereUniqueInput | NewsIncidentWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -56966,6 +64405,62 @@ export namespace Prisma {
     deleteMany?: SafetyNewsBookmarkScalarWhereInput | SafetyNewsBookmarkScalarWhereInput[]
   }
 
+  export type CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput = {
+    create?: XOR<CommunityMembershipAuditLogCreateWithoutReviewerInput, CommunityMembershipAuditLogUncheckedCreateWithoutReviewerInput> | CommunityMembershipAuditLogCreateWithoutReviewerInput[] | CommunityMembershipAuditLogUncheckedCreateWithoutReviewerInput[]
+    connectOrCreate?: CommunityMembershipAuditLogCreateOrConnectWithoutReviewerInput | CommunityMembershipAuditLogCreateOrConnectWithoutReviewerInput[]
+    upsert?: CommunityMembershipAuditLogUpsertWithWhereUniqueWithoutReviewerInput | CommunityMembershipAuditLogUpsertWithWhereUniqueWithoutReviewerInput[]
+    createMany?: CommunityMembershipAuditLogCreateManyReviewerInputEnvelope
+    set?: CommunityMembershipAuditLogWhereUniqueInput | CommunityMembershipAuditLogWhereUniqueInput[]
+    disconnect?: CommunityMembershipAuditLogWhereUniqueInput | CommunityMembershipAuditLogWhereUniqueInput[]
+    delete?: CommunityMembershipAuditLogWhereUniqueInput | CommunityMembershipAuditLogWhereUniqueInput[]
+    connect?: CommunityMembershipAuditLogWhereUniqueInput | CommunityMembershipAuditLogWhereUniqueInput[]
+    update?: CommunityMembershipAuditLogUpdateWithWhereUniqueWithoutReviewerInput | CommunityMembershipAuditLogUpdateWithWhereUniqueWithoutReviewerInput[]
+    updateMany?: CommunityMembershipAuditLogUpdateManyWithWhereWithoutReviewerInput | CommunityMembershipAuditLogUpdateManyWithWhereWithoutReviewerInput[]
+    deleteMany?: CommunityMembershipAuditLogScalarWhereInput | CommunityMembershipAuditLogScalarWhereInput[]
+  }
+
+  export type CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CommunityMembershipAuditLogCreateWithoutUserInput, CommunityMembershipAuditLogUncheckedCreateWithoutUserInput> | CommunityMembershipAuditLogCreateWithoutUserInput[] | CommunityMembershipAuditLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CommunityMembershipAuditLogCreateOrConnectWithoutUserInput | CommunityMembershipAuditLogCreateOrConnectWithoutUserInput[]
+    upsert?: CommunityMembershipAuditLogUpsertWithWhereUniqueWithoutUserInput | CommunityMembershipAuditLogUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CommunityMembershipAuditLogCreateManyUserInputEnvelope
+    set?: CommunityMembershipAuditLogWhereUniqueInput | CommunityMembershipAuditLogWhereUniqueInput[]
+    disconnect?: CommunityMembershipAuditLogWhereUniqueInput | CommunityMembershipAuditLogWhereUniqueInput[]
+    delete?: CommunityMembershipAuditLogWhereUniqueInput | CommunityMembershipAuditLogWhereUniqueInput[]
+    connect?: CommunityMembershipAuditLogWhereUniqueInput | CommunityMembershipAuditLogWhereUniqueInput[]
+    update?: CommunityMembershipAuditLogUpdateWithWhereUniqueWithoutUserInput | CommunityMembershipAuditLogUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CommunityMembershipAuditLogUpdateManyWithWhereWithoutUserInput | CommunityMembershipAuditLogUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CommunityMembershipAuditLogScalarWhereInput | CommunityMembershipAuditLogScalarWhereInput[]
+  }
+
+  export type NewsIncidentUpdateManyWithoutReviewed_byNestedInput = {
+    create?: XOR<NewsIncidentCreateWithoutReviewed_byInput, NewsIncidentUncheckedCreateWithoutReviewed_byInput> | NewsIncidentCreateWithoutReviewed_byInput[] | NewsIncidentUncheckedCreateWithoutReviewed_byInput[]
+    connectOrCreate?: NewsIncidentCreateOrConnectWithoutReviewed_byInput | NewsIncidentCreateOrConnectWithoutReviewed_byInput[]
+    upsert?: NewsIncidentUpsertWithWhereUniqueWithoutReviewed_byInput | NewsIncidentUpsertWithWhereUniqueWithoutReviewed_byInput[]
+    createMany?: NewsIncidentCreateManyReviewed_byInputEnvelope
+    set?: NewsIncidentWhereUniqueInput | NewsIncidentWhereUniqueInput[]
+    disconnect?: NewsIncidentWhereUniqueInput | NewsIncidentWhereUniqueInput[]
+    delete?: NewsIncidentWhereUniqueInput | NewsIncidentWhereUniqueInput[]
+    connect?: NewsIncidentWhereUniqueInput | NewsIncidentWhereUniqueInput[]
+    update?: NewsIncidentUpdateWithWhereUniqueWithoutReviewed_byInput | NewsIncidentUpdateWithWhereUniqueWithoutReviewed_byInput[]
+    updateMany?: NewsIncidentUpdateManyWithWhereWithoutReviewed_byInput | NewsIncidentUpdateManyWithWhereWithoutReviewed_byInput[]
+    deleteMany?: NewsIncidentScalarWhereInput | NewsIncidentScalarWhereInput[]
+  }
+
+  export type NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput = {
+    create?: XOR<NewsIncidentCreateWithoutLocation_confirmed_byInput, NewsIncidentUncheckedCreateWithoutLocation_confirmed_byInput> | NewsIncidentCreateWithoutLocation_confirmed_byInput[] | NewsIncidentUncheckedCreateWithoutLocation_confirmed_byInput[]
+    connectOrCreate?: NewsIncidentCreateOrConnectWithoutLocation_confirmed_byInput | NewsIncidentCreateOrConnectWithoutLocation_confirmed_byInput[]
+    upsert?: NewsIncidentUpsertWithWhereUniqueWithoutLocation_confirmed_byInput | NewsIncidentUpsertWithWhereUniqueWithoutLocation_confirmed_byInput[]
+    createMany?: NewsIncidentCreateManyLocation_confirmed_byInputEnvelope
+    set?: NewsIncidentWhereUniqueInput | NewsIncidentWhereUniqueInput[]
+    disconnect?: NewsIncidentWhereUniqueInput | NewsIncidentWhereUniqueInput[]
+    delete?: NewsIncidentWhereUniqueInput | NewsIncidentWhereUniqueInput[]
+    connect?: NewsIncidentWhereUniqueInput | NewsIncidentWhereUniqueInput[]
+    update?: NewsIncidentUpdateWithWhereUniqueWithoutLocation_confirmed_byInput | NewsIncidentUpdateWithWhereUniqueWithoutLocation_confirmed_byInput[]
+    updateMany?: NewsIncidentUpdateManyWithWhereWithoutLocation_confirmed_byInput | NewsIncidentUpdateManyWithWhereWithoutLocation_confirmed_byInput[]
+    deleteMany?: NewsIncidentScalarWhereInput | NewsIncidentScalarWhereInput[]
+  }
+
   export type LoginHistoryUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<LoginHistoryCreateWithoutUserInput, LoginHistoryUncheckedCreateWithoutUserInput> | LoginHistoryCreateWithoutUserInput[] | LoginHistoryUncheckedCreateWithoutUserInput[]
     connectOrCreate?: LoginHistoryCreateOrConnectWithoutUserInput | LoginHistoryCreateOrConnectWithoutUserInput[]
@@ -57350,6 +64845,62 @@ export namespace Prisma {
     deleteMany?: SafetyNewsBookmarkScalarWhereInput | SafetyNewsBookmarkScalarWhereInput[]
   }
 
+  export type CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput = {
+    create?: XOR<CommunityMembershipAuditLogCreateWithoutReviewerInput, CommunityMembershipAuditLogUncheckedCreateWithoutReviewerInput> | CommunityMembershipAuditLogCreateWithoutReviewerInput[] | CommunityMembershipAuditLogUncheckedCreateWithoutReviewerInput[]
+    connectOrCreate?: CommunityMembershipAuditLogCreateOrConnectWithoutReviewerInput | CommunityMembershipAuditLogCreateOrConnectWithoutReviewerInput[]
+    upsert?: CommunityMembershipAuditLogUpsertWithWhereUniqueWithoutReviewerInput | CommunityMembershipAuditLogUpsertWithWhereUniqueWithoutReviewerInput[]
+    createMany?: CommunityMembershipAuditLogCreateManyReviewerInputEnvelope
+    set?: CommunityMembershipAuditLogWhereUniqueInput | CommunityMembershipAuditLogWhereUniqueInput[]
+    disconnect?: CommunityMembershipAuditLogWhereUniqueInput | CommunityMembershipAuditLogWhereUniqueInput[]
+    delete?: CommunityMembershipAuditLogWhereUniqueInput | CommunityMembershipAuditLogWhereUniqueInput[]
+    connect?: CommunityMembershipAuditLogWhereUniqueInput | CommunityMembershipAuditLogWhereUniqueInput[]
+    update?: CommunityMembershipAuditLogUpdateWithWhereUniqueWithoutReviewerInput | CommunityMembershipAuditLogUpdateWithWhereUniqueWithoutReviewerInput[]
+    updateMany?: CommunityMembershipAuditLogUpdateManyWithWhereWithoutReviewerInput | CommunityMembershipAuditLogUpdateManyWithWhereWithoutReviewerInput[]
+    deleteMany?: CommunityMembershipAuditLogScalarWhereInput | CommunityMembershipAuditLogScalarWhereInput[]
+  }
+
+  export type CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CommunityMembershipAuditLogCreateWithoutUserInput, CommunityMembershipAuditLogUncheckedCreateWithoutUserInput> | CommunityMembershipAuditLogCreateWithoutUserInput[] | CommunityMembershipAuditLogUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CommunityMembershipAuditLogCreateOrConnectWithoutUserInput | CommunityMembershipAuditLogCreateOrConnectWithoutUserInput[]
+    upsert?: CommunityMembershipAuditLogUpsertWithWhereUniqueWithoutUserInput | CommunityMembershipAuditLogUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CommunityMembershipAuditLogCreateManyUserInputEnvelope
+    set?: CommunityMembershipAuditLogWhereUniqueInput | CommunityMembershipAuditLogWhereUniqueInput[]
+    disconnect?: CommunityMembershipAuditLogWhereUniqueInput | CommunityMembershipAuditLogWhereUniqueInput[]
+    delete?: CommunityMembershipAuditLogWhereUniqueInput | CommunityMembershipAuditLogWhereUniqueInput[]
+    connect?: CommunityMembershipAuditLogWhereUniqueInput | CommunityMembershipAuditLogWhereUniqueInput[]
+    update?: CommunityMembershipAuditLogUpdateWithWhereUniqueWithoutUserInput | CommunityMembershipAuditLogUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CommunityMembershipAuditLogUpdateManyWithWhereWithoutUserInput | CommunityMembershipAuditLogUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CommunityMembershipAuditLogScalarWhereInput | CommunityMembershipAuditLogScalarWhereInput[]
+  }
+
+  export type NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput = {
+    create?: XOR<NewsIncidentCreateWithoutReviewed_byInput, NewsIncidentUncheckedCreateWithoutReviewed_byInput> | NewsIncidentCreateWithoutReviewed_byInput[] | NewsIncidentUncheckedCreateWithoutReviewed_byInput[]
+    connectOrCreate?: NewsIncidentCreateOrConnectWithoutReviewed_byInput | NewsIncidentCreateOrConnectWithoutReviewed_byInput[]
+    upsert?: NewsIncidentUpsertWithWhereUniqueWithoutReviewed_byInput | NewsIncidentUpsertWithWhereUniqueWithoutReviewed_byInput[]
+    createMany?: NewsIncidentCreateManyReviewed_byInputEnvelope
+    set?: NewsIncidentWhereUniqueInput | NewsIncidentWhereUniqueInput[]
+    disconnect?: NewsIncidentWhereUniqueInput | NewsIncidentWhereUniqueInput[]
+    delete?: NewsIncidentWhereUniqueInput | NewsIncidentWhereUniqueInput[]
+    connect?: NewsIncidentWhereUniqueInput | NewsIncidentWhereUniqueInput[]
+    update?: NewsIncidentUpdateWithWhereUniqueWithoutReviewed_byInput | NewsIncidentUpdateWithWhereUniqueWithoutReviewed_byInput[]
+    updateMany?: NewsIncidentUpdateManyWithWhereWithoutReviewed_byInput | NewsIncidentUpdateManyWithWhereWithoutReviewed_byInput[]
+    deleteMany?: NewsIncidentScalarWhereInput | NewsIncidentScalarWhereInput[]
+  }
+
+  export type NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput = {
+    create?: XOR<NewsIncidentCreateWithoutLocation_confirmed_byInput, NewsIncidentUncheckedCreateWithoutLocation_confirmed_byInput> | NewsIncidentCreateWithoutLocation_confirmed_byInput[] | NewsIncidentUncheckedCreateWithoutLocation_confirmed_byInput[]
+    connectOrCreate?: NewsIncidentCreateOrConnectWithoutLocation_confirmed_byInput | NewsIncidentCreateOrConnectWithoutLocation_confirmed_byInput[]
+    upsert?: NewsIncidentUpsertWithWhereUniqueWithoutLocation_confirmed_byInput | NewsIncidentUpsertWithWhereUniqueWithoutLocation_confirmed_byInput[]
+    createMany?: NewsIncidentCreateManyLocation_confirmed_byInputEnvelope
+    set?: NewsIncidentWhereUniqueInput | NewsIncidentWhereUniqueInput[]
+    disconnect?: NewsIncidentWhereUniqueInput | NewsIncidentWhereUniqueInput[]
+    delete?: NewsIncidentWhereUniqueInput | NewsIncidentWhereUniqueInput[]
+    connect?: NewsIncidentWhereUniqueInput | NewsIncidentWhereUniqueInput[]
+    update?: NewsIncidentUpdateWithWhereUniqueWithoutLocation_confirmed_byInput | NewsIncidentUpdateWithWhereUniqueWithoutLocation_confirmed_byInput[]
+    updateMany?: NewsIncidentUpdateManyWithWhereWithoutLocation_confirmed_byInput | NewsIncidentUpdateManyWithWhereWithoutLocation_confirmed_byInput[]
+    deleteMany?: NewsIncidentScalarWhereInput | NewsIncidentScalarWhereInput[]
+  }
+
   export type UserCreateNestedOneWithoutCommunity_reportsInput = {
     create?: XOR<UserCreateWithoutCommunity_reportsInput, UserUncheckedCreateWithoutCommunity_reportsInput>
     connectOrCreate?: UserCreateOrConnectWithoutCommunity_reportsInput
@@ -57536,6 +65087,38 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutCommunity_verificationsInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCommunity_verificationsInput, UserUpdateWithoutCommunity_verificationsInput>, UserUncheckedUpdateWithoutCommunity_verificationsInput>
+  }
+
+  export type UserCreateNestedOneWithoutMembership_audits_performedInput = {
+    create?: XOR<UserCreateWithoutMembership_audits_performedInput, UserUncheckedCreateWithoutMembership_audits_performedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutMembership_audits_performedInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutMembership_audits_receivedInput = {
+    create?: XOR<UserCreateWithoutMembership_audits_receivedInput, UserUncheckedCreateWithoutMembership_audits_receivedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutMembership_audits_receivedInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumCommunityMembershipStatusFieldUpdateOperationsInput = {
+    set?: $Enums.CommunityMembershipStatus
+  }
+
+  export type UserUpdateOneRequiredWithoutMembership_audits_performedNestedInput = {
+    create?: XOR<UserCreateWithoutMembership_audits_performedInput, UserUncheckedCreateWithoutMembership_audits_performedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutMembership_audits_performedInput
+    upsert?: UserUpsertWithoutMembership_audits_performedInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutMembership_audits_performedInput, UserUpdateWithoutMembership_audits_performedInput>, UserUncheckedUpdateWithoutMembership_audits_performedInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutMembership_audits_receivedNestedInput = {
+    create?: XOR<UserCreateWithoutMembership_audits_receivedInput, UserUncheckedCreateWithoutMembership_audits_receivedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutMembership_audits_receivedInput
+    upsert?: UserUpsertWithoutMembership_audits_receivedInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutMembership_audits_receivedInput, UserUpdateWithoutMembership_audits_receivedInput>, UserUncheckedUpdateWithoutMembership_audits_receivedInput>
   }
 
   export type CommunityReportCreateNestedOneWithoutDisputesInput = {
@@ -57746,10 +65329,6 @@ export namespace Prisma {
     create?: XOR<UserCreateWithoutCommunity_profileInput, UserUncheckedCreateWithoutCommunity_profileInput>
     connectOrCreate?: UserCreateOrConnectWithoutCommunity_profileInput
     connect?: UserWhereUniqueInput
-  }
-
-  export type EnumCommunityMembershipStatusFieldUpdateOperationsInput = {
-    set?: $Enums.CommunityMembershipStatus
   }
 
   export type UserUpdateOneRequiredWithoutCommunity_profileNestedInput = {
@@ -58352,6 +65931,12 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutFiled_content_reportsInput, UserUpdateWithoutFiled_content_reportsInput>, UserUncheckedUpdateWithoutFiled_content_reportsInput>
   }
 
+  export type NewsIncidentCreateNestedOneWithoutArticlesInput = {
+    create?: XOR<NewsIncidentCreateWithoutArticlesInput, NewsIncidentUncheckedCreateWithoutArticlesInput>
+    connectOrCreate?: NewsIncidentCreateOrConnectWithoutArticlesInput
+    connect?: NewsIncidentWhereUniqueInput
+  }
+
   export type SafetyNewsBookmarkCreateNestedManyWithoutArticleInput = {
     create?: XOR<SafetyNewsBookmarkCreateWithoutArticleInput, SafetyNewsBookmarkUncheckedCreateWithoutArticleInput> | SafetyNewsBookmarkCreateWithoutArticleInput[] | SafetyNewsBookmarkUncheckedCreateWithoutArticleInput[]
     connectOrCreate?: SafetyNewsBookmarkCreateOrConnectWithoutArticleInput | SafetyNewsBookmarkCreateOrConnectWithoutArticleInput[]
@@ -58372,6 +65957,16 @@ export namespace Prisma {
 
   export type EnumSafetyNewsStatusFieldUpdateOperationsInput = {
     set?: $Enums.SafetyNewsStatus
+  }
+
+  export type NewsIncidentUpdateOneWithoutArticlesNestedInput = {
+    create?: XOR<NewsIncidentCreateWithoutArticlesInput, NewsIncidentUncheckedCreateWithoutArticlesInput>
+    connectOrCreate?: NewsIncidentCreateOrConnectWithoutArticlesInput
+    upsert?: NewsIncidentUpsertWithoutArticlesInput
+    disconnect?: NewsIncidentWhereInput | boolean
+    delete?: NewsIncidentWhereInput | boolean
+    connect?: NewsIncidentWhereUniqueInput
+    update?: XOR<XOR<NewsIncidentUpdateToOneWithWhereWithoutArticlesInput, NewsIncidentUpdateWithoutArticlesInput>, NewsIncidentUncheckedUpdateWithoutArticlesInput>
   }
 
   export type SafetyNewsBookmarkUpdateManyWithoutArticleNestedInput = {
@@ -58428,6 +66023,170 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutNews_bookmarksInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutNews_bookmarksInput, UserUpdateWithoutNews_bookmarksInput>, UserUncheckedUpdateWithoutNews_bookmarksInput>
+  }
+
+  export type NewsIncidentCreategeocoding_bboxInput = {
+    set: number[]
+  }
+
+  export type NewsIncidentCreatereview_reasonsInput = {
+    set: string[]
+  }
+
+  export type UserCreateNestedOneWithoutReviewed_incidentsInput = {
+    create?: XOR<UserCreateWithoutReviewed_incidentsInput, UserUncheckedCreateWithoutReviewed_incidentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutReviewed_incidentsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutLocation_confirmed_incidentsInput = {
+    create?: XOR<UserCreateWithoutLocation_confirmed_incidentsInput, UserUncheckedCreateWithoutLocation_confirmed_incidentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutLocation_confirmed_incidentsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type SafetyNewsArticleCreateNestedManyWithoutIncidentInput = {
+    create?: XOR<SafetyNewsArticleCreateWithoutIncidentInput, SafetyNewsArticleUncheckedCreateWithoutIncidentInput> | SafetyNewsArticleCreateWithoutIncidentInput[] | SafetyNewsArticleUncheckedCreateWithoutIncidentInput[]
+    connectOrCreate?: SafetyNewsArticleCreateOrConnectWithoutIncidentInput | SafetyNewsArticleCreateOrConnectWithoutIncidentInput[]
+    createMany?: SafetyNewsArticleCreateManyIncidentInputEnvelope
+    connect?: SafetyNewsArticleWhereUniqueInput | SafetyNewsArticleWhereUniqueInput[]
+  }
+
+  export type NewsIncidentArticleCreateNestedManyWithoutIncidentInput = {
+    create?: XOR<NewsIncidentArticleCreateWithoutIncidentInput, NewsIncidentArticleUncheckedCreateWithoutIncidentInput> | NewsIncidentArticleCreateWithoutIncidentInput[] | NewsIncidentArticleUncheckedCreateWithoutIncidentInput[]
+    connectOrCreate?: NewsIncidentArticleCreateOrConnectWithoutIncidentInput | NewsIncidentArticleCreateOrConnectWithoutIncidentInput[]
+    createMany?: NewsIncidentArticleCreateManyIncidentInputEnvelope
+    connect?: NewsIncidentArticleWhereUniqueInput | NewsIncidentArticleWhereUniqueInput[]
+  }
+
+  export type SafetyNewsArticleUncheckedCreateNestedManyWithoutIncidentInput = {
+    create?: XOR<SafetyNewsArticleCreateWithoutIncidentInput, SafetyNewsArticleUncheckedCreateWithoutIncidentInput> | SafetyNewsArticleCreateWithoutIncidentInput[] | SafetyNewsArticleUncheckedCreateWithoutIncidentInput[]
+    connectOrCreate?: SafetyNewsArticleCreateOrConnectWithoutIncidentInput | SafetyNewsArticleCreateOrConnectWithoutIncidentInput[]
+    createMany?: SafetyNewsArticleCreateManyIncidentInputEnvelope
+    connect?: SafetyNewsArticleWhereUniqueInput | SafetyNewsArticleWhereUniqueInput[]
+  }
+
+  export type NewsIncidentArticleUncheckedCreateNestedManyWithoutIncidentInput = {
+    create?: XOR<NewsIncidentArticleCreateWithoutIncidentInput, NewsIncidentArticleUncheckedCreateWithoutIncidentInput> | NewsIncidentArticleCreateWithoutIncidentInput[] | NewsIncidentArticleUncheckedCreateWithoutIncidentInput[]
+    connectOrCreate?: NewsIncidentArticleCreateOrConnectWithoutIncidentInput | NewsIncidentArticleCreateOrConnectWithoutIncidentInput[]
+    createMany?: NewsIncidentArticleCreateManyIncidentInputEnvelope
+    connect?: NewsIncidentArticleWhereUniqueInput | NewsIncidentArticleWhereUniqueInput[]
+  }
+
+  export type EnumExtractedIncidentCategoryFieldUpdateOperationsInput = {
+    set?: $Enums.ExtractedIncidentCategory
+  }
+
+  export type EnumLocationPrecisionFieldUpdateOperationsInput = {
+    set?: $Enums.LocationPrecision
+  }
+
+  export type EnumIncidentGeocodingStatusFieldUpdateOperationsInput = {
+    set?: $Enums.IncidentGeocodingStatus
+  }
+
+  export type NewsIncidentUpdategeocoding_bboxInput = {
+    set?: number[]
+    push?: number | number[]
+  }
+
+  export type EnumIncidentReviewStatusFieldUpdateOperationsInput = {
+    set?: $Enums.IncidentReviewStatus
+  }
+
+  export type NewsIncidentUpdatereview_reasonsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type UserUpdateOneWithoutReviewed_incidentsNestedInput = {
+    create?: XOR<UserCreateWithoutReviewed_incidentsInput, UserUncheckedCreateWithoutReviewed_incidentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutReviewed_incidentsInput
+    upsert?: UserUpsertWithoutReviewed_incidentsInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutReviewed_incidentsInput, UserUpdateWithoutReviewed_incidentsInput>, UserUncheckedUpdateWithoutReviewed_incidentsInput>
+  }
+
+  export type UserUpdateOneWithoutLocation_confirmed_incidentsNestedInput = {
+    create?: XOR<UserCreateWithoutLocation_confirmed_incidentsInput, UserUncheckedCreateWithoutLocation_confirmed_incidentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutLocation_confirmed_incidentsInput
+    upsert?: UserUpsertWithoutLocation_confirmed_incidentsInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutLocation_confirmed_incidentsInput, UserUpdateWithoutLocation_confirmed_incidentsInput>, UserUncheckedUpdateWithoutLocation_confirmed_incidentsInput>
+  }
+
+  export type SafetyNewsArticleUpdateManyWithoutIncidentNestedInput = {
+    create?: XOR<SafetyNewsArticleCreateWithoutIncidentInput, SafetyNewsArticleUncheckedCreateWithoutIncidentInput> | SafetyNewsArticleCreateWithoutIncidentInput[] | SafetyNewsArticleUncheckedCreateWithoutIncidentInput[]
+    connectOrCreate?: SafetyNewsArticleCreateOrConnectWithoutIncidentInput | SafetyNewsArticleCreateOrConnectWithoutIncidentInput[]
+    upsert?: SafetyNewsArticleUpsertWithWhereUniqueWithoutIncidentInput | SafetyNewsArticleUpsertWithWhereUniqueWithoutIncidentInput[]
+    createMany?: SafetyNewsArticleCreateManyIncidentInputEnvelope
+    set?: SafetyNewsArticleWhereUniqueInput | SafetyNewsArticleWhereUniqueInput[]
+    disconnect?: SafetyNewsArticleWhereUniqueInput | SafetyNewsArticleWhereUniqueInput[]
+    delete?: SafetyNewsArticleWhereUniqueInput | SafetyNewsArticleWhereUniqueInput[]
+    connect?: SafetyNewsArticleWhereUniqueInput | SafetyNewsArticleWhereUniqueInput[]
+    update?: SafetyNewsArticleUpdateWithWhereUniqueWithoutIncidentInput | SafetyNewsArticleUpdateWithWhereUniqueWithoutIncidentInput[]
+    updateMany?: SafetyNewsArticleUpdateManyWithWhereWithoutIncidentInput | SafetyNewsArticleUpdateManyWithWhereWithoutIncidentInput[]
+    deleteMany?: SafetyNewsArticleScalarWhereInput | SafetyNewsArticleScalarWhereInput[]
+  }
+
+  export type NewsIncidentArticleUpdateManyWithoutIncidentNestedInput = {
+    create?: XOR<NewsIncidentArticleCreateWithoutIncidentInput, NewsIncidentArticleUncheckedCreateWithoutIncidentInput> | NewsIncidentArticleCreateWithoutIncidentInput[] | NewsIncidentArticleUncheckedCreateWithoutIncidentInput[]
+    connectOrCreate?: NewsIncidentArticleCreateOrConnectWithoutIncidentInput | NewsIncidentArticleCreateOrConnectWithoutIncidentInput[]
+    upsert?: NewsIncidentArticleUpsertWithWhereUniqueWithoutIncidentInput | NewsIncidentArticleUpsertWithWhereUniqueWithoutIncidentInput[]
+    createMany?: NewsIncidentArticleCreateManyIncidentInputEnvelope
+    set?: NewsIncidentArticleWhereUniqueInput | NewsIncidentArticleWhereUniqueInput[]
+    disconnect?: NewsIncidentArticleWhereUniqueInput | NewsIncidentArticleWhereUniqueInput[]
+    delete?: NewsIncidentArticleWhereUniqueInput | NewsIncidentArticleWhereUniqueInput[]
+    connect?: NewsIncidentArticleWhereUniqueInput | NewsIncidentArticleWhereUniqueInput[]
+    update?: NewsIncidentArticleUpdateWithWhereUniqueWithoutIncidentInput | NewsIncidentArticleUpdateWithWhereUniqueWithoutIncidentInput[]
+    updateMany?: NewsIncidentArticleUpdateManyWithWhereWithoutIncidentInput | NewsIncidentArticleUpdateManyWithWhereWithoutIncidentInput[]
+    deleteMany?: NewsIncidentArticleScalarWhereInput | NewsIncidentArticleScalarWhereInput[]
+  }
+
+  export type SafetyNewsArticleUncheckedUpdateManyWithoutIncidentNestedInput = {
+    create?: XOR<SafetyNewsArticleCreateWithoutIncidentInput, SafetyNewsArticleUncheckedCreateWithoutIncidentInput> | SafetyNewsArticleCreateWithoutIncidentInput[] | SafetyNewsArticleUncheckedCreateWithoutIncidentInput[]
+    connectOrCreate?: SafetyNewsArticleCreateOrConnectWithoutIncidentInput | SafetyNewsArticleCreateOrConnectWithoutIncidentInput[]
+    upsert?: SafetyNewsArticleUpsertWithWhereUniqueWithoutIncidentInput | SafetyNewsArticleUpsertWithWhereUniqueWithoutIncidentInput[]
+    createMany?: SafetyNewsArticleCreateManyIncidentInputEnvelope
+    set?: SafetyNewsArticleWhereUniqueInput | SafetyNewsArticleWhereUniqueInput[]
+    disconnect?: SafetyNewsArticleWhereUniqueInput | SafetyNewsArticleWhereUniqueInput[]
+    delete?: SafetyNewsArticleWhereUniqueInput | SafetyNewsArticleWhereUniqueInput[]
+    connect?: SafetyNewsArticleWhereUniqueInput | SafetyNewsArticleWhereUniqueInput[]
+    update?: SafetyNewsArticleUpdateWithWhereUniqueWithoutIncidentInput | SafetyNewsArticleUpdateWithWhereUniqueWithoutIncidentInput[]
+    updateMany?: SafetyNewsArticleUpdateManyWithWhereWithoutIncidentInput | SafetyNewsArticleUpdateManyWithWhereWithoutIncidentInput[]
+    deleteMany?: SafetyNewsArticleScalarWhereInput | SafetyNewsArticleScalarWhereInput[]
+  }
+
+  export type NewsIncidentArticleUncheckedUpdateManyWithoutIncidentNestedInput = {
+    create?: XOR<NewsIncidentArticleCreateWithoutIncidentInput, NewsIncidentArticleUncheckedCreateWithoutIncidentInput> | NewsIncidentArticleCreateWithoutIncidentInput[] | NewsIncidentArticleUncheckedCreateWithoutIncidentInput[]
+    connectOrCreate?: NewsIncidentArticleCreateOrConnectWithoutIncidentInput | NewsIncidentArticleCreateOrConnectWithoutIncidentInput[]
+    upsert?: NewsIncidentArticleUpsertWithWhereUniqueWithoutIncidentInput | NewsIncidentArticleUpsertWithWhereUniqueWithoutIncidentInput[]
+    createMany?: NewsIncidentArticleCreateManyIncidentInputEnvelope
+    set?: NewsIncidentArticleWhereUniqueInput | NewsIncidentArticleWhereUniqueInput[]
+    disconnect?: NewsIncidentArticleWhereUniqueInput | NewsIncidentArticleWhereUniqueInput[]
+    delete?: NewsIncidentArticleWhereUniqueInput | NewsIncidentArticleWhereUniqueInput[]
+    connect?: NewsIncidentArticleWhereUniqueInput | NewsIncidentArticleWhereUniqueInput[]
+    update?: NewsIncidentArticleUpdateWithWhereUniqueWithoutIncidentInput | NewsIncidentArticleUpdateWithWhereUniqueWithoutIncidentInput[]
+    updateMany?: NewsIncidentArticleUpdateManyWithWhereWithoutIncidentInput | NewsIncidentArticleUpdateManyWithWhereWithoutIncidentInput[]
+    deleteMany?: NewsIncidentArticleScalarWhereInput | NewsIncidentArticleScalarWhereInput[]
+  }
+
+  export type NewsIncidentCreateNestedOneWithoutLinked_sourcesInput = {
+    create?: XOR<NewsIncidentCreateWithoutLinked_sourcesInput, NewsIncidentUncheckedCreateWithoutLinked_sourcesInput>
+    connectOrCreate?: NewsIncidentCreateOrConnectWithoutLinked_sourcesInput
+    connect?: NewsIncidentWhereUniqueInput
+  }
+
+  export type NewsIncidentUpdateOneRequiredWithoutLinked_sourcesNestedInput = {
+    create?: XOR<NewsIncidentCreateWithoutLinked_sourcesInput, NewsIncidentUncheckedCreateWithoutLinked_sourcesInput>
+    connectOrCreate?: NewsIncidentCreateOrConnectWithoutLinked_sourcesInput
+    upsert?: NewsIncidentUpsertWithoutLinked_sourcesInput
+    connect?: NewsIncidentWhereUniqueInput
+    update?: XOR<XOR<NewsIncidentUpdateToOneWithWhereWithoutLinked_sourcesInput, NewsIncidentUpdateWithoutLinked_sourcesInput>, NewsIncidentUncheckedUpdateWithoutLinked_sourcesInput>
   }
 
   export type UserCreateNestedOneWithoutSos_alertsInput = {
@@ -58761,22 +66520,6 @@ export namespace Prisma {
     _max?: NestedEnumCommunityReportSeverityFilter<$PrismaModel>
   }
 
-  export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedFloatFilter<$PrismaModel>
-    _min?: NestedFloatFilter<$PrismaModel>
-    _max?: NestedFloatFilter<$PrismaModel>
-  }
-
   export type NestedEnumCommunityMembershipStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.CommunityMembershipStatus | EnumCommunityMembershipStatusFieldRefInput<$PrismaModel>
     in?: $Enums.CommunityMembershipStatus[] | ListEnumCommunityMembershipStatusFieldRefInput<$PrismaModel>
@@ -58792,6 +66535,22 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumCommunityMembershipStatusFilter<$PrismaModel>
     _max?: NestedEnumCommunityMembershipStatusFilter<$PrismaModel>
+  }
+
+  export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
   }
 
   export type NestedEnumCommunityPostTypeFilter<$PrismaModel = never> = {
@@ -58894,6 +66653,74 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumSafetyNewsStatusFilter<$PrismaModel>
     _max?: NestedEnumSafetyNewsStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumExtractedIncidentCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.ExtractedIncidentCategory | EnumExtractedIncidentCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.ExtractedIncidentCategory[] | ListEnumExtractedIncidentCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ExtractedIncidentCategory[] | ListEnumExtractedIncidentCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumExtractedIncidentCategoryFilter<$PrismaModel> | $Enums.ExtractedIncidentCategory
+  }
+
+  export type NestedEnumLocationPrecisionFilter<$PrismaModel = never> = {
+    equals?: $Enums.LocationPrecision | EnumLocationPrecisionFieldRefInput<$PrismaModel>
+    in?: $Enums.LocationPrecision[] | ListEnumLocationPrecisionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LocationPrecision[] | ListEnumLocationPrecisionFieldRefInput<$PrismaModel>
+    not?: NestedEnumLocationPrecisionFilter<$PrismaModel> | $Enums.LocationPrecision
+  }
+
+  export type NestedEnumIncidentGeocodingStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.IncidentGeocodingStatus | EnumIncidentGeocodingStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.IncidentGeocodingStatus[] | ListEnumIncidentGeocodingStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.IncidentGeocodingStatus[] | ListEnumIncidentGeocodingStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumIncidentGeocodingStatusFilter<$PrismaModel> | $Enums.IncidentGeocodingStatus
+  }
+
+  export type NestedEnumIncidentReviewStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.IncidentReviewStatus | EnumIncidentReviewStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.IncidentReviewStatus[] | ListEnumIncidentReviewStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.IncidentReviewStatus[] | ListEnumIncidentReviewStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumIncidentReviewStatusFilter<$PrismaModel> | $Enums.IncidentReviewStatus
+  }
+
+  export type NestedEnumExtractedIncidentCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ExtractedIncidentCategory | EnumExtractedIncidentCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.ExtractedIncidentCategory[] | ListEnumExtractedIncidentCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ExtractedIncidentCategory[] | ListEnumExtractedIncidentCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumExtractedIncidentCategoryWithAggregatesFilter<$PrismaModel> | $Enums.ExtractedIncidentCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumExtractedIncidentCategoryFilter<$PrismaModel>
+    _max?: NestedEnumExtractedIncidentCategoryFilter<$PrismaModel>
+  }
+
+  export type NestedEnumLocationPrecisionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LocationPrecision | EnumLocationPrecisionFieldRefInput<$PrismaModel>
+    in?: $Enums.LocationPrecision[] | ListEnumLocationPrecisionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.LocationPrecision[] | ListEnumLocationPrecisionFieldRefInput<$PrismaModel>
+    not?: NestedEnumLocationPrecisionWithAggregatesFilter<$PrismaModel> | $Enums.LocationPrecision
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumLocationPrecisionFilter<$PrismaModel>
+    _max?: NestedEnumLocationPrecisionFilter<$PrismaModel>
+  }
+
+  export type NestedEnumIncidentGeocodingStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.IncidentGeocodingStatus | EnumIncidentGeocodingStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.IncidentGeocodingStatus[] | ListEnumIncidentGeocodingStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.IncidentGeocodingStatus[] | ListEnumIncidentGeocodingStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumIncidentGeocodingStatusWithAggregatesFilter<$PrismaModel> | $Enums.IncidentGeocodingStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumIncidentGeocodingStatusFilter<$PrismaModel>
+    _max?: NestedEnumIncidentGeocodingStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumIncidentReviewStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.IncidentReviewStatus | EnumIncidentReviewStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.IncidentReviewStatus[] | ListEnumIncidentReviewStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.IncidentReviewStatus[] | ListEnumIncidentReviewStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumIncidentReviewStatusWithAggregatesFilter<$PrismaModel> | $Enums.IncidentReviewStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumIncidentReviewStatusFilter<$PrismaModel>
+    _max?: NestedEnumIncidentReviewStatusFilter<$PrismaModel>
   }
 
   export type NestedEnumSosStatusFilter<$PrismaModel = never> = {
@@ -59821,6 +67648,294 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type CommunityMembershipAuditLogCreateWithoutReviewerInput = {
+    id?: string
+    profile_id: string
+    previous_status: $Enums.CommunityMembershipStatus
+    new_status: $Enums.CommunityMembershipStatus
+    notes?: string | null
+    created_at?: Date | string
+    user: UserCreateNestedOneWithoutMembership_audits_receivedInput
+  }
+
+  export type CommunityMembershipAuditLogUncheckedCreateWithoutReviewerInput = {
+    id?: string
+    profile_id: string
+    user_id: string
+    previous_status: $Enums.CommunityMembershipStatus
+    new_status: $Enums.CommunityMembershipStatus
+    notes?: string | null
+    created_at?: Date | string
+  }
+
+  export type CommunityMembershipAuditLogCreateOrConnectWithoutReviewerInput = {
+    where: CommunityMembershipAuditLogWhereUniqueInput
+    create: XOR<CommunityMembershipAuditLogCreateWithoutReviewerInput, CommunityMembershipAuditLogUncheckedCreateWithoutReviewerInput>
+  }
+
+  export type CommunityMembershipAuditLogCreateManyReviewerInputEnvelope = {
+    data: CommunityMembershipAuditLogCreateManyReviewerInput | CommunityMembershipAuditLogCreateManyReviewerInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CommunityMembershipAuditLogCreateWithoutUserInput = {
+    id?: string
+    profile_id: string
+    previous_status: $Enums.CommunityMembershipStatus
+    new_status: $Enums.CommunityMembershipStatus
+    notes?: string | null
+    created_at?: Date | string
+    reviewer: UserCreateNestedOneWithoutMembership_audits_performedInput
+  }
+
+  export type CommunityMembershipAuditLogUncheckedCreateWithoutUserInput = {
+    id?: string
+    profile_id: string
+    reviewer_id: string
+    previous_status: $Enums.CommunityMembershipStatus
+    new_status: $Enums.CommunityMembershipStatus
+    notes?: string | null
+    created_at?: Date | string
+  }
+
+  export type CommunityMembershipAuditLogCreateOrConnectWithoutUserInput = {
+    where: CommunityMembershipAuditLogWhereUniqueInput
+    create: XOR<CommunityMembershipAuditLogCreateWithoutUserInput, CommunityMembershipAuditLogUncheckedCreateWithoutUserInput>
+  }
+
+  export type CommunityMembershipAuditLogCreateManyUserInputEnvelope = {
+    data: CommunityMembershipAuditLogCreateManyUserInput | CommunityMembershipAuditLogCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type NewsIncidentCreateWithoutReviewed_byInput = {
+    id?: string
+    category?: $Enums.ExtractedIncidentCategory
+    summary: string
+    location_wording?: string | null
+    locality?: string | null
+    city?: string | null
+    district?: string | null
+    state?: string | null
+    location_precision?: $Enums.LocationPrecision
+    latitude?: number | null
+    longitude?: number | null
+    geocoding_provenance?: string | null
+    geocoding_status?: $Enums.IncidentGeocodingStatus
+    geocoding_provider?: string | null
+    geocoding_place_id?: string | null
+    geocoding_query?: string | null
+    geocoding_label?: string | null
+    geocoding_bbox?: NewsIncidentCreategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: string | null
+    geocoded_at?: Date | string | null
+    location_input_hash?: string | null
+    location_confirmed_at?: Date | string | null
+    location_failure_reason?: string | null
+    location_correction_reason?: string | null
+    incident_date_start?: Date | string | null
+    incident_date_end?: Date | string | null
+    incident_date_inferred?: boolean
+    date_wording?: string | null
+    article_published_at?: Date | string | null
+    primary_source_name: string
+    primary_source_url: string
+    ingested_at?: Date | string
+    updated_at?: Date | string
+    location_excerpt?: string | null
+    date_excerpt?: string | null
+    category_excerpt?: string | null
+    extraction_method?: string
+    confidence_score?: number | null
+    confidence_is_calibrated?: boolean
+    review_status?: $Enums.IncidentReviewStatus
+    reviewed_at?: Date | string | null
+    review_notes?: string | null
+    rejection_reason?: string | null
+    review_reasons?: NewsIncidentCreatereview_reasonsInput | string[]
+    is_manually_edited?: boolean
+    location_confirmed_by?: UserCreateNestedOneWithoutLocation_confirmed_incidentsInput
+    articles?: SafetyNewsArticleCreateNestedManyWithoutIncidentInput
+    linked_sources?: NewsIncidentArticleCreateNestedManyWithoutIncidentInput
+  }
+
+  export type NewsIncidentUncheckedCreateWithoutReviewed_byInput = {
+    id?: string
+    category?: $Enums.ExtractedIncidentCategory
+    summary: string
+    location_wording?: string | null
+    locality?: string | null
+    city?: string | null
+    district?: string | null
+    state?: string | null
+    location_precision?: $Enums.LocationPrecision
+    latitude?: number | null
+    longitude?: number | null
+    geocoding_provenance?: string | null
+    geocoding_status?: $Enums.IncidentGeocodingStatus
+    geocoding_provider?: string | null
+    geocoding_place_id?: string | null
+    geocoding_query?: string | null
+    geocoding_label?: string | null
+    geocoding_bbox?: NewsIncidentCreategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: string | null
+    geocoded_at?: Date | string | null
+    location_input_hash?: string | null
+    location_confirmed_at?: Date | string | null
+    location_confirmed_by_id?: string | null
+    location_failure_reason?: string | null
+    location_correction_reason?: string | null
+    incident_date_start?: Date | string | null
+    incident_date_end?: Date | string | null
+    incident_date_inferred?: boolean
+    date_wording?: string | null
+    article_published_at?: Date | string | null
+    primary_source_name: string
+    primary_source_url: string
+    ingested_at?: Date | string
+    updated_at?: Date | string
+    location_excerpt?: string | null
+    date_excerpt?: string | null
+    category_excerpt?: string | null
+    extraction_method?: string
+    confidence_score?: number | null
+    confidence_is_calibrated?: boolean
+    review_status?: $Enums.IncidentReviewStatus
+    reviewed_at?: Date | string | null
+    review_notes?: string | null
+    rejection_reason?: string | null
+    review_reasons?: NewsIncidentCreatereview_reasonsInput | string[]
+    is_manually_edited?: boolean
+    articles?: SafetyNewsArticleUncheckedCreateNestedManyWithoutIncidentInput
+    linked_sources?: NewsIncidentArticleUncheckedCreateNestedManyWithoutIncidentInput
+  }
+
+  export type NewsIncidentCreateOrConnectWithoutReviewed_byInput = {
+    where: NewsIncidentWhereUniqueInput
+    create: XOR<NewsIncidentCreateWithoutReviewed_byInput, NewsIncidentUncheckedCreateWithoutReviewed_byInput>
+  }
+
+  export type NewsIncidentCreateManyReviewed_byInputEnvelope = {
+    data: NewsIncidentCreateManyReviewed_byInput | NewsIncidentCreateManyReviewed_byInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type NewsIncidentCreateWithoutLocation_confirmed_byInput = {
+    id?: string
+    category?: $Enums.ExtractedIncidentCategory
+    summary: string
+    location_wording?: string | null
+    locality?: string | null
+    city?: string | null
+    district?: string | null
+    state?: string | null
+    location_precision?: $Enums.LocationPrecision
+    latitude?: number | null
+    longitude?: number | null
+    geocoding_provenance?: string | null
+    geocoding_status?: $Enums.IncidentGeocodingStatus
+    geocoding_provider?: string | null
+    geocoding_place_id?: string | null
+    geocoding_query?: string | null
+    geocoding_label?: string | null
+    geocoding_bbox?: NewsIncidentCreategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: string | null
+    geocoded_at?: Date | string | null
+    location_input_hash?: string | null
+    location_confirmed_at?: Date | string | null
+    location_failure_reason?: string | null
+    location_correction_reason?: string | null
+    incident_date_start?: Date | string | null
+    incident_date_end?: Date | string | null
+    incident_date_inferred?: boolean
+    date_wording?: string | null
+    article_published_at?: Date | string | null
+    primary_source_name: string
+    primary_source_url: string
+    ingested_at?: Date | string
+    updated_at?: Date | string
+    location_excerpt?: string | null
+    date_excerpt?: string | null
+    category_excerpt?: string | null
+    extraction_method?: string
+    confidence_score?: number | null
+    confidence_is_calibrated?: boolean
+    review_status?: $Enums.IncidentReviewStatus
+    reviewed_at?: Date | string | null
+    review_notes?: string | null
+    rejection_reason?: string | null
+    review_reasons?: NewsIncidentCreatereview_reasonsInput | string[]
+    is_manually_edited?: boolean
+    reviewed_by?: UserCreateNestedOneWithoutReviewed_incidentsInput
+    articles?: SafetyNewsArticleCreateNestedManyWithoutIncidentInput
+    linked_sources?: NewsIncidentArticleCreateNestedManyWithoutIncidentInput
+  }
+
+  export type NewsIncidentUncheckedCreateWithoutLocation_confirmed_byInput = {
+    id?: string
+    category?: $Enums.ExtractedIncidentCategory
+    summary: string
+    location_wording?: string | null
+    locality?: string | null
+    city?: string | null
+    district?: string | null
+    state?: string | null
+    location_precision?: $Enums.LocationPrecision
+    latitude?: number | null
+    longitude?: number | null
+    geocoding_provenance?: string | null
+    geocoding_status?: $Enums.IncidentGeocodingStatus
+    geocoding_provider?: string | null
+    geocoding_place_id?: string | null
+    geocoding_query?: string | null
+    geocoding_label?: string | null
+    geocoding_bbox?: NewsIncidentCreategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: string | null
+    geocoded_at?: Date | string | null
+    location_input_hash?: string | null
+    location_confirmed_at?: Date | string | null
+    location_failure_reason?: string | null
+    location_correction_reason?: string | null
+    incident_date_start?: Date | string | null
+    incident_date_end?: Date | string | null
+    incident_date_inferred?: boolean
+    date_wording?: string | null
+    article_published_at?: Date | string | null
+    primary_source_name: string
+    primary_source_url: string
+    ingested_at?: Date | string
+    updated_at?: Date | string
+    location_excerpt?: string | null
+    date_excerpt?: string | null
+    category_excerpt?: string | null
+    extraction_method?: string
+    confidence_score?: number | null
+    confidence_is_calibrated?: boolean
+    review_status?: $Enums.IncidentReviewStatus
+    reviewed_by_id?: string | null
+    reviewed_at?: Date | string | null
+    review_notes?: string | null
+    rejection_reason?: string | null
+    review_reasons?: NewsIncidentCreatereview_reasonsInput | string[]
+    is_manually_edited?: boolean
+    articles?: SafetyNewsArticleUncheckedCreateNestedManyWithoutIncidentInput
+    linked_sources?: NewsIncidentArticleUncheckedCreateNestedManyWithoutIncidentInput
+  }
+
+  export type NewsIncidentCreateOrConnectWithoutLocation_confirmed_byInput = {
+    where: NewsIncidentWhereUniqueInput
+    create: XOR<NewsIncidentCreateWithoutLocation_confirmed_byInput, NewsIncidentUncheckedCreateWithoutLocation_confirmed_byInput>
+  }
+
+  export type NewsIncidentCreateManyLocation_confirmed_byInputEnvelope = {
+    data: NewsIncidentCreateManyLocation_confirmed_byInput | NewsIncidentCreateManyLocation_confirmed_byInput[]
+    skipDuplicates?: boolean
+  }
+
   export type LoginHistoryUpsertWithWhereUniqueWithoutUserInput = {
     where: LoginHistoryWhereUniqueInput
     update: XOR<LoginHistoryUpdateWithoutUserInput, LoginHistoryUncheckedUpdateWithoutUserInput>
@@ -60656,6 +68771,138 @@ export namespace Prisma {
     created_at?: DateTimeFilter<"SafetyNewsBookmark"> | Date | string
   }
 
+  export type CommunityMembershipAuditLogUpsertWithWhereUniqueWithoutReviewerInput = {
+    where: CommunityMembershipAuditLogWhereUniqueInput
+    update: XOR<CommunityMembershipAuditLogUpdateWithoutReviewerInput, CommunityMembershipAuditLogUncheckedUpdateWithoutReviewerInput>
+    create: XOR<CommunityMembershipAuditLogCreateWithoutReviewerInput, CommunityMembershipAuditLogUncheckedCreateWithoutReviewerInput>
+  }
+
+  export type CommunityMembershipAuditLogUpdateWithWhereUniqueWithoutReviewerInput = {
+    where: CommunityMembershipAuditLogWhereUniqueInput
+    data: XOR<CommunityMembershipAuditLogUpdateWithoutReviewerInput, CommunityMembershipAuditLogUncheckedUpdateWithoutReviewerInput>
+  }
+
+  export type CommunityMembershipAuditLogUpdateManyWithWhereWithoutReviewerInput = {
+    where: CommunityMembershipAuditLogScalarWhereInput
+    data: XOR<CommunityMembershipAuditLogUpdateManyMutationInput, CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerInput>
+  }
+
+  export type CommunityMembershipAuditLogScalarWhereInput = {
+    AND?: CommunityMembershipAuditLogScalarWhereInput | CommunityMembershipAuditLogScalarWhereInput[]
+    OR?: CommunityMembershipAuditLogScalarWhereInput[]
+    NOT?: CommunityMembershipAuditLogScalarWhereInput | CommunityMembershipAuditLogScalarWhereInput[]
+    id?: StringFilter<"CommunityMembershipAuditLog"> | string
+    profile_id?: StringFilter<"CommunityMembershipAuditLog"> | string
+    user_id?: StringFilter<"CommunityMembershipAuditLog"> | string
+    reviewer_id?: StringFilter<"CommunityMembershipAuditLog"> | string
+    previous_status?: EnumCommunityMembershipStatusFilter<"CommunityMembershipAuditLog"> | $Enums.CommunityMembershipStatus
+    new_status?: EnumCommunityMembershipStatusFilter<"CommunityMembershipAuditLog"> | $Enums.CommunityMembershipStatus
+    notes?: StringNullableFilter<"CommunityMembershipAuditLog"> | string | null
+    created_at?: DateTimeFilter<"CommunityMembershipAuditLog"> | Date | string
+  }
+
+  export type CommunityMembershipAuditLogUpsertWithWhereUniqueWithoutUserInput = {
+    where: CommunityMembershipAuditLogWhereUniqueInput
+    update: XOR<CommunityMembershipAuditLogUpdateWithoutUserInput, CommunityMembershipAuditLogUncheckedUpdateWithoutUserInput>
+    create: XOR<CommunityMembershipAuditLogCreateWithoutUserInput, CommunityMembershipAuditLogUncheckedCreateWithoutUserInput>
+  }
+
+  export type CommunityMembershipAuditLogUpdateWithWhereUniqueWithoutUserInput = {
+    where: CommunityMembershipAuditLogWhereUniqueInput
+    data: XOR<CommunityMembershipAuditLogUpdateWithoutUserInput, CommunityMembershipAuditLogUncheckedUpdateWithoutUserInput>
+  }
+
+  export type CommunityMembershipAuditLogUpdateManyWithWhereWithoutUserInput = {
+    where: CommunityMembershipAuditLogScalarWhereInput
+    data: XOR<CommunityMembershipAuditLogUpdateManyMutationInput, CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type NewsIncidentUpsertWithWhereUniqueWithoutReviewed_byInput = {
+    where: NewsIncidentWhereUniqueInput
+    update: XOR<NewsIncidentUpdateWithoutReviewed_byInput, NewsIncidentUncheckedUpdateWithoutReviewed_byInput>
+    create: XOR<NewsIncidentCreateWithoutReviewed_byInput, NewsIncidentUncheckedCreateWithoutReviewed_byInput>
+  }
+
+  export type NewsIncidentUpdateWithWhereUniqueWithoutReviewed_byInput = {
+    where: NewsIncidentWhereUniqueInput
+    data: XOR<NewsIncidentUpdateWithoutReviewed_byInput, NewsIncidentUncheckedUpdateWithoutReviewed_byInput>
+  }
+
+  export type NewsIncidentUpdateManyWithWhereWithoutReviewed_byInput = {
+    where: NewsIncidentScalarWhereInput
+    data: XOR<NewsIncidentUpdateManyMutationInput, NewsIncidentUncheckedUpdateManyWithoutReviewed_byInput>
+  }
+
+  export type NewsIncidentScalarWhereInput = {
+    AND?: NewsIncidentScalarWhereInput | NewsIncidentScalarWhereInput[]
+    OR?: NewsIncidentScalarWhereInput[]
+    NOT?: NewsIncidentScalarWhereInput | NewsIncidentScalarWhereInput[]
+    id?: StringFilter<"NewsIncident"> | string
+    category?: EnumExtractedIncidentCategoryFilter<"NewsIncident"> | $Enums.ExtractedIncidentCategory
+    summary?: StringFilter<"NewsIncident"> | string
+    location_wording?: StringNullableFilter<"NewsIncident"> | string | null
+    locality?: StringNullableFilter<"NewsIncident"> | string | null
+    city?: StringNullableFilter<"NewsIncident"> | string | null
+    district?: StringNullableFilter<"NewsIncident"> | string | null
+    state?: StringNullableFilter<"NewsIncident"> | string | null
+    location_precision?: EnumLocationPrecisionFilter<"NewsIncident"> | $Enums.LocationPrecision
+    latitude?: FloatNullableFilter<"NewsIncident"> | number | null
+    longitude?: FloatNullableFilter<"NewsIncident"> | number | null
+    geocoding_provenance?: StringNullableFilter<"NewsIncident"> | string | null
+    geocoding_status?: EnumIncidentGeocodingStatusFilter<"NewsIncident"> | $Enums.IncidentGeocodingStatus
+    geocoding_provider?: StringNullableFilter<"NewsIncident"> | string | null
+    geocoding_place_id?: StringNullableFilter<"NewsIncident"> | string | null
+    geocoding_query?: StringNullableFilter<"NewsIncident"> | string | null
+    geocoding_label?: StringNullableFilter<"NewsIncident"> | string | null
+    geocoding_bbox?: FloatNullableListFilter<"NewsIncident">
+    geocoding_candidates?: JsonNullableFilter<"NewsIncident">
+    geocoding_uncertainty_source?: StringNullableFilter<"NewsIncident"> | string | null
+    geocoded_at?: DateTimeNullableFilter<"NewsIncident"> | Date | string | null
+    location_input_hash?: StringNullableFilter<"NewsIncident"> | string | null
+    location_confirmed_at?: DateTimeNullableFilter<"NewsIncident"> | Date | string | null
+    location_confirmed_by_id?: StringNullableFilter<"NewsIncident"> | string | null
+    location_failure_reason?: StringNullableFilter<"NewsIncident"> | string | null
+    location_correction_reason?: StringNullableFilter<"NewsIncident"> | string | null
+    incident_date_start?: DateTimeNullableFilter<"NewsIncident"> | Date | string | null
+    incident_date_end?: DateTimeNullableFilter<"NewsIncident"> | Date | string | null
+    incident_date_inferred?: BoolFilter<"NewsIncident"> | boolean
+    date_wording?: StringNullableFilter<"NewsIncident"> | string | null
+    article_published_at?: DateTimeNullableFilter<"NewsIncident"> | Date | string | null
+    primary_source_name?: StringFilter<"NewsIncident"> | string
+    primary_source_url?: StringFilter<"NewsIncident"> | string
+    ingested_at?: DateTimeFilter<"NewsIncident"> | Date | string
+    updated_at?: DateTimeFilter<"NewsIncident"> | Date | string
+    location_excerpt?: StringNullableFilter<"NewsIncident"> | string | null
+    date_excerpt?: StringNullableFilter<"NewsIncident"> | string | null
+    category_excerpt?: StringNullableFilter<"NewsIncident"> | string | null
+    extraction_method?: StringFilter<"NewsIncident"> | string
+    confidence_score?: FloatNullableFilter<"NewsIncident"> | number | null
+    confidence_is_calibrated?: BoolFilter<"NewsIncident"> | boolean
+    review_status?: EnumIncidentReviewStatusFilter<"NewsIncident"> | $Enums.IncidentReviewStatus
+    reviewed_by_id?: StringNullableFilter<"NewsIncident"> | string | null
+    reviewed_at?: DateTimeNullableFilter<"NewsIncident"> | Date | string | null
+    review_notes?: StringNullableFilter<"NewsIncident"> | string | null
+    rejection_reason?: StringNullableFilter<"NewsIncident"> | string | null
+    review_reasons?: StringNullableListFilter<"NewsIncident">
+    is_manually_edited?: BoolFilter<"NewsIncident"> | boolean
+  }
+
+  export type NewsIncidentUpsertWithWhereUniqueWithoutLocation_confirmed_byInput = {
+    where: NewsIncidentWhereUniqueInput
+    update: XOR<NewsIncidentUpdateWithoutLocation_confirmed_byInput, NewsIncidentUncheckedUpdateWithoutLocation_confirmed_byInput>
+    create: XOR<NewsIncidentCreateWithoutLocation_confirmed_byInput, NewsIncidentUncheckedCreateWithoutLocation_confirmed_byInput>
+  }
+
+  export type NewsIncidentUpdateWithWhereUniqueWithoutLocation_confirmed_byInput = {
+    where: NewsIncidentWhereUniqueInput
+    data: XOR<NewsIncidentUpdateWithoutLocation_confirmed_byInput, NewsIncidentUncheckedUpdateWithoutLocation_confirmed_byInput>
+  }
+
+  export type NewsIncidentUpdateManyWithWhereWithoutLocation_confirmed_byInput = {
+    where: NewsIncidentScalarWhereInput
+    data: XOR<NewsIncidentUpdateManyMutationInput, NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byInput>
+  }
+
   export type UserCreateWithoutCommunity_reportsInput = {
     id?: string
     firebase_uid?: string | null
@@ -60724,6 +68971,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutCommunity_reportsInput = {
@@ -60794,6 +69045,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutCommunity_reportsInput = {
@@ -60952,6 +69207,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCommunity_reportsInput = {
@@ -61022,6 +69281,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type CommunityVerificationUpsertWithWhereUniqueWithoutReportInput = {
@@ -61187,6 +69450,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutCommunity_verificationsInput = {
@@ -61257,6 +69524,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutCommunity_verificationsInput = {
@@ -61396,6 +69667,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCommunity_verificationsInput = {
@@ -61466,6 +69741,634 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
+  }
+
+  export type UserCreateWithoutMembership_audits_performedInput = {
+    id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
+    full_name: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
+    emergency_contact_name?: string | null
+    emergency_contact_number?: string | null
+    profile_image?: string | null
+    safety_score?: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    role?: string
+    last_password_change?: Date | string | null
+    login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
+    journeys?: JourneyCreateNestedManyWithoutUserInput
+    reports?: ReportCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    preferences?: UserPreferenceCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
+    sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
+    admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
+    community_reports?: CommunityReportCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagCreateNestedManyWithoutUserInput
+    community_profile?: CommunityMemberProfileCreateNestedOneWithoutUserInput
+    created_community_groups?: CommunityGroupCreateNestedManyWithoutCreatorInput
+    group_memberships?: CommunityGroupMemberCreateNestedManyWithoutUserInput
+    community_posts?: CommunityPostCreateNestedManyWithoutUserInput
+    post_comments?: CommunityPostCommentCreateNestedManyWithoutUserInput
+    post_reactions?: CommunityPostReactionCreateNestedManyWithoutUserInput
+    post_bookmarks?: CommunityPostBookmarkCreateNestedManyWithoutUserInput
+    following_relations?: CommunityFollowCreateNestedManyWithoutFollowingInput
+    follower_relations?: CommunityFollowCreateNestedManyWithoutFollowerInput
+    sent_chat_messages?: CommunityChatMessageCreateNestedManyWithoutSenderInput
+    chat_read_states?: CommunityChatReadStateCreateNestedManyWithoutUserInput
+    blocked_users?: CommunityBlockCreateNestedManyWithoutBlockerInput
+    blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
+    filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
+    news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
+  }
+
+  export type UserUncheckedCreateWithoutMembership_audits_performedInput = {
+    id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
+    full_name: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
+    emergency_contact_name?: string | null
+    emergency_contact_number?: string | null
+    profile_image?: string | null
+    safety_score?: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    role?: string
+    last_password_change?: Date | string | null
+    login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
+    journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
+    reports?: ReportUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
+    sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
+    admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
+    community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeUncheckedCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagUncheckedCreateNestedManyWithoutUserInput
+    community_profile?: CommunityMemberProfileUncheckedCreateNestedOneWithoutUserInput
+    created_community_groups?: CommunityGroupUncheckedCreateNestedManyWithoutCreatorInput
+    group_memberships?: CommunityGroupMemberUncheckedCreateNestedManyWithoutUserInput
+    community_posts?: CommunityPostUncheckedCreateNestedManyWithoutUserInput
+    post_comments?: CommunityPostCommentUncheckedCreateNestedManyWithoutUserInput
+    post_reactions?: CommunityPostReactionUncheckedCreateNestedManyWithoutUserInput
+    post_bookmarks?: CommunityPostBookmarkUncheckedCreateNestedManyWithoutUserInput
+    following_relations?: CommunityFollowUncheckedCreateNestedManyWithoutFollowingInput
+    follower_relations?: CommunityFollowUncheckedCreateNestedManyWithoutFollowerInput
+    sent_chat_messages?: CommunityChatMessageUncheckedCreateNestedManyWithoutSenderInput
+    chat_read_states?: CommunityChatReadStateUncheckedCreateNestedManyWithoutUserInput
+    blocked_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockerInput
+    blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
+    filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
+    news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
+  }
+
+  export type UserCreateOrConnectWithoutMembership_audits_performedInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutMembership_audits_performedInput, UserUncheckedCreateWithoutMembership_audits_performedInput>
+  }
+
+  export type UserCreateWithoutMembership_audits_receivedInput = {
+    id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
+    full_name: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
+    emergency_contact_name?: string | null
+    emergency_contact_number?: string | null
+    profile_image?: string | null
+    safety_score?: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    role?: string
+    last_password_change?: Date | string | null
+    login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
+    journeys?: JourneyCreateNestedManyWithoutUserInput
+    reports?: ReportCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    preferences?: UserPreferenceCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
+    sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
+    admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
+    community_reports?: CommunityReportCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagCreateNestedManyWithoutUserInput
+    community_profile?: CommunityMemberProfileCreateNestedOneWithoutUserInput
+    created_community_groups?: CommunityGroupCreateNestedManyWithoutCreatorInput
+    group_memberships?: CommunityGroupMemberCreateNestedManyWithoutUserInput
+    community_posts?: CommunityPostCreateNestedManyWithoutUserInput
+    post_comments?: CommunityPostCommentCreateNestedManyWithoutUserInput
+    post_reactions?: CommunityPostReactionCreateNestedManyWithoutUserInput
+    post_bookmarks?: CommunityPostBookmarkCreateNestedManyWithoutUserInput
+    following_relations?: CommunityFollowCreateNestedManyWithoutFollowingInput
+    follower_relations?: CommunityFollowCreateNestedManyWithoutFollowerInput
+    sent_chat_messages?: CommunityChatMessageCreateNestedManyWithoutSenderInput
+    chat_read_states?: CommunityChatReadStateCreateNestedManyWithoutUserInput
+    blocked_users?: CommunityBlockCreateNestedManyWithoutBlockerInput
+    blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
+    filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
+    news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
+  }
+
+  export type UserUncheckedCreateWithoutMembership_audits_receivedInput = {
+    id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
+    full_name: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
+    emergency_contact_name?: string | null
+    emergency_contact_number?: string | null
+    profile_image?: string | null
+    safety_score?: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    role?: string
+    last_password_change?: Date | string | null
+    login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
+    journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
+    reports?: ReportUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
+    sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
+    admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
+    community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeUncheckedCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagUncheckedCreateNestedManyWithoutUserInput
+    community_profile?: CommunityMemberProfileUncheckedCreateNestedOneWithoutUserInput
+    created_community_groups?: CommunityGroupUncheckedCreateNestedManyWithoutCreatorInput
+    group_memberships?: CommunityGroupMemberUncheckedCreateNestedManyWithoutUserInput
+    community_posts?: CommunityPostUncheckedCreateNestedManyWithoutUserInput
+    post_comments?: CommunityPostCommentUncheckedCreateNestedManyWithoutUserInput
+    post_reactions?: CommunityPostReactionUncheckedCreateNestedManyWithoutUserInput
+    post_bookmarks?: CommunityPostBookmarkUncheckedCreateNestedManyWithoutUserInput
+    following_relations?: CommunityFollowUncheckedCreateNestedManyWithoutFollowingInput
+    follower_relations?: CommunityFollowUncheckedCreateNestedManyWithoutFollowerInput
+    sent_chat_messages?: CommunityChatMessageUncheckedCreateNestedManyWithoutSenderInput
+    chat_read_states?: CommunityChatReadStateUncheckedCreateNestedManyWithoutUserInput
+    blocked_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockerInput
+    blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
+    filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
+    news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
+  }
+
+  export type UserCreateOrConnectWithoutMembership_audits_receivedInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutMembership_audits_receivedInput, UserUncheckedCreateWithoutMembership_audits_receivedInput>
+  }
+
+  export type UserUpsertWithoutMembership_audits_performedInput = {
+    update: XOR<UserUpdateWithoutMembership_audits_performedInput, UserUncheckedUpdateWithoutMembership_audits_performedInput>
+    create: XOR<UserCreateWithoutMembership_audits_performedInput, UserUncheckedCreateWithoutMembership_audits_performedInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutMembership_audits_performedInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutMembership_audits_performedInput, UserUncheckedUpdateWithoutMembership_audits_performedInput>
+  }
+
+  export type UserUpdateWithoutMembership_audits_performedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    full_name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_image?: NullableStringFieldUpdateOperationsInput | string | null
+    safety_score?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
+    journeys?: JourneyUpdateManyWithoutUserNestedInput
+    reports?: ReportUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
+    sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
+    admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
+    community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUpdateManyWithoutUserNestedInput
+    community_profile?: CommunityMemberProfileUpdateOneWithoutUserNestedInput
+    created_community_groups?: CommunityGroupUpdateManyWithoutCreatorNestedInput
+    group_memberships?: CommunityGroupMemberUpdateManyWithoutUserNestedInput
+    community_posts?: CommunityPostUpdateManyWithoutUserNestedInput
+    post_comments?: CommunityPostCommentUpdateManyWithoutUserNestedInput
+    post_reactions?: CommunityPostReactionUpdateManyWithoutUserNestedInput
+    post_bookmarks?: CommunityPostBookmarkUpdateManyWithoutUserNestedInput
+    following_relations?: CommunityFollowUpdateManyWithoutFollowingNestedInput
+    follower_relations?: CommunityFollowUpdateManyWithoutFollowerNestedInput
+    sent_chat_messages?: CommunityChatMessageUpdateManyWithoutSenderNestedInput
+    chat_read_states?: CommunityChatReadStateUpdateManyWithoutUserNestedInput
+    blocked_users?: CommunityBlockUpdateManyWithoutBlockerNestedInput
+    blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
+    filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
+    news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutMembership_audits_performedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    full_name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_image?: NullableStringFieldUpdateOperationsInput | string | null
+    safety_score?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
+    journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
+    reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
+    sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
+    admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
+    community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUncheckedUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUncheckedUpdateManyWithoutUserNestedInput
+    community_profile?: CommunityMemberProfileUncheckedUpdateOneWithoutUserNestedInput
+    created_community_groups?: CommunityGroupUncheckedUpdateManyWithoutCreatorNestedInput
+    group_memberships?: CommunityGroupMemberUncheckedUpdateManyWithoutUserNestedInput
+    community_posts?: CommunityPostUncheckedUpdateManyWithoutUserNestedInput
+    post_comments?: CommunityPostCommentUncheckedUpdateManyWithoutUserNestedInput
+    post_reactions?: CommunityPostReactionUncheckedUpdateManyWithoutUserNestedInput
+    post_bookmarks?: CommunityPostBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    following_relations?: CommunityFollowUncheckedUpdateManyWithoutFollowingNestedInput
+    follower_relations?: CommunityFollowUncheckedUpdateManyWithoutFollowerNestedInput
+    sent_chat_messages?: CommunityChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+    chat_read_states?: CommunityChatReadStateUncheckedUpdateManyWithoutUserNestedInput
+    blocked_users?: CommunityBlockUncheckedUpdateManyWithoutBlockerNestedInput
+    blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
+    filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
+    news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
+  }
+
+  export type UserUpsertWithoutMembership_audits_receivedInput = {
+    update: XOR<UserUpdateWithoutMembership_audits_receivedInput, UserUncheckedUpdateWithoutMembership_audits_receivedInput>
+    create: XOR<UserCreateWithoutMembership_audits_receivedInput, UserUncheckedCreateWithoutMembership_audits_receivedInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutMembership_audits_receivedInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutMembership_audits_receivedInput, UserUncheckedUpdateWithoutMembership_audits_receivedInput>
+  }
+
+  export type UserUpdateWithoutMembership_audits_receivedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    full_name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_image?: NullableStringFieldUpdateOperationsInput | string | null
+    safety_score?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
+    journeys?: JourneyUpdateManyWithoutUserNestedInput
+    reports?: ReportUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
+    sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
+    admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
+    community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUpdateManyWithoutUserNestedInput
+    community_profile?: CommunityMemberProfileUpdateOneWithoutUserNestedInput
+    created_community_groups?: CommunityGroupUpdateManyWithoutCreatorNestedInput
+    group_memberships?: CommunityGroupMemberUpdateManyWithoutUserNestedInput
+    community_posts?: CommunityPostUpdateManyWithoutUserNestedInput
+    post_comments?: CommunityPostCommentUpdateManyWithoutUserNestedInput
+    post_reactions?: CommunityPostReactionUpdateManyWithoutUserNestedInput
+    post_bookmarks?: CommunityPostBookmarkUpdateManyWithoutUserNestedInput
+    following_relations?: CommunityFollowUpdateManyWithoutFollowingNestedInput
+    follower_relations?: CommunityFollowUpdateManyWithoutFollowerNestedInput
+    sent_chat_messages?: CommunityChatMessageUpdateManyWithoutSenderNestedInput
+    chat_read_states?: CommunityChatReadStateUpdateManyWithoutUserNestedInput
+    blocked_users?: CommunityBlockUpdateManyWithoutBlockerNestedInput
+    blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
+    filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
+    news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutMembership_audits_receivedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    full_name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_image?: NullableStringFieldUpdateOperationsInput | string | null
+    safety_score?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
+    journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
+    reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
+    sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
+    admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
+    community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUncheckedUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUncheckedUpdateManyWithoutUserNestedInput
+    community_profile?: CommunityMemberProfileUncheckedUpdateOneWithoutUserNestedInput
+    created_community_groups?: CommunityGroupUncheckedUpdateManyWithoutCreatorNestedInput
+    group_memberships?: CommunityGroupMemberUncheckedUpdateManyWithoutUserNestedInput
+    community_posts?: CommunityPostUncheckedUpdateManyWithoutUserNestedInput
+    post_comments?: CommunityPostCommentUncheckedUpdateManyWithoutUserNestedInput
+    post_reactions?: CommunityPostReactionUncheckedUpdateManyWithoutUserNestedInput
+    post_bookmarks?: CommunityPostBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    following_relations?: CommunityFollowUncheckedUpdateManyWithoutFollowingNestedInput
+    follower_relations?: CommunityFollowUncheckedUpdateManyWithoutFollowerNestedInput
+    sent_chat_messages?: CommunityChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+    chat_read_states?: CommunityChatReadStateUncheckedUpdateManyWithoutUserNestedInput
+    blocked_users?: CommunityBlockUncheckedUpdateManyWithoutBlockerNestedInput
+    blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
+    filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
+    news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type CommunityReportCreateWithoutDisputesInput = {
@@ -61583,6 +70486,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutCommunity_disputesInput = {
@@ -61653,6 +70560,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutCommunity_disputesInput = {
@@ -61792,6 +70703,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCommunity_disputesInput = {
@@ -61862,6 +70777,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type CommunityReportCreateWithoutFlagsInput = {
@@ -61979,6 +70898,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutCommunity_flagsInput = {
@@ -62049,6 +70972,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutCommunity_flagsInput = {
@@ -62188,6 +71115,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCommunity_flagsInput = {
@@ -62258,6 +71189,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserCreateWithoutLogin_historiesInput = {
@@ -62328,6 +71263,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutLogin_historiesInput = {
@@ -62398,6 +71337,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutLogin_historiesInput = {
@@ -62484,6 +71427,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLogin_historiesInput = {
@@ -62554,6 +71501,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserCreateWithoutJourneysInput = {
@@ -62624,6 +71575,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutJourneysInput = {
@@ -62694,6 +71649,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutJourneysInput = {
@@ -62808,6 +71767,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutJourneysInput = {
@@ -62878,6 +71841,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type JourneyEventUpsertWithWhereUniqueWithoutJourneyInput = {
@@ -63085,6 +72052,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutReportsInput = {
@@ -63155,6 +72126,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutReportsInput = {
@@ -63241,6 +72216,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReportsInput = {
@@ -63311,6 +72290,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserCreateWithoutNotificationsInput = {
@@ -63381,6 +72364,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -63451,6 +72438,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -63537,6 +72528,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -63607,6 +72602,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserCreateWithoutPreferencesInput = {
@@ -63677,6 +72676,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutPreferencesInput = {
@@ -63747,6 +72750,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutPreferencesInput = {
@@ -63833,6 +72840,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPreferencesInput = {
@@ -63903,6 +72914,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserCreateWithoutRide_verificationsInput = {
@@ -63973,6 +72988,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutRide_verificationsInput = {
@@ -64043,6 +73062,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutRide_verificationsInput = {
@@ -64129,6 +73152,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRide_verificationsInput = {
@@ -64199,6 +73226,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserCreateWithoutCommunity_profileInput = {
@@ -64269,6 +73300,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutCommunity_profileInput = {
@@ -64339,6 +73374,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutCommunity_profileInput = {
@@ -64425,6 +73464,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCommunity_profileInput = {
@@ -64495,6 +73538,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserCreateWithoutCreated_community_groupsInput = {
@@ -64565,6 +73612,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutCreated_community_groupsInput = {
@@ -64635,6 +73686,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutCreated_community_groupsInput = {
@@ -64865,6 +73920,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCreated_community_groupsInput = {
@@ -64935,6 +73994,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type CommunityGroupMemberUpsertWithWhereUniqueWithoutGroupInput = {
@@ -65104,6 +74167,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutGroup_membershipsInput = {
@@ -65174,6 +74241,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutGroup_membershipsInput = {
@@ -65301,6 +74372,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutGroup_membershipsInput = {
@@ -65371,6 +74446,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserCreateWithoutCommunity_postsInput = {
@@ -65441,6 +74520,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutCommunity_postsInput = {
@@ -65511,6 +74594,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutCommunity_postsInput = {
@@ -65706,6 +74793,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCommunity_postsInput = {
@@ -65776,6 +74867,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type CommunityGroupUpsertWithoutPostsInput = {
@@ -66000,6 +75095,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutPost_commentsInput = {
@@ -66070,6 +75169,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutPost_commentsInput = {
@@ -66227,6 +75330,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPost_commentsInput = {
@@ -66297,6 +75404,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type CommunityPostCreateWithoutReactionsInput = {
@@ -66432,6 +75543,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutPost_reactionsInput = {
@@ -66502,6 +75617,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutPost_reactionsInput = {
@@ -66659,6 +75778,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPost_reactionsInput = {
@@ -66729,6 +75852,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type CommunityPostCreateWithoutBookmarksInput = {
@@ -66864,6 +75991,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutPost_bookmarksInput = {
@@ -66934,6 +76065,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutPost_bookmarksInput = {
@@ -67091,6 +76226,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPost_bookmarksInput = {
@@ -67161,6 +76300,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserCreateWithoutFollower_relationsInput = {
@@ -67231,6 +76374,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutFollower_relationsInput = {
@@ -67301,6 +76448,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutFollower_relationsInput = {
@@ -67376,6 +76527,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutFollowing_relationsInput = {
@@ -67446,6 +76601,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutFollowing_relationsInput = {
@@ -67532,6 +76691,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutFollower_relationsInput = {
@@ -67602,6 +76765,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUpsertWithoutFollowing_relationsInput = {
@@ -67683,6 +76850,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutFollowing_relationsInput = {
@@ -67753,6 +76924,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type CommunityGroupCreateWithoutMessagesInput = {
@@ -67858,6 +77033,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutSent_chat_messagesInput = {
@@ -67928,6 +77107,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutSent_chat_messagesInput = {
@@ -68055,6 +77238,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSent_chat_messagesInput = {
@@ -68125,6 +77312,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type CommunityGroupCreateWithoutRead_statesInput = {
@@ -68230,6 +77421,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutChat_read_statesInput = {
@@ -68300,6 +77495,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutChat_read_statesInput = {
@@ -68427,6 +77626,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutChat_read_statesInput = {
@@ -68497,6 +77700,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserCreateWithoutBlocked_usersInput = {
@@ -68567,6 +77774,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutBlocked_usersInput = {
@@ -68637,6 +77848,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutBlocked_usersInput = {
@@ -68712,6 +77927,10 @@ export namespace Prisma {
     blocked_users?: CommunityBlockCreateNestedManyWithoutBlockerInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutBlocked_by_usersInput = {
@@ -68782,6 +78001,10 @@ export namespace Prisma {
     blocked_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockerInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutBlocked_by_usersInput = {
@@ -68868,6 +78091,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutBlocked_usersInput = {
@@ -68938,6 +78165,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUpsertWithoutBlocked_by_usersInput = {
@@ -69019,6 +78250,10 @@ export namespace Prisma {
     blocked_users?: CommunityBlockUpdateManyWithoutBlockerNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutBlocked_by_usersInput = {
@@ -69089,6 +78324,10 @@ export namespace Prisma {
     blocked_users?: CommunityBlockUncheckedUpdateManyWithoutBlockerNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserCreateWithoutFiled_content_reportsInput = {
@@ -69159,6 +78398,10 @@ export namespace Prisma {
     blocked_users?: CommunityBlockCreateNestedManyWithoutBlockerInput
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutFiled_content_reportsInput = {
@@ -69229,6 +78472,10 @@ export namespace Prisma {
     blocked_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockerInput
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutFiled_content_reportsInput = {
@@ -69315,6 +78562,10 @@ export namespace Prisma {
     blocked_users?: CommunityBlockUpdateManyWithoutBlockerNestedInput
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutFiled_content_reportsInput = {
@@ -69385,6 +78636,119 @@ export namespace Prisma {
     blocked_users?: CommunityBlockUncheckedUpdateManyWithoutBlockerNestedInput
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
+  }
+
+  export type NewsIncidentCreateWithoutArticlesInput = {
+    id?: string
+    category?: $Enums.ExtractedIncidentCategory
+    summary: string
+    location_wording?: string | null
+    locality?: string | null
+    city?: string | null
+    district?: string | null
+    state?: string | null
+    location_precision?: $Enums.LocationPrecision
+    latitude?: number | null
+    longitude?: number | null
+    geocoding_provenance?: string | null
+    geocoding_status?: $Enums.IncidentGeocodingStatus
+    geocoding_provider?: string | null
+    geocoding_place_id?: string | null
+    geocoding_query?: string | null
+    geocoding_label?: string | null
+    geocoding_bbox?: NewsIncidentCreategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: string | null
+    geocoded_at?: Date | string | null
+    location_input_hash?: string | null
+    location_confirmed_at?: Date | string | null
+    location_failure_reason?: string | null
+    location_correction_reason?: string | null
+    incident_date_start?: Date | string | null
+    incident_date_end?: Date | string | null
+    incident_date_inferred?: boolean
+    date_wording?: string | null
+    article_published_at?: Date | string | null
+    primary_source_name: string
+    primary_source_url: string
+    ingested_at?: Date | string
+    updated_at?: Date | string
+    location_excerpt?: string | null
+    date_excerpt?: string | null
+    category_excerpt?: string | null
+    extraction_method?: string
+    confidence_score?: number | null
+    confidence_is_calibrated?: boolean
+    review_status?: $Enums.IncidentReviewStatus
+    reviewed_at?: Date | string | null
+    review_notes?: string | null
+    rejection_reason?: string | null
+    review_reasons?: NewsIncidentCreatereview_reasonsInput | string[]
+    is_manually_edited?: boolean
+    reviewed_by?: UserCreateNestedOneWithoutReviewed_incidentsInput
+    location_confirmed_by?: UserCreateNestedOneWithoutLocation_confirmed_incidentsInput
+    linked_sources?: NewsIncidentArticleCreateNestedManyWithoutIncidentInput
+  }
+
+  export type NewsIncidentUncheckedCreateWithoutArticlesInput = {
+    id?: string
+    category?: $Enums.ExtractedIncidentCategory
+    summary: string
+    location_wording?: string | null
+    locality?: string | null
+    city?: string | null
+    district?: string | null
+    state?: string | null
+    location_precision?: $Enums.LocationPrecision
+    latitude?: number | null
+    longitude?: number | null
+    geocoding_provenance?: string | null
+    geocoding_status?: $Enums.IncidentGeocodingStatus
+    geocoding_provider?: string | null
+    geocoding_place_id?: string | null
+    geocoding_query?: string | null
+    geocoding_label?: string | null
+    geocoding_bbox?: NewsIncidentCreategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: string | null
+    geocoded_at?: Date | string | null
+    location_input_hash?: string | null
+    location_confirmed_at?: Date | string | null
+    location_confirmed_by_id?: string | null
+    location_failure_reason?: string | null
+    location_correction_reason?: string | null
+    incident_date_start?: Date | string | null
+    incident_date_end?: Date | string | null
+    incident_date_inferred?: boolean
+    date_wording?: string | null
+    article_published_at?: Date | string | null
+    primary_source_name: string
+    primary_source_url: string
+    ingested_at?: Date | string
+    updated_at?: Date | string
+    location_excerpt?: string | null
+    date_excerpt?: string | null
+    category_excerpt?: string | null
+    extraction_method?: string
+    confidence_score?: number | null
+    confidence_is_calibrated?: boolean
+    review_status?: $Enums.IncidentReviewStatus
+    reviewed_by_id?: string | null
+    reviewed_at?: Date | string | null
+    review_notes?: string | null
+    rejection_reason?: string | null
+    review_reasons?: NewsIncidentCreatereview_reasonsInput | string[]
+    is_manually_edited?: boolean
+    linked_sources?: NewsIncidentArticleUncheckedCreateNestedManyWithoutIncidentInput
+  }
+
+  export type NewsIncidentCreateOrConnectWithoutArticlesInput = {
+    where: NewsIncidentWhereUniqueInput
+    create: XOR<NewsIncidentCreateWithoutArticlesInput, NewsIncidentUncheckedCreateWithoutArticlesInput>
   }
 
   export type SafetyNewsBookmarkCreateWithoutArticleInput = {
@@ -69407,6 +78771,121 @@ export namespace Prisma {
   export type SafetyNewsBookmarkCreateManyArticleInputEnvelope = {
     data: SafetyNewsBookmarkCreateManyArticleInput | SafetyNewsBookmarkCreateManyArticleInput[]
     skipDuplicates?: boolean
+  }
+
+  export type NewsIncidentUpsertWithoutArticlesInput = {
+    update: XOR<NewsIncidentUpdateWithoutArticlesInput, NewsIncidentUncheckedUpdateWithoutArticlesInput>
+    create: XOR<NewsIncidentCreateWithoutArticlesInput, NewsIncidentUncheckedCreateWithoutArticlesInput>
+    where?: NewsIncidentWhereInput
+  }
+
+  export type NewsIncidentUpdateToOneWithWhereWithoutArticlesInput = {
+    where?: NewsIncidentWhereInput
+    data: XOR<NewsIncidentUpdateWithoutArticlesInput, NewsIncidentUncheckedUpdateWithoutArticlesInput>
+  }
+
+  export type NewsIncidentUpdateWithoutArticlesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumExtractedIncidentCategoryFieldUpdateOperationsInput | $Enums.ExtractedIncidentCategory
+    summary?: StringFieldUpdateOperationsInput | string
+    location_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    locality?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    location_precision?: EnumLocationPrecisionFieldUpdateOperationsInput | $Enums.LocationPrecision
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    geocoding_provenance?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_status?: EnumIncidentGeocodingStatusFieldUpdateOperationsInput | $Enums.IncidentGeocodingStatus
+    geocoding_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_place_id?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_query?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_label?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_bbox?: NewsIncidentUpdategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoded_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_input_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    location_confirmed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    location_correction_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    incident_date_start?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_end?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_inferred?: BoolFieldUpdateOperationsInput | boolean
+    date_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    article_published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    primary_source_name?: StringFieldUpdateOperationsInput | string
+    primary_source_url?: StringFieldUpdateOperationsInput | string
+    ingested_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    location_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    date_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    category_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    extraction_method?: StringFieldUpdateOperationsInput | string
+    confidence_score?: NullableFloatFieldUpdateOperationsInput | number | null
+    confidence_is_calibrated?: BoolFieldUpdateOperationsInput | boolean
+    review_status?: EnumIncidentReviewStatusFieldUpdateOperationsInput | $Enums.IncidentReviewStatus
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    review_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    rejection_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    review_reasons?: NewsIncidentUpdatereview_reasonsInput | string[]
+    is_manually_edited?: BoolFieldUpdateOperationsInput | boolean
+    reviewed_by?: UserUpdateOneWithoutReviewed_incidentsNestedInput
+    location_confirmed_by?: UserUpdateOneWithoutLocation_confirmed_incidentsNestedInput
+    linked_sources?: NewsIncidentArticleUpdateManyWithoutIncidentNestedInput
+  }
+
+  export type NewsIncidentUncheckedUpdateWithoutArticlesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumExtractedIncidentCategoryFieldUpdateOperationsInput | $Enums.ExtractedIncidentCategory
+    summary?: StringFieldUpdateOperationsInput | string
+    location_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    locality?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    location_precision?: EnumLocationPrecisionFieldUpdateOperationsInput | $Enums.LocationPrecision
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    geocoding_provenance?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_status?: EnumIncidentGeocodingStatusFieldUpdateOperationsInput | $Enums.IncidentGeocodingStatus
+    geocoding_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_place_id?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_query?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_label?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_bbox?: NewsIncidentUpdategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoded_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_input_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    location_confirmed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_confirmed_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    location_failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    location_correction_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    incident_date_start?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_end?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_inferred?: BoolFieldUpdateOperationsInput | boolean
+    date_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    article_published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    primary_source_name?: StringFieldUpdateOperationsInput | string
+    primary_source_url?: StringFieldUpdateOperationsInput | string
+    ingested_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    location_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    date_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    category_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    extraction_method?: StringFieldUpdateOperationsInput | string
+    confidence_score?: NullableFloatFieldUpdateOperationsInput | number | null
+    confidence_is_calibrated?: BoolFieldUpdateOperationsInput | boolean
+    review_status?: EnumIncidentReviewStatusFieldUpdateOperationsInput | $Enums.IncidentReviewStatus
+    reviewed_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    review_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    rejection_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    review_reasons?: NewsIncidentUpdatereview_reasonsInput | string[]
+    is_manually_edited?: BoolFieldUpdateOperationsInput | boolean
+    linked_sources?: NewsIncidentArticleUncheckedUpdateManyWithoutIncidentNestedInput
   }
 
   export type SafetyNewsBookmarkUpsertWithWhereUniqueWithoutArticleInput = {
@@ -69438,9 +78917,11 @@ export namespace Prisma {
     status?: $Enums.SafetyNewsStatus
     content_warning?: string | null
     source_type?: string
+    provider_id?: string | null
     published_at?: Date | string
     created_at?: Date | string
     updated_at?: Date | string
+    incident?: NewsIncidentCreateNestedOneWithoutArticlesInput
   }
 
   export type SafetyNewsArticleUncheckedCreateWithoutBookmarksInput = {
@@ -69456,6 +78937,8 @@ export namespace Prisma {
     status?: $Enums.SafetyNewsStatus
     content_warning?: string | null
     source_type?: string
+    provider_id?: string | null
+    incident_id?: string | null
     published_at?: Date | string
     created_at?: Date | string
     updated_at?: Date | string
@@ -69534,6 +79017,10 @@ export namespace Prisma {
     blocked_users?: CommunityBlockCreateNestedManyWithoutBlockerInput
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutNews_bookmarksInput = {
@@ -69604,6 +79091,10 @@ export namespace Prisma {
     blocked_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockerInput
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutNews_bookmarksInput = {
@@ -69635,9 +79126,11 @@ export namespace Prisma {
     status?: EnumSafetyNewsStatusFieldUpdateOperationsInput | $Enums.SafetyNewsStatus
     content_warning?: NullableStringFieldUpdateOperationsInput | string | null
     source_type?: StringFieldUpdateOperationsInput | string
+    provider_id?: NullableStringFieldUpdateOperationsInput | string | null
     published_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    incident?: NewsIncidentUpdateOneWithoutArticlesNestedInput
   }
 
   export type SafetyNewsArticleUncheckedUpdateWithoutBookmarksInput = {
@@ -69653,6 +79146,8 @@ export namespace Prisma {
     status?: EnumSafetyNewsStatusFieldUpdateOperationsInput | $Enums.SafetyNewsStatus
     content_warning?: NullableStringFieldUpdateOperationsInput | string | null
     source_type?: StringFieldUpdateOperationsInput | string
+    provider_id?: NullableStringFieldUpdateOperationsInput | string | null
+    incident_id?: NullableStringFieldUpdateOperationsInput | string | null
     published_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -69737,6 +79232,10 @@ export namespace Prisma {
     blocked_users?: CommunityBlockUpdateManyWithoutBlockerNestedInput
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutNews_bookmarksInput = {
@@ -69807,6 +79306,1010 @@ export namespace Prisma {
     blocked_users?: CommunityBlockUncheckedUpdateManyWithoutBlockerNestedInput
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
+  }
+
+  export type UserCreateWithoutReviewed_incidentsInput = {
+    id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
+    full_name: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
+    emergency_contact_name?: string | null
+    emergency_contact_number?: string | null
+    profile_image?: string | null
+    safety_score?: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    role?: string
+    last_password_change?: Date | string | null
+    login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
+    journeys?: JourneyCreateNestedManyWithoutUserInput
+    reports?: ReportCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    preferences?: UserPreferenceCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
+    sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
+    admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
+    community_reports?: CommunityReportCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagCreateNestedManyWithoutUserInput
+    community_profile?: CommunityMemberProfileCreateNestedOneWithoutUserInput
+    created_community_groups?: CommunityGroupCreateNestedManyWithoutCreatorInput
+    group_memberships?: CommunityGroupMemberCreateNestedManyWithoutUserInput
+    community_posts?: CommunityPostCreateNestedManyWithoutUserInput
+    post_comments?: CommunityPostCommentCreateNestedManyWithoutUserInput
+    post_reactions?: CommunityPostReactionCreateNestedManyWithoutUserInput
+    post_bookmarks?: CommunityPostBookmarkCreateNestedManyWithoutUserInput
+    following_relations?: CommunityFollowCreateNestedManyWithoutFollowingInput
+    follower_relations?: CommunityFollowCreateNestedManyWithoutFollowerInput
+    sent_chat_messages?: CommunityChatMessageCreateNestedManyWithoutSenderInput
+    chat_read_states?: CommunityChatReadStateCreateNestedManyWithoutUserInput
+    blocked_users?: CommunityBlockCreateNestedManyWithoutBlockerInput
+    blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
+    filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
+    news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
+  }
+
+  export type UserUncheckedCreateWithoutReviewed_incidentsInput = {
+    id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
+    full_name: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
+    emergency_contact_name?: string | null
+    emergency_contact_number?: string | null
+    profile_image?: string | null
+    safety_score?: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    role?: string
+    last_password_change?: Date | string | null
+    login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
+    journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
+    reports?: ReportUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
+    sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
+    admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
+    community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeUncheckedCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagUncheckedCreateNestedManyWithoutUserInput
+    community_profile?: CommunityMemberProfileUncheckedCreateNestedOneWithoutUserInput
+    created_community_groups?: CommunityGroupUncheckedCreateNestedManyWithoutCreatorInput
+    group_memberships?: CommunityGroupMemberUncheckedCreateNestedManyWithoutUserInput
+    community_posts?: CommunityPostUncheckedCreateNestedManyWithoutUserInput
+    post_comments?: CommunityPostCommentUncheckedCreateNestedManyWithoutUserInput
+    post_reactions?: CommunityPostReactionUncheckedCreateNestedManyWithoutUserInput
+    post_bookmarks?: CommunityPostBookmarkUncheckedCreateNestedManyWithoutUserInput
+    following_relations?: CommunityFollowUncheckedCreateNestedManyWithoutFollowingInput
+    follower_relations?: CommunityFollowUncheckedCreateNestedManyWithoutFollowerInput
+    sent_chat_messages?: CommunityChatMessageUncheckedCreateNestedManyWithoutSenderInput
+    chat_read_states?: CommunityChatReadStateUncheckedCreateNestedManyWithoutUserInput
+    blocked_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockerInput
+    blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
+    filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
+    news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
+  }
+
+  export type UserCreateOrConnectWithoutReviewed_incidentsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutReviewed_incidentsInput, UserUncheckedCreateWithoutReviewed_incidentsInput>
+  }
+
+  export type UserCreateWithoutLocation_confirmed_incidentsInput = {
+    id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
+    full_name: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
+    emergency_contact_name?: string | null
+    emergency_contact_number?: string | null
+    profile_image?: string | null
+    safety_score?: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    role?: string
+    last_password_change?: Date | string | null
+    login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
+    journeys?: JourneyCreateNestedManyWithoutUserInput
+    reports?: ReportCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    preferences?: UserPreferenceCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
+    sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
+    admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
+    community_reports?: CommunityReportCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagCreateNestedManyWithoutUserInput
+    community_profile?: CommunityMemberProfileCreateNestedOneWithoutUserInput
+    created_community_groups?: CommunityGroupCreateNestedManyWithoutCreatorInput
+    group_memberships?: CommunityGroupMemberCreateNestedManyWithoutUserInput
+    community_posts?: CommunityPostCreateNestedManyWithoutUserInput
+    post_comments?: CommunityPostCommentCreateNestedManyWithoutUserInput
+    post_reactions?: CommunityPostReactionCreateNestedManyWithoutUserInput
+    post_bookmarks?: CommunityPostBookmarkCreateNestedManyWithoutUserInput
+    following_relations?: CommunityFollowCreateNestedManyWithoutFollowingInput
+    follower_relations?: CommunityFollowCreateNestedManyWithoutFollowerInput
+    sent_chat_messages?: CommunityChatMessageCreateNestedManyWithoutSenderInput
+    chat_read_states?: CommunityChatReadStateCreateNestedManyWithoutUserInput
+    blocked_users?: CommunityBlockCreateNestedManyWithoutBlockerInput
+    blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
+    filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
+    news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+  }
+
+  export type UserUncheckedCreateWithoutLocation_confirmed_incidentsInput = {
+    id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
+    full_name: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
+    emergency_contact_name?: string | null
+    emergency_contact_number?: string | null
+    profile_image?: string | null
+    safety_score?: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    role?: string
+    last_password_change?: Date | string | null
+    login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
+    journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
+    reports?: ReportUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
+    sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
+    admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
+    community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeUncheckedCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagUncheckedCreateNestedManyWithoutUserInput
+    community_profile?: CommunityMemberProfileUncheckedCreateNestedOneWithoutUserInput
+    created_community_groups?: CommunityGroupUncheckedCreateNestedManyWithoutCreatorInput
+    group_memberships?: CommunityGroupMemberUncheckedCreateNestedManyWithoutUserInput
+    community_posts?: CommunityPostUncheckedCreateNestedManyWithoutUserInput
+    post_comments?: CommunityPostCommentUncheckedCreateNestedManyWithoutUserInput
+    post_reactions?: CommunityPostReactionUncheckedCreateNestedManyWithoutUserInput
+    post_bookmarks?: CommunityPostBookmarkUncheckedCreateNestedManyWithoutUserInput
+    following_relations?: CommunityFollowUncheckedCreateNestedManyWithoutFollowingInput
+    follower_relations?: CommunityFollowUncheckedCreateNestedManyWithoutFollowerInput
+    sent_chat_messages?: CommunityChatMessageUncheckedCreateNestedManyWithoutSenderInput
+    chat_read_states?: CommunityChatReadStateUncheckedCreateNestedManyWithoutUserInput
+    blocked_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockerInput
+    blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
+    filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
+    news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+  }
+
+  export type UserCreateOrConnectWithoutLocation_confirmed_incidentsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutLocation_confirmed_incidentsInput, UserUncheckedCreateWithoutLocation_confirmed_incidentsInput>
+  }
+
+  export type SafetyNewsArticleCreateWithoutIncidentInput = {
+    id?: string
+    title: string
+    summary: string
+    content?: string | null
+    source_name: string
+    source_url: string
+    thumbnail_url?: string | null
+    location_tag?: string
+    category?: $Enums.SafetyNewsCategory
+    status?: $Enums.SafetyNewsStatus
+    content_warning?: string | null
+    source_type?: string
+    provider_id?: string | null
+    published_at?: Date | string
+    created_at?: Date | string
+    updated_at?: Date | string
+    bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutArticleInput
+  }
+
+  export type SafetyNewsArticleUncheckedCreateWithoutIncidentInput = {
+    id?: string
+    title: string
+    summary: string
+    content?: string | null
+    source_name: string
+    source_url: string
+    thumbnail_url?: string | null
+    location_tag?: string
+    category?: $Enums.SafetyNewsCategory
+    status?: $Enums.SafetyNewsStatus
+    content_warning?: string | null
+    source_type?: string
+    provider_id?: string | null
+    published_at?: Date | string
+    created_at?: Date | string
+    updated_at?: Date | string
+    bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutArticleInput
+  }
+
+  export type SafetyNewsArticleCreateOrConnectWithoutIncidentInput = {
+    where: SafetyNewsArticleWhereUniqueInput
+    create: XOR<SafetyNewsArticleCreateWithoutIncidentInput, SafetyNewsArticleUncheckedCreateWithoutIncidentInput>
+  }
+
+  export type SafetyNewsArticleCreateManyIncidentInputEnvelope = {
+    data: SafetyNewsArticleCreateManyIncidentInput | SafetyNewsArticleCreateManyIncidentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type NewsIncidentArticleCreateWithoutIncidentInput = {
+    id?: string
+    article_id?: string | null
+    source_name: string
+    source_url: string
+    title: string
+    published_at?: Date | string | null
+    linked_at?: Date | string
+    linked_by?: string
+  }
+
+  export type NewsIncidentArticleUncheckedCreateWithoutIncidentInput = {
+    id?: string
+    article_id?: string | null
+    source_name: string
+    source_url: string
+    title: string
+    published_at?: Date | string | null
+    linked_at?: Date | string
+    linked_by?: string
+  }
+
+  export type NewsIncidentArticleCreateOrConnectWithoutIncidentInput = {
+    where: NewsIncidentArticleWhereUniqueInput
+    create: XOR<NewsIncidentArticleCreateWithoutIncidentInput, NewsIncidentArticleUncheckedCreateWithoutIncidentInput>
+  }
+
+  export type NewsIncidentArticleCreateManyIncidentInputEnvelope = {
+    data: NewsIncidentArticleCreateManyIncidentInput | NewsIncidentArticleCreateManyIncidentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserUpsertWithoutReviewed_incidentsInput = {
+    update: XOR<UserUpdateWithoutReviewed_incidentsInput, UserUncheckedUpdateWithoutReviewed_incidentsInput>
+    create: XOR<UserCreateWithoutReviewed_incidentsInput, UserUncheckedCreateWithoutReviewed_incidentsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutReviewed_incidentsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutReviewed_incidentsInput, UserUncheckedUpdateWithoutReviewed_incidentsInput>
+  }
+
+  export type UserUpdateWithoutReviewed_incidentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    full_name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_image?: NullableStringFieldUpdateOperationsInput | string | null
+    safety_score?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
+    journeys?: JourneyUpdateManyWithoutUserNestedInput
+    reports?: ReportUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
+    sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
+    admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
+    community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUpdateManyWithoutUserNestedInput
+    community_profile?: CommunityMemberProfileUpdateOneWithoutUserNestedInput
+    created_community_groups?: CommunityGroupUpdateManyWithoutCreatorNestedInput
+    group_memberships?: CommunityGroupMemberUpdateManyWithoutUserNestedInput
+    community_posts?: CommunityPostUpdateManyWithoutUserNestedInput
+    post_comments?: CommunityPostCommentUpdateManyWithoutUserNestedInput
+    post_reactions?: CommunityPostReactionUpdateManyWithoutUserNestedInput
+    post_bookmarks?: CommunityPostBookmarkUpdateManyWithoutUserNestedInput
+    following_relations?: CommunityFollowUpdateManyWithoutFollowingNestedInput
+    follower_relations?: CommunityFollowUpdateManyWithoutFollowerNestedInput
+    sent_chat_messages?: CommunityChatMessageUpdateManyWithoutSenderNestedInput
+    chat_read_states?: CommunityChatReadStateUpdateManyWithoutUserNestedInput
+    blocked_users?: CommunityBlockUpdateManyWithoutBlockerNestedInput
+    blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
+    filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
+    news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutReviewed_incidentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    full_name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_image?: NullableStringFieldUpdateOperationsInput | string | null
+    safety_score?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
+    journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
+    reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
+    sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
+    admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
+    community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUncheckedUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUncheckedUpdateManyWithoutUserNestedInput
+    community_profile?: CommunityMemberProfileUncheckedUpdateOneWithoutUserNestedInput
+    created_community_groups?: CommunityGroupUncheckedUpdateManyWithoutCreatorNestedInput
+    group_memberships?: CommunityGroupMemberUncheckedUpdateManyWithoutUserNestedInput
+    community_posts?: CommunityPostUncheckedUpdateManyWithoutUserNestedInput
+    post_comments?: CommunityPostCommentUncheckedUpdateManyWithoutUserNestedInput
+    post_reactions?: CommunityPostReactionUncheckedUpdateManyWithoutUserNestedInput
+    post_bookmarks?: CommunityPostBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    following_relations?: CommunityFollowUncheckedUpdateManyWithoutFollowingNestedInput
+    follower_relations?: CommunityFollowUncheckedUpdateManyWithoutFollowerNestedInput
+    sent_chat_messages?: CommunityChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+    chat_read_states?: CommunityChatReadStateUncheckedUpdateManyWithoutUserNestedInput
+    blocked_users?: CommunityBlockUncheckedUpdateManyWithoutBlockerNestedInput
+    blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
+    filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
+    news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
+  }
+
+  export type UserUpsertWithoutLocation_confirmed_incidentsInput = {
+    update: XOR<UserUpdateWithoutLocation_confirmed_incidentsInput, UserUncheckedUpdateWithoutLocation_confirmed_incidentsInput>
+    create: XOR<UserCreateWithoutLocation_confirmed_incidentsInput, UserUncheckedCreateWithoutLocation_confirmed_incidentsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutLocation_confirmed_incidentsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutLocation_confirmed_incidentsInput, UserUncheckedUpdateWithoutLocation_confirmed_incidentsInput>
+  }
+
+  export type UserUpdateWithoutLocation_confirmed_incidentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    full_name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_image?: NullableStringFieldUpdateOperationsInput | string | null
+    safety_score?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
+    journeys?: JourneyUpdateManyWithoutUserNestedInput
+    reports?: ReportUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
+    sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
+    admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
+    community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUpdateManyWithoutUserNestedInput
+    community_profile?: CommunityMemberProfileUpdateOneWithoutUserNestedInput
+    created_community_groups?: CommunityGroupUpdateManyWithoutCreatorNestedInput
+    group_memberships?: CommunityGroupMemberUpdateManyWithoutUserNestedInput
+    community_posts?: CommunityPostUpdateManyWithoutUserNestedInput
+    post_comments?: CommunityPostCommentUpdateManyWithoutUserNestedInput
+    post_reactions?: CommunityPostReactionUpdateManyWithoutUserNestedInput
+    post_bookmarks?: CommunityPostBookmarkUpdateManyWithoutUserNestedInput
+    following_relations?: CommunityFollowUpdateManyWithoutFollowingNestedInput
+    follower_relations?: CommunityFollowUpdateManyWithoutFollowerNestedInput
+    sent_chat_messages?: CommunityChatMessageUpdateManyWithoutSenderNestedInput
+    chat_read_states?: CommunityChatReadStateUpdateManyWithoutUserNestedInput
+    blocked_users?: CommunityBlockUpdateManyWithoutBlockerNestedInput
+    blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
+    filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
+    news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutLocation_confirmed_incidentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    full_name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_image?: NullableStringFieldUpdateOperationsInput | string | null
+    safety_score?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
+    journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
+    reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
+    sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
+    admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
+    community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUncheckedUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUncheckedUpdateManyWithoutUserNestedInput
+    community_profile?: CommunityMemberProfileUncheckedUpdateOneWithoutUserNestedInput
+    created_community_groups?: CommunityGroupUncheckedUpdateManyWithoutCreatorNestedInput
+    group_memberships?: CommunityGroupMemberUncheckedUpdateManyWithoutUserNestedInput
+    community_posts?: CommunityPostUncheckedUpdateManyWithoutUserNestedInput
+    post_comments?: CommunityPostCommentUncheckedUpdateManyWithoutUserNestedInput
+    post_reactions?: CommunityPostReactionUncheckedUpdateManyWithoutUserNestedInput
+    post_bookmarks?: CommunityPostBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    following_relations?: CommunityFollowUncheckedUpdateManyWithoutFollowingNestedInput
+    follower_relations?: CommunityFollowUncheckedUpdateManyWithoutFollowerNestedInput
+    sent_chat_messages?: CommunityChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+    chat_read_states?: CommunityChatReadStateUncheckedUpdateManyWithoutUserNestedInput
+    blocked_users?: CommunityBlockUncheckedUpdateManyWithoutBlockerNestedInput
+    blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
+    filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
+    news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+  }
+
+  export type SafetyNewsArticleUpsertWithWhereUniqueWithoutIncidentInput = {
+    where: SafetyNewsArticleWhereUniqueInput
+    update: XOR<SafetyNewsArticleUpdateWithoutIncidentInput, SafetyNewsArticleUncheckedUpdateWithoutIncidentInput>
+    create: XOR<SafetyNewsArticleCreateWithoutIncidentInput, SafetyNewsArticleUncheckedCreateWithoutIncidentInput>
+  }
+
+  export type SafetyNewsArticleUpdateWithWhereUniqueWithoutIncidentInput = {
+    where: SafetyNewsArticleWhereUniqueInput
+    data: XOR<SafetyNewsArticleUpdateWithoutIncidentInput, SafetyNewsArticleUncheckedUpdateWithoutIncidentInput>
+  }
+
+  export type SafetyNewsArticleUpdateManyWithWhereWithoutIncidentInput = {
+    where: SafetyNewsArticleScalarWhereInput
+    data: XOR<SafetyNewsArticleUpdateManyMutationInput, SafetyNewsArticleUncheckedUpdateManyWithoutIncidentInput>
+  }
+
+  export type SafetyNewsArticleScalarWhereInput = {
+    AND?: SafetyNewsArticleScalarWhereInput | SafetyNewsArticleScalarWhereInput[]
+    OR?: SafetyNewsArticleScalarWhereInput[]
+    NOT?: SafetyNewsArticleScalarWhereInput | SafetyNewsArticleScalarWhereInput[]
+    id?: StringFilter<"SafetyNewsArticle"> | string
+    title?: StringFilter<"SafetyNewsArticle"> | string
+    summary?: StringFilter<"SafetyNewsArticle"> | string
+    content?: StringNullableFilter<"SafetyNewsArticle"> | string | null
+    source_name?: StringFilter<"SafetyNewsArticle"> | string
+    source_url?: StringFilter<"SafetyNewsArticle"> | string
+    thumbnail_url?: StringNullableFilter<"SafetyNewsArticle"> | string | null
+    location_tag?: StringFilter<"SafetyNewsArticle"> | string
+    category?: EnumSafetyNewsCategoryFilter<"SafetyNewsArticle"> | $Enums.SafetyNewsCategory
+    status?: EnumSafetyNewsStatusFilter<"SafetyNewsArticle"> | $Enums.SafetyNewsStatus
+    content_warning?: StringNullableFilter<"SafetyNewsArticle"> | string | null
+    source_type?: StringFilter<"SafetyNewsArticle"> | string
+    provider_id?: StringNullableFilter<"SafetyNewsArticle"> | string | null
+    incident_id?: StringNullableFilter<"SafetyNewsArticle"> | string | null
+    published_at?: DateTimeFilter<"SafetyNewsArticle"> | Date | string
+    created_at?: DateTimeFilter<"SafetyNewsArticle"> | Date | string
+    updated_at?: DateTimeFilter<"SafetyNewsArticle"> | Date | string
+  }
+
+  export type NewsIncidentArticleUpsertWithWhereUniqueWithoutIncidentInput = {
+    where: NewsIncidentArticleWhereUniqueInput
+    update: XOR<NewsIncidentArticleUpdateWithoutIncidentInput, NewsIncidentArticleUncheckedUpdateWithoutIncidentInput>
+    create: XOR<NewsIncidentArticleCreateWithoutIncidentInput, NewsIncidentArticleUncheckedCreateWithoutIncidentInput>
+  }
+
+  export type NewsIncidentArticleUpdateWithWhereUniqueWithoutIncidentInput = {
+    where: NewsIncidentArticleWhereUniqueInput
+    data: XOR<NewsIncidentArticleUpdateWithoutIncidentInput, NewsIncidentArticleUncheckedUpdateWithoutIncidentInput>
+  }
+
+  export type NewsIncidentArticleUpdateManyWithWhereWithoutIncidentInput = {
+    where: NewsIncidentArticleScalarWhereInput
+    data: XOR<NewsIncidentArticleUpdateManyMutationInput, NewsIncidentArticleUncheckedUpdateManyWithoutIncidentInput>
+  }
+
+  export type NewsIncidentArticleScalarWhereInput = {
+    AND?: NewsIncidentArticleScalarWhereInput | NewsIncidentArticleScalarWhereInput[]
+    OR?: NewsIncidentArticleScalarWhereInput[]
+    NOT?: NewsIncidentArticleScalarWhereInput | NewsIncidentArticleScalarWhereInput[]
+    id?: StringFilter<"NewsIncidentArticle"> | string
+    incident_id?: StringFilter<"NewsIncidentArticle"> | string
+    article_id?: StringNullableFilter<"NewsIncidentArticle"> | string | null
+    source_name?: StringFilter<"NewsIncidentArticle"> | string
+    source_url?: StringFilter<"NewsIncidentArticle"> | string
+    title?: StringFilter<"NewsIncidentArticle"> | string
+    published_at?: DateTimeNullableFilter<"NewsIncidentArticle"> | Date | string | null
+    linked_at?: DateTimeFilter<"NewsIncidentArticle"> | Date | string
+    linked_by?: StringFilter<"NewsIncidentArticle"> | string
+  }
+
+  export type NewsIncidentCreateWithoutLinked_sourcesInput = {
+    id?: string
+    category?: $Enums.ExtractedIncidentCategory
+    summary: string
+    location_wording?: string | null
+    locality?: string | null
+    city?: string | null
+    district?: string | null
+    state?: string | null
+    location_precision?: $Enums.LocationPrecision
+    latitude?: number | null
+    longitude?: number | null
+    geocoding_provenance?: string | null
+    geocoding_status?: $Enums.IncidentGeocodingStatus
+    geocoding_provider?: string | null
+    geocoding_place_id?: string | null
+    geocoding_query?: string | null
+    geocoding_label?: string | null
+    geocoding_bbox?: NewsIncidentCreategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: string | null
+    geocoded_at?: Date | string | null
+    location_input_hash?: string | null
+    location_confirmed_at?: Date | string | null
+    location_failure_reason?: string | null
+    location_correction_reason?: string | null
+    incident_date_start?: Date | string | null
+    incident_date_end?: Date | string | null
+    incident_date_inferred?: boolean
+    date_wording?: string | null
+    article_published_at?: Date | string | null
+    primary_source_name: string
+    primary_source_url: string
+    ingested_at?: Date | string
+    updated_at?: Date | string
+    location_excerpt?: string | null
+    date_excerpt?: string | null
+    category_excerpt?: string | null
+    extraction_method?: string
+    confidence_score?: number | null
+    confidence_is_calibrated?: boolean
+    review_status?: $Enums.IncidentReviewStatus
+    reviewed_at?: Date | string | null
+    review_notes?: string | null
+    rejection_reason?: string | null
+    review_reasons?: NewsIncidentCreatereview_reasonsInput | string[]
+    is_manually_edited?: boolean
+    reviewed_by?: UserCreateNestedOneWithoutReviewed_incidentsInput
+    location_confirmed_by?: UserCreateNestedOneWithoutLocation_confirmed_incidentsInput
+    articles?: SafetyNewsArticleCreateNestedManyWithoutIncidentInput
+  }
+
+  export type NewsIncidentUncheckedCreateWithoutLinked_sourcesInput = {
+    id?: string
+    category?: $Enums.ExtractedIncidentCategory
+    summary: string
+    location_wording?: string | null
+    locality?: string | null
+    city?: string | null
+    district?: string | null
+    state?: string | null
+    location_precision?: $Enums.LocationPrecision
+    latitude?: number | null
+    longitude?: number | null
+    geocoding_provenance?: string | null
+    geocoding_status?: $Enums.IncidentGeocodingStatus
+    geocoding_provider?: string | null
+    geocoding_place_id?: string | null
+    geocoding_query?: string | null
+    geocoding_label?: string | null
+    geocoding_bbox?: NewsIncidentCreategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: string | null
+    geocoded_at?: Date | string | null
+    location_input_hash?: string | null
+    location_confirmed_at?: Date | string | null
+    location_confirmed_by_id?: string | null
+    location_failure_reason?: string | null
+    location_correction_reason?: string | null
+    incident_date_start?: Date | string | null
+    incident_date_end?: Date | string | null
+    incident_date_inferred?: boolean
+    date_wording?: string | null
+    article_published_at?: Date | string | null
+    primary_source_name: string
+    primary_source_url: string
+    ingested_at?: Date | string
+    updated_at?: Date | string
+    location_excerpt?: string | null
+    date_excerpt?: string | null
+    category_excerpt?: string | null
+    extraction_method?: string
+    confidence_score?: number | null
+    confidence_is_calibrated?: boolean
+    review_status?: $Enums.IncidentReviewStatus
+    reviewed_by_id?: string | null
+    reviewed_at?: Date | string | null
+    review_notes?: string | null
+    rejection_reason?: string | null
+    review_reasons?: NewsIncidentCreatereview_reasonsInput | string[]
+    is_manually_edited?: boolean
+    articles?: SafetyNewsArticleUncheckedCreateNestedManyWithoutIncidentInput
+  }
+
+  export type NewsIncidentCreateOrConnectWithoutLinked_sourcesInput = {
+    where: NewsIncidentWhereUniqueInput
+    create: XOR<NewsIncidentCreateWithoutLinked_sourcesInput, NewsIncidentUncheckedCreateWithoutLinked_sourcesInput>
+  }
+
+  export type NewsIncidentUpsertWithoutLinked_sourcesInput = {
+    update: XOR<NewsIncidentUpdateWithoutLinked_sourcesInput, NewsIncidentUncheckedUpdateWithoutLinked_sourcesInput>
+    create: XOR<NewsIncidentCreateWithoutLinked_sourcesInput, NewsIncidentUncheckedCreateWithoutLinked_sourcesInput>
+    where?: NewsIncidentWhereInput
+  }
+
+  export type NewsIncidentUpdateToOneWithWhereWithoutLinked_sourcesInput = {
+    where?: NewsIncidentWhereInput
+    data: XOR<NewsIncidentUpdateWithoutLinked_sourcesInput, NewsIncidentUncheckedUpdateWithoutLinked_sourcesInput>
+  }
+
+  export type NewsIncidentUpdateWithoutLinked_sourcesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumExtractedIncidentCategoryFieldUpdateOperationsInput | $Enums.ExtractedIncidentCategory
+    summary?: StringFieldUpdateOperationsInput | string
+    location_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    locality?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    location_precision?: EnumLocationPrecisionFieldUpdateOperationsInput | $Enums.LocationPrecision
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    geocoding_provenance?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_status?: EnumIncidentGeocodingStatusFieldUpdateOperationsInput | $Enums.IncidentGeocodingStatus
+    geocoding_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_place_id?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_query?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_label?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_bbox?: NewsIncidentUpdategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoded_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_input_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    location_confirmed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    location_correction_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    incident_date_start?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_end?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_inferred?: BoolFieldUpdateOperationsInput | boolean
+    date_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    article_published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    primary_source_name?: StringFieldUpdateOperationsInput | string
+    primary_source_url?: StringFieldUpdateOperationsInput | string
+    ingested_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    location_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    date_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    category_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    extraction_method?: StringFieldUpdateOperationsInput | string
+    confidence_score?: NullableFloatFieldUpdateOperationsInput | number | null
+    confidence_is_calibrated?: BoolFieldUpdateOperationsInput | boolean
+    review_status?: EnumIncidentReviewStatusFieldUpdateOperationsInput | $Enums.IncidentReviewStatus
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    review_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    rejection_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    review_reasons?: NewsIncidentUpdatereview_reasonsInput | string[]
+    is_manually_edited?: BoolFieldUpdateOperationsInput | boolean
+    reviewed_by?: UserUpdateOneWithoutReviewed_incidentsNestedInput
+    location_confirmed_by?: UserUpdateOneWithoutLocation_confirmed_incidentsNestedInput
+    articles?: SafetyNewsArticleUpdateManyWithoutIncidentNestedInput
+  }
+
+  export type NewsIncidentUncheckedUpdateWithoutLinked_sourcesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumExtractedIncidentCategoryFieldUpdateOperationsInput | $Enums.ExtractedIncidentCategory
+    summary?: StringFieldUpdateOperationsInput | string
+    location_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    locality?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    location_precision?: EnumLocationPrecisionFieldUpdateOperationsInput | $Enums.LocationPrecision
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    geocoding_provenance?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_status?: EnumIncidentGeocodingStatusFieldUpdateOperationsInput | $Enums.IncidentGeocodingStatus
+    geocoding_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_place_id?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_query?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_label?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_bbox?: NewsIncidentUpdategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoded_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_input_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    location_confirmed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_confirmed_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    location_failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    location_correction_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    incident_date_start?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_end?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_inferred?: BoolFieldUpdateOperationsInput | boolean
+    date_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    article_published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    primary_source_name?: StringFieldUpdateOperationsInput | string
+    primary_source_url?: StringFieldUpdateOperationsInput | string
+    ingested_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    location_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    date_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    category_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    extraction_method?: StringFieldUpdateOperationsInput | string
+    confidence_score?: NullableFloatFieldUpdateOperationsInput | number | null
+    confidence_is_calibrated?: BoolFieldUpdateOperationsInput | boolean
+    review_status?: EnumIncidentReviewStatusFieldUpdateOperationsInput | $Enums.IncidentReviewStatus
+    reviewed_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    review_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    rejection_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    review_reasons?: NewsIncidentUpdatereview_reasonsInput | string[]
+    is_manually_edited?: BoolFieldUpdateOperationsInput | boolean
+    articles?: SafetyNewsArticleUncheckedUpdateManyWithoutIncidentNestedInput
   }
 
   export type UserCreateWithoutSos_alertsInput = {
@@ -69877,6 +80380,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutSos_alertsInput = {
@@ -69947,6 +80454,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutSos_alertsInput = {
@@ -70033,6 +80544,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSos_alertsInput = {
@@ -70103,6 +80618,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserCreateWithoutMl_predictionsInput = {
@@ -70173,6 +80692,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutMl_predictionsInput = {
@@ -70243,6 +80766,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutMl_predictionsInput = {
@@ -70329,6 +80856,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMl_predictionsInput = {
@@ -70399,6 +80930,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserCreateWithoutAdmin_audit_logsInput = {
@@ -70469,6 +81004,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserUncheckedCreateWithoutAdmin_audit_logsInput = {
@@ -70539,6 +81078,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
     filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
   }
 
   export type UserCreateOrConnectWithoutAdmin_audit_logsInput = {
@@ -70625,6 +81168,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAdmin_audit_logsInput = {
@@ -70695,6 +81242,10 @@ export namespace Prisma {
     blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
     filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
     news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
   }
 
   export type LoginHistoryCreateManyUserInput = {
@@ -70963,6 +81514,126 @@ export namespace Prisma {
     id?: string
     article_id: string
     created_at?: Date | string
+  }
+
+  export type CommunityMembershipAuditLogCreateManyReviewerInput = {
+    id?: string
+    profile_id: string
+    user_id: string
+    previous_status: $Enums.CommunityMembershipStatus
+    new_status: $Enums.CommunityMembershipStatus
+    notes?: string | null
+    created_at?: Date | string
+  }
+
+  export type CommunityMembershipAuditLogCreateManyUserInput = {
+    id?: string
+    profile_id: string
+    reviewer_id: string
+    previous_status: $Enums.CommunityMembershipStatus
+    new_status: $Enums.CommunityMembershipStatus
+    notes?: string | null
+    created_at?: Date | string
+  }
+
+  export type NewsIncidentCreateManyReviewed_byInput = {
+    id?: string
+    category?: $Enums.ExtractedIncidentCategory
+    summary: string
+    location_wording?: string | null
+    locality?: string | null
+    city?: string | null
+    district?: string | null
+    state?: string | null
+    location_precision?: $Enums.LocationPrecision
+    latitude?: number | null
+    longitude?: number | null
+    geocoding_provenance?: string | null
+    geocoding_status?: $Enums.IncidentGeocodingStatus
+    geocoding_provider?: string | null
+    geocoding_place_id?: string | null
+    geocoding_query?: string | null
+    geocoding_label?: string | null
+    geocoding_bbox?: NewsIncidentCreategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: string | null
+    geocoded_at?: Date | string | null
+    location_input_hash?: string | null
+    location_confirmed_at?: Date | string | null
+    location_confirmed_by_id?: string | null
+    location_failure_reason?: string | null
+    location_correction_reason?: string | null
+    incident_date_start?: Date | string | null
+    incident_date_end?: Date | string | null
+    incident_date_inferred?: boolean
+    date_wording?: string | null
+    article_published_at?: Date | string | null
+    primary_source_name: string
+    primary_source_url: string
+    ingested_at?: Date | string
+    updated_at?: Date | string
+    location_excerpt?: string | null
+    date_excerpt?: string | null
+    category_excerpt?: string | null
+    extraction_method?: string
+    confidence_score?: number | null
+    confidence_is_calibrated?: boolean
+    review_status?: $Enums.IncidentReviewStatus
+    reviewed_at?: Date | string | null
+    review_notes?: string | null
+    rejection_reason?: string | null
+    review_reasons?: NewsIncidentCreatereview_reasonsInput | string[]
+    is_manually_edited?: boolean
+  }
+
+  export type NewsIncidentCreateManyLocation_confirmed_byInput = {
+    id?: string
+    category?: $Enums.ExtractedIncidentCategory
+    summary: string
+    location_wording?: string | null
+    locality?: string | null
+    city?: string | null
+    district?: string | null
+    state?: string | null
+    location_precision?: $Enums.LocationPrecision
+    latitude?: number | null
+    longitude?: number | null
+    geocoding_provenance?: string | null
+    geocoding_status?: $Enums.IncidentGeocodingStatus
+    geocoding_provider?: string | null
+    geocoding_place_id?: string | null
+    geocoding_query?: string | null
+    geocoding_label?: string | null
+    geocoding_bbox?: NewsIncidentCreategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: string | null
+    geocoded_at?: Date | string | null
+    location_input_hash?: string | null
+    location_confirmed_at?: Date | string | null
+    location_failure_reason?: string | null
+    location_correction_reason?: string | null
+    incident_date_start?: Date | string | null
+    incident_date_end?: Date | string | null
+    incident_date_inferred?: boolean
+    date_wording?: string | null
+    article_published_at?: Date | string | null
+    primary_source_name: string
+    primary_source_url: string
+    ingested_at?: Date | string
+    updated_at?: Date | string
+    location_excerpt?: string | null
+    date_excerpt?: string | null
+    category_excerpt?: string | null
+    extraction_method?: string
+    confidence_score?: number | null
+    confidence_is_calibrated?: boolean
+    review_status?: $Enums.IncidentReviewStatus
+    reviewed_by_id?: string | null
+    reviewed_at?: Date | string | null
+    review_notes?: string | null
+    rejection_reason?: string | null
+    review_reasons?: NewsIncidentCreatereview_reasonsInput | string[]
+    is_manually_edited?: boolean
   }
 
   export type LoginHistoryUpdateWithoutUserInput = {
@@ -71791,6 +82462,374 @@ export namespace Prisma {
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type CommunityMembershipAuditLogUpdateWithoutReviewerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    profile_id?: StringFieldUpdateOperationsInput | string
+    previous_status?: EnumCommunityMembershipStatusFieldUpdateOperationsInput | $Enums.CommunityMembershipStatus
+    new_status?: EnumCommunityMembershipStatusFieldUpdateOperationsInput | $Enums.CommunityMembershipStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutMembership_audits_receivedNestedInput
+  }
+
+  export type CommunityMembershipAuditLogUncheckedUpdateWithoutReviewerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    profile_id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    previous_status?: EnumCommunityMembershipStatusFieldUpdateOperationsInput | $Enums.CommunityMembershipStatus
+    new_status?: EnumCommunityMembershipStatusFieldUpdateOperationsInput | $Enums.CommunityMembershipStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    profile_id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    previous_status?: EnumCommunityMembershipStatusFieldUpdateOperationsInput | $Enums.CommunityMembershipStatus
+    new_status?: EnumCommunityMembershipStatusFieldUpdateOperationsInput | $Enums.CommunityMembershipStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityMembershipAuditLogUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    profile_id?: StringFieldUpdateOperationsInput | string
+    previous_status?: EnumCommunityMembershipStatusFieldUpdateOperationsInput | $Enums.CommunityMembershipStatus
+    new_status?: EnumCommunityMembershipStatusFieldUpdateOperationsInput | $Enums.CommunityMembershipStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    reviewer?: UserUpdateOneRequiredWithoutMembership_audits_performedNestedInput
+  }
+
+  export type CommunityMembershipAuditLogUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    profile_id?: StringFieldUpdateOperationsInput | string
+    reviewer_id?: StringFieldUpdateOperationsInput | string
+    previous_status?: EnumCommunityMembershipStatusFieldUpdateOperationsInput | $Enums.CommunityMembershipStatus
+    new_status?: EnumCommunityMembershipStatusFieldUpdateOperationsInput | $Enums.CommunityMembershipStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    profile_id?: StringFieldUpdateOperationsInput | string
+    reviewer_id?: StringFieldUpdateOperationsInput | string
+    previous_status?: EnumCommunityMembershipStatusFieldUpdateOperationsInput | $Enums.CommunityMembershipStatus
+    new_status?: EnumCommunityMembershipStatusFieldUpdateOperationsInput | $Enums.CommunityMembershipStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NewsIncidentUpdateWithoutReviewed_byInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumExtractedIncidentCategoryFieldUpdateOperationsInput | $Enums.ExtractedIncidentCategory
+    summary?: StringFieldUpdateOperationsInput | string
+    location_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    locality?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    location_precision?: EnumLocationPrecisionFieldUpdateOperationsInput | $Enums.LocationPrecision
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    geocoding_provenance?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_status?: EnumIncidentGeocodingStatusFieldUpdateOperationsInput | $Enums.IncidentGeocodingStatus
+    geocoding_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_place_id?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_query?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_label?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_bbox?: NewsIncidentUpdategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoded_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_input_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    location_confirmed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    location_correction_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    incident_date_start?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_end?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_inferred?: BoolFieldUpdateOperationsInput | boolean
+    date_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    article_published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    primary_source_name?: StringFieldUpdateOperationsInput | string
+    primary_source_url?: StringFieldUpdateOperationsInput | string
+    ingested_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    location_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    date_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    category_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    extraction_method?: StringFieldUpdateOperationsInput | string
+    confidence_score?: NullableFloatFieldUpdateOperationsInput | number | null
+    confidence_is_calibrated?: BoolFieldUpdateOperationsInput | boolean
+    review_status?: EnumIncidentReviewStatusFieldUpdateOperationsInput | $Enums.IncidentReviewStatus
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    review_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    rejection_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    review_reasons?: NewsIncidentUpdatereview_reasonsInput | string[]
+    is_manually_edited?: BoolFieldUpdateOperationsInput | boolean
+    location_confirmed_by?: UserUpdateOneWithoutLocation_confirmed_incidentsNestedInput
+    articles?: SafetyNewsArticleUpdateManyWithoutIncidentNestedInput
+    linked_sources?: NewsIncidentArticleUpdateManyWithoutIncidentNestedInput
+  }
+
+  export type NewsIncidentUncheckedUpdateWithoutReviewed_byInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumExtractedIncidentCategoryFieldUpdateOperationsInput | $Enums.ExtractedIncidentCategory
+    summary?: StringFieldUpdateOperationsInput | string
+    location_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    locality?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    location_precision?: EnumLocationPrecisionFieldUpdateOperationsInput | $Enums.LocationPrecision
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    geocoding_provenance?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_status?: EnumIncidentGeocodingStatusFieldUpdateOperationsInput | $Enums.IncidentGeocodingStatus
+    geocoding_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_place_id?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_query?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_label?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_bbox?: NewsIncidentUpdategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoded_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_input_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    location_confirmed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_confirmed_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    location_failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    location_correction_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    incident_date_start?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_end?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_inferred?: BoolFieldUpdateOperationsInput | boolean
+    date_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    article_published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    primary_source_name?: StringFieldUpdateOperationsInput | string
+    primary_source_url?: StringFieldUpdateOperationsInput | string
+    ingested_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    location_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    date_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    category_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    extraction_method?: StringFieldUpdateOperationsInput | string
+    confidence_score?: NullableFloatFieldUpdateOperationsInput | number | null
+    confidence_is_calibrated?: BoolFieldUpdateOperationsInput | boolean
+    review_status?: EnumIncidentReviewStatusFieldUpdateOperationsInput | $Enums.IncidentReviewStatus
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    review_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    rejection_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    review_reasons?: NewsIncidentUpdatereview_reasonsInput | string[]
+    is_manually_edited?: BoolFieldUpdateOperationsInput | boolean
+    articles?: SafetyNewsArticleUncheckedUpdateManyWithoutIncidentNestedInput
+    linked_sources?: NewsIncidentArticleUncheckedUpdateManyWithoutIncidentNestedInput
+  }
+
+  export type NewsIncidentUncheckedUpdateManyWithoutReviewed_byInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumExtractedIncidentCategoryFieldUpdateOperationsInput | $Enums.ExtractedIncidentCategory
+    summary?: StringFieldUpdateOperationsInput | string
+    location_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    locality?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    location_precision?: EnumLocationPrecisionFieldUpdateOperationsInput | $Enums.LocationPrecision
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    geocoding_provenance?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_status?: EnumIncidentGeocodingStatusFieldUpdateOperationsInput | $Enums.IncidentGeocodingStatus
+    geocoding_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_place_id?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_query?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_label?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_bbox?: NewsIncidentUpdategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoded_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_input_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    location_confirmed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_confirmed_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    location_failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    location_correction_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    incident_date_start?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_end?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_inferred?: BoolFieldUpdateOperationsInput | boolean
+    date_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    article_published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    primary_source_name?: StringFieldUpdateOperationsInput | string
+    primary_source_url?: StringFieldUpdateOperationsInput | string
+    ingested_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    location_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    date_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    category_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    extraction_method?: StringFieldUpdateOperationsInput | string
+    confidence_score?: NullableFloatFieldUpdateOperationsInput | number | null
+    confidence_is_calibrated?: BoolFieldUpdateOperationsInput | boolean
+    review_status?: EnumIncidentReviewStatusFieldUpdateOperationsInput | $Enums.IncidentReviewStatus
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    review_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    rejection_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    review_reasons?: NewsIncidentUpdatereview_reasonsInput | string[]
+    is_manually_edited?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type NewsIncidentUpdateWithoutLocation_confirmed_byInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumExtractedIncidentCategoryFieldUpdateOperationsInput | $Enums.ExtractedIncidentCategory
+    summary?: StringFieldUpdateOperationsInput | string
+    location_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    locality?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    location_precision?: EnumLocationPrecisionFieldUpdateOperationsInput | $Enums.LocationPrecision
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    geocoding_provenance?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_status?: EnumIncidentGeocodingStatusFieldUpdateOperationsInput | $Enums.IncidentGeocodingStatus
+    geocoding_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_place_id?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_query?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_label?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_bbox?: NewsIncidentUpdategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoded_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_input_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    location_confirmed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    location_correction_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    incident_date_start?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_end?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_inferred?: BoolFieldUpdateOperationsInput | boolean
+    date_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    article_published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    primary_source_name?: StringFieldUpdateOperationsInput | string
+    primary_source_url?: StringFieldUpdateOperationsInput | string
+    ingested_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    location_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    date_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    category_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    extraction_method?: StringFieldUpdateOperationsInput | string
+    confidence_score?: NullableFloatFieldUpdateOperationsInput | number | null
+    confidence_is_calibrated?: BoolFieldUpdateOperationsInput | boolean
+    review_status?: EnumIncidentReviewStatusFieldUpdateOperationsInput | $Enums.IncidentReviewStatus
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    review_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    rejection_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    review_reasons?: NewsIncidentUpdatereview_reasonsInput | string[]
+    is_manually_edited?: BoolFieldUpdateOperationsInput | boolean
+    reviewed_by?: UserUpdateOneWithoutReviewed_incidentsNestedInput
+    articles?: SafetyNewsArticleUpdateManyWithoutIncidentNestedInput
+    linked_sources?: NewsIncidentArticleUpdateManyWithoutIncidentNestedInput
+  }
+
+  export type NewsIncidentUncheckedUpdateWithoutLocation_confirmed_byInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumExtractedIncidentCategoryFieldUpdateOperationsInput | $Enums.ExtractedIncidentCategory
+    summary?: StringFieldUpdateOperationsInput | string
+    location_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    locality?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    location_precision?: EnumLocationPrecisionFieldUpdateOperationsInput | $Enums.LocationPrecision
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    geocoding_provenance?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_status?: EnumIncidentGeocodingStatusFieldUpdateOperationsInput | $Enums.IncidentGeocodingStatus
+    geocoding_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_place_id?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_query?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_label?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_bbox?: NewsIncidentUpdategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoded_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_input_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    location_confirmed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    location_correction_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    incident_date_start?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_end?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_inferred?: BoolFieldUpdateOperationsInput | boolean
+    date_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    article_published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    primary_source_name?: StringFieldUpdateOperationsInput | string
+    primary_source_url?: StringFieldUpdateOperationsInput | string
+    ingested_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    location_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    date_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    category_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    extraction_method?: StringFieldUpdateOperationsInput | string
+    confidence_score?: NullableFloatFieldUpdateOperationsInput | number | null
+    confidence_is_calibrated?: BoolFieldUpdateOperationsInput | boolean
+    review_status?: EnumIncidentReviewStatusFieldUpdateOperationsInput | $Enums.IncidentReviewStatus
+    reviewed_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    review_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    rejection_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    review_reasons?: NewsIncidentUpdatereview_reasonsInput | string[]
+    is_manually_edited?: BoolFieldUpdateOperationsInput | boolean
+    articles?: SafetyNewsArticleUncheckedUpdateManyWithoutIncidentNestedInput
+    linked_sources?: NewsIncidentArticleUncheckedUpdateManyWithoutIncidentNestedInput
+  }
+
+  export type NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    category?: EnumExtractedIncidentCategoryFieldUpdateOperationsInput | $Enums.ExtractedIncidentCategory
+    summary?: StringFieldUpdateOperationsInput | string
+    location_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    locality?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    location_precision?: EnumLocationPrecisionFieldUpdateOperationsInput | $Enums.LocationPrecision
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    geocoding_provenance?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_status?: EnumIncidentGeocodingStatusFieldUpdateOperationsInput | $Enums.IncidentGeocodingStatus
+    geocoding_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_place_id?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_query?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_label?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoding_bbox?: NewsIncidentUpdategeocoding_bboxInput | number[]
+    geocoding_candidates?: NullableJsonNullValueInput | InputJsonValue
+    geocoding_uncertainty_source?: NullableStringFieldUpdateOperationsInput | string | null
+    geocoded_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_input_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    location_confirmed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    location_failure_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    location_correction_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    incident_date_start?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_end?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incident_date_inferred?: BoolFieldUpdateOperationsInput | boolean
+    date_wording?: NullableStringFieldUpdateOperationsInput | string | null
+    article_published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    primary_source_name?: StringFieldUpdateOperationsInput | string
+    primary_source_url?: StringFieldUpdateOperationsInput | string
+    ingested_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    location_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    date_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    category_excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    extraction_method?: StringFieldUpdateOperationsInput | string
+    confidence_score?: NullableFloatFieldUpdateOperationsInput | number | null
+    confidence_is_calibrated?: BoolFieldUpdateOperationsInput | boolean
+    review_status?: EnumIncidentReviewStatusFieldUpdateOperationsInput | $Enums.IncidentReviewStatus
+    reviewed_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    review_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    rejection_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    review_reasons?: NewsIncidentUpdatereview_reasonsInput | string[]
+    is_manually_edited?: BoolFieldUpdateOperationsInput | boolean
+  }
+
   export type CommunityVerificationCreateManyReportInput = {
     id?: string
     user_id: string
@@ -72223,6 +83262,128 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     user_id?: StringFieldUpdateOperationsInput | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SafetyNewsArticleCreateManyIncidentInput = {
+    id?: string
+    title: string
+    summary: string
+    content?: string | null
+    source_name: string
+    source_url: string
+    thumbnail_url?: string | null
+    location_tag?: string
+    category?: $Enums.SafetyNewsCategory
+    status?: $Enums.SafetyNewsStatus
+    content_warning?: string | null
+    source_type?: string
+    provider_id?: string | null
+    published_at?: Date | string
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type NewsIncidentArticleCreateManyIncidentInput = {
+    id?: string
+    article_id?: string | null
+    source_name: string
+    source_url: string
+    title: string
+    published_at?: Date | string | null
+    linked_at?: Date | string
+    linked_by?: string
+  }
+
+  export type SafetyNewsArticleUpdateWithoutIncidentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    content?: NullableStringFieldUpdateOperationsInput | string | null
+    source_name?: StringFieldUpdateOperationsInput | string
+    source_url?: StringFieldUpdateOperationsInput | string
+    thumbnail_url?: NullableStringFieldUpdateOperationsInput | string | null
+    location_tag?: StringFieldUpdateOperationsInput | string
+    category?: EnumSafetyNewsCategoryFieldUpdateOperationsInput | $Enums.SafetyNewsCategory
+    status?: EnumSafetyNewsStatusFieldUpdateOperationsInput | $Enums.SafetyNewsStatus
+    content_warning?: NullableStringFieldUpdateOperationsInput | string | null
+    source_type?: StringFieldUpdateOperationsInput | string
+    provider_id?: NullableStringFieldUpdateOperationsInput | string | null
+    published_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    bookmarks?: SafetyNewsBookmarkUpdateManyWithoutArticleNestedInput
+  }
+
+  export type SafetyNewsArticleUncheckedUpdateWithoutIncidentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    content?: NullableStringFieldUpdateOperationsInput | string | null
+    source_name?: StringFieldUpdateOperationsInput | string
+    source_url?: StringFieldUpdateOperationsInput | string
+    thumbnail_url?: NullableStringFieldUpdateOperationsInput | string | null
+    location_tag?: StringFieldUpdateOperationsInput | string
+    category?: EnumSafetyNewsCategoryFieldUpdateOperationsInput | $Enums.SafetyNewsCategory
+    status?: EnumSafetyNewsStatusFieldUpdateOperationsInput | $Enums.SafetyNewsStatus
+    content_warning?: NullableStringFieldUpdateOperationsInput | string | null
+    source_type?: StringFieldUpdateOperationsInput | string
+    provider_id?: NullableStringFieldUpdateOperationsInput | string | null
+    published_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutArticleNestedInput
+  }
+
+  export type SafetyNewsArticleUncheckedUpdateManyWithoutIncidentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    content?: NullableStringFieldUpdateOperationsInput | string | null
+    source_name?: StringFieldUpdateOperationsInput | string
+    source_url?: StringFieldUpdateOperationsInput | string
+    thumbnail_url?: NullableStringFieldUpdateOperationsInput | string | null
+    location_tag?: StringFieldUpdateOperationsInput | string
+    category?: EnumSafetyNewsCategoryFieldUpdateOperationsInput | $Enums.SafetyNewsCategory
+    status?: EnumSafetyNewsStatusFieldUpdateOperationsInput | $Enums.SafetyNewsStatus
+    content_warning?: NullableStringFieldUpdateOperationsInput | string | null
+    source_type?: StringFieldUpdateOperationsInput | string
+    provider_id?: NullableStringFieldUpdateOperationsInput | string | null
+    published_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NewsIncidentArticleUpdateWithoutIncidentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    article_id?: NullableStringFieldUpdateOperationsInput | string | null
+    source_name?: StringFieldUpdateOperationsInput | string
+    source_url?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    linked_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    linked_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type NewsIncidentArticleUncheckedUpdateWithoutIncidentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    article_id?: NullableStringFieldUpdateOperationsInput | string | null
+    source_name?: StringFieldUpdateOperationsInput | string
+    source_url?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    linked_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    linked_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type NewsIncidentArticleUncheckedUpdateManyWithoutIncidentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    article_id?: NullableStringFieldUpdateOperationsInput | string | null
+    source_name?: StringFieldUpdateOperationsInput | string
+    source_url?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    linked_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    linked_by?: StringFieldUpdateOperationsInput | string
   }
 
 

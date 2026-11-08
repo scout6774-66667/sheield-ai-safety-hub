@@ -8,13 +8,15 @@ import {
   Maximize2,
   Minimize2,
   Loader2,
+  Newspaper,
 } from "lucide-react";
 import { toast } from "sonner";
 
 import type { RouteOption, SafetyMapMarker } from "@/lib/safety-intelligence-types";
-import type { SafetyLeafletMapProps } from "./SafetyLeafletMap";
+import type { ReportedIncidentMapItem } from "@/lib/incident-extraction-types";
+import type { SafetyLeafletMapProps, MapLayer } from "./SafetyLeafletMap";
 
-export type MapLayer = "safety" | "heatmap" | "safezones" | "transport" | "lighting";
+export type { MapLayer };
 
 interface SafetyMapProps {
   activeRouteId?: string;
@@ -32,6 +34,9 @@ interface SafetyMapProps {
     name: string;
     coordinates: { lat: number; lng: number };
   };
+  reportedIncidents?: ReportedIncidentMapItem[];
+  selectedReportedIncidentId?: string;
+  onSelectReportedIncident?: (id: string) => void;
 }
 
 export const SafetyMap: React.FC<SafetyMapProps> = ({
@@ -40,6 +45,9 @@ export const SafetyMap: React.FC<SafetyMapProps> = ({
   mapFeatures,
   routes,
   userLocation,
+  reportedIncidents,
+  selectedReportedIncidentId,
+  onSelectReportedIncident,
 }) => {
   const [activeLayer, setActiveLayer] = useState<MapLayer>("safety");
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -77,6 +85,12 @@ export const SafetyMap: React.FC<SafetyMapProps> = ({
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-[calc(100%-48px)] scrollbar-none pointer-events-auto">
           {[
             { id: "safety", label: "Safety Map", icon: MapIcon, count: null },
+            {
+              id: "reported_incidents",
+              label: "Reported Incidents",
+              icon: Newspaper,
+              count: reportedIncidents?.length ?? 0,
+            },
             {
               id: "heatmap",
               label: "Crime Heatmap",
@@ -160,6 +174,9 @@ export const SafetyMap: React.FC<SafetyMapProps> = ({
             routes={routes}
             userLocation={userLocation}
             isFullscreen={isFullscreen}
+            reportedIncidents={reportedIncidents}
+            selectedReportedIncidentId={selectedReportedIncidentId}
+            onSelectReportedIncident={onSelectReportedIncident}
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center bg-[#FAF5F2] text-[#817180] gap-3">
@@ -205,6 +222,12 @@ export const SafetyMap: React.FC<SafetyMapProps> = ({
         <div className="flex items-center gap-1.5 shrink-0">
           <ShieldCheck className="h-3.5 w-3.5 text-[#26B875]" />
           <span className="whitespace-nowrap">Safe Zone</span>
+        </div>
+
+        {/* Verified News Incident */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          <div className="h-2.5 w-2.5 rounded-full bg-[#6E2D62] ring-2 ring-purple-300" />
+          <span className="whitespace-nowrap">Reported News Incident</span>
         </div>
 
         {/* Public Transport */}

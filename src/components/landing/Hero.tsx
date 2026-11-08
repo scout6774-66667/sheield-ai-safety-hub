@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { ArrowRight, Play, Sparkles } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useCounter } from "@/hooks/use-counter";
 import heroImg from "@/assets/hero-woman.jpg";
@@ -87,17 +87,6 @@ export function Hero() {
       {/* Hero Content (Left, Center Aligned vertically) */}
       <div className="relative z-20 mx-auto w-full max-w-[1400px] flex-1 flex items-center">
         <div className="max-w-xl text-left">
-          {/* Sparkle Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide text-[#6D2E5B] ring-1 ring-[#6D2E5B]/20 bg-[#FFF9F6]/80 backdrop-blur"
-          >
-            <Sparkles className="h-3.5 w-3.5 text-[#6D2E5B]" />
-            <span>AI-Powered Women's Safety Companion</span>
-          </motion.div>
-
           {/* Heading */}
           <motion.h1
             initial={{ opacity: 0, y: 24 }}

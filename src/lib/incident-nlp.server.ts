@@ -4,7 +4,8 @@ import { getCurrentUser } from "./auth.server.ts";
 
 export interface IncidentNlpResult {
   suggestedSeverity: "LOW" | "MODERATE" | "HIGH" | "CRITICAL";
-  suggestedCategory: "HARASSMENT" | "SUSPICIOUS_ACTIVITY" | "POOR_LIGHTING" | "UNSAFE_ROAD" | "OTHER";
+  suggestedCategory:
+    "HARASSMENT" | "SUSPICIOUS_ACTIVITY" | "POOR_LIGHTING" | "UNSAFE_ROAD" | "OTHER";
   confidence: number;
   threatKeywordsDetected: string[];
   requiresEmergencyEscalation: boolean;
@@ -12,19 +13,54 @@ export interface IncidentNlpResult {
 }
 
 const CRITICAL_KEYWORDS = [
-  "knife", "gun", "weapon", "assault", "grabbed", "raped", "attacked", "hit", "blood", "kill", "strangled", "abducted"
+  "knife",
+  "gun",
+  "weapon",
+  "assault",
+  "grabbed",
+  "raped",
+  "attacked",
+  "hit",
+  "blood",
+  "kill",
+  "strangled",
+  "abducted",
 ];
 
 const HIGH_KEYWORDS = [
-  "stalked", "stalking", "followed", "chased", "cornered", "threatened", "groped", "molested", "forced", "surrounded"
+  "stalked",
+  "stalking",
+  "followed",
+  "chased",
+  "cornered",
+  "threatened",
+  "groped",
+  "molested",
+  "forced",
+  "surrounded",
 ];
 
 const MODERATE_KEYWORDS = [
-  "catcalled", "leering", "verbal", "harassed", "drunk", "suspicious", "staring", "loitering", "uncomfortable"
+  "catcalled",
+  "leering",
+  "verbal",
+  "harassed",
+  "drunk",
+  "suspicious",
+  "staring",
+  "loitering",
+  "uncomfortable",
 ];
 
 const INFRASTRUCTURE_KEYWORDS = [
-  "dark", "lighting", "streetlight", "bulb", "isolated", "deserted", "pothole", "broken"
+  "dark",
+  "lighting",
+  "streetlight",
+  "bulb",
+  "isolated",
+  "deserted",
+  "pothole",
+  "broken",
 ];
 
 export function analyzeIncidentText(text: string): IncidentNlpResult {
@@ -34,16 +70,12 @@ export function analyzeIncidentText(text: string): IncidentNlpResult {
   const detectedModerate = MODERATE_KEYWORDS.filter((w) => normalized.includes(w));
   const detectedInfra = INFRASTRUCTURE_KEYWORDS.filter((w) => normalized.includes(w));
 
-  const allDetected = [
-    ...detectedCritical,
-    ...detectedHigh,
-    ...detectedModerate,
-    ...detectedInfra,
-  ];
+  const allDetected = [...detectedCritical, ...detectedHigh, ...detectedModerate, ...detectedInfra];
 
   let suggestedSeverity: "LOW" | "MODERATE" | "HIGH" | "CRITICAL" = "LOW";
   let requiresEmergencyEscalation = false;
-  let suggestedCategory: "HARASSMENT" | "SUSPICIOUS_ACTIVITY" | "POOR_LIGHTING" | "UNSAFE_ROAD" | "OTHER" = "OTHER";
+  let suggestedCategory:
+    "HARASSMENT" | "SUSPICIOUS_ACTIVITY" | "POOR_LIGHTING" | "UNSAFE_ROAD" | "OTHER" = "OTHER";
 
   if (detectedCritical.length > 0) {
     suggestedSeverity = "CRITICAL";
@@ -85,7 +117,7 @@ export async function executeSubmitIncidentReport(
     latitude?: number;
     longitude?: number;
     evidenceUrl?: string;
-  }
+  },
 ) {
   const nlp = analyzeIncidentText(input.description + " " + input.title);
 
@@ -131,7 +163,7 @@ export const submitIncidentReport = createServerFn({ method: "POST" })
       latitude?: number;
       longitude?: number;
       evidenceUrl?: string;
-    }) => d
+    }) => d,
   )
   .handler(async ({ data }) => {
     const auth = await getCurrentUser();
@@ -156,4 +188,3 @@ export const getUserIncidentReports = createServerFn({ method: "GET" }).handler(
     return [];
   }
 });
-

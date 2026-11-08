@@ -95,6 +95,10 @@ model User {
   blocked_by_users         CommunityBlock[]         @relation("BlockedUsers")
   filed_content_reports    CommunityContentReport[] @relation("ContentReporter")
   news_bookmarks           SafetyNewsBookmark[]
+  membership_audits_performed CommunityMembershipAuditLog[] @relation("MembershipAuditReviewer")
+  membership_audits_received  CommunityMembershipAuditLog[] @relation("MembershipAuditUser")
+  reviewed_incidents           NewsIncident[]                @relation("IncidentReviewer")
+  location_confirmed_incidents NewsIncident[]                @relation("IncidentLocationConfirmer")
 }
 
 enum CommunityReportCategory {
@@ -168,6 +172,26 @@ model CommunityVerification {
   @@index([report_id])
   @@index([user_id])
 }
+
+model CommunityMembershipAuditLog {
+  id              String                    @id @default(uuid())
+  profile_id      String
+  user_id         String
+  reviewer_id     String
+  previous_status CommunityMembershipStatus
+  new_status      CommunityMembershipStatus
+  notes           String?
+  created_at      DateTime                  @default(now())
+
+  reviewer        User                      @relation("MembershipAuditReviewer", fields: [reviewer_id], references: [id], onDelete: Cascade)
+  user            User                      @relation("MembershipAuditUser", fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([profile_id])
+  @@index([user_id])
+  @@index([reviewer_id])
+  @@index([created_at])
+}
+
 
 model CommunityDispute {
   id         String          @id @default(uuid())
@@ -404,6 +428,8 @@ enum SafetyNewsCategory {
 enum SafetyNewsStatus {
   PUBLISHED
   DRAFT
+  PENDING_REVIEW
+  REJECTED
   ARCHIVED
 }
 
@@ -637,23 +663,37 @@ model SafetyNewsArticle {
   summary         String
   content         String?
   source_name     String
-  source_url      String
+  source_url      String             @unique
   thumbnail_url   String?
   location_tag    String             @default("National")
   category        SafetyNewsCategory @default(BRIEFING)
   status          SafetyNewsStatus   @default(PUBLISHED)
   content_warning String?
   source_type     String             @default("VERIFIED_PRESS")
+  provider_id     String?
+  incident_id     String?
   published_at    DateTime           @default(now())
   created_at      DateTime           @default(now())
   updated_at      DateTime           @updatedAt
 
+  incident        NewsIncident?      @relation(fields: [incident_id], references: [id], onDelete: SetNull)
   bookmarks       SafetyNewsBookmark[]
 
   @@index([status])
   @@index([category])
   @@index([published_at])
   @@index([location_tag])
+  @@index([source_name])
+  @@index([incident_id])
+}
+
+model SafetyNewsSyncState {
+  id                String    @id @default("singleton")
+  last_synced_at    DateTime?
+  last_status       String    @default("IDLE") // "IDLE", "SYNCING", "SUCCESS", "ERROR"
+  last_error        String?
+  articles_ingested Int       @default(0)
+  updated_at        DateTime  @updatedAt
 }
 
 model SafetyNewsBookmark {
@@ -668,6 +708,129 @@ model SafetyNewsBookmark {
   @@unique([article_id, user_id])
   @@index([article_id])
   @@index([user_id])
+}
+
+enum IncidentReviewStatus {
+  PENDING_REVIEW
+  APPROVED
+  REJECTED
+  INSUFFICIENT_INFO
+}
+
+enum ExtractedIncidentCategory {
+  SEXUAL_ASSAULT
+  HARASSMENT_STALKING
+  DOMESTIC_DOWRY
+  KIDNAPPING_TRAFFICKING
+  HOMICIDE_VIOLENCE
+  CYBER_HARASSMENT
+  OTHER
+}
+
+enum LocationPrecision {
+  LOCALITY
+  CITY
+  DISTRICT
+  STATE
+  UNKNOWN
+}
+
+enum IncidentGeocodingStatus {
+  NOT_REQUESTED
+  PENDING
+  MATCHED_PENDING_REVIEW
+  CONFIRMED
+  AMBIGUOUS
+  NOT_FOUND
+  FAILED
+  STALE
+}
+
+model NewsIncident {
+  id                     String                    @id @default(uuid())
+  category               ExtractedIncidentCategory @default(OTHER)
+  summary                String
+  location_wording       String?
+  locality               String?
+  city                   String?
+  district               String?
+  state                  String?
+  location_precision     LocationPrecision         @default(UNKNOWN)
+  latitude               Float?
+  longitude              Float?
+  geocoding_provenance   String?
+
+  // Stage 2 Geocoding & Location Confirmation Provenance
+  geocoding_status             IncidentGeocodingStatus   @default(NOT_REQUESTED)
+  geocoding_provider           String?
+  geocoding_place_id           String?
+  geocoding_query              String?
+  geocoding_label              String?
+  geocoding_bbox               Float[]                   @default([])
+  geocoding_candidates          Json?
+  geocoding_uncertainty_source  String?
+  geocoded_at                  DateTime?
+  location_input_hash          String?
+  location_confirmed_at        DateTime?
+  location_confirmed_by_id     String?
+  location_failure_reason      String?
+  location_correction_reason   String?
+
+  incident_date_start    DateTime?
+  incident_date_end      DateTime?
+  incident_date_inferred Boolean                   @default(false)
+  date_wording           String?
+  article_published_at   DateTime?
+
+  primary_source_name    String
+  primary_source_url     String                    @unique
+  ingested_at            DateTime                  @default(now())
+  updated_at             DateTime                  @updatedAt
+
+  location_excerpt       String?
+  date_excerpt           String?
+  category_excerpt       String?
+
+  extraction_method      String                    @default("RULE_BASED_NLP_V1")
+  confidence_score       Float?
+  confidence_is_calibrated Boolean                  @default(false)
+
+  review_status          IncidentReviewStatus      @default(PENDING_REVIEW)
+  reviewed_by_id         String?
+  reviewed_at            DateTime?
+  review_notes           String?
+  rejection_reason       String?
+  review_reasons         String[]                  @default([])
+  is_manually_edited     Boolean                   @default(false)
+
+  reviewed_by            User?                     @relation("IncidentReviewer", fields: [reviewed_by_id], references: [id], onDelete: SetNull)
+  location_confirmed_by  User?                     @relation("IncidentLocationConfirmer", fields: [location_confirmed_by_id], references: [id], onDelete: SetNull)
+  articles               SafetyNewsArticle[]
+  linked_sources         NewsIncidentArticle[]
+
+  @@index([review_status])
+  @@index([geocoding_status])
+  @@index([category])
+  @@index([state, city])
+  @@index([incident_date_start])
+}
+
+model NewsIncidentArticle {
+  id           String        @id @default(uuid())
+  incident_id  String
+  article_id   String?
+  source_name  String
+  source_url   String
+  title        String
+  published_at DateTime?
+  linked_at    DateTime      @default(now())
+  linked_by    String        @default("AUTOMATIC_EXTRACTION")
+
+  incident     NewsIncident  @relation(fields: [incident_id], references: [id], onDelete: Cascade)
+
+  @@unique([incident_id, source_url])
+  @@index([incident_id])
+  @@index([source_url])
 }
 
 enum SosStatus {

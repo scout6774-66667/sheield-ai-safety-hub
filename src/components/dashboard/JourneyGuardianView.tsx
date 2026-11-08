@@ -170,10 +170,12 @@ export function JourneyGuardianView({ dbUser }: JourneyGuardianViewProps) {
             const res = await pingJourneyLocation({
               data: { journeyId: activeJourney.id, lat, lng },
             });
-            toast.info(`Pinged location (${lat.toFixed(4)}, ${lng.toFixed(4)}). Deviation: ${res.deviationKm}km.`);
+            toast.info(
+              `Pinged location (${lat.toFixed(4)}, ${lng.toFixed(4)}). Deviation: ${res.deviationKm}km.`,
+            );
             loadData();
             setIsPinging(false);
-          }
+          },
         );
       }
     } catch (e: any) {
@@ -241,14 +243,21 @@ export function JourneyGuardianView({ dbUser }: JourneyGuardianViewProps) {
                 <div>
                   <h3 className="font-bold text-[#302139] text-lg">Active Monitored Trip</h3>
                   <p className="text-xs text-muted-foreground">
-                    Started {new Date(activeJourney.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                    Started{" "}
+                    {new Date(activeJourney.created_at).toLocaleTimeString([], {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
                   </p>
                 </div>
               </div>
-              <span className={`px-3 py-1 rounded-full text-xs font-bold ${activeJourney.risk_level === "High Risk"
-                  ? "bg-rose-100 text-rose-700 border border-rose-200"
-                  : "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                }`}>
+              <span
+                className={`px-3 py-1 rounded-full text-xs font-bold ${
+                  activeJourney.risk_level === "High Risk"
+                    ? "bg-rose-100 text-rose-700 border border-rose-200"
+                    : "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                }`}
+              >
                 {activeJourney.risk_level}
               </span>
             </div>
@@ -279,16 +288,28 @@ export function JourneyGuardianView({ dbUser }: JourneyGuardianViewProps) {
             {/* Telemetry Metrics */}
             <div className="grid grid-cols-3 gap-3 p-4 rounded-2xl bg-gray-50 border border-gray-100 text-center">
               <div>
-                <span className="text-[11px] text-muted-foreground block font-medium">Corridor Distance</span>
-                <span className="text-base font-extrabold text-[#302139]">{activeJourney.distance} km</span>
+                <span className="text-[11px] text-muted-foreground block font-medium">
+                  Corridor Distance
+                </span>
+                <span className="text-base font-extrabold text-[#302139]">
+                  {activeJourney.distance} km
+                </span>
               </div>
               <div>
-                <span className="text-[11px] text-muted-foreground block font-medium">Est. Duration</span>
-                <span className="text-base font-extrabold text-[#302139]">{activeJourney.duration} mins</span>
+                <span className="text-[11px] text-muted-foreground block font-medium">
+                  Est. Duration
+                </span>
+                <span className="text-base font-extrabold text-[#302139]">
+                  {activeJourney.duration} mins
+                </span>
               </div>
               <div>
-                <span className="text-[11px] text-muted-foreground block font-medium">Deviation Count</span>
-                <span className={`text-base font-extrabold ${activeJourney.deviation_count > 0 ? "text-amber-600" : "text-emerald-600"}`}>
+                <span className="text-[11px] text-muted-foreground block font-medium">
+                  Deviation Count
+                </span>
+                <span
+                  className={`text-base font-extrabold ${activeJourney.deviation_count > 0 ? "text-amber-600" : "text-emerald-600"}`}
+                >
                   {activeJourney.deviation_count}
                 </span>
               </div>
@@ -322,7 +343,8 @@ export function JourneyGuardianView({ dbUser }: JourneyGuardianViewProps) {
                 <Clock className="h-4 w-4 text-[#6D2E5B]" /> Periodic Safety Check-In
               </div>
               <p className="text-xs text-muted-foreground">
-                You must confirm your safety before this timer expires. Failure to respond triggers automatic SMS escalation to your emergency contacts.
+                You must confirm your safety before this timer expires. Failure to respond triggers
+                automatic SMS escalation to your emergency contacts.
               </p>
             </div>
 
@@ -338,21 +360,28 @@ export function JourneyGuardianView({ dbUser }: JourneyGuardianViewProps) {
                 onClick={handleConfirmSafety}
                 className="mt-5 w-full py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold rounded-xl text-sm shadow-md hover:from-emerald-600 hover:to-teal-700 transition cursor-pointer flex items-center justify-center gap-2"
               >
-                <CheckCircle2 className="h-5 w-5" />
-                I Am Safe (Reset Timer)
+                <CheckCircle2 className="h-5 w-5" />I Am Safe (Reset Timer)
               </button>
             </div>
 
             {/* Recent Journey Events List */}
             <div>
-              <span className="text-xs font-bold text-gray-700 block mb-2">Recent Journey Events</span>
+              <span className="text-xs font-bold text-gray-700 block mb-2">
+                Recent Journey Events
+              </span>
               <div className="space-y-2 max-h-44 overflow-y-auto pr-1 text-xs">
                 {activeJourney.events && activeJourney.events.length > 0 ? (
                   activeJourney.events.slice(0, 5).map((evt: any) => (
                     <div key={evt.id} className="p-2 rounded-lg bg-gray-50 border border-gray-100">
                       <div className="flex items-center justify-between text-[10px] text-gray-500">
                         <span className="font-bold text-[#6D2E5B]">{evt.event_type}</span>
-                        <span>{new Date(evt.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}</span>
+                        <span>
+                          {new Date(evt.created_at).toLocaleTimeString([], {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                            second: "2-digit",
+                          })}
+                        </span>
                       </div>
                       <p className="text-[11px] text-gray-700 mt-0.5">{evt.details}</p>
                     </div>
@@ -382,7 +411,9 @@ export function JourneyGuardianView({ dbUser }: JourneyGuardianViewProps) {
           <form onSubmit={handleStartJourney} className="space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-bold text-gray-700 block mb-1">Departure Location Name</label>
+                <label className="text-xs font-bold text-gray-700 block mb-1">
+                  Departure Location Name
+                </label>
                 <input
                   type="text"
                   value={fromName}
@@ -394,7 +425,9 @@ export function JourneyGuardianView({ dbUser }: JourneyGuardianViewProps) {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-gray-700 block mb-1">Destination Location Name</label>
+                <label className="text-xs font-bold text-gray-700 block mb-1">
+                  Destination Location Name
+                </label>
                 <input
                   type="text"
                   value={toName}
@@ -408,40 +441,52 @@ export function JourneyGuardianView({ dbUser }: JourneyGuardianViewProps) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-bold text-gray-700 block mb-1">Departure GPS (Lat, Lng)</label>
+                <label className="text-xs font-bold text-gray-700 block mb-1">
+                  Departure GPS (Lat, Lng)
+                </label>
                 <div className="grid grid-cols-2 gap-2">
                   <input
                     type="number"
                     step="0.0001"
                     value={startCoords.lat}
-                    onChange={(e) => setStartCoords({ ...startCoords, lat: parseFloat(e.target.value) })}
+                    onChange={(e) =>
+                      setStartCoords({ ...startCoords, lat: parseFloat(e.target.value) })
+                    }
                     className="w-full text-xs px-3 py-2 rounded-xl border border-gray-200"
                   />
                   <input
                     type="number"
                     step="0.0001"
                     value={startCoords.lng}
-                    onChange={(e) => setStartCoords({ ...startCoords, lng: parseFloat(e.target.value) })}
+                    onChange={(e) =>
+                      setStartCoords({ ...startCoords, lng: parseFloat(e.target.value) })
+                    }
                     className="w-full text-xs px-3 py-2 rounded-xl border border-gray-200"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-bold text-gray-700 block mb-1">Destination GPS (Lat, Lng)</label>
+                <label className="text-xs font-bold text-gray-700 block mb-1">
+                  Destination GPS (Lat, Lng)
+                </label>
                 <div className="grid grid-cols-2 gap-2">
                   <input
                     type="number"
                     step="0.0001"
                     value={destCoords.lat}
-                    onChange={(e) => setDestCoords({ ...destCoords, lat: parseFloat(e.target.value) })}
+                    onChange={(e) =>
+                      setDestCoords({ ...destCoords, lat: parseFloat(e.target.value) })
+                    }
                     className="w-full text-xs px-3 py-2 rounded-xl border border-gray-200"
                   />
                   <input
                     type="number"
                     step="0.0001"
                     value={destCoords.lng}
-                    onChange={(e) => setDestCoords({ ...destCoords, lng: parseFloat(e.target.value) })}
+                    onChange={(e) =>
+                      setDestCoords({ ...destCoords, lng: parseFloat(e.target.value) })
+                    }
                     className="w-full text-xs px-3 py-2 rounded-xl border border-gray-200"
                   />
                 </div>
@@ -504,17 +549,24 @@ export function JourneyGuardianView({ dbUser }: JourneyGuardianViewProps) {
                     <td className="py-3 px-4">{j.distance} km</td>
                     <td className="py-3 px-4">{j.duration} mins</td>
                     <td className="py-3 px-4">
-                      <span className={j.deviation_count > 0 ? "text-amber-600 font-bold" : "text-gray-500"}>
+                      <span
+                        className={
+                          j.deviation_count > 0 ? "text-amber-600 font-bold" : "text-gray-500"
+                        }
+                      >
                         {j.deviation_count}
                       </span>
                     </td>
                     <td className="py-3 px-4">
-                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${j.status === "Completed"
-                          ? "bg-emerald-50 text-emerald-700"
-                          : j.status === "Active"
-                            ? "bg-blue-50 text-blue-700"
-                            : "bg-gray-100 text-gray-600"
-                        }`}>
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                          j.status === "Completed"
+                            ? "bg-emerald-50 text-emerald-700"
+                            : j.status === "Active"
+                              ? "bg-blue-50 text-blue-700"
+                              : "bg-gray-100 text-gray-600"
+                        }`}
+                      >
                         {j.status}
                       </span>
                     </td>
@@ -533,4 +585,3 @@ export function JourneyGuardianView({ dbUser }: JourneyGuardianViewProps) {
     </div>
   );
 }
-

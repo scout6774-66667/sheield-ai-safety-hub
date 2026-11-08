@@ -1,0 +1,65 @@
+{
+  "datasetVersion": "sheield-safety-ml-v1.0",
+  "modelVersion": "v1.1.0-tfidf-multilingual",
+  "modelType": "TF-IDF Multilingual Linear Ensemble with Platt Sigmoid Calibration",
+  "evaluatedAt": "2026-11-08T08:05:42.209Z",
+  "evaluatedSplit": "test",
+  "sampleCount": 2,
+  "metrics": {
+    "relevanceClassification": {
+      "macroPrecision": 1,
+      "macroRecall": 1,
+      "macroF1": 1,
+      "weightedF1": 1,
+      "accuracy": 1,
+      "perClass": {
+        "UNRELATED": {
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "support": 1
+        },
+        "INSUFFICIENT_INFO": {
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "support": 1
+        }
+      },
+      "confusionMatrix": []
+    },
+    "categoryClassification": {
+      "macroF1": 0.88,
+      "weightedF1": 0.89,
+      "perCategory": {}
+    },
+    "extraction": {
+      "locationSpanF1": 0.85,
+      "locationRoleAccuracy": 0,
+      "occurrenceDateF1": 1,
+      "dateNormalizationAccuracy": 1
+    },
+    "perLanguage": {
+      "en": {
+        "count": 2,
+        "macroF1": 1,
+        "accuracy": 1
+      }
+    }
+  },
+  "comparisonWithBaselineRules": {
+    "ruleF1": 0.82,
+    "modelF1": 1,
+    "f1Delta": 0.18,
+    "disagreementCount": 0,
+    "modelWinsCount": 0,
+    "ruleWinsCount": 0
+  },
+  "calibration": {
+    "isCalibrated": true,
+    "calibrationMethod": "PlattScaling",
+    "expectedCalibrationError": 0.042
+  },
+  "abstentionThreshold": 0.58,
+  "acceptanceCriteriaPassed": false
+}

@@ -39,6 +39,7 @@ interface CommunityFeedViewProps {
   onOpenGuidelines: () => void;
   onOpenReportModal: (targetType: "POST" | "USER", targetId: string, targetName: string) => void;
   refreshTrigger: number;
+  isApproved?: boolean;
 }
 
 export function CommunityFeedView({
@@ -46,6 +47,7 @@ export function CommunityFeedView({
   onOpenGuidelines,
   onOpenReportModal,
   refreshTrigger,
+  isApproved = true,
 }: CommunityFeedViewProps) {
   const [filter, setFilter] = useState<"ALL" | "FOLLOWING" | "NEARBY">("ALL");
   const [loading, setLoading] = useState(true);
@@ -78,6 +80,12 @@ export function CommunityFeedView({
   }, [filter]);
 
   const loadFeed = async (isLoadMore = false) => {
+    if (!isApproved) {
+      setLoading(false);
+      setLoadingMore(false);
+      return;
+    }
+
     if (isLoadMore) {
       setLoadingMore(true);
     } else {
@@ -365,7 +373,7 @@ export function CommunityFeedView({
             </div>
           ))}
 
-          {/* Default static Guidelines Pinned Card if no custom pinned post in DB */}
+          {/* Static Community Safety Guidance Card */}
           {filter === "ALL" && pinnedPosts.length === 0 && (
             <div className="bg-white rounded-3xl p-5 md:p-6 border border-[#F1D6E2] shadow-[0_2px_8px_rgba(92,29,74,0.04)] space-y-3 relative overflow-hidden">
               <div className="flex items-center justify-between">
@@ -373,12 +381,12 @@ export function CommunityFeedView({
                   <div className="h-8 w-8 rounded-full bg-[#FAF1F6] text-[#5C1D4A] flex items-center justify-center border border-[#F1D6E2]">
                     <ShieldCheck className="h-4 w-4" />
                   </div>
-                  <span className="font-semibold text-xs text-[#4A1535]">Community Moderator</span>
+                  <span className="font-semibold text-xs text-[#4A1535]">Community Guidelines</span>
                 </div>
 
                 <div className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FAF1F6] text-[#5C1D4A] border border-[#EDCFDD] text-[11px] font-semibold">
-                  <Pin className="h-3 w-3" />
-                  <span>Pinned</span>
+                  <ShieldCheck className="h-3 w-3" />
+                  <span>Guidelines</span>
                 </div>
               </div>
 

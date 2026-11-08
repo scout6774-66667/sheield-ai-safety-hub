@@ -1,4 +1,5 @@
-import { ArrowRight, Newspaper, ExternalLink } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Newspaper } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 
 interface NewsItem {
@@ -24,6 +25,8 @@ export function SafetyNewsSidebarCard({
   loading,
   onViewAll,
 }: SafetyNewsSidebarCardProps) {
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+
   return (
     <div className="bg-white rounded-3xl p-5 md:p-6 border border-[#F1D6E2] shadow-[0_2px_8px_rgba(92,29,74,0.04)] space-y-4">
       {/* Top Header */}
@@ -55,6 +58,7 @@ export function SafetyNewsSidebarCard({
         ) : (
           articles.slice(0, 3).map((article) => {
             const timeAgo = formatDistanceToNow(new Date(article.publishedAt), { addSuffix: true });
+            const hasValidImage = article.thumbnailUrl && !failedImages[article.id];
 
             return (
               <div
@@ -63,10 +67,11 @@ export function SafetyNewsSidebarCard({
               >
                 {/* Permitted Thumbnail */}
                 <div className="h-16 w-16 rounded-xl overflow-hidden bg-[#FAF1F6] shrink-0 border border-[#EDCFDD] flex items-center justify-center text-[#5C1D4A]">
-                  {article.thumbnailUrl ? (
+                  {hasValidImage ? (
                     <img
-                      src={article.thumbnailUrl}
+                      src={article.thumbnailUrl!}
                       alt={article.title}
+                      onError={() => setFailedImages((prev) => ({ ...prev, [article.id]: true }))}
                       className="h-full w-full object-cover"
                     />
                   ) : (
@@ -82,7 +87,7 @@ export function SafetyNewsSidebarCard({
                   <div className="text-[11px] text-[#8B5B7D] truncate">
                     <span>{article.sourceName}</span>
                     <span> • </span>
-                    <span>Published {timeAgo}</span>
+                    <span>{timeAgo}</span>
                   </div>
                   <div className="pt-0.5">
                     <a

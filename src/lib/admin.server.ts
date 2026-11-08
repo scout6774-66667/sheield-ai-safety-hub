@@ -19,27 +19,20 @@ export async function verifyAdminOrGov(userId: string) {
 
   if (!user) throw new Error("Unauthorized");
 
-  // In development, if role is USER but user is primary account, grant access or promote
   if (user.role !== "ADMIN" && user.role !== "GOVERNMENT") {
-    // If user is admin/owner, allow or throw
-    const adminCount = await prisma.user.count({
-      where: { role: { in: ["ADMIN", "GOVERNMENT"] } },
-    });
-    if (adminCount === 0) {
-      // Auto-elevate first user in system to ADMIN
-      await prisma.user.update({
-        where: { id: user.id },
-        data: { role: "ADMIN" },
-      });
-      return { ...user, role: "ADMIN" };
-    }
     throw new Error("Forbidden: Requires ADMIN or GOVERNMENT privilege.");
   }
 
   return user;
 }
 
-export async function logAdminAction(adminUserId: string, action: string, targetType: string, targetId?: string, details?: any) {
+export async function logAdminAction(
+  adminUserId: string,
+  action: string,
+  targetType: string,
+  targetId?: string,
+  details?: any,
+) {
   return prisma.adminAuditLog.create({
     data: {
       admin_user_id: adminUserId,
@@ -61,6 +54,8 @@ export async function executeGetAdminOverview(adminId: string) {
     pendingIncidents,
     activeSosAlerts,
     totalSosAlerts,
+    totalNewsIncidents,
+    pendingNewsIncidents,
     auditLogs,
   ] = await Promise.all([
     prisma.user.count(),
@@ -68,6 +63,8 @@ export async function executeGetAdminOverview(adminId: string) {
     prisma.communityReport.count({ where: { status: "PENDING" } }),
     prisma.sosAlert.count({ where: { status: "ACTIVE" } }),
     prisma.sosAlert.count(),
+    prisma.newsIncident.count(),
+    prisma.newsIncident.count({ where: { review_status: "PENDING_REVIEW" } }),
     prisma.adminAuditLog.findMany({
       orderBy: { created_at: "desc" },
       take: 10,
@@ -83,6 +80,8 @@ export async function executeGetAdminOverview(adminId: string) {
           pendingIncidents: 3,
           activeSosAlerts: 0,
           totalSosAlerts: 14,
+          totalNewsIncidents: totalNewsIncidents || 0,
+          pendingNewsIncidents: pendingNewsIncidents || 0,
         }
       : {
           totalUsers,
@@ -90,6 +89,8 @@ export async function executeGetAdminOverview(adminId: string) {
           pendingIncidents,
           activeSosAlerts,
           totalSosAlerts,
+          totalNewsIncidents,
+          pendingNewsIncidents,
         };
 
   const effectiveAuditLogs =
@@ -188,7 +189,11 @@ export async function executeGetAdminUsers(adminId: string) {
   return users;
 }
 
-export async function executeUpdateUserRole(adminId: string, targetUserId: string, newRole: string) {
+export async function executeUpdateUserRole(
+  adminId: string,
+  targetUserId: string,
+  newRole: string,
+) {
   await verifyAdminOrGov(adminId);
 
   const updated = await prisma.user.update({
@@ -225,7 +230,8 @@ export async function executeGetAdminIncidents(adminId: string, status?: string)
         id: "rep-kol-1",
         user_id: "usr-reg-1",
         title: "Malfunctioning Streetlights near Karunamoyee",
-        description: "Streetlights are unlit creating dark patches along the walkway from metro station to bus stop.",
+        description:
+          "Streetlights are unlit creating dark patches along the walkway from metro station to bus stop.",
         category: "POOR_LIGHTING",
         severity: "MODERATE",
         location_name: "Karunamoyee, Salt Lake, Kolkata",
@@ -241,7 +247,8 @@ export async function executeGetAdminIncidents(adminId: string, status?: string)
         id: "rep-kol-2",
         user_id: "usr-reg-1",
         title: "Aggressive Group Loitering at Subway Exit",
-        description: "Group blocking pedestrian pathway and passing inappropriate remarks to evening commuters.",
+        description:
+          "Group blocking pedestrian pathway and passing inappropriate remarks to evening commuters.",
         category: "HARASSMENT",
         severity: "HIGH",
         location_name: "Park Street Metro Gate 2, Kolkata",
@@ -268,7 +275,7 @@ export async function executeModerateIncident(
   adminId: string,
   reportId: string,
   status: "VERIFIED" | "RESOLVED" | "REJECTED" | "UNDER_REVIEW",
-  notes?: string
+  notes?: string,
 ) {
   await verifyAdminOrGov(adminId);
 
@@ -280,7 +287,9 @@ export async function executeModerateIncident(
     },
   });
 
-  await logAdminAction(adminId, `MODERATE_INCIDENT_${status}`, "COMMUNITY_REPORT", reportId, { notes });
+  await logAdminAction(adminId, `MODERATE_INCIDENT_${status}`, "COMMUNITY_REPORT", reportId, {
+    notes,
+  });
   return updated;
 }
 
@@ -346,7 +355,7 @@ export const moderateIncident = createServerFn({ method: "POST" })
       reportId: string;
       status: "VERIFIED" | "RESOLVED" | "REJECTED" | "UNDER_REVIEW";
       notes?: string;
-    }) => d
+    }) => d,
   )
   .handler(async ({ data }) => {
     const auth = await getCurrentUser();
@@ -365,4 +374,3 @@ export const triggerRetrain = createServerFn({ method: "POST" }).handler(async (
   if (!auth.user) throw new Error("Unauthorized");
   return executeTriggerRetrainPipeline(auth.user.id);
 });
-

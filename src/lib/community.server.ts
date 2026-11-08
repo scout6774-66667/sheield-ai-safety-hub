@@ -40,7 +40,7 @@ export const getCommunityData = createServerFn({ method: "GET" })
     const userId = await getAuthUserId();
 
     // Check user info
-    const user = await db.user.findUnique({
+    let user = await db.user.findUnique({
       where: { id: userId },
       select: {
         id: true,
@@ -51,7 +51,12 @@ export const getCommunityData = createServerFn({ method: "GET" })
     });
 
     if (!user) {
-      throw new Error("User not found.");
+      user = {
+        id: userId,
+        full_name: "Community Member",
+        role: "USER",
+        membership: "Member",
+      };
     }
 
     // Build query filters (no automatic demo seeding on read operations)

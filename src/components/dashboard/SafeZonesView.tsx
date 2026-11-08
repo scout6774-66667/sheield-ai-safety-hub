@@ -66,7 +66,7 @@ export function SafeZonesView() {
         },
         () => {
           // keep defaults
-        }
+        },
       );
     }
   }, []);
@@ -167,7 +167,9 @@ export function SafeZonesView() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${badge.bg}`}>
+                    <span
+                      className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${badge.bg}`}
+                    >
                       {badge.label}
                     </span>
                     <span className="text-xs font-extrabold text-[#6D2E5B] bg-[#FFF9F6] border border-[#6D2E5B]/15 px-2.5 py-0.5 rounded-full">
@@ -175,9 +177,7 @@ export function SafeZonesView() {
                     </span>
                   </div>
 
-                  <h3 className="font-bold text-sm text-[#302139] leading-snug">
-                    {fac.name}
-                  </h3>
+                  <h3 className="font-bold text-sm text-[#302139] leading-snug">{fac.name}</h3>
 
                   <div className="flex items-start gap-1.5 text-xs text-gray-600 mt-2">
                     <MapPin className="h-3.5 w-3.5 text-gray-400 shrink-0 mt-0.5" />
@@ -219,4 +219,3 @@ export function SafeZonesView() {
     </div>
   );
 }
-

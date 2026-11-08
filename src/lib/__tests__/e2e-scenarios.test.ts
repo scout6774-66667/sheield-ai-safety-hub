@@ -5,7 +5,9 @@ import {
   comparePassword,
   signJWT,
   verifyJWT,
+  getSessionCookieOptions,
 } from "../auth.server.ts";
+import { validateLocalRedirectPath } from "../auth-navigation.ts";
 import { enforceRateLimit } from "../rate-limit.server.ts";
 import {
   calculateHaversineDistance,
@@ -49,7 +51,7 @@ test("Scenario A: Authentication & Profile Security", async () => {
       enforceRateLimit(testKey, { maxRequests: 2, windowMs: 10000 });
     },
     /Too many requests/i,
-    "Third request exceeding limit must throw rate limit error"
+    "Third request exceeding limit must throw rate limit error",
   );
 });
 
@@ -63,24 +65,48 @@ test("Scenario B: Journey Monitoring Telemetry & Corridor Deviation", () => {
 
   // 1. Haversine distance
   const totalDistance = calculateHaversineDistance(startLat, startLng, destLat, destLng);
-  assert.ok(totalDistance > 2.0 && totalDistance < 5.0, `Total distance should be ~2.6km, got: ${totalDistance}`);
+  assert.ok(
+    totalDistance > 2.0 && totalDistance < 5.0,
+    `Total distance should be ~2.6km, got: ${totalDistance}`,
+  );
 
   // 2. Normal movement along the corridor
   const midLat = (startLat + destLat) / 2;
   const midLng = (startLng + destLng) / 2;
-  const normalDeviation = calculateCorridorDeviation(midLat, midLng, startLat, startLng, destLat, destLng);
+  const normalDeviation = calculateCorridorDeviation(
+    midLat,
+    midLng,
+    startLat,
+    startLng,
+    destLat,
+    destLng,
+  );
   assert.ok(normalDeviation < 0.2, `Midpoint deviation should be near 0, got: ${normalDeviation}`);
 
   // 3. Significant off-route deviation (2km eastward deviation)
   const deviatedLat = midLat;
   const deviatedLng = midLng + 0.05; // ~5km east
-  const offRouteDeviation = calculateCorridorDeviation(deviatedLat, deviatedLng, startLat, startLng, destLat, destLng);
-  assert.ok(offRouteDeviation > 1.5, `Off-route coordinate should trigger > 1.5km deviation alert, got: ${offRouteDeviation}`);
+  const offRouteDeviation = calculateCorridorDeviation(
+    deviatedLat,
+    deviatedLng,
+    startLat,
+    startLng,
+    destLat,
+    destLng,
+  );
+  assert.ok(
+    offRouteDeviation > 1.5,
+    `Off-route coordinate should trigger > 1.5km deviation alert, got: ${offRouteDeviation}`,
+  );
 
   // 4. Prolonged stop detection
   const pastPingTime = new Date(Date.now() - 15 * 60 * 1000); // 15 mins ago
   const isStop = detectProlongedStop(midLat, midLng, pastPingTime, midLat, midLng, new Date(), 10);
-  assert.equal(isStop, true, "Stagnant location exceeding 10 min threshold should flag prolonged stop");
+  assert.equal(
+    isStop,
+    true,
+    "Stagnant location exceeding 10 min threshold should flag prolonged stop",
+  );
 });
 
 test("Scenario C: Emergency SOS & Trigger Logic", () => {
@@ -96,23 +122,35 @@ test("Scenario C: Emergency SOS & Trigger Logic", () => {
     phone: "+91 98765 43210",
     relation: "Mother",
   };
-  assert.ok(testContact.phone.startsWith("+91"), "Emergency phone number should include country code");
+  assert.ok(
+    testContact.phone.startsWith("+91"),
+    "Emergency phone number should include country code",
+  );
 });
 
 test("Scenario D: Incident Reporting & NLP Classification", () => {
   // 1. Critical Attack
-  const criticalAnalysis = analyzeIncidentText("A man attacked me with a knife near the metro station exit.");
+  const criticalAnalysis = analyzeIncidentText(
+    "A man attacked me with a knife near the metro station exit.",
+  );
   assert.equal(criticalAnalysis.suggestedSeverity, "CRITICAL");
   assert.equal(criticalAnalysis.requiresEmergencyEscalation, true);
-  assert.ok(criticalAnalysis.threatKeywordsDetected.includes("knife") || criticalAnalysis.threatKeywordsDetected.includes("attacked"));
+  assert.ok(
+    criticalAnalysis.threatKeywordsDetected.includes("knife") ||
+      criticalAnalysis.threatKeywordsDetected.includes("attacked"),
+  );
 
   // 2. Harassment
-  const harassmentAnalysis = analyzeIncidentText("Two men were stalking and following me down the dark alley.");
+  const harassmentAnalysis = analyzeIncidentText(
+    "Two men were stalking and following me down the dark alley.",
+  );
   assert.equal(harassmentAnalysis.suggestedSeverity, "HIGH");
   assert.equal(harassmentAnalysis.suggestedCategory, "HARASSMENT");
 
   // 3. Poor Infrastructure
-  const infraAnalysis = analyzeIncidentText("The streetlights are broken and completely dark near the park entrance.");
+  const infraAnalysis = analyzeIncidentText(
+    "The streetlights are broken and completely dark near the park entrance.",
+  );
   assert.equal(infraAnalysis.suggestedSeverity, "MODERATE");
   assert.equal(infraAnalysis.suggestedCategory, "POOR_LIGHTING");
 });
@@ -138,19 +176,32 @@ test("Scenario F: Admin Role-Based Access Control & Governance", async () => {
   assert.equal(adminProfile.email, "demo@sheield.ai");
 
   // Non-existent or unauthorized user rejection
-  await assert.rejects(
-    async () => {
-      await verifyAdminOrGov("unauthorized-user-id-999");
-    },
-    /Unauthorized|Forbidden/
-  );
+  await assert.rejects(async () => {
+    await verifyAdminOrGov("unauthorized-user-id-999");
+  }, /Unauthorized|Forbidden/);
+
+  // Return-to path validation (SSRF / Open-Redirect Prevention)
+  assert.equal(validateLocalRedirectPath("/admin"), "/admin");
+  assert.equal(validateLocalRedirectPath("/dashboard"), "/dashboard");
+  assert.equal(validateLocalRedirectPath("https://attacker.com"), "/dashboard");
+  assert.equal(validateLocalRedirectPath("//attacker.com"), "/dashboard");
+  assert.equal(validateLocalRedirectPath("/\\attacker.com"), "/dashboard");
+  assert.equal(validateLocalRedirectPath("javascript:alert(1)"), "/dashboard");
+  assert.equal(validateLocalRedirectPath(null), "/dashboard");
+
+  // Session cookie attributes for secure transmission
+  const cookieOpts = getSessionCookieOptions(86400);
+  assert.equal(cookieOpts.httpOnly, true);
+  assert.equal(cookieOpts.path, "/");
+  assert.equal(cookieOpts.sameSite, "lax");
 });
 
 test("Scenario G: AI Prediction Engine & Genuine Machine Learning Pipeline", async () => {
   // 1. Check Model Metadata & Metrics
   const metrics = await fetchModelEvaluationMetrics();
   const accuracy = metrics.evaluation_metrics?.accuracy ?? metrics.accuracy;
-  const featureCount = metrics.dataset_statistics?.feature_count ?? metrics.datasetStatistics?.featureCount;
+  const featureCount =
+    metrics.dataset_statistics?.feature_count ?? metrics.datasetStatistics?.featureCount;
   assert.ok(accuracy > 0.75, `Holdout accuracy should exceed 75%, got: ${accuracy}`);
   assert.ok(featureCount === 14, "Model should be trained on exactly 14 contextual features");
 

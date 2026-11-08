@@ -256,7 +256,7 @@ export const getSafetyIntelligenceData = createServerFn({ method: "GET" })
   });
 
 // ---------------------------------------------------------------------------
-// 2. Server Function: Plan A Safer Route
+// 2. Server Function: Plan A Safer Route (Stage 3 Journey & Advisory Matching)
 // ---------------------------------------------------------------------------
 export const planSaferRoute = createServerFn({ method: "POST" })
   .validator((data: unknown) => {
@@ -276,17 +276,11 @@ export const planSaferRoute = createServerFn({ method: "POST" })
         from: data.from,
         to: data.to,
         travelMode: data.travelMode,
+        fromCoords: data.fromCoords,
+        toCoords: data.toCoords,
       });
 
-      return {
-        success: true,
-        from: result.from,
-        to: result.to,
-        travelMode: result.travelMode,
-        routes: result.routes,
-        dataAvailability: result.dataAvailability,
-        limitations: result.limitations,
-      };
+      return result;
     } catch (err: unknown) {
       console.error("Route planning error:", err);
       const msg = err instanceof Error ? err.message : String(err);
@@ -294,4 +288,25 @@ export const planSaferRoute = createServerFn({ method: "POST" })
         msg || "Failed to calculate route safety. Please check the addresses and try again.",
       );
     }
+  });
+
+// ---------------------------------------------------------------------------
+// 3. Server Function: Search & Resolve Place Candidates (Ambiguity Resolution)
+// ---------------------------------------------------------------------------
+export const searchPlaceCandidates = createServerFn({ method: "POST" })
+  .validator((data: unknown) => {
+    const payload =
+      data && typeof data === "object" && "data" in data
+        ? (data as Record<string, unknown>).data
+        : data;
+    const query = typeof payload === "string" ? payload : (payload as any)?.query;
+    if (!query || typeof query !== "string" || query.trim().length < 2) {
+      return { query: "" };
+    }
+    return { query: query.trim() };
+  })
+  .handler(async ({ data }) => {
+    if (!data.query) return [];
+    const { resolvePlaceCandidates } = await import("./safety-routing.ts");
+    return await resolvePlaceCandidates(data.query);
   });

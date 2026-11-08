@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { AreaSafetyAssessmentCard } from "./safety-intelligence/AreaSafetyAssessmentCard";
 import { KeyInsightsCard } from "./safety-intelligence/KeyInsightsCard";
 import { CurrentConditionsCard } from "./safety-intelligence/CurrentConditionsCard";
@@ -12,6 +12,8 @@ import {
   planSaferRoute,
   DEFAULT_SAFETY_FACTOR_WEIGHTS,
 } from "@/lib/safety-intelligence.server";
+import { getReportedIncidentsForMap } from "@/lib/news-incident-admin.server";
+import type { ReportedIncidentMapItem } from "@/lib/incident-extraction-types";
 import type {
   SafetyIntelligencePayload,
   NearbyInsight,
@@ -28,6 +30,11 @@ import {
   CheckCircle2,
   X,
   Compass,
+  Newspaper,
+  ExternalLink,
+  ChevronRight,
+  Shield,
+  Clock,
 } from "lucide-react";
 
 interface SafetyIntelligenceViewProps {
@@ -247,6 +254,53 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
     };
   }, [timeFilter, activeCoords, selectedAreaName, loadData]);
 
+  // Stage 2: Reported Safety News Incidents
+  const [reportedIncidents, setReportedIncidents] = useState<ReportedIncidentMapItem[]>([]);
+  const [selectedReportedIncidentId, setSelectedReportedIncidentId] = useState<string | null>(null);
+  const [newsCategoryFilter, setNewsCategoryFilter] = useState("ALL");
+  const [newsRecencyFilter, setNewsRecencyFilter] = useState<"ALL" | "RECENT_30" | "RECENT_90">(
+    "RECENT_90",
+  );
+  const [isReportedLoading, setIsReportedLoading] = useState(false);
+  const [journeyResult, setJourneyResult] = useState<any>(null);
+  const routeSearchSequenceRef = useRef(0);
+
+  const loadReportedIncidents = useCallback(async () => {
+    try {
+      setIsReportedLoading(true);
+      const maxAgeDays =
+        newsRecencyFilter === "RECENT_30" ? 30 : newsRecencyFilter === "RECENT_90" ? 90 : 0;
+      const items = await getReportedIncidentsForMap({
+        data: {
+          category: newsCategoryFilter !== "ALL" ? newsCategoryFilter : undefined,
+          maxAgeDays,
+        },
+      });
+      setReportedIncidents(items || []);
+    } catch (err: any) {
+      console.warn("Notice: Failed to fetch reported map incidents:", err?.message || err);
+    } finally {
+      setIsReportedLoading(false);
+    }
+  }, [newsCategoryFilter, newsRecencyFilter]);
+
+  useEffect(() => {
+    loadReportedIncidents();
+  }, [loadReportedIncidents]);
+
+  const localityIncidents = useMemo(
+    () => reportedIncidents.filter((i) => i.precision === "LOCALITY" || i.precision === "UNKNOWN"),
+    [reportedIncidents],
+  );
+
+  const regionalAdvisories = useMemo(
+    () =>
+      reportedIncidents.filter(
+        (i) => i.precision === "CITY" || i.precision === "DISTRICT" || i.precision === "STATE",
+      ),
+    [reportedIncidents],
+  );
+
   // Handle browser geolocation detection
   const handleDetectLocation = () => {
     if (!navigator.geolocation) {
@@ -295,37 +349,53 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
     }
   };
 
-  // Safe Route Calculation Handler
+  // Safe Route Calculation Handler with Race-Condition Guard & Stage 3 Advisory Integration
   const handlePlanRoute = async ({
     from,
     to,
     mode,
+    fromCoords,
+    toCoords,
   }: {
     from: string;
     to: string;
     mode: TravelMode;
+    fromCoords?: { lat: number; lng: number };
+    toCoords?: { lat: number; lng: number };
   }) => {
     setIsPlanningRoute(true);
+    const currentSeq = ++routeSearchSequenceRef.current;
     try {
       const res = await planSaferRoute({
-        data: { from, to, travelMode: mode },
+        data: { from, to, travelMode: mode, fromCoords, toCoords },
       });
 
+      // Ignore stale responses if user triggered another search in the meantime
+      if (currentSeq !== routeSearchSequenceRef.current) return;
+
       if (res && res.routes && res.routes.length > 0) {
+        setJourneyResult(res);
         setData((prev) => ({
           ...prev,
           routes: res.routes as RouteOption[],
         }));
-        setActiveRouteId(res.routes[0].id);
-        toast.success(`Found ${res.routes.length} verified safe route alternative(s) for ${mode}`);
+        const preferredId =
+          (res as any).recommendedRouteId || (res as any).fastestRouteId || res.routes[0].id;
+        setActiveRouteId(preferredId);
+        toast.success(
+          `Found ${res.routes.length} real route alternative(s) for ${mode}. ${(res as any).tradeoffExplanation || ""}`,
+        );
       } else {
-        toast.error("No verified routes found for the given locations.");
+        toast.error("No navigable routes found for the given locations.");
       }
     } catch (err: unknown) {
+      if (currentSeq !== routeSearchSequenceRef.current) return;
       const msg = err instanceof Error ? err.message : String(err);
       toast.error(msg || "Failed to calculate route safety");
     } finally {
-      setIsPlanningRoute(false);
+      if (currentSeq === routeSearchSequenceRef.current) {
+        setIsPlanningRoute(false);
+      }
     }
   };
 
@@ -456,6 +526,9 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
             mapFeatures={data.mapFeatures}
             routes={data.routes}
             userLocation={data.userLocation}
+            reportedIncidents={localityIncidents}
+            selectedReportedIncidentId={selectedReportedIncidentId || undefined}
+            onSelectReportedIncident={(id) => setSelectedReportedIncidentId(id)}
           />
         </div>
         <div className="lg:col-span-4">
@@ -463,6 +536,211 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
             insights={data.nearbyInsights}
             onSelectInsight={handleSelectInsight}
           />
+        </div>
+      </div>
+
+      {/* 3B. Reported News Intelligence: Confirmed & Reviewed Safety Reports */}
+      <div className="bg-[#FFFEFD] rounded-[22px] border border-[#F0E4E9] shadow-[0_4px_20px_-4px_rgba(110,45,98,0.05)] p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F0E4E9] pb-3.5">
+          <div className="flex items-center gap-2.5">
+            <div className="h-9 w-9 rounded-xl bg-purple-50 text-[#6E2D62] flex items-center justify-center border border-purple-200">
+              <Newspaper className="h-4.5 w-4.5" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h3 className="font-serif font-bold text-sm text-[#54204E]">
+                  Verified Safety News Reporting
+                </h3>
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E8F8F0] text-[#26B875] border border-[#C6EFD9]">
+                  {reportedIncidents.length} Confirmed
+                </span>
+                {localityIncidents.length > 0 && (
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-50 text-[#6E2D62] border border-purple-200">
+                    {localityIncidents.length} on Map
+                  </span>
+                )}
+              </div>
+              <p className="text-[11px] text-[#817180] mt-0.5">
+                Incidents extracted from verified press coverage, independently geocoded and
+                confirmed by administrators.
+              </p>
+            </div>
+          </div>
+
+          {/* Filter Pills */}
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              value={newsCategoryFilter}
+              onChange={(e) => setNewsCategoryFilter(e.target.value)}
+              className="text-xs bg-white border border-[#F0E4E9] rounded-xl px-2.5 py-1.5 font-medium text-[#54204E] focus:outline-hidden focus:ring-1 focus:ring-[#6E2D62]"
+            >
+              <option value="ALL">All Categories</option>
+              <option value="SEXUAL_ASSAULT">Sexual Assault</option>
+              <option value="HARASSMENT_STALKING">Harassment &amp; Stalking</option>
+              <option value="DOMESTIC_DOWRY">Domestic &amp; Dowry</option>
+              <option value="KIDNAPPING_TRAFFICKING">Kidnapping &amp; Trafficking</option>
+              <option value="HOMICIDE_VIOLENCE">Homicide &amp; Violence</option>
+              <option value="CYBER_HARASSMENT">Cyber Harassment</option>
+              <option value="OTHER">Other Incidents</option>
+            </select>
+
+            <div className="flex items-center gap-1 bg-[#FAF5F2] p-0.5 rounded-xl border border-[#F0E4E9]">
+              {(
+                [
+                  { id: "RECENT_30", label: "Last 30 Days" },
+                  { id: "RECENT_90", label: "Last 90 Days" },
+                  { id: "ALL", label: "All Time" },
+                ] as const
+              ).map((f) => (
+                <button
+                  key={f.id}
+                  onClick={() => setNewsRecencyFilter(f.id)}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${
+                    newsRecencyFilter === f.id
+                      ? "bg-[#6E2D62] text-white shadow-xs"
+                      : "text-gray-600 hover:text-gray-900"
+                  }`}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+
+            <button
+              onClick={() => loadReportedIncidents()}
+              disabled={isReportedLoading}
+              className="p-1.5 rounded-xl border border-[#F0E4E9] bg-white text-[#6E2D62] hover:bg-[#FDF4F7] cursor-pointer disabled:opacity-50"
+              title="Refresh News Incidents"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${isReportedLoading ? "animate-spin" : ""}`} />
+            </button>
+          </div>
+        </div>
+
+        {/* Regional Broad Advisories (City / District / State) */}
+        {regionalAdvisories.length > 0 && (
+          <div className="p-3 bg-blue-50/60 rounded-xl border border-blue-200 text-xs space-y-2">
+            <div className="flex items-center gap-2 text-blue-900 font-bold">
+              <Info className="h-4 w-4 text-blue-700 shrink-0" />
+              <span>Regional City-Wide Advisories (Not pinned to specific street locations):</span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+              {regionalAdvisories.map((adv) => (
+                <div
+                  key={adv.id}
+                  className="bg-white p-2.5 rounded-lg border border-blue-100 text-[11px] space-y-1"
+                >
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="font-bold text-[#6E2D62] uppercase text-[9px] px-1.5 py-0.2 bg-purple-50 rounded-md">
+                      {adv.categoryLabel}
+                    </span>
+                    <span className="text-gray-400 text-[10px]">
+                      {adv.incidentDateStart
+                        ? `Occurred ${new Date(adv.incidentDateStart).toLocaleDateString()}`
+                        : `Published ${new Date(adv.articlePublishedAt).toLocaleDateString()}`}
+                    </span>
+                  </div>
+                  <p className="text-gray-800 font-medium line-clamp-2">{adv.summary}</p>
+                  <div className="flex items-center justify-between pt-1 border-t border-gray-100 text-[10px]">
+                    <span className="text-blue-800 font-semibold">
+                      {adv.displayLocation} (City-wide notification)
+                    </span>
+                    <a
+                      href={adv.primarySourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#6E2D62] hover:underline flex items-center gap-0.5 font-bold"
+                    >
+                      <span>{adv.primarySourceName}</span>
+                      <ExternalLink className="h-2.5 w-2.5" />
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Locality Incident Grid */}
+        {localityIncidents.length === 0 ? (
+          <div className="p-6 text-center text-xs text-gray-500 bg-[#FAF5F2] rounded-xl border border-[#F0E4E9]">
+            <p>
+              No verified locality-level incidents found for the selected category and timeframe.
+            </p>
+            <p className="text-[11px] text-gray-400 mt-1">
+              Administrators review and confirm new reported incidents as articles are ingested.
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            {localityIncidents.map((inc) => {
+              const isSelected = selectedReportedIncidentId === inc.id;
+              return (
+                <div
+                  key={inc.id}
+                  onClick={() => {
+                    setSelectedReportedIncidentId(inc.id);
+                    toast.info(`Focused map on: ${inc.displayLocation}`);
+                  }}
+                  className={`p-3 rounded-xl border transition-all cursor-pointer flex flex-col justify-between space-y-2 ${
+                    isSelected
+                      ? "bg-purple-50/70 border-[#6E2D62] shadow-sm ring-1 ring-[#6E2D62]"
+                      : "bg-white border-[#F0E4E9] hover:border-[#6E2D62]/40"
+                  }`}
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase bg-purple-50 text-[#6E2D62] border border-purple-200">
+                        {inc.categoryLabel}
+                      </span>
+                      <span className="text-[10px] text-gray-400">
+                        {inc.incidentDateStart
+                          ? new Date(inc.incidentDateStart).toLocaleDateString()
+                          : `Pub. ${new Date(inc.articlePublishedAt).toLocaleDateString()}`}
+                      </span>
+                    </div>
+
+                    <h4 className="font-bold text-xs text-[#54204E] line-clamp-2 leading-snug">
+                      {inc.summary}
+                    </h4>
+
+                    <div className="flex items-center gap-1 text-[11px] text-[#817180]">
+                      <MapPin className="h-3 w-3 text-[#6E2D62] shrink-0" />
+                      <span className="font-medium truncate">{inc.displayLocation}</span>
+                    </div>
+                  </div>
+
+                  <div className="pt-2 border-t border-gray-100 flex items-center justify-between text-[10px]">
+                    <span className="text-gray-500 font-medium">
+                      Source: {inc.primarySourceName}
+                    </span>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedReportedIncidentId(inc.id);
+                        toast.info(`Inspecting ${inc.displayLocation} on map`);
+                      }}
+                      className="font-bold text-[#6E2D62] hover:underline flex items-center gap-0.5"
+                    >
+                      <span>Locate</span>
+                      <ChevronRight className="h-3 w-3" />
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Legal & Safety Disclosure */}
+        <div className="p-3 bg-[#FAF5F2] rounded-xl border border-[#F0E4E9] text-[10px] text-gray-600 leading-relaxed flex items-start gap-2">
+          <Info className="h-3.5 w-3.5 text-[#6E2D62] shrink-0 mt-0.5" />
+          <span>
+            <strong>Safety &amp; Legal Notice:</strong> News reporting provides incomplete coverage
+            and an absence of reports does not establish safety. Reports reflect official
+            allegations or news reporting under administrative review, not judicial convictions. All
+            coordinates indicate confirmed approximate localities, not exact crime scenes.
+          </span>
         </div>
       </div>
 
@@ -482,10 +760,17 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
             activeRouteId={activeRouteId}
             onSelectRoute={(id) => {
               setActiveRouteId(id);
-              toast.success(
-                `Selected ${id === "recommended-safest" ? "Recommended Safest Route" : id}`,
-              );
+              const selected = data.routes.find((r) => r.id === id);
+              toast.success(`Selected ${selected?.title || id}`);
             }}
+            onSelectIncident={(id) => {
+              setSelectedReportedIncidentId(id);
+              toast.info(`Focused on incident report #${id.slice(0, 8)} on map`);
+            }}
+            selectedIncidentId={selectedReportedIncidentId}
+            tradeoffExplanation={journeyResult?.tradeoffExplanation}
+            incidentServiceStatus={journeyResult?.incidentServiceStatus}
+            incidentServiceNotice={journeyResult?.incidentServiceNotice}
           />
         </div>
         <div className="lg:col-span-4">

@@ -271,3 +271,240 @@ test("News Feed - Gracefully handles empty database and missing provider", () =>
   assert.equal(emptyResponse.articles.length, 0);
   assert.equal(emptyResponse.emptyStateMessage, "No news available yet.");
 });
+
+test("Membership Workflow - Submission validation and duplicate prevention", () => {
+  type MembershipStatus = "NOT_APPLIED" | "PENDING" | "APPROVED" | "REJECTED" | "SUSPENDED";
+
+  interface ApplicationInput {
+    displayName: string;
+    statement: string;
+    guidelinesAccepted: boolean;
+    eligibilityDeclared: boolean;
+  }
+
+  function validateApplication(input: ApplicationInput, currentStatus: MembershipStatus) {
+    if (currentStatus === "APPROVED") {
+      return { success: true, status: "APPROVED", message: "You are already an approved member." };
+    }
+    if (currentStatus === "PENDING") {
+      return {
+        success: true,
+        status: "PENDING",
+        message: "Your application is already submitted and under moderator review.",
+      };
+    }
+    if (currentStatus === "SUSPENDED") {
+      throw new Error(
+        "Your account has been suspended from Her Community. Contact safety support.",
+      );
+    }
+
+    if (!input.displayName || input.displayName.trim().length < 2) {
+      throw new Error("Display name must be at least 2 characters");
+    }
+    if (!input.statement || input.statement.trim().length < 20) {
+      throw new Error("Statement must be at least 20 characters");
+    }
+    if (!input.eligibilityDeclared) {
+      throw new Error("You must confirm the community eligibility declaration.");
+    }
+    if (!input.guidelinesAccepted) {
+      throw new Error("You must review and agree to community safety guidelines.");
+    }
+
+    return {
+      success: true,
+      status: "PENDING" as MembershipStatus,
+      message: "Application submitted for moderator review.",
+    };
+  }
+
+  // 1. Missing declaration
+  assert.throws(
+    () =>
+      validateApplication(
+        {
+          displayName: "Priya",
+          statement: "I travel daily on the south Kolkata metro corridor.",
+          guidelinesAccepted: true,
+          eligibilityDeclared: false,
+        },
+        "NOT_APPLIED",
+      ),
+    /confirm the community eligibility declaration/i,
+  );
+
+  // 2. Too short statement (<20 chars)
+  assert.throws(
+    () =>
+      validateApplication(
+        {
+          displayName: "Priya",
+          statement: "Need access.",
+          guidelinesAccepted: true,
+          eligibilityDeclared: true,
+        },
+        "NOT_APPLIED",
+      ),
+    /at least 20 characters/i,
+  );
+
+  // 3. Valid submission transitions to PENDING
+  const validSubmission = validateApplication(
+    {
+      displayName: "Priya S.",
+      statement: "I travel daily on the south Kolkata metro corridor and want to coordinate.",
+      guidelinesAccepted: true,
+      eligibilityDeclared: true,
+    },
+    "NOT_APPLIED",
+  );
+  assert.equal(validSubmission.status, "PENDING");
+
+  // 4. Duplicate submission while PENDING is safely recognized
+  const duplicateSubmission = validateApplication(
+    {
+      displayName: "Priya S.",
+      statement: "I travel daily on the south Kolkata metro corridor and want to coordinate.",
+      guidelinesAccepted: true,
+      eligibilityDeclared: true,
+    },
+    "PENDING",
+  );
+  assert.equal(duplicateSubmission.status, "PENDING");
+  assert.match(duplicateSubmission.message, /already submitted/i);
+
+  // 5. Suspended member cannot submit new application
+  assert.throws(
+    () =>
+      validateApplication(
+        {
+          displayName: "SuspendedUser",
+          statement: "I want to rejoin after breaking community rules in my posts.",
+          guidelinesAccepted: true,
+          eligibilityDeclared: true,
+        },
+        "SUSPENDED",
+      ),
+    /account has been suspended/i,
+  );
+});
+
+test("Membership Workflow - Moderator permissions and self-approval protection", () => {
+  function reviewApplication(
+    actor: { id: string; role: string; isModerator: boolean },
+    targetUserId: string,
+    decision: "APPROVED" | "REJECTED" | "SUSPENDED",
+    notes?: string,
+  ) {
+    const isMod = actor.role === "ADMIN" || actor.role === "MODERATOR" || actor.isModerator;
+    if (!isMod) {
+      throw new Error("Forbidden: Moderator privileges required.");
+    }
+
+    // Protection against self-elevation / self-review
+    if (actor.id === targetUserId) {
+      throw new Error("Moderators cannot modify their own membership record.");
+    }
+
+    return {
+      success: true,
+      updatedStatus: decision,
+      auditLog: {
+        reviewerId: actor.id,
+        targetUserId,
+        decision,
+        notes: notes || null,
+        timestamp: new Date().toISOString(),
+      },
+    };
+  }
+
+  // 1. Ordinary user attempting to approve someone fails
+  assert.throws(
+    () =>
+      reviewApplication(
+        { id: "user-alice", role: "USER", isModerator: false },
+        "user-bob",
+        "APPROVED",
+      ),
+    /Moderator privileges required/i,
+  );
+
+  // 2. Ordinary user attempting self-approval fails
+  assert.throws(
+    () =>
+      reviewApplication(
+        { id: "user-alice", role: "USER", isModerator: false },
+        "user-alice",
+        "APPROVED",
+      ),
+    /Moderator privileges required/i,
+  );
+
+  // 3. Moderator attempting self-approval is blocked
+  assert.throws(
+    () =>
+      reviewApplication({ id: "mod-1", role: "MODERATOR", isModerator: true }, "mod-1", "APPROVED"),
+    /cannot modify their own membership record/i,
+  );
+
+  // 4. Authorized moderator successfully approves target applicant and generates audit record
+  const reviewResult = reviewApplication(
+    { id: "mod-1", role: "MODERATOR", isModerator: true },
+    "user-bob",
+    "APPROVED",
+    "Application verified",
+  );
+  assert.equal(reviewResult.updatedStatus, "APPROVED");
+  assert.equal(reviewResult.auditLog.reviewerId, "mod-1");
+  assert.equal(reviewResult.auditLog.targetUserId, "user-bob");
+  assert.equal(reviewResult.auditLog.notes, "Application verified");
+});
+
+test("Membership Workflow - Reinstatement of suspended member by moderator", () => {
+  interface MemberState {
+    userId: string;
+    status: "APPROVED" | "REJECTED" | "SUSPENDED";
+    notes?: string;
+  }
+
+  function moderateMember(
+    reviewer: { id: string; isModerator: boolean },
+    member: MemberState,
+    action: "SUSPEND" | "REINSTATE",
+    notes: string,
+  ): MemberState {
+    if (!reviewer.isModerator) {
+      throw new Error("Forbidden: Moderator privileges required.");
+    }
+
+    if (action === "SUSPEND") {
+      return { ...member, status: "SUSPENDED", notes };
+    } else {
+      return { ...member, status: "APPROVED", notes };
+    }
+  }
+
+  const member: MemberState = { userId: "user-123", status: "APPROVED" };
+
+  // Moderator suspends member for policy violation
+  const suspended = moderateMember(
+    { id: "mod-1", isModerator: true },
+    member,
+    "SUSPEND",
+    "Shared commercial link in safe transit chat",
+  );
+  assert.equal(suspended.status, "SUSPENDED");
+  assert.equal(suspended.notes, "Shared commercial link in safe transit chat");
+
+  // Moderator reviews appeal and reinstates member
+  const reinstated = moderateMember(
+    { id: "mod-1", isModerator: true },
+    suspended,
+    "REINSTATE",
+    "Appeal accepted after guidelines review",
+  );
+  assert.equal(reinstated.status, "APPROVED");
+  assert.equal(reinstated.notes, "Appeal accepted after guidelines review");
+});

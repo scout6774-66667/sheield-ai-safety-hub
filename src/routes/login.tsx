@@ -9,8 +9,24 @@ import { Mail, Lock, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import logoImg from "@/assets/logo.png";
 import { SocialAuthButtons } from "@/components/auth/SocialAuthButtons";
+import { z } from "zod";
+
+import { validateLocalRedirectPath } from "@/lib/auth-navigation";
+
+const loginSearchSchema = z.object({
+  redirect: z.string().optional(),
+  returnTo: z.string().optional(),
+});
+
+export type LoginSearch = z.infer<typeof loginSearchSchema>;
 
 export const Route = createFileRoute("/login")({
+  validateSearch: (search: Record<string, unknown>): LoginSearch => {
+    return {
+      redirect: typeof search.redirect === "string" ? search.redirect : undefined,
+      returnTo: typeof search.returnTo === "string" ? search.returnTo : undefined,
+    };
+  },
   component: LoginPage,
 });
 
@@ -18,6 +34,9 @@ type LoginInput = typeof loginSchema._input;
 
 function LoginPage() {
   const navigate = useNavigate();
+  const search = Route.useSearch();
+  const rawTarget = search.redirect || search.returnTo;
+  const targetDestination = validateLocalRedirectPath(rawTarget, "/dashboard");
   const [isLoading, setIsLoading] = useState(false);
 
   const {
@@ -43,9 +62,15 @@ function LoginPage() {
         setIsLoading(false);
       } else {
         toast.success("Welcome Back! Redirecting...");
+        let destination = targetDestination;
+        const role = res.user?.role;
+        if (destination.startsWith("/admin") && role !== "ADMIN" && role !== "GOVERNMENT") {
+          toast.info("Admin privileges required. Opening dashboard.");
+          destination = "/dashboard";
+        }
         setTimeout(() => {
-          navigate({ to: "/dashboard" });
-        }, 1200);
+          navigate({ to: destination });
+        }, 1000);
       }
     } catch (err: any) {
       toast.error(err.message || "Failed to log in.");
@@ -186,7 +211,7 @@ function LoginPage() {
             </div>
 
             <div className="mt-6">
-              <SocialAuthButtons />
+              <SocialAuthButtons onSuccess={() => navigate({ to: targetDestination })} />
             </div>
           </div>
 

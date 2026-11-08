@@ -3,7 +3,23 @@ import { getCookie, setCookie } from "@tanstack/react-start/server";
 import { verifyJWT, hashPassword, comparePassword } from "./auth.server";
 import { enforceRateLimit } from "./rate-limit.server";
 import { z } from "zod";
-import { db } from "./db";
+// Lazy database client loader (avoids leaking Node database internals into client bundles)
+const db = new Proxy({} as any, {
+  get(_target, modelName) {
+    return new Proxy(
+      {},
+      {
+        get(_mTarget, methodName) {
+          return async (...args: any[]) => {
+            const { db: actualDb } = await import("./db");
+            const model = (actualDb as any)[modelName];
+            return model[methodName](...args);
+          };
+        },
+      },
+    );
+  },
+});
 
 const COOKIE_NAME = "sheield_session";
 

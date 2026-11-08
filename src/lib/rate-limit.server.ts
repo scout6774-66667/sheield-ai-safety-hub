@@ -11,18 +11,21 @@ const rateLimitStore = new Map<string, RateLimitRecord>();
 
 // Cleanup stale records every 5 minutes
 if (typeof setInterval !== "undefined") {
-  setInterval(() => {
-    const now = Date.now();
-    for (const [key, record] of rateLimitStore.entries()) {
-      // Keep only timestamps within the last 15 minutes
-      const valid = record.timestamps.filter((t) => now - t < 15 * 60 * 1000);
-      if (valid.length === 0) {
-        rateLimitStore.delete(key);
-      } else {
-        rateLimitStore.set(key, { timestamps: valid });
+  setInterval(
+    () => {
+      const now = Date.now();
+      for (const [key, record] of rateLimitStore.entries()) {
+        // Keep only timestamps within the last 15 minutes
+        const valid = record.timestamps.filter((t) => now - t < 15 * 60 * 1000);
+        if (valid.length === 0) {
+          rateLimitStore.delete(key);
+        } else {
+          rateLimitStore.set(key, { timestamps: valid });
+        }
       }
-    }
-  }, 5 * 60 * 1000);
+    },
+    5 * 60 * 1000,
+  );
 }
 
 export interface RateLimitOptions {
@@ -72,4 +75,3 @@ export function enforceRateLimit(identifier: string, options: RateLimitOptions) 
     );
   }
 }
-

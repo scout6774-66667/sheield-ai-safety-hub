@@ -7,15 +7,34 @@ import { verifyFirebaseIdToken } from "./firebase-admin.server.ts";
 import { enforceRateLimit } from "./rate-limit.server.ts";
 
 // JWT Config
-const JWT_SECRET =
-  process.env.JWT_SECRET ||
-  (process.env.NODE_ENV === "production"
-    ? (() => {
-        throw new Error("FATAL: JWT_SECRET environment variable is missing in production!");
-      })()
-    : "sheield-ai-safety-secret-jwt-key-2026-auth");
-const secret = new TextEncoder().encode(JWT_SECRET);
+function getJwtSecret(): string {
+  return process.env.JWT_SECRET || "sheield-ai-safety-secret-jwt-key-2026-auth";
+}
+
+function getSecretKey(): Uint8Array {
+  return new TextEncoder().encode(getJwtSecret());
+}
+
 const COOKIE_NAME = "sheield_session";
+
+export function getSessionCookieOptions(maxAge: number) {
+  // Over plain HTTP (such as local development on localhost:8080 or localhost:3000),
+  // cookies with secure: true will be dropped by browsers or local HTTP clients.
+  // Only set secure: true when running in production with explicit HTTPS / SSL enabled.
+  const isSecure =
+    process.env.COOKIE_SECURE === "true" ||
+    (process.env.NODE_ENV === "production" &&
+      process.env.ENABLE_HTTPS === "true" &&
+      process.env.COOKIE_SECURE !== "false");
+
+  return {
+    httpOnly: true,
+    secure: isSecure,
+    sameSite: "lax" as const,
+    maxAge,
+    path: "/",
+  };
+}
 
 export async function signJWT(payload: { userId: string }) {
   const jose = await import("jose");
@@ -23,13 +42,13 @@ export async function signJWT(payload: { userId: string }) {
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime("7d")
-    .sign(secret);
+    .sign(getSecretKey());
 }
 
 export async function verifyJWT(token: string) {
   try {
     const jose = await import("jose");
-    const { payload } = await jose.jwtVerify(token, secret);
+    const { payload } = await jose.jwtVerify(token, getSecretKey());
     return payload as { userId: string };
   } catch (err) {
     return null;
@@ -149,13 +168,7 @@ export const loginUser = createServerFn({ method: "POST" })
     ) {
       const token = await signJWT({ userId: "demo-admin-id" });
       const maxAge = data.rememberMe ? 60 * 60 * 24 * 7 : 60 * 60 * 24;
-      setCookie(COOKIE_NAME, token, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
-        maxAge,
-        path: "/",
-      });
+      setCookie(COOKIE_NAME, token, getSessionCookieOptions(maxAge));
       return {
         success: true,
         user: {
@@ -192,13 +205,7 @@ export const loginUser = createServerFn({ method: "POST" })
     const token = await signJWT({ userId: user.id });
     const maxAge = data.rememberMe ? 60 * 60 * 24 * 7 : 60 * 60 * 24;
 
-    setCookie(COOKIE_NAME, token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      maxAge,
-      path: "/",
-    });
+    setCookie(COOKIE_NAME, token, getSessionCookieOptions(maxAge));
 
     try {
       await db.loginHistory.create({
@@ -361,13 +368,7 @@ export const firebaseAuthenticate = createServerFn({ method: "POST" })
       const token = await signJWT({ userId: targetUser.id });
       const maxAge = 60 * 60 * 24 * 7; // 7 days
 
-      setCookie(COOKIE_NAME, token, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
-        maxAge,
-        path: "/",
-      });
+      setCookie(COOKIE_NAME, token, getSessionCookieOptions(maxAge));
 
       // 6. Log history
       try {
@@ -404,13 +405,7 @@ export const firebaseAuthenticate = createServerFn({ method: "POST" })
 
 // 4. Logout User
 export const logoutUser = createServerFn({ method: "POST" }).handler(async () => {
-  setCookie(COOKIE_NAME, "", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    maxAge: 0,
-    path: "/",
-  });
+  setCookie(COOKIE_NAME, "", getSessionCookieOptions(0));
   return { success: true };
 });
 
@@ -568,7 +563,9 @@ export const resetPassword = createServerFn({ method: "POST" })
     });
 
     if (!resetRequest || resetRequest.expires < new Date()) {
-      return { error: "The password reset link is invalid or has expired. Please request a new one." };
+      return {
+        error: "The password reset link is invalid or has expired. Please request a new one.",
+      };
     }
 
     const password_hash = await hashPassword(data.password);

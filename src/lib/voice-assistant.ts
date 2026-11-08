@@ -8,10 +8,7 @@ export interface VoiceAssistantResponse {
 
 export function isSpeechRecognitionSupported(): boolean {
   if (typeof window === "undefined") return false;
-  return Boolean(
-    (window as any).SpeechRecognition ||
-    (window as any).webkitSpeechRecognition
-  );
+  return Boolean((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition);
 }
 
 export function speakUtterance(text: string, lang: string = "en-IN") {
@@ -41,7 +38,8 @@ export function processVoiceCommand(transcript: string): VoiceAssistantResponse 
     text.includes("police");
 
   if (isSos) {
-    const reply = "Emergency SOS detected! Initiating high-priority dispatch to your emergency circle.";
+    const reply =
+      "Emergency SOS detected! Initiating high-priority dispatch to your emergency circle.";
     speakUtterance(reply);
     return {
       action: "SOS",
@@ -60,7 +58,8 @@ export function processVoiceCommand(transcript: string): VoiceAssistantResponse 
     text.includes("surakshit");
 
   if (isSafeZone) {
-    const reply = "Opening Safe Zone Finder to locate vetted police stations, hospitals, and shelters.";
+    const reply =
+      "Opening Safe Zone Finder to locate vetted police stations, hospitals, and shelters.";
     speakUtterance(reply);
     return {
       action: "SAFE_ZONES",
@@ -78,7 +77,8 @@ export function processVoiceCommand(transcript: string): VoiceAssistantResponse 
     text.includes("check in");
 
   if (isJourney) {
-    const reply = "Activating Journey Guardian to monitor your commute corridor and automated safety check-ins.";
+    const reply =
+      "Activating Journey Guardian to monitor your commute corridor and automated safety check-ins.";
     speakUtterance(reply);
     return {
       action: "JOURNEY",
@@ -104,8 +104,7 @@ export class SafetySpeechRecognizer {
   constructor() {
     if (typeof window !== "undefined") {
       const SpeechRecognition =
-        (window as any).SpeechRecognition ||
-        (window as any).webkitSpeechRecognition;
+        (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
 
       if (SpeechRecognition) {
         this.recognition = new SpeechRecognition();
@@ -128,10 +127,12 @@ export class SafetySpeechRecognizer {
 
   public startListening(
     onResult: (res: VoiceAssistantResponse) => void,
-    onError: (err: string) => void
+    onError: (err: string) => void,
   ) {
     if (!this.recognition) {
-      onError("Web Speech Recognition is not supported by your browser. Please use Chrome, Edge, or Android Chrome.");
+      onError(
+        "Web Speech Recognition is not supported by your browser. Please use Chrome, Edge, or Android Chrome.",
+      );
       return;
     }
     this.onResultCallback = onResult;
@@ -147,8 +148,9 @@ export class SafetySpeechRecognizer {
     if (this.recognition) {
       try {
         this.recognition.stop();
-      } catch {}
+      } catch {
+        // Recognition already stopped or unavailable
+      }
     }
   }
 }
-

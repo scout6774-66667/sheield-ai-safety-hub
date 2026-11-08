@@ -5,7 +5,7 @@ import { calculateHaversineDistance } from "../journey-guardian.server.ts";
 
 test("DEFAULT_FACILITIES contains verified police stations and emergency clinics", () => {
   assert.ok(DEFAULT_FACILITIES.length >= 10, "Should have at least 10 seed safe facilities");
-  
+
   const police = DEFAULT_FACILITIES.filter((f) => f.category === "POLICE_STATION");
   const hospitals = DEFAULT_FACILITIES.filter((f) => f.category === "HOSPITAL");
   const shelters = DEFAULT_FACILITIES.filter((f) => f.category === "WOMENS_SHELTER");
@@ -31,4 +31,3 @@ test("Safe facilities sort correctly by distance from user coordinate", () => {
   // Farthest facility should have positive distance (> 5 km)
   assert.ok(facilitiesWithDist[facilitiesWithDist.length - 1].dist > 5);
 });
-

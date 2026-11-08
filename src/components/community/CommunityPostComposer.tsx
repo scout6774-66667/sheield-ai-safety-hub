@@ -167,11 +167,11 @@ export function CommunityPostComposer({
 
   const initials = currentUser.displayName
     ? currentUser.displayName
-      .split(" ")
-      .map((n) => n[0])
-      .join("")
-      .toUpperCase()
-      .slice(0, 2)
+        .split(" ")
+        .map((n) => n[0])
+        .join("")
+        .toUpperCase()
+        .slice(0, 2)
     : "ME";
 
   return (
@@ -295,7 +295,9 @@ export function CommunityPostComposer({
                 <div>
                   <label className="block font-semibold text-[#4A1535] mb-1">
                     Description & Precautions{" "}
-                    <span className="text-[#8B5B7D] font-normal">(optional if title is descriptive)</span>
+                    <span className="text-[#8B5B7D] font-normal">
+                      (optional if title is descriptive)
+                    </span>
                   </label>
                   <textarea
                     value={content}
@@ -384,10 +386,11 @@ export function CommunityPostComposer({
             <button
               type="button"
               onClick={() => handleSelectType("DISCUSSION")}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${activeType === "DISCUSSION" && isExpanded
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                activeType === "DISCUSSION" && isExpanded
                   ? "bg-[#FAF1F6] text-[#5C1D4A] border border-[#EDCFDD]"
                   : "text-[#7A4C6D] hover:bg-[#FAF1F6]/60"
-                }`}
+              }`}
             >
               <MessageCircle className="h-3.5 w-3.5" />
               <span>Discussion</span>
@@ -396,10 +399,11 @@ export function CommunityPostComposer({
             <button
               type="button"
               onClick={() => handleSelectType("SAFETY_REPORT")}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${activeType === "SAFETY_REPORT" && isExpanded
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                activeType === "SAFETY_REPORT" && isExpanded
                   ? "bg-[#FAF1F6] text-[#5C1D4A] border border-[#EDCFDD]"
                   : "text-[#7A4C6D] hover:bg-[#FAF1F6]/60"
-                }`}
+              }`}
             >
               <AlertTriangle className="h-3.5 w-3.5" />
               <span>Safety report</span>
@@ -408,10 +412,11 @@ export function CommunityPostComposer({
             <button
               type="button"
               onClick={() => handleSelectType("NEWS_SHARE")}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${activeType === "NEWS_SHARE" && isExpanded
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                activeType === "NEWS_SHARE" && isExpanded
                   ? "bg-[#FAF1F6] text-[#5C1D4A] border border-[#EDCFDD]"
                   : "text-[#7A4C6D] hover:bg-[#FAF1F6]/60"
-                }`}
+              }`}
             >
               <Newspaper className="h-3.5 w-3.5" />
               <span>Share news</span>

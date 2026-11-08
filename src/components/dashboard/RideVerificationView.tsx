@@ -93,11 +93,13 @@ export function RideVerificationView({ dbUser }: RideVerificationViewProps) {
       return;
     }
     const cleanPlate = vehicleInput.trim().toUpperCase().replace(/\s+/g, "");
-    
+
     // Validate Indian License Plate standard regex
     const plateRegex = /^[A-Z]{2}[0-9]{1,2}[A-Z]{1,3}[0-9]{4}$/;
     if (!plateRegex.test(cleanPlate)) {
-      toast.warning("License plate format should match Indian RTO standards (e.g. WB06AB1234). Proceeding with validation check.");
+      toast.warning(
+        "License plate format should match Indian RTO standards (e.g. WB06AB1234). Proceeding with validation check.",
+      );
     }
     await runVerificationLogic(cleanPlate);
   };
@@ -554,7 +556,9 @@ export function RideVerificationView({ dbUser }: RideVerificationViewProps) {
                   navigator.share({ title: "My Ride Safety Details", text }).catch(() => {});
                 } else {
                   navigator.clipboard.writeText(text);
-                  toast.success("Ride details copied to clipboard to share with emergency contacts!");
+                  toast.success(
+                    "Ride details copied to clipboard to share with emergency contacts!",
+                  );
                 }
               }}
               className="w-full py-3 bg-[#6D2E5B] hover:bg-[#582449] text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 shadow-xs cursor-pointer"

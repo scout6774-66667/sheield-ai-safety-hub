@@ -14,6 +14,10 @@ import {
   Menu,
   Shield,
   Layers,
+  Sparkles,
+  ArrowRight,
+  RotateCcw,
+  AlertTriangle,
 } from "lucide-react";
 import {
   getHerCommunityHeaderData,
@@ -37,6 +41,7 @@ import { SafetyNewsSidebarCard } from "./SafetyNewsSidebarCard";
 import { CommunityPrivacySidebarCard } from "./CommunityPrivacySidebarCard";
 import { CommunityView } from "../dashboard/CommunityView";
 import { toast } from "sonner";
+import { formatDistanceToNow } from "date-fns";
 
 interface HerCommunityViewProps {
   dbUser: any;
@@ -50,6 +55,8 @@ export function HerCommunityView({
   onToggleMobileMenu,
 }: HerCommunityViewProps) {
   const [showSafetyReportsMap, setShowSafetyReportsMap] = useState(false);
+  const [isMembershipLoading, setIsMembershipLoading] = useState(true);
+
   // Master Header & Membership state
   const [headerData, setHeaderData] = useState<{
     userId: string;
@@ -61,15 +68,20 @@ export function HerCommunityView({
     isModerator: boolean;
     pendingApplicationsCount: number;
     statement?: string | null;
+    reviewNotes?: string | null;
+    reviewedAt?: string | null;
+    createdAt?: string | null;
   }>({
     userId: dbUser?.id || "",
     displayName: dbUser?.full_name?.split(" ")[0] || "Member",
     profileImage: dbUser?.profile_image || null,
     locationCity: dbUser?.address_city || "Kolkata",
     unreadNotifications: dbUser?.notifications?.filter((n: any) => !n.read).length || 0,
-    membershipStatus: "APPROVED", // fallback initial until loaded
+    membershipStatus: "NOT_APPLIED",
     isModerator: dbUser?.role === "ADMIN" || dbUser?.role === "MODERATOR",
     pendingApplicationsCount: 0,
+    statement: null,
+    reviewNotes: null,
   });
 
   const [activeTab, setActiveTab] = useState<"FEED" | "CHAT" | "GROUPS" | "SAVED">("FEED");
@@ -103,17 +115,21 @@ export function HerCommunityView({
     name: string;
   }>({ type: "USER", id: "", name: "" });
 
-  // Load Header and Membership data
+  // Load Header and Membership data first
   const loadHeader = async () => {
     try {
       const res = await getHerCommunityHeaderData();
       setHeaderData(res);
+      return res;
     } catch (err: any) {
       console.warn("Could not fetch community header data:", err);
+      return null;
+    } finally {
+      setIsMembershipLoading(false);
     }
   };
 
-  // Load Circles
+  // Load Circles (strictly gated by membership approval)
   const loadCircles = async () => {
     setCirclesLoading(true);
     try {
@@ -122,13 +138,13 @@ export function HerCommunityView({
         setCircles(res.circles);
       }
     } catch {
-      // User may not be approved yet
+      setCircles([]);
     } finally {
       setCirclesLoading(false);
     }
   };
 
-  // Load Live Chat Preview
+  // Load Live Chat Preview (strictly gated by membership approval)
   const loadLiveChat = async () => {
     setLiveChatLoading(true);
     try {
@@ -137,13 +153,13 @@ export function HerCommunityView({
         setLiveChatData({ group: res.group, messages: res.messages });
       }
     } catch {
-      // User may not be approved yet
+      setLiveChatData({ group: null, messages: [] });
     } finally {
       setLiveChatLoading(false);
     }
   };
 
-  // Load News Preview
+  // Load News Preview (public news is always available)
   const loadNews = async () => {
     setNewsLoading(true);
     try {
@@ -152,17 +168,34 @@ export function HerCommunityView({
         setNewsPreview(res.articles);
       }
     } catch {
-      // Handle gracefully
+      setNewsPreview([]);
     } finally {
       setNewsLoading(false);
     }
   };
 
+  // Sequence data loading: header/membership first, then protected queries if approved
   useEffect(() => {
-    loadHeader();
-    loadCircles();
-    loadLiveChat();
+    let isMounted = true;
     loadNews();
+
+    loadHeader().then((res) => {
+      if (!isMounted) return;
+      const approved = res?.membershipStatus === "APPROVED" || res?.isModerator;
+      if (approved) {
+        loadCircles();
+        loadLiveChat();
+      } else {
+        setCircles([]);
+        setLiveChatData({ group: null, messages: [] });
+        setCirclesLoading(false);
+        setLiveChatLoading(false);
+      }
+    });
+
+    return () => {
+      isMounted = false;
+    };
   }, [refreshTrigger]);
 
   const triggerRefresh = () => {
@@ -280,13 +313,17 @@ export function HerCommunityView({
           </div>
           <span className="text-[#8B5B7D] hidden sm:inline">|</span>
           <span className="text-xs text-[#7A4C6D]">
-            {headerData.membershipStatus === "APPROVED"
-              ? "Membership reviewed • Moderated conversations"
-              : headerData.membershipStatus === "PENDING"
-                ? "Membership application pending moderator review"
-                : headerData.membershipStatus === "SUSPENDED"
-                  ? "Access currently suspended"
-                  : "Review required for full access to circles & chats"}
+            {isMembershipLoading
+              ? "Checking membership credentials..."
+              : headerData.membershipStatus === "APPROVED"
+                ? "Membership reviewed • Moderated conversations"
+                : headerData.membershipStatus === "PENDING"
+                  ? "Membership application pending moderator review"
+                  : headerData.membershipStatus === "REJECTED"
+                    ? "Application not approved • Re-apply available"
+                    : headerData.membershipStatus === "SUSPENDED"
+                      ? "Community access suspended"
+                      : "Membership review required for circles & discussions"}
           </span>
         </div>
 
@@ -295,7 +332,7 @@ export function HerCommunityView({
           {headerData.isModerator && (
             <button
               onClick={() => setModeratorOpen(true)}
-              className="px-3 py-1.5 rounded-full bg-[#5C1D4A] text-white text-xs font-semibold hover:bg-[#4A1535] transition flex items-center gap-1.5 shadow-2xs"
+              className="px-3 py-1.5 rounded-full bg-[#5C1D4A] text-white text-xs font-semibold hover:bg-[#4A1535] transition flex items-center gap-1.5 shadow-2xs cursor-pointer"
             >
               <ShieldCheck className="h-3.5 w-3.5" />
               <span>Moderation ({headerData.pendingApplicationsCount})</span>
@@ -303,12 +340,16 @@ export function HerCommunityView({
           )}
 
           {/* Membership Apply / Status button if not approved */}
-          {!isApproved && (
+          {!isApproved && !isMembershipLoading && (
             <button
               onClick={() => setMembershipOpen(true)}
-              className="px-3.5 py-1.5 rounded-full bg-[#5C1D4A] text-white text-xs font-semibold hover:bg-[#4A1535] transition shadow-2xs"
+              className="px-3.5 py-1.5 rounded-full bg-[#5C1D4A] text-white text-xs font-semibold hover:bg-[#4A1535] transition shadow-2xs cursor-pointer"
             >
-              {headerData.membershipStatus === "PENDING" ? "Review Status" : "Apply for Access"}
+              {headerData.membershipStatus === "PENDING"
+                ? "Review Status"
+                : headerData.membershipStatus === "REJECTED"
+                  ? "Re-apply"
+                  : "Apply for Access"}
             </button>
           )}
 
@@ -404,12 +445,28 @@ export function HerCommunityView({
         </button>
       </div>
 
-      {/* 4. Tab Views: When in Safety Reports Map, Chat, Groups, or Saved tabs */}
-      {showSafetyReportsMap ? (
+      {/* 4. Content Views */}
+      {isMembershipLoading ? (
+        /* Graceful Loading Skeleton */
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start animate-pulse">
+          <div className="lg:col-span-3 space-y-6">
+            <div className="h-48 bg-white rounded-3xl border border-[#F1D6E2] p-5" />
+            <div className="h-48 bg-white rounded-3xl border border-[#F1D6E2] p-5" />
+          </div>
+          <div className="lg:col-span-6 space-y-5">
+            <div className="h-32 bg-white rounded-3xl border border-[#F1D6E2] p-5" />
+            <div className="h-64 bg-white rounded-3xl border border-[#F1D6E2] p-5" />
+          </div>
+          <div className="lg:col-span-3 space-y-6">
+            <div className="h-64 bg-white rounded-3xl border border-[#F1D6E2] p-5" />
+            <div className="h-36 bg-white rounded-3xl border border-[#F1D6E2] p-5" />
+          </div>
+        </div>
+      ) : showSafetyReportsMap ? (
         <div className="bg-white rounded-3xl p-6 border border-[#F1D6E2] shadow-xs">
           <CommunityView dbUser={dbUser} />
         </div>
-      ) : activeTab === "CHAT" ? (
+      ) : activeTab === "CHAT" && isApproved ? (
         <CommunityChatRoomsView
           circles={circles}
           selectedCircleId={selectedCircleId}
@@ -423,7 +480,7 @@ export function HerCommunityView({
           onOpenReportModal={handleOpenReportModal}
           onRefreshCircles={loadCircles}
         />
-      ) : activeTab === "GROUPS" ? (
+      ) : activeTab === "GROUPS" && isApproved ? (
         <CommunityGroupsView
           circles={circles}
           loading={circlesLoading}
@@ -431,7 +488,7 @@ export function HerCommunityView({
           onOpenChat={handleSelectCircleToChat}
           isApproved={isApproved}
         />
-      ) : activeTab === "SAVED" ? (
+      ) : activeTab === "SAVED" && isApproved ? (
         <CommunitySavedView />
       ) : (
         /* Master 3-Column Content Layout matching reference image */
@@ -444,6 +501,8 @@ export function HerCommunityView({
               onSelectCircle={handleSelectCircleToChat}
               onCircleUpdated={loadCircles}
               isApproved={isApproved}
+              membershipStatus={headerData.membershipStatus}
+              onRequestMembership={() => setMembershipOpen(true)}
             />
 
             <CommunityLiveChatPreviewCard
@@ -451,37 +510,368 @@ export function HerCommunityView({
               messages={liveChatData.messages}
               loading={liveChatLoading}
               onOpenChat={(groupId) => {
+                if (!isApproved) {
+                  setMembershipOpen(true);
+                  return;
+                }
                 if (groupId) setSelectedCircleId(groupId);
                 setActiveTab("CHAT");
               }}
+              isApproved={isApproved}
+              membershipStatus={headerData.membershipStatus}
+              onRequestMembership={() => setMembershipOpen(true)}
             />
           </div>
 
-          {/* CENTER COLUMN: Composer & Feed (~44% on desktop: lg:col-span-5 or 6) */}
+          {/* CENTER COLUMN: Feed / Status Card (~44% on desktop: lg:col-span-6) */}
           <div className="lg:col-span-6 space-y-5">
-            <CommunityPostComposer
-              currentUser={{
-                id: headerData.userId,
-                displayName: headerData.displayName,
-                profileImage: headerData.profileImage,
-              }}
-              circles={circles.map((c) => ({ id: c.id, name: c.name }))}
-              onPostCreated={triggerRefresh}
-              onRequestMembership={() => setMembershipOpen(true)}
-              isApproved={isApproved}
-            />
+            {isApproved ? (
+              /* Approved Member Experience: Full Post Composer & Community Feed */
+              <>
+                <CommunityPostComposer
+                  currentUser={{
+                    id: headerData.userId,
+                    displayName: headerData.displayName,
+                    profileImage: headerData.profileImage,
+                  }}
+                  circles={circles.map((c) => ({ id: c.id, name: c.name }))}
+                  onPostCreated={triggerRefresh}
+                  onRequestMembership={() => setMembershipOpen(true)}
+                  isApproved={isApproved}
+                />
 
-            <CommunityFeedView
-              currentUser={{
-                id: headerData.userId,
-                displayName: headerData.displayName,
-                profileImage: headerData.profileImage,
-                isModerator: headerData.isModerator,
-              }}
-              onOpenGuidelines={() => setGuidelinesOpen(true)}
-              onOpenReportModal={handleOpenReportModal}
-              refreshTrigger={refreshTrigger}
-            />
+                <CommunityFeedView
+                  currentUser={{
+                    id: headerData.userId,
+                    displayName: headerData.displayName,
+                    profileImage: headerData.profileImage,
+                    isModerator: headerData.isModerator,
+                  }}
+                  onOpenGuidelines={() => setGuidelinesOpen(true)}
+                  onOpenReportModal={handleOpenReportModal}
+                  refreshTrigger={refreshTrigger}
+                  isApproved={isApproved}
+                />
+              </>
+            ) : headerData.membershipStatus === "PENDING" ? (
+              /* Pending Review Experience */
+              <div className="space-y-5">
+                <div className="bg-white rounded-3xl p-6 md:p-8 border border-[#F1D6E2] shadow-[0_2px_8px_rgba(92,29,74,0.04)] space-y-4">
+                  <div className="flex items-center gap-3">
+                    <div className="h-12 w-12 rounded-full bg-[#FEF4E8] text-amber-600 flex items-center justify-center shrink-0">
+                      <Clock className="h-6 w-6 animate-pulse" />
+                    </div>
+                    <div>
+                      <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold uppercase tracking-wider">
+                        Pending Review
+                      </span>
+                      <h3 className="font-serif text-xl md:text-2xl font-bold text-[#4A1535] mt-1">
+                        Application Under Moderator Review
+                      </h3>
+                    </div>
+                  </div>
+
+                  <p className="text-xs md:text-sm text-[#7A4C6D] leading-relaxed">
+                    Thank you for applying to Her Community. Our female safety moderation team
+                    reviews each application individually to maintain a trusted, safe environment
+                    for women.
+                  </p>
+
+                  <div className="p-4 rounded-2xl bg-[#FAF1F6] border border-[#F1D6E2] text-xs space-y-2">
+                    <div className="flex items-center justify-between text-[#8B5B7D]">
+                      <span className="font-semibold text-[#4A1535]">Display Name:</span>
+                      <span className="text-[#5C1D4A] font-semibold">{headerData.displayName}</span>
+                    </div>
+                    {headerData.statement && (
+                      <div className="pt-1 border-t border-[#F1D6E2]/50">
+                        <span className="font-semibold text-[#4A1535] block mb-0.5">
+                          Submitted Statement:
+                        </span>
+                        <p className="text-[#7A4C6D] italic">"{headerData.statement}"</p>
+                      </div>
+                    )}
+                    {headerData.createdAt && (
+                      <div className="text-[11px] text-[#8B5B7D] pt-1">
+                        Submitted{" "}
+                        {formatDistanceToNow(new Date(headerData.createdAt), { addSuffix: true })}
+                      </div>
+                    )}
+                  </div>
+
+                  <p className="text-xs text-[#8B5B7D] leading-relaxed">
+                    You will receive an in-app notification once your application is reviewed.
+                    Duplicate submissions are disabled while under review.
+                  </p>
+                </div>
+
+                {/* Static Guidelines Guidance Card */}
+                <div className="bg-white rounded-3xl p-5 md:p-6 border border-[#F1D6E2] shadow-[0_2px_8px_rgba(92,29,74,0.04)] space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <div className="h-8 w-8 rounded-full bg-[#FAF1F6] text-[#5C1D4A] flex items-center justify-center border border-[#F1D6E2]">
+                        <ShieldCheck className="h-4 w-4" />
+                      </div>
+                      <span className="font-semibold text-xs text-[#4A1535]">
+                        Community Guidelines
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FAF1F6] text-[#5C1D4A] border border-[#EDCFDD] text-[11px] font-semibold">
+                      <ShieldCheck className="h-3 w-3" />
+                      <span>Guidelines</span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-1">
+                    <h4 className="font-serif text-xl font-bold text-[#4A1535]">
+                      You belong here.
+                    </h4>
+                    <p className="text-xs md:text-sm text-[#5A365F] leading-relaxed">
+                      Be kind. Protect personal details. Report harmful content.
+                    </p>
+                  </div>
+
+                  <div className="pt-1">
+                    <button
+                      onClick={() => setGuidelinesOpen(true)}
+                      className="text-xs font-semibold text-[#5C1D4A] hover:underline flex items-center gap-1 cursor-pointer"
+                    >
+                      <span>Read community guidelines</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ) : headerData.membershipStatus === "REJECTED" ? (
+              /* Rejected Status Experience with Reapplication */
+              <div className="space-y-5">
+                <div className="bg-white rounded-3xl p-6 md:p-8 border border-[#F1D6E2] shadow-[0_2px_8px_rgba(92,29,74,0.04)] space-y-4">
+                  <div className="flex items-center gap-3">
+                    <div className="h-12 w-12 rounded-full bg-[#FAF1F6] text-[#5C1D4A] flex items-center justify-center shrink-0">
+                      <Shield className="h-6 w-6" />
+                    </div>
+                    <div>
+                      <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold uppercase tracking-wider">
+                        Update
+                      </span>
+                      <h3 className="font-serif text-xl md:text-2xl font-bold text-[#4A1535] mt-1">
+                        Application Not Approved
+                      </h3>
+                    </div>
+                  </div>
+
+                  <p className="text-xs md:text-sm text-[#7A4C6D] leading-relaxed">
+                    Thank you for your interest in Her Community. At this time, our safety
+                    moderation team was unable to approve your application based on our community
+                    eligibility policy.
+                  </p>
+
+                  {headerData.reviewNotes && (
+                    <div className="p-3.5 rounded-2xl bg-[#FAF1F6] border border-[#F1D6E2] text-xs text-[#5C1D4A]">
+                      <span className="font-semibold text-[#4A1535] block mb-0.5">
+                        Moderator Feedback:
+                      </span>
+                      <p className="italic leading-relaxed">"{headerData.reviewNotes}"</p>
+                    </div>
+                  )}
+
+                  <div className="pt-2">
+                    <button
+                      onClick={() => setMembershipOpen(true)}
+                      className="px-6 py-2.5 rounded-full bg-[#5C1D4A] text-white text-xs font-semibold hover:bg-[#4A1535] transition shadow-xs flex items-center gap-2 cursor-pointer"
+                    >
+                      <RotateCcw className="h-4 w-4" />
+                      <span>Re-apply for Membership</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Static Guidelines Guidance Card */}
+                <div className="bg-white rounded-3xl p-5 md:p-6 border border-[#F1D6E2] shadow-[0_2px_8px_rgba(92,29,74,0.04)] space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <div className="h-8 w-8 rounded-full bg-[#FAF1F6] text-[#5C1D4A] flex items-center justify-center border border-[#F1D6E2]">
+                        <ShieldCheck className="h-4 w-4" />
+                      </div>
+                      <span className="font-semibold text-xs text-[#4A1535]">
+                        Community Guidelines
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FAF1F6] text-[#5C1D4A] border border-[#EDCFDD] text-[11px] font-semibold">
+                      <ShieldCheck className="h-3 w-3" />
+                      <span>Guidelines</span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-1">
+                    <h4 className="font-serif text-xl font-bold text-[#4A1535]">
+                      You belong here.
+                    </h4>
+                    <p className="text-xs md:text-sm text-[#5A365F] leading-relaxed">
+                      Be kind. Protect personal details. Report harmful content.
+                    </p>
+                  </div>
+
+                  <div className="pt-1">
+                    <button
+                      onClick={() => setGuidelinesOpen(true)}
+                      className="text-xs font-semibold text-[#5C1D4A] hover:underline flex items-center gap-1 cursor-pointer"
+                    >
+                      <span>Read community guidelines</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ) : headerData.membershipStatus === "SUSPENDED" ? (
+              /* Suspended Status Experience */
+              <div className="bg-white rounded-3xl p-6 md:p-8 border border-red-200 shadow-[0_2px_8px_rgba(239,68,68,0.06)] space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="h-12 w-12 rounded-full bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+                    <AlertTriangle className="h-6 w-6" />
+                  </div>
+                  <div>
+                    <span className="px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 text-[10px] font-bold uppercase tracking-wider">
+                      Restricted
+                    </span>
+                    <h3 className="font-serif text-xl md:text-2xl font-bold text-red-800 mt-1">
+                      Community Access Suspended
+                    </h3>
+                  </div>
+                </div>
+
+                <p className="text-xs md:text-sm text-[#7A4C6D] leading-relaxed">
+                  Your access to Her Community has been temporarily suspended following safety
+                  reports or community policy violations.
+                </p>
+
+                {headerData.reviewNotes && (
+                  <div className="p-3.5 rounded-2xl bg-red-50 border border-red-200 text-xs text-red-800">
+                    <span className="font-semibold block mb-0.5">Reason:</span>
+                    <p>{headerData.reviewNotes}</p>
+                  </div>
+                )}
+
+                <div className="pt-2">
+                  <button
+                    onClick={() => setGuidelinesOpen(true)}
+                    className="px-5 py-2 rounded-full border border-[#F1D6E2] text-[#5C1D4A] text-xs font-semibold hover:bg-[#FAF1F6] transition cursor-pointer"
+                  >
+                    View Community Guidelines
+                  </button>
+                </div>
+              </div>
+            ) : (
+              /* NOT_APPLIED Experience */
+              <div className="space-y-5">
+                <div className="bg-white rounded-3xl p-6 md:p-8 border border-[#F1D6E2] shadow-[0_2px_8px_rgba(92,29,74,0.04)] space-y-5">
+                  <div className="flex items-center gap-3">
+                    <div className="h-12 w-12 rounded-full bg-[#FAF1F6] text-[#5C1D4A] flex items-center justify-center shrink-0">
+                      <Sparkles className="h-6 w-6" />
+                    </div>
+                    <div>
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#FAF1F6] text-[#5C1D4A] border border-[#EDCFDD] text-[10px] font-bold uppercase tracking-wider">
+                        Private Peer Network
+                      </span>
+                      <h3 className="font-serif text-2xl md:text-3xl font-bold text-[#4A1535] mt-1">
+                        Join Her Community
+                      </h3>
+                    </div>
+                  </div>
+
+                  <p className="text-xs md:text-sm text-[#7A4C6D] leading-relaxed">
+                    Her Community is a verified, private space created for women to share transit
+                    updates, discuss neighborhood safety, and coordinate safe journeys with trusted
+                    peers.
+                  </p>
+
+                  {/* Highlights Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                    <div className="p-3.5 rounded-2xl bg-[#FAF1F6]/70 border border-[#F1D6E2] space-y-1">
+                      <div className="font-serif font-bold text-xs text-[#4A1535]">
+                        🔒 Privacy First
+                      </div>
+                      <p className="text-[11px] text-[#7A4C6D] leading-snug">
+                        Use a display name. Your real name, email, and phone stay private.
+                      </p>
+                    </div>
+
+                    <div className="p-3.5 rounded-2xl bg-[#FAF1F6]/70 border border-[#F1D6E2] space-y-1">
+                      <div className="font-serif font-bold text-xs text-[#4A1535]">
+                        🤝 Trusted Circles
+                      </div>
+                      <p className="text-[11px] text-[#7A4C6D] leading-snug">
+                        Safe commute groups, college circles, and neighborhood watches.
+                      </p>
+                    </div>
+
+                    <div className="p-3.5 rounded-2xl bg-[#FAF1F6]/70 border border-[#F1D6E2] space-y-1">
+                      <div className="font-serif font-bold text-xs text-[#4A1535]">
+                        🛡️ Human Review
+                      </div>
+                      <p className="text-[11px] text-[#7A4C6D] leading-snug">
+                        No invasive face biometric scans or government ID uploads.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                    <button
+                      onClick={() => setMembershipOpen(true)}
+                      className="px-6 py-2.5 rounded-full bg-[#5C1D4A] text-white text-xs font-semibold hover:bg-[#4A1535] transition shadow-xs flex items-center gap-2 cursor-pointer"
+                    >
+                      <Lock className="h-3.5 w-3.5" />
+                      <span>Apply for Access</span>
+                    </button>
+                    <button
+                      onClick={() => setGuidelinesOpen(true)}
+                      className="px-5 py-2.5 rounded-full border border-[#F1D6E2] text-[#7A4C6D] text-xs font-semibold hover:bg-[#FAF1F6] transition cursor-pointer"
+                    >
+                      Read Guidelines
+                    </button>
+                  </div>
+                </div>
+
+                {/* Static Guidelines Guidance Card */}
+                <div className="bg-white rounded-3xl p-5 md:p-6 border border-[#F1D6E2] shadow-[0_2px_8px_rgba(92,29,74,0.04)] space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <div className="h-8 w-8 rounded-full bg-[#FAF1F6] text-[#5C1D4A] flex items-center justify-center border border-[#F1D6E2]">
+                        <ShieldCheck className="h-4 w-4" />
+                      </div>
+                      <span className="font-semibold text-xs text-[#4A1535]">
+                        Community Guidelines
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FAF1F6] text-[#5C1D4A] border border-[#EDCFDD] text-[11px] font-semibold">
+                      <ShieldCheck className="h-3 w-3" />
+                      <span>Guidelines</span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-1">
+                    <h4 className="font-serif text-xl font-bold text-[#4A1535]">
+                      You belong here.
+                    </h4>
+                    <p className="text-xs md:text-sm text-[#5A365F] leading-relaxed">
+                      Be kind. Protect personal details. Report harmful content.
+                    </p>
+                  </div>
+
+                  <div className="pt-1">
+                    <button
+                      onClick={() => setGuidelinesOpen(true)}
+                      className="text-xs font-semibold text-[#5C1D4A] hover:underline flex items-center gap-1 cursor-pointer"
+                    >
+                      <span>Read community guidelines</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* RIGHT COLUMN: Safety News & Privacy Card (~28% on desktop: lg:col-span-3) */}
@@ -518,6 +908,7 @@ export function HerCommunityView({
         currentStatus={headerData.membershipStatus}
         initialDisplayName={headerData.displayName}
         initialStatement={headerData.statement}
+        initialReviewNotes={headerData.reviewNotes}
         onStatusUpdated={(newStatus, newName) => {
           setHeaderData((prev) => ({
             ...prev,

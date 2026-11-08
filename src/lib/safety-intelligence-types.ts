@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { MatchedRouteIncident } from "./route-incident-matcher.service.ts";
 
 /**
  * Data availability status for Safety Intelligence features
@@ -10,6 +11,14 @@ export type TravelMode = "walking" | "bike" | "car" | "transit";
 export type TimeFilterOption = "Current Location" | "Day" | "Night" | "Week" | "Custom";
 
 export type MapLayer = "safety" | "heatmap" | "safezones" | "transport" | "lighting";
+
+export interface PlaceCandidate {
+  displayName: string;
+  lat: number;
+  lng: number;
+  type: string;
+  importance?: number;
+}
 
 // ---------------------------------------------------------------------------
 // 1. Core Data Contract Interfaces
@@ -100,6 +109,18 @@ export interface RouteOption {
   geometry?: [number, number][]; // [lng, lat] coordinates along path
   dataAvailability: DataAvailability;
   limitations: string[];
+
+  // Stage 3 Explainable Routing & Advisory Fields
+  isFastest?: boolean;
+  timeDeltaSeconds?: number;
+  timeDeltaFormatted?: string;
+  distanceDeltaMeters?: number;
+  distanceDeltaFormatted?: string;
+  matchedIncidentsCount?: number;
+  matchedAdvisories?: MatchedRouteIncident[];
+  recommendationBadge?: "Fastest Baseline" | "Fewer Incidents" | "Recommended" | "Alternative";
+  recommendationReason?: string;
+  advisorySummary?: string;
 }
 
 export interface SafetyFactorWeight {
@@ -198,3 +219,26 @@ export const routeQueryInputSchema = z.object({
 });
 
 export type RouteQueryInput = z.infer<typeof routeQueryInputSchema>;
+
+export interface JourneyPlanningResult {
+  success: boolean;
+  from: string;
+  to: string;
+  resolvedFrom: { displayName: string; lat: number; lng: number };
+  resolvedTo: { displayName: string; lat: number; lng: number };
+  travelMode: TravelMode;
+  routes: RouteOption[];
+  fastestRouteId: string;
+  recommendedRouteId: string;
+  tradeoffExplanation: string;
+  regionalAdvisories: MatchedRouteIncident[];
+  incidentFreshnessTimestamp: string;
+  dataAvailability: DataAvailability;
+  incidentServiceStatus: "ok" | "empty" | "error";
+  incidentServiceNotice?: string;
+  limitations: string[];
+  rankingPolicy: {
+    version: string;
+    description: string;
+  };
+}

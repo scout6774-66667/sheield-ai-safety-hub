@@ -9,7 +9,7 @@ export function calculateHaversineDistance(
   lat1: number,
   lon1: number,
   lat2: number,
-  lon2: number
+  lon2: number,
 ): number {
   const R = 6371; // Earth radius in km
   const dLat = ((lat2 - lat1) * Math.PI) / 180;
@@ -33,7 +33,7 @@ export function calculateCorridorDeviation(
   startLat: number,
   startLng: number,
   destLat: number,
-  destLng: number
+  destLng: number,
 ): number {
   const R = 6371; // km
   const toRad = (deg: number) => (deg * Math.PI) / 180;
@@ -66,7 +66,7 @@ export function detectProlongedStop(
   currLat: number,
   currLng: number,
   currTime: Date = new Date(),
-  stopThresholdMinutes: number = 10
+  stopThresholdMinutes: number = 10,
 ): boolean {
   if (!prevLat || !prevLng || !lastPingTime) return false;
   const movedKm = calculateHaversineDistance(prevLat, prevLng, currLat, currLng);
@@ -75,4 +75,3 @@ export function detectProlongedStop(
   // If user hasn't moved more than 50 meters (0.05 km) in more than threshold minutes
   return movedKm < 0.05 && diffMinutes >= stopThresholdMinutes;
 }
-

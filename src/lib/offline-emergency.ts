@@ -27,7 +27,9 @@ function openDb(): Promise<IDBDatabase> {
   });
 }
 
-export async function storeContactsOffline(contacts: Array<{ id: string; name: string; phone: string; relation: string }>) {
+export async function storeContactsOffline(
+  contacts: Array<{ id: string; name: string; phone: string; relation: string }>,
+) {
   try {
     const db = await openDb();
     const tx = db.transaction(STORE_CONTACTS, "readwrite");
@@ -41,7 +43,9 @@ export async function storeContactsOffline(contacts: Array<{ id: string; name: s
   }
 }
 
-export async function getCachedContactsOffline(): Promise<Array<{ id: string; name: string; phone: string; relation: string }>> {
+export async function getCachedContactsOffline(): Promise<
+  Array<{ id: string; name: string; phone: string; relation: string }>
+> {
   try {
     const db = await openDb();
     return new Promise((resolve) => {
@@ -109,11 +113,19 @@ export async function clearSyncedOfflineSos(localId: string) {
  * Builds standard SMS deep-link URI for native mobile SMS client execution
  * Formats: sms:+919876543210?body=... (Android/iOS universal)
  */
-export function buildEmergencySmsUri(phone: string, lat?: number, lng?: number, userName: string = "User"): string {
+export function buildEmergencySmsUri(
+  phone: string,
+  lat?: number,
+  lng?: number,
+  userName: string = "User",
+): string {
   const cleanPhone = phone.replace(/[^0-9+]/g, "");
-  const coordsText = lat && lng ? `My coordinates: https://maps.google.com/?q=${lat},${lng}` : "Location pending.";
-  const body = encodeURIComponent(`EMERGENCY SOS: I am in active danger and require immediate assistance! - ${userName}. ${coordsText}`);
-  
+  const coordsText =
+    lat && lng ? `My coordinates: https://maps.google.com/?q=${lat},${lng}` : "Location pending.";
+  const body = encodeURIComponent(
+    `EMERGENCY SOS: I am in active danger and require immediate assistance! - ${userName}. ${coordsText}`,
+  );
+
   // Standard universal cross-platform URI
   return `sms:${cleanPhone}?body=${body}`;
 }
@@ -122,11 +134,15 @@ export function buildEmergencySmsUri(phone: string, lat?: number, lng?: number, 
  * Registers offline service worker safely
  */
 export function registerSafetyServiceWorker() {
-  if (typeof window !== "undefined" && "serviceWorker" in navigator && process.env.NODE_ENV !== "development") {
+  if (
+    typeof window !== "undefined" &&
+    "serviceWorker" in navigator &&
+    (import.meta.env?.PROD ||
+      (typeof process !== "undefined" && process.env?.NODE_ENV === "production"))
+  ) {
     navigator.serviceWorker
       .register("/sw.js")
       .then((reg) => console.log("SHEield Service Worker active:", reg.scope))
       .catch((err) => console.warn("SW registration error:", err));
   }
 }
-

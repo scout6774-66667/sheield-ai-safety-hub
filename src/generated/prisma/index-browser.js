@@ -190,6 +190,17 @@ exports.Prisma.CommunityVerificationScalarFieldEnum = {
   created_at: 'created_at'
 };
 
+exports.Prisma.CommunityMembershipAuditLogScalarFieldEnum = {
+  id: 'id',
+  profile_id: 'profile_id',
+  user_id: 'user_id',
+  reviewer_id: 'reviewer_id',
+  previous_status: 'previous_status',
+  new_status: 'new_status',
+  notes: 'notes',
+  created_at: 'created_at'
+};
+
 exports.Prisma.CommunityDisputeScalarFieldEnum = {
   id: 'id',
   report_id: 'report_id',
@@ -488,8 +499,19 @@ exports.Prisma.SafetyNewsArticleScalarFieldEnum = {
   status: 'status',
   content_warning: 'content_warning',
   source_type: 'source_type',
+  provider_id: 'provider_id',
+  incident_id: 'incident_id',
   published_at: 'published_at',
   created_at: 'created_at',
+  updated_at: 'updated_at'
+};
+
+exports.Prisma.SafetyNewsSyncStateScalarFieldEnum = {
+  id: 'id',
+  last_synced_at: 'last_synced_at',
+  last_status: 'last_status',
+  last_error: 'last_error',
+  articles_ingested: 'articles_ingested',
   updated_at: 'updated_at'
 };
 
@@ -498,6 +520,69 @@ exports.Prisma.SafetyNewsBookmarkScalarFieldEnum = {
   article_id: 'article_id',
   user_id: 'user_id',
   created_at: 'created_at'
+};
+
+exports.Prisma.NewsIncidentScalarFieldEnum = {
+  id: 'id',
+  category: 'category',
+  summary: 'summary',
+  location_wording: 'location_wording',
+  locality: 'locality',
+  city: 'city',
+  district: 'district',
+  state: 'state',
+  location_precision: 'location_precision',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  geocoding_provenance: 'geocoding_provenance',
+  geocoding_status: 'geocoding_status',
+  geocoding_provider: 'geocoding_provider',
+  geocoding_place_id: 'geocoding_place_id',
+  geocoding_query: 'geocoding_query',
+  geocoding_label: 'geocoding_label',
+  geocoding_bbox: 'geocoding_bbox',
+  geocoding_candidates: 'geocoding_candidates',
+  geocoding_uncertainty_source: 'geocoding_uncertainty_source',
+  geocoded_at: 'geocoded_at',
+  location_input_hash: 'location_input_hash',
+  location_confirmed_at: 'location_confirmed_at',
+  location_confirmed_by_id: 'location_confirmed_by_id',
+  location_failure_reason: 'location_failure_reason',
+  location_correction_reason: 'location_correction_reason',
+  incident_date_start: 'incident_date_start',
+  incident_date_end: 'incident_date_end',
+  incident_date_inferred: 'incident_date_inferred',
+  date_wording: 'date_wording',
+  article_published_at: 'article_published_at',
+  primary_source_name: 'primary_source_name',
+  primary_source_url: 'primary_source_url',
+  ingested_at: 'ingested_at',
+  updated_at: 'updated_at',
+  location_excerpt: 'location_excerpt',
+  date_excerpt: 'date_excerpt',
+  category_excerpt: 'category_excerpt',
+  extraction_method: 'extraction_method',
+  confidence_score: 'confidence_score',
+  confidence_is_calibrated: 'confidence_is_calibrated',
+  review_status: 'review_status',
+  reviewed_by_id: 'reviewed_by_id',
+  reviewed_at: 'reviewed_at',
+  review_notes: 'review_notes',
+  rejection_reason: 'rejection_reason',
+  review_reasons: 'review_reasons',
+  is_manually_edited: 'is_manually_edited'
+};
+
+exports.Prisma.NewsIncidentArticleScalarFieldEnum = {
+  id: 'id',
+  incident_id: 'incident_id',
+  article_id: 'article_id',
+  source_name: 'source_name',
+  source_url: 'source_url',
+  title: 'title',
+  published_at: 'published_at',
+  linked_at: 'linked_at',
+  linked_by: 'linked_by'
 };
 
 exports.Prisma.SosAlertScalarFieldEnum = {
@@ -688,7 +773,45 @@ exports.SafetyNewsCategory = exports.$Enums.SafetyNewsCategory = {
 exports.SafetyNewsStatus = exports.$Enums.SafetyNewsStatus = {
   PUBLISHED: 'PUBLISHED',
   DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  REJECTED: 'REJECTED',
   ARCHIVED: 'ARCHIVED'
+};
+
+exports.ExtractedIncidentCategory = exports.$Enums.ExtractedIncidentCategory = {
+  SEXUAL_ASSAULT: 'SEXUAL_ASSAULT',
+  HARASSMENT_STALKING: 'HARASSMENT_STALKING',
+  DOMESTIC_DOWRY: 'DOMESTIC_DOWRY',
+  KIDNAPPING_TRAFFICKING: 'KIDNAPPING_TRAFFICKING',
+  HOMICIDE_VIOLENCE: 'HOMICIDE_VIOLENCE',
+  CYBER_HARASSMENT: 'CYBER_HARASSMENT',
+  OTHER: 'OTHER'
+};
+
+exports.LocationPrecision = exports.$Enums.LocationPrecision = {
+  LOCALITY: 'LOCALITY',
+  CITY: 'CITY',
+  DISTRICT: 'DISTRICT',
+  STATE: 'STATE',
+  UNKNOWN: 'UNKNOWN'
+};
+
+exports.IncidentGeocodingStatus = exports.$Enums.IncidentGeocodingStatus = {
+  NOT_REQUESTED: 'NOT_REQUESTED',
+  PENDING: 'PENDING',
+  MATCHED_PENDING_REVIEW: 'MATCHED_PENDING_REVIEW',
+  CONFIRMED: 'CONFIRMED',
+  AMBIGUOUS: 'AMBIGUOUS',
+  NOT_FOUND: 'NOT_FOUND',
+  FAILED: 'FAILED',
+  STALE: 'STALE'
+};
+
+exports.IncidentReviewStatus = exports.$Enums.IncidentReviewStatus = {
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  INSUFFICIENT_INFO: 'INSUFFICIENT_INFO'
 };
 
 exports.SosStatus = exports.$Enums.SosStatus = {
@@ -719,6 +842,7 @@ exports.Prisma.ModelName = {
   User: 'User',
   CommunityReport: 'CommunityReport',
   CommunityVerification: 'CommunityVerification',
+  CommunityMembershipAuditLog: 'CommunityMembershipAuditLog',
   CommunityDispute: 'CommunityDispute',
   CommunityFlag: 'CommunityFlag',
   Session: 'Session',
@@ -745,7 +869,10 @@ exports.Prisma.ModelName = {
   CommunityBlock: 'CommunityBlock',
   CommunityContentReport: 'CommunityContentReport',
   SafetyNewsArticle: 'SafetyNewsArticle',
+  SafetyNewsSyncState: 'SafetyNewsSyncState',
   SafetyNewsBookmark: 'SafetyNewsBookmark',
+  NewsIncident: 'NewsIncident',
+  NewsIncidentArticle: 'NewsIncidentArticle',
   SosAlert: 'SosAlert',
   SafetyFacility: 'SafetyFacility',
   DatasetMetadata: 'DatasetMetadata',

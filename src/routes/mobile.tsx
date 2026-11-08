@@ -227,7 +227,9 @@ function AndroidSimulatorPage() {
   const startMicrophoneListening = () => {
     if (!recognizerRef.current) return;
     setIsListening(true);
-    toast.info("Microphone listening... Speak emergency command ('Help me', 'Bachao', 'Safe Zone')");
+    toast.info(
+      "Microphone listening... Speak emergency command ('Help me', 'Bachao', 'Safe Zone')",
+    );
 
     recognizerRef.current.startListening(
       (res) => {
@@ -248,7 +250,7 @@ function AndroidSimulatorPage() {
       (err) => {
         setIsListening(false);
         toast.error(`Speech recognition: ${err}`);
-      }
+      },
     );
   };
 
@@ -318,10 +320,11 @@ function AndroidSimulatorPage() {
               <button
                 key={btn.label}
                 onClick={() => changeScreen(btn.screen)}
-                className={`py-2 px-3 rounded-xl border text-left font-medium transition cursor-pointer ${activeScreen === btn.screen
+                className={`py-2 px-3 rounded-xl border text-left font-medium transition cursor-pointer ${
+                  activeScreen === btn.screen
                     ? "bg-[#7B3F8C] text-white border-transparent shadow-sm"
                     : "bg-white hover:bg-slate-50 border-gray-100 text-slate-700"
-                  }`}
+                }`}
               >
                 {btn.label}
               </button>
@@ -1014,10 +1017,11 @@ function AndroidSimulatorPage() {
                     {["All", "High Risk", "Moderate", "Safe Zones"].map((tab, idx) => (
                       <span
                         key={tab}
-                        className={`px-3 py-1 rounded-full border ${idx === 0
+                        className={`px-3 py-1 rounded-full border ${
+                          idx === 0
                             ? "bg-[#7B3F8C] text-white border-transparent"
                             : "bg-white text-slate-500 border-gray-100"
-                          }`}
+                        }`}
                       >
                         {tab}
                       </span>
@@ -1053,12 +1057,13 @@ function AndroidSimulatorPage() {
                         className="bg-white border border-gray-100 p-4 rounded-2xl flex items-start gap-3 hover:shadow-sm transition"
                       >
                         <div
-                          className={`h-9 w-9 rounded-full flex items-center justify-center shrink-0 ${alert.risk === "High"
+                          className={`h-9 w-9 rounded-full flex items-center justify-center shrink-0 ${
+                            alert.risk === "High"
                               ? "bg-red-50 text-red-500"
                               : alert.risk === "Medium"
                                 ? "bg-amber-50 text-amber-500"
                                 : "bg-emerald-50 text-emerald-500"
-                            }`}
+                          }`}
                         >
                           <AlertTriangle className="h-4.5 w-4.5" />
                         </div>
@@ -1066,12 +1071,13 @@ function AndroidSimulatorPage() {
                           <div className="flex items-center gap-1.5">
                             <span className="font-bold text-slate-800">{alert.title}</span>
                             <span
-                              className={`text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded-full ${alert.risk === "High"
+                              className={`text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded-full ${
+                                alert.risk === "High"
                                   ? "bg-red-100 text-red-700"
                                   : alert.risk === "Medium"
                                     ? "bg-amber-100 text-amber-700"
                                     : "bg-emerald-100 text-emerald-700"
-                                }`}
+                              }`}
                             >
                               {alert.risk}
                             </span>
@@ -1546,10 +1552,11 @@ function AndroidSimulatorPage() {
                     {voiceMessages.map((msg, i) => (
                       <div
                         key={i}
-                        className={`p-3 rounded-2xl text-xs max-w-[80%] leading-relaxed ${msg.role === "assistant"
+                        className={`p-3 rounded-2xl text-xs max-w-[80%] leading-relaxed ${
+                          msg.role === "assistant"
                             ? "bg-white border border-gray-100 text-slate-700 mr-auto text-left"
                             : "bg-[#7B3F8C] text-white ml-auto text-left shadow-sm"
-                          }`}
+                        }`}
                       >
                         {msg.text}
                       </div>
@@ -1574,8 +1581,11 @@ function AndroidSimulatorPage() {
                     <div className="flex items-center gap-2">
                       <button
                         onClick={startMicrophoneListening}
-                        className={`h-10 w-10 rounded-xl flex items-center justify-center transition cursor-pointer shadow-md ${isListening ? "bg-red-500 text-white animate-pulse" : "bg-gray-100 text-[#7B3F8C] hover:bg-gray-200"
-                          }`}
+                        className={`h-10 w-10 rounded-xl flex items-center justify-center transition cursor-pointer shadow-md ${
+                          isListening
+                            ? "bg-red-500 text-white animate-pulse"
+                            : "bg-gray-100 text-[#7B3F8C] hover:bg-gray-200"
+                        }`}
                         title="Tap to speak emergency command"
                       >
                         <Mic className="h-4.5 w-4.5" />
@@ -1668,10 +1678,11 @@ function AndroidSimulatorPage() {
                     {notificationsList.map((notif) => (
                       <div
                         key={notif.id}
-                        className={`p-4 rounded-2xl border transition ${notif.read
+                        className={`p-4 rounded-2xl border transition ${
+                          notif.read
                             ? "bg-white/60 border-gray-100"
                             : "bg-white border-[#7B3F8C]/15 shadow-sm"
-                          }`}
+                        }`}
                       >
                         <div className="flex items-center justify-between text-[10px] font-extrabold text-[#7B3F8C] uppercase">
                           <span>{notif.title}</span>
@@ -1757,12 +1768,13 @@ function AndroidSimulatorPage() {
                 <button
                   key={tab.label}
                   onClick={() => changeScreen(tab.screen)}
-                  className={`flex flex-col items-center justify-center transition cursor-pointer ${tab.isSos
+                  className={`flex flex-col items-center justify-center transition cursor-pointer ${
+                    tab.isSos
                       ? "h-12 w-12 bg-[#D46766] text-white rounded-full -translate-y-4 shadow-lg hover:scale-105 active:scale-95"
                       : isActive
                         ? "text-[#7B3F8C]"
                         : "hover:text-slate-600"
-                    }`}
+                  }`}
                 >
                   <tab.icon className={tab.isSos ? "h-6 w-6" : "h-5 w-5"} />
                   {!tab.isSos && <span className="text-[9px] font-bold mt-0.5">{tab.label}</span>}

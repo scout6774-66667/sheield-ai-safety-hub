@@ -58,4 +58,3 @@ export function decryptField(cipherText: string | null | undefined): string | nu
     return cipherText;
   }
 }
-

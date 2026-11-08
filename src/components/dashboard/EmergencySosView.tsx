@@ -156,7 +156,8 @@ export function EmergencySosView({ dbUser }: EmergencySosViewProps) {
                   EMERGENCY SOS IS CURRENTLY ACTIVE!
                 </h3>
                 <p className="text-xs text-rose-700 font-medium">
-                  Triggered at {new Date(activeAlert.created_at).toLocaleTimeString()} ({activeAlert.trigger_type} mode). Contacts have been notified.
+                  Triggered at {new Date(activeAlert.created_at).toLocaleTimeString()} (
+                  {activeAlert.trigger_type} mode). Contacts have been notified.
                 </p>
               </div>
             </div>
@@ -179,12 +180,15 @@ export function EmergencySosView({ dbUser }: EmergencySosViewProps) {
             <div className="bg-white p-3.5 rounded-2xl border border-rose-100 text-xs">
               <span className="text-gray-500 block font-medium">SMS Delivery Status</span>
               <span className="font-bold text-emerald-600 flex items-center gap-1.5 mt-0.5">
-                <CheckCircle2 className="h-4 w-4" /> Delivered to {activeAlert.sms_dispatched_count} Contacts
+                <CheckCircle2 className="h-4 w-4" /> Delivered to {activeAlert.sms_dispatched_count}{" "}
+                Contacts
               </span>
             </div>
             <div className="bg-white p-3.5 rounded-2xl border border-rose-100 text-xs">
               <span className="text-gray-500 block font-medium">Escalation Tier</span>
-              <span className="font-bold text-rose-700">Tier {activeAlert.escalation_tier} (Active Monitoring)</span>
+              <span className="font-bold text-rose-700">
+                Tier {activeAlert.escalation_tier} (Active Monitoring)
+              </span>
             </div>
           </div>
         </div>
@@ -200,7 +204,8 @@ export function EmergencySosView({ dbUser }: EmergencySosViewProps) {
             </span>
             <h3 className="text-lg font-bold text-[#302139] mt-1">One-Touch Emergency SOS</h3>
             <p className="text-xs text-muted-foreground mt-2 max-w-sm">
-              Pressing this button broadcasts your coordinates to all emergency contacts and records an audited incident.
+              Pressing this button broadcasts your coordinates to all emergency contacts and records
+              an audited incident.
             </p>
           </div>
 
@@ -217,7 +222,8 @@ export function EmergencySosView({ dbUser }: EmergencySosViewProps) {
           </button>
 
           <p className="text-[11px] text-gray-500">
-            Emergency helpline numbers <strong>112</strong> & <strong>1091</strong> are also on speed-dial.
+            Emergency helpline numbers <strong>112</strong> & <strong>1091</strong> are also on
+            speed-dial.
           </p>
         </div>
 
@@ -277,7 +283,10 @@ export function EmergencySosView({ dbUser }: EmergencySosViewProps) {
             <div className="space-y-2">
               {dbUser.contacts && dbUser.contacts.length > 0 ? (
                 dbUser.contacts.map((c: any) => (
-                  <div key={c.id} className="flex items-center justify-between p-2.5 rounded-xl bg-gray-50 border border-gray-100 text-xs">
+                  <div
+                    key={c.id}
+                    className="flex items-center justify-between p-2.5 rounded-xl bg-gray-50 border border-gray-100 text-xs"
+                  >
                     <div>
                       <span className="font-bold text-[#302139]">{c.name}</span>
                       <span className="text-[10px] text-muted-foreground ml-2">({c.relation})</span>
@@ -286,7 +295,9 @@ export function EmergencySosView({ dbUser }: EmergencySosViewProps) {
                   </div>
                 ))
               ) : (
-                <p className="text-xs text-gray-400 italic">No contacts added yet. Add in your Profile.</p>
+                <p className="text-xs text-gray-400 italic">
+                  No contacts added yet. Add in your Profile.
+                </p>
               )}
             </div>
           </div>
@@ -323,13 +334,15 @@ export function EmergencySosView({ dbUser }: EmergencySosViewProps) {
                       {alert.sms_dispatched_count} recipients
                     </td>
                     <td className="py-3 px-4">
-                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                        alert.status === "ACTIVE"
-                          ? "bg-rose-100 text-rose-700 border border-rose-200"
-                          : alert.status === "RESOLVED"
-                            ? "bg-emerald-50 text-emerald-700"
-                            : "bg-gray-100 text-gray-600"
-                      }`}>
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                          alert.status === "ACTIVE"
+                            ? "bg-rose-100 text-rose-700 border border-rose-200"
+                            : alert.status === "RESOLVED"
+                              ? "bg-emerald-50 text-emerald-700"
+                              : "bg-gray-100 text-gray-600"
+                        }`}
+                      >
                         {alert.status}
                       </span>
                     </td>
@@ -395,4 +408,3 @@ export function EmergencySosView({ dbUser }: EmergencySosViewProps) {
     </div>
   );
 }
-

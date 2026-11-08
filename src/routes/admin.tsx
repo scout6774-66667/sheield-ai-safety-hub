@@ -25,14 +25,21 @@ import {
   ArrowLeft,
   Lock,
   Sparkles,
+  Newspaper,
 } from "lucide-react";
 import { toast } from "sonner";
+import { NewsIncidentReviewPanel } from "@/components/admin/NewsIncidentReviewPanel";
 
 export const Route = createFileRoute("/admin")({
   beforeLoad: async () => {
     const auth = await getCurrentUser();
-    if (!auth.user) {
-      throw redirect({ to: "/login" });
+    if (!auth?.user) {
+      throw redirect({
+        to: "/login",
+        search: {
+          redirect: "/admin",
+        },
+      });
     }
     if (auth.user.role !== "ADMIN" && auth.user.role !== "GOVERNMENT") {
       throw redirect({ to: "/dashboard" });
@@ -45,7 +52,7 @@ export const Route = createFileRoute("/admin")({
 function AdminDashboardPage() {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<
-    "overview" | "users" | "incidents" | "ml" | "audit"
+    "overview" | "users" | "news-incidents" | "incidents" | "ml" | "audit"
   >("overview");
   const [loading, setLoading] = useState(true);
 
@@ -67,6 +74,10 @@ function AdminDashboardPage() {
       } else if (activeTab === "users") {
         const data = await getAdminUsers();
         setUsers(data);
+      } else if (activeTab === "news-incidents") {
+        // NewsIncidentReviewPanel manages its own sub-queries
+        setLoading(false);
+        return;
       } else if (activeTab === "incidents") {
         const data = await getAdminIncidents({ data: { status: incidentFilter } });
         setIncidents(data);
@@ -99,10 +110,7 @@ function AdminDashboardPage() {
     }
   };
 
-  const handleModerate = async (
-    reportId: string,
-    status: "VERIFIED" | "RESOLVED" | "REJECTED"
-  ) => {
+  const handleModerate = async (reportId: string, status: "VERIFIED" | "RESOLVED" | "REJECTED") => {
     try {
       await moderateIncident({ data: { reportId, status } });
       toast.success(`Incident marked as ${status}.`);
@@ -153,9 +161,7 @@ function AdminDashboardPage() {
           </Link>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-display font-bold text-lg text-primary-deep">
-                SHEield AI
-              </span>
+              <span className="font-display font-bold text-lg text-primary-deep">SHEield AI</span>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-rose-100 text-rose-700 border border-rose-200 flex items-center gap-1">
                 <Lock className="h-3 w-3" /> Admin & Govt Console
               </span>
@@ -171,7 +177,8 @@ function AdminDashboardPage() {
           {[
             { id: "overview", label: "Overview", icon: Shield },
             { id: "users", label: "Users & Roles", icon: Users },
-            { id: "incidents", label: "Incidents", icon: AlertTriangle },
+            { id: "news-incidents", label: "News Incidents", icon: Newspaper },
+            { id: "incidents", label: "Citizen Reports", icon: AlertTriangle },
             { id: "ml", label: "Datasets & ML", icon: Cpu },
             { id: "audit", label: "Audit Logs", icon: History },
           ].map((tab) => {
@@ -207,7 +214,7 @@ function AdminDashboardPage() {
             {/* 1. OVERVIEW TAB */}
             {activeTab === "overview" && overview && (
               <div className="space-y-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                   <div className="bg-white p-5 rounded-3xl border border-[#6D2E5B]/10 shadow-sm">
                     <span className="text-xs text-muted-foreground font-semibold uppercase">
                       Total Registered Users
@@ -216,7 +223,7 @@ function AdminDashboardPage() {
                       {overview.metrics.totalUsers}
                     </span>
                     <span className="text-[11px] text-emerald-600 font-bold block mt-1">
-                      Active Citizens & Guardians
+                      Active Citizens &amp; Guardians
                     </span>
                   </div>
 
@@ -241,6 +248,22 @@ function AdminDashboardPage() {
                     </span>
                     <span className="text-[11px] text-muted-foreground block mt-1">
                       Awaiting moderator verification
+                    </span>
+                  </div>
+
+                  <div
+                    onClick={() => setActiveTab("news-incidents")}
+                    className="bg-white p-5 rounded-3xl border border-purple-200 shadow-sm cursor-pointer hover:border-[#6D2E5B] transition"
+                  >
+                    <span className="text-xs text-purple-700 font-semibold uppercase flex items-center justify-between">
+                      <span>News Incidents</span>
+                      <Newspaper className="h-3.5 w-3.5 text-purple-600" />
+                    </span>
+                    <span className="text-3xl font-extrabold text-[#6D2E5B] block mt-2">
+                      {overview.metrics.totalNewsIncidents || 0}
+                    </span>
+                    <span className="text-[11px] text-amber-600 font-bold block mt-1">
+                      {overview.metrics.pendingNewsIncidents || 0} awaiting review &rarr;
                     </span>
                   </div>
 
@@ -345,7 +368,9 @@ function AdminDashboardPage() {
                               {u.membership}
                             </span>
                           </td>
-                          <td className="py-3 px-4 font-bold text-[#6D2E5B]">{u.safety_score}/100</td>
+                          <td className="py-3 px-4 font-bold text-[#6D2E5B]">
+                            {u.safety_score}/100
+                          </td>
                           <td className="py-3 px-4 text-rose-600 font-bold">
                             {u._count?.sos_alerts || 0}
                           </td>
@@ -360,12 +385,17 @@ function AdminDashboardPage() {
               </div>
             )}
 
+            {/* 2.5 NEWS INCIDENTS REVIEW TAB */}
+            {activeTab === "news-incidents" && <NewsIncidentReviewPanel />}
+
             {/* 3. INCIDENT MODERATION TAB */}
             {activeTab === "incidents" && (
               <div className="bg-white rounded-3xl p-6 border border-[#6D2E5B]/10 shadow-sm space-y-4">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                   <div>
-                    <h3 className="text-base font-bold text-[#302139]">Incident Moderation Queue</h3>
+                    <h3 className="text-base font-bold text-[#302139]">
+                      Incident Moderation Queue
+                    </h3>
                     <p className="text-xs text-muted-foreground">
                       Verify, resolve, or dismiss citizen safety and harassment reports.
                     </p>
@@ -398,28 +428,32 @@ function AdminDashboardPage() {
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
                             <span className="font-bold text-[#302139] text-sm">{inc.title}</span>
-                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                              inc.severity === "CRITICAL"
-                                ? "bg-rose-100 text-rose-700"
-                                : inc.severity === "HIGH"
-                                  ? "bg-orange-100 text-orange-700"
-                                  : "bg-blue-100 text-blue-700"
-                            }`}>
+                            <span
+                              className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                inc.severity === "CRITICAL"
+                                  ? "bg-rose-100 text-rose-700"
+                                  : inc.severity === "HIGH"
+                                    ? "bg-orange-100 text-orange-700"
+                                    : "bg-blue-100 text-blue-700"
+                              }`}
+                            >
                               {inc.severity}
                             </span>
                             <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white border border-gray-200 text-gray-700">
                               {inc.category}
                             </span>
                           </div>
-                          <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                            inc.status === "VERIFIED"
-                              ? "bg-emerald-50 text-emerald-700"
-                              : inc.status === "RESOLVED"
-                                ? "bg-purple-50 text-purple-700"
-                                : inc.status === "REJECTED"
-                                  ? "bg-red-50 text-red-700"
-                                  : "bg-amber-50 text-amber-700"
-                          }`}>
+                          <span
+                            className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                              inc.status === "VERIFIED"
+                                ? "bg-emerald-50 text-emerald-700"
+                                : inc.status === "RESOLVED"
+                                  ? "bg-purple-50 text-purple-700"
+                                  : inc.status === "REJECTED"
+                                    ? "bg-red-50 text-red-700"
+                                    : "bg-amber-50 text-amber-700"
+                            }`}
+                          >
                             {inc.status}
                           </span>
                         </div>
@@ -429,8 +463,8 @@ function AdminDashboardPage() {
                         <div className="flex flex-wrap items-center justify-between text-[11px] text-gray-500 pt-2 border-t border-gray-200">
                           <div>
                             <strong>Location:</strong> {inc.location_name || "Kolkata"} (
-                            {inc.latitude?.toFixed(4)}, {inc.longitude?.toFixed(4)}) &bull; Reporter:{" "}
-                            {inc.user?.full_name || inc.user?.email || "Anonymous"}
+                            {inc.latitude?.toFixed(4)}, {inc.longitude?.toFixed(4)}) &bull;
+                            Reporter: {inc.user?.full_name || inc.user?.email || "Anonymous"}
                           </div>
 
                           <div className="flex items-center gap-2 mt-2 sm:mt-0">
@@ -482,10 +516,13 @@ function AdminDashboardPage() {
                         Genuine Scikit-Learn Model Telemetry
                       </span>
                       <h3 className="text-lg font-bold text-[#302139] mt-0.5">
-                        Model Version: {mlData.mlMetrics?.model_version || "safety-risk-ensemble-v1.0"}
+                        Model Version:{" "}
+                        {mlData.mlMetrics?.model_version || "safety-risk-ensemble-v1.0"}
                       </h3>
                       <p className="text-xs text-muted-foreground">
-                        Algorithm: {mlData.mlMetrics?.algorithm || "Ensemble (RandomForest + GradientBoosting)"}
+                        Algorithm:{" "}
+                        {mlData.mlMetrics?.algorithm ||
+                          "Ensemble (RandomForest + GradientBoosting)"}
                       </p>
                     </div>
 
@@ -495,7 +532,11 @@ function AdminDashboardPage() {
                       className="px-4 py-2 bg-[#6D2E5B] hover:bg-[#582449] text-white text-xs font-bold rounded-xl transition flex items-center gap-2 shadow-xs cursor-pointer disabled:opacity-50"
                     >
                       <RefreshCw className={`h-4 w-4 ${isRetraining ? "animate-spin" : ""}`} />
-                      <span>{isRetraining ? "Retraining In Progress..." : "Retrain Scikit-Learn Pipeline"}</span>
+                      <span>
+                        {isRetraining
+                          ? "Retraining In Progress..."
+                          : "Retrain Scikit-Learn Pipeline"}
+                      </span>
                     </button>
                   </div>
 
@@ -559,15 +600,21 @@ function AdminDashboardPage() {
                           mlData.catalog.map((cat: any) => (
                             <tr key={cat.id} className="hover:bg-gray-50/50">
                               <td className="py-3 px-4 font-bold text-[#302139]">{cat.name}</td>
-                              <td className="py-3 px-4 font-semibold text-gray-600">{cat.category}</td>
-                              <td className="py-3 px-4 font-mono uppercase text-[11px]">{cat.format}</td>
+                              <td className="py-3 px-4 font-semibold text-gray-600">
+                                {cat.category}
+                              </td>
+                              <td className="py-3 px-4 font-mono uppercase text-[11px]">
+                                {cat.format}
+                              </td>
                               <td className="py-3 px-4 font-mono text-[11px]">{cat.size}</td>
                               <td className="py-3 px-4">
-                                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                                  cat.status === "ACTIVE"
-                                    ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                    : "bg-blue-50 text-blue-700"
-                                }`}>
+                                <span
+                                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                    cat.status === "ACTIVE"
+                                      ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                                      : "bg-blue-50 text-blue-700"
+                                  }`}
+                                >
                                   {cat.status}
                                 </span>
                               </td>
@@ -590,9 +637,12 @@ function AdminDashboardPage() {
             {/* 5. AUDIT LOGS TAB */}
             {activeTab === "audit" && overview && (
               <div className="bg-white rounded-3xl p-6 border border-[#6D2E5B]/10 shadow-sm space-y-4">
-                <h3 className="text-base font-bold text-[#302139]">System Administrative Audit Logs</h3>
+                <h3 className="text-base font-bold text-[#302139]">
+                  System Administrative Audit Logs
+                </h3>
                 <p className="text-xs text-muted-foreground">
-                  Tamper-evident logs of institutional actions, role assignments, and model training events.
+                  Tamper-evident logs of institutional actions, role assignments, and model training
+                  events.
                 </p>
 
                 <div className="overflow-x-auto">
@@ -641,4 +691,3 @@ function AdminDashboardPage() {
     </div>
   );
 }
-

@@ -172,10 +172,11 @@ export async function executeGetSafeZones(input: {
       ];
     }
 
-    facilities = (await prisma.safetyFacility.findMany({
-      where,
-      orderBy: { name: "asc" },
-    })) || [];
+    facilities =
+      (await prisma.safetyFacility.findMany({
+        where,
+        orderBy: { name: "asc" },
+      })) || [];
   } catch {
     facilities = [];
   }
@@ -195,7 +196,7 @@ export async function executeGetSafeZones(input: {
         (f) =>
           f.name.toLowerCase().includes(q) ||
           f.address.toLowerCase().includes(q) ||
-          f.notes?.toLowerCase().includes(q)
+          f.notes?.toLowerCase().includes(q),
       );
     }
   }
@@ -218,15 +219,7 @@ export async function executeGetSafeZones(input: {
 
 // TanStack Start Server Function
 export const getSafeZones = createServerFn({ method: "POST" })
-  .validator(
-    (d: {
-      category?: string;
-      search?: string;
-      userLat?: number;
-      userLng?: number;
-    }) => d
-  )
+  .validator((d: { category?: string; search?: string; userLat?: number; userLng?: number }) => d)
   .handler(async ({ data }) => {
     return executeGetSafeZones(data || {});
   });
-

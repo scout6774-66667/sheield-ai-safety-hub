@@ -133,8 +133,8 @@ export function MyReportsView({ dbUser }: MyReportsViewProps) {
             Report Safety Incident & Threat Telemetry
           </h2>
           <p className="text-white/80 text-sm mt-2 leading-relaxed">
-            Report harassment, stalking, poor lighting, or road hazards. SHEield AI NLP
-            evaluates threat urgency in real-time, tags key factors, and synchronizes with emergency response.
+            Report harassment, stalking, poor lighting, or road hazards. SHEield AI NLP evaluates
+            threat urgency in real-time, tags key factors, and synchronizes with emergency response.
           </p>
         </div>
       </div>
@@ -149,9 +149,7 @@ export function MyReportsView({ dbUser }: MyReportsViewProps) {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="text-xs font-bold text-gray-700 block mb-1">
-                Incident Title
-              </label>
+              <label className="text-xs font-bold text-gray-700 block mb-1">Incident Title</label>
               <input
                 type="text"
                 value={title}
@@ -189,13 +187,15 @@ export function MyReportsView({ dbUser }: MyReportsViewProps) {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 pt-1">
-                  <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                    nlpAnalysis.suggestedSeverity === "CRITICAL"
-                      ? "bg-rose-100 text-rose-800 border border-rose-300"
-                      : nlpAnalysis.suggestedSeverity === "HIGH"
-                        ? "bg-orange-100 text-orange-800 border border-orange-300"
-                        : "bg-blue-100 text-blue-800 border border-blue-300"
-                  }`}>
+                  <span
+                    className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                      nlpAnalysis.suggestedSeverity === "CRITICAL"
+                        ? "bg-rose-100 text-rose-800 border border-rose-300"
+                        : nlpAnalysis.suggestedSeverity === "HIGH"
+                          ? "bg-orange-100 text-orange-800 border border-orange-300"
+                          : "bg-blue-100 text-blue-800 border border-blue-300"
+                    }`}
+                  >
                     Urgency: {nlpAnalysis.suggestedSeverity}
                   </span>
 
@@ -204,15 +204,16 @@ export function MyReportsView({ dbUser }: MyReportsViewProps) {
                   </span>
 
                   {nlpAnalysis.threatKeywordsDetected.map((kw: string) => (
-                    <span key={kw} className="px-2 py-0.5 rounded-md text-[9px] font-mono bg-red-100 text-red-700">
+                    <span
+                      key={kw}
+                      className="px-2 py-0.5 rounded-md text-[9px] font-mono bg-red-100 text-red-700"
+                    >
                       #{kw}
                     </span>
                   ))}
                 </div>
 
-                <p className="text-[11px] text-gray-600 leading-tight">
-                  {nlpAnalysis.summary}
-                </p>
+                <p className="text-[11px] text-gray-600 leading-tight">{nlpAnalysis.summary}</p>
               </div>
             )}
 
@@ -263,13 +264,16 @@ export function MyReportsView({ dbUser }: MyReportsViewProps) {
 
             <div className="p-3.5 rounded-2xl bg-gray-50 border border-gray-100 text-xs space-y-2 text-gray-600">
               <p>
-                <strong>Confidentiality:</strong> Your identity is strictly shielded. Community members see only verified details without exposing personal identifiers.
+                <strong>Confidentiality:</strong> Your identity is strictly shielded. Community
+                members see only verified details without exposing personal identifiers.
               </p>
               <p>
-                <strong>Verification:</strong> Peer members and government liaisons verify reported incidents before updating the live safety heat index.
+                <strong>Verification:</strong> Peer members and government liaisons verify reported
+                incidents before updating the live safety heat index.
               </p>
               <p>
-                <strong>Immediate Threat:</strong> If you are in active danger right now, switch to <strong>SOS Emergency</strong> immediately.
+                <strong>Immediate Threat:</strong> If you are in active danger right now, switch to{" "}
+                <strong>SOS Emergency</strong> immediately.
               </p>
             </div>
           </div>
@@ -289,7 +293,8 @@ export function MyReportsView({ dbUser }: MyReportsViewProps) {
       {/* Submitted Reports History */}
       <div className="bg-white rounded-3xl p-6 border border-[#6D2E5B]/10 shadow-sm">
         <div className="flex items-center gap-2 text-sm font-bold text-[#302139] mb-4">
-          <History className="h-4 w-4 text-[#6D2E5B]" /> Your Incident Submissions ({reports.length})
+          <History className="h-4 w-4 text-[#6D2E5B]" /> Your Incident Submissions ({reports.length}
+          )
         </div>
 
         {reports.length > 0 ? (
@@ -310,29 +315,35 @@ export function MyReportsView({ dbUser }: MyReportsViewProps) {
                   <tr key={r.id} className="hover:bg-gray-50/50">
                     <td className="py-3 px-4">
                       <span className="font-bold text-[#302139] block">{r.title}</span>
-                      <span className="text-[11px] text-gray-500 line-clamp-1">{r.description}</span>
+                      <span className="text-[11px] text-gray-500 line-clamp-1">
+                        {r.description}
+                      </span>
                     </td>
                     <td className="py-3 px-4 font-semibold text-gray-700">{r.category}</td>
                     <td className="py-3 px-4">
-                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                        r.severity === "CRITICAL"
-                          ? "bg-rose-100 text-rose-700"
-                          : r.severity === "HIGH"
-                            ? "bg-orange-100 text-orange-700"
-                            : "bg-blue-50 text-blue-700"
-                      }`}>
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                          r.severity === "CRITICAL"
+                            ? "bg-rose-100 text-rose-700"
+                            : r.severity === "HIGH"
+                              ? "bg-orange-100 text-orange-700"
+                              : "bg-blue-50 text-blue-700"
+                        }`}
+                      >
                         {r.severity}
                       </span>
                     </td>
                     <td className="py-3 px-4 text-gray-600">{r.location_name || "Kolkata"}</td>
                     <td className="py-3 px-4">
-                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                        r.status === "VERIFIED"
-                          ? "bg-emerald-50 text-emerald-700"
-                          : r.status === "RESOLVED"
-                            ? "bg-purple-50 text-purple-700"
-                            : "bg-amber-50 text-amber-700"
-                      }`}>
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                          r.status === "VERIFIED"
+                            ? "bg-emerald-50 text-emerald-700"
+                            : r.status === "RESOLVED"
+                              ? "bg-purple-50 text-purple-700"
+                              : "bg-amber-50 text-amber-700"
+                        }`}
+                      >
                         {r.status}
                       </span>
                     </td>
@@ -345,10 +356,11 @@ export function MyReportsView({ dbUser }: MyReportsViewProps) {
             </table>
           </div>
         ) : (
-          <p className="text-xs text-muted-foreground italic py-4">You have not submitted any reports yet.</p>
+          <p className="text-xs text-muted-foreground italic py-4">
+            You have not submitted any reports yet.
+          </p>
         )}
       </div>
     </div>
   );
 }
-

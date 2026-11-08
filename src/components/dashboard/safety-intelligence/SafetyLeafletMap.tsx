@@ -1,10 +1,28 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { MapContainer, TileLayer, Marker, Popup, Polyline, Circle, useMap } from "react-leaflet";
+import {
+  MapContainer,
+  TileLayer,
+  Marker,
+  Popup,
+  Polyline,
+  Circle,
+  Rectangle,
+  useMap,
+} from "react-leaflet";
 import L from "leaflet";
-import { ShieldCheck, Navigation } from "lucide-react";
+import {
+  ShieldCheck,
+  Navigation,
+  AlertTriangle,
+  RefreshCw,
+  ExternalLink,
+  Shield,
+} from "lucide-react";
 import type { RouteOption, SafetyMapMarker } from "@/lib/safety-intelligence-types";
+import type { ReportedIncidentMapItem } from "@/lib/incident-extraction-types";
 
-export type MapLayer = "safety" | "heatmap" | "safezones" | "transport" | "lighting";
+export type MapLayer =
+  "safety" | "heatmap" | "safezones" | "transport" | "lighting" | "reported_incidents";
 
 export interface SafetyLeafletMapProps {
   activeLayer: MapLayer;
@@ -24,6 +42,9 @@ export interface SafetyLeafletMapProps {
     coordinates: { lat: number; lng: number };
   };
   isFullscreen?: boolean;
+  reportedIncidents?: ReportedIncidentMapItem[];
+  selectedReportedIncidentId?: string;
+  onSelectReportedIncident?: (id: string) => void;
 }
 
 // ---------------------------------------------------------------------------
@@ -146,6 +167,45 @@ const destinationIcon = L.divIcon({
   popupAnchor: [0, -13],
 });
 
+const reportedIncidentIcon = L.divIcon({
+  className: "sheield-news-incident-marker",
+  html: `
+    <div style="position: relative; cursor: pointer; filter: drop-shadow(0 4px 6px rgba(110, 45, 98, 0.45));">
+      <div style="width: 28px; height: 28px; border-radius: 50% 50% 50% 0; background: #6E2D62; transform: rotate(-45deg); display: flex; align-items: center; justify-content: center; border: 2px solid #ffffff;">
+        <svg style="transform: rotate(45deg); width: 14px; height: 14px; color: #ffffff;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/>
+          <path d="M18 14h-8"/>
+          <path d="M15 18h-5"/>
+          <path d="M10 6h8v4h-8V6Z"/>
+        </svg>
+      </div>
+    </div>
+  `,
+  iconSize: [28, 28],
+  iconAnchor: [14, 28],
+  popupAnchor: [0, -28],
+});
+
+const selectedReportedIncidentIcon = L.divIcon({
+  className: "sheield-news-incident-marker-selected",
+  html: `
+    <div style="position: relative; cursor: pointer; filter: drop-shadow(0 6px 12px rgba(110, 45, 98, 0.65));">
+      <div style="position: absolute; width: 38px; height: 38px; top: -5px; left: -5px; border-radius: 50%; background: rgba(110, 45, 98, 0.25); animation: pulse 1.5s infinite;"></div>
+      <div style="width: 32px; height: 32px; border-radius: 50% 50% 50% 0; background: #54204E; transform: rotate(-45deg); display: flex; align-items: center; justify-content: center; border: 2.5px solid #F5B83D;">
+        <svg style="transform: rotate(45deg); width: 16px; height: 16px; color: #ffffff;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/>
+          <path d="M18 14h-8"/>
+          <path d="M15 18h-5"/>
+          <path d="M10 6h8v4h-8V6Z"/>
+        </svg>
+      </div>
+    </div>
+  `,
+  iconSize: [32, 32],
+  iconAnchor: [16, 32],
+  popupAnchor: [0, -32],
+});
+
 // Helper to convert GeoJSON [lng, lat] coordinates to Leaflet [lat, lng]
 function toLeafletLatLng(coord: [number, number]): [number, number] {
   if (coord[0] > 50 && coord[1] < 40) {
@@ -163,24 +223,63 @@ function MapController({
   userCoords,
   activeRoute,
   isFullscreen,
+  focusedIncidentCoords,
 }: {
   userCoords: { lat: number; lng: number };
   activeRoute?: RouteOption;
   isFullscreen?: boolean;
+  focusedIncidentCoords?: { lat: number; lng: number } | null;
 }) {
   const map = useMap();
   const hasFittedRoute = useRef<string | null>(null);
 
-  // Resize invalidation whenever mount or fullscreen state shifts
+  // Resize invalidation whenever mount, tab becomes visible, or fullscreen state shifts
   useEffect(() => {
     map.invalidateSize();
-    const t1 = setTimeout(() => map.invalidateSize(), 150);
-    const t2 = setTimeout(() => map.invalidateSize(), 400);
+    const t1 = setTimeout(() => map.invalidateSize(), 100);
+    const t2 = setTimeout(() => map.invalidateSize(), 300);
+    const t3 = setTimeout(() => map.invalidateSize(), 600);
+
+    // Watch map container resize (e.g. tab switches, sidebar collapse, layout shifts)
+    let observer: ResizeObserver | null = null;
+    try {
+      const container = map.getContainer();
+      if (container && typeof ResizeObserver !== "undefined") {
+        observer = new ResizeObserver(() => {
+          map.invalidateSize();
+        });
+        observer.observe(container);
+      }
+    } catch {
+      // ignore
+    }
+
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") {
+        map.invalidateSize();
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
+      clearTimeout(t3);
+      if (observer) observer.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibility);
     };
   }, [map, isFullscreen]);
+
+  // When focused incident changes, pan and zoom to it
+  useEffect(() => {
+    if (
+      focusedIncidentCoords &&
+      !isNaN(focusedIncidentCoords.lat) &&
+      !isNaN(focusedIncidentCoords.lng)
+    ) {
+      map.flyTo([focusedIncidentCoords.lat, focusedIncidentCoords.lng], 15, { animate: true });
+    }
+  }, [focusedIncidentCoords, map]);
 
   // When active route changes, fit the map view to show the corridor
   useEffect(() => {
@@ -217,6 +316,9 @@ export const SafetyLeafletMap: React.FC<SafetyLeafletMapProps> = ({
   routes,
   userLocation,
   isFullscreen,
+  reportedIncidents,
+  selectedReportedIncidentId,
+  onSelectReportedIncident,
 }) => {
   const defaultCenter: [number, number] = [22.5726, 88.3639]; // Kolkata Center
   const center: [number, number] = userLocation?.coordinates
@@ -224,6 +326,28 @@ export const SafetyLeafletMap: React.FC<SafetyLeafletMapProps> = ({
     : defaultCenter;
 
   const [mapInstance, setMapInstance] = useState<L.Map | null>(null);
+
+  // CARTO Basemaps API Key from client environment
+  const cartoApiKey = (
+    (typeof import.meta !== "undefined" && import.meta.env?.VITE_CARTO_BASEMAP_API_KEY) ||
+    (typeof process !== "undefined" && process.env?.VITE_CARTO_BASEMAP_API_KEY) ||
+    ""
+  ).trim();
+
+  const [hasTileError, setHasTileError] = useState(false);
+  const [tileRetryKey, setTileRetryKey] = useState(0);
+
+  const tileUrl = cartoApiKey
+    ? `https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${encodeURIComponent(cartoApiKey)}`
+    : "";
+
+  const handleRetryTiles = () => {
+    setHasTileError(false);
+    setTileRetryKey((k) => k + 1);
+    if (mapInstance) {
+      mapInstance.invalidateSize();
+    }
+  };
 
   // Active route
   const activeRoute = useMemo(() => {
@@ -259,14 +383,35 @@ export const SafetyLeafletMap: React.FC<SafetyLeafletMapProps> = ({
     if (activeLayer === "transport")
       return mapFeatures.markers.filter((m) => m.type === "transport");
     if (activeLayer === "lighting") return mapFeatures.markers.filter((m) => m.type === "lighting");
+    if (activeLayer === "reported_incidents") return [];
     return mapFeatures.markers;
   }, [mapFeatures?.markers, activeLayer]);
+
+  // Filter eligible reported news incidents:
+  // Strictly exclude broad CITY, DISTRICT, and STATE level records from exact street-level pins.
+  // Locality-level records are represented at approximate locality precision.
+  const eligibleReportedIncidents = useMemo(() => {
+    if (!reportedIncidents || reportedIncidents.length === 0) return [];
+    return reportedIncidents.filter(
+      (inc) =>
+        (inc.precision === "LOCALITY" || inc.precision === "UNKNOWN") &&
+        typeof inc.lat === "number" &&
+        typeof inc.lng === "number" &&
+        !isNaN(inc.lat) &&
+        !isNaN(inc.lng),
+    );
+  }, [reportedIncidents]);
 
   // Heatmap points
   const heatPoints = useMemo(() => {
     if (activeLayer !== "heatmap" || !mapFeatures?.heatPoints) return [];
     return mapFeatures.heatPoints;
   }, [activeLayer, mapFeatures?.heatPoints]);
+
+  const focusedIncident = useMemo(() => {
+    if (!selectedReportedIncidentId || !reportedIncidents) return null;
+    return reportedIncidents.find((i) => i.id === selectedReportedIncidentId) || null;
+  }, [selectedReportedIncidentId, reportedIncidents]);
 
   return (
     <div className="relative w-full h-full">
@@ -278,18 +423,32 @@ export const SafetyLeafletMap: React.FC<SafetyLeafletMapProps> = ({
         className="w-full h-full z-0"
         ref={setMapInstance}
       >
-        {/* CartoDB Positron Tile Layer (Soft, low-contrast, warm cream aesthetic matching SHEield AI) */}
-        <TileLayer
-          url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-          subdomains={["a", "b", "c", "d"]}
-          maxZoom={19}
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>'
-        />
+        {/* CARTO Voyager Raster Tile Layer with API Key */}
+        {tileUrl && (
+          <TileLayer
+            key={`carto-voyager-${tileRetryKey}`}
+            url={tileUrl}
+            maxZoom={20}
+            maxNativeZoom={19}
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>'
+            eventHandlers={{
+              tileerror: () => {
+                setHasTileError(true);
+              },
+              tileload: () => {
+                setHasTileError(false);
+              },
+            }}
+          />
+        )}
 
         <MapController
           userCoords={userLocation?.coordinates || { lat: 22.5726, lng: 88.3639 }}
           activeRoute={activeRoute}
           isFullscreen={isFullscreen}
+          focusedIncidentCoords={
+            focusedIncident ? { lat: focusedIncident.lat, lng: focusedIncident.lng } : null
+          }
         />
 
         {/* 1. Heatmap layer circles */}
@@ -471,6 +630,96 @@ export const SafetyLeafletMap: React.FC<SafetyLeafletMapProps> = ({
             </Marker>
           );
         })}
+
+        {/* 6. Confirmed Safety News Incidents Layer */}
+        {(activeLayer === "reported_incidents" || activeLayer === "safety") &&
+          eligibleReportedIncidents.map((incident) => {
+            const isSelected = incident.id === selectedReportedIncidentId;
+            const icon = isSelected ? selectedReportedIncidentIcon : reportedIncidentIcon;
+
+            return (
+              <React.Fragment key={`rep-inc-${incident.id}`}>
+                {/* Locality Extent Bounding Box */}
+                {incident.bbox && incident.bbox.length === 4 && (
+                  <Rectangle
+                    bounds={[
+                      [incident.bbox[0], incident.bbox[1]],
+                      [incident.bbox[2], incident.bbox[3]],
+                    ]}
+                    pathOptions={{
+                      color: isSelected ? "#54204E" : "#8C4BB1",
+                      weight: isSelected ? 2 : 1.2,
+                      dashArray: "4, 4",
+                      fillColor: "#6E2D62",
+                      fillOpacity: isSelected ? 0.12 : 0.05,
+                    }}
+                  />
+                )}
+
+                <Marker
+                  position={[incident.lat, incident.lng]}
+                  icon={icon}
+                  eventHandlers={{
+                    click: () => onSelectReportedIncident?.(incident.id),
+                  }}
+                >
+                  <Popup>
+                    <div className="p-1 max-w-[260px] space-y-1.5 text-xs">
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase bg-purple-50 text-[#6E2D62] border border-purple-200">
+                          {incident.categoryLabel}
+                        </span>
+                        <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                          Verified Report
+                        </span>
+                      </div>
+
+                      <h4 className="font-bold text-xs text-[#54204E] leading-snug">
+                        {incident.summary}
+                      </h4>
+
+                      <div className="space-y-1 text-[11px] text-[#817180] pt-1 border-t border-gray-100">
+                        <p>
+                          <strong className="text-gray-800">Approx. Location:</strong>{" "}
+                          {incident.displayLocation}
+                        </p>
+                        <p className="text-[10px] text-gray-500 font-medium">
+                          {incident.precision === "LOCALITY"
+                            ? "Locality Level Precision (Approximate neighborhood)"
+                            : `${incident.precision} Precision`}
+                        </p>
+                        <p>
+                          <strong className="text-gray-800">Incident Date:</strong>{" "}
+                          {incident.incidentDateStart
+                            ? new Date(incident.incidentDateStart).toLocaleDateString()
+                            : "Not specified in reporting"}
+                          <span className="text-gray-400 ml-1">
+                            (Published {new Date(incident.articlePublishedAt).toLocaleDateString()})
+                          </span>
+                        </p>
+                      </div>
+
+                      <div className="pt-1.5 border-t border-gray-100 flex items-center justify-between text-[10px]">
+                        <a
+                          href={incident.primarySourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-bold text-[#6E2D62] hover:underline flex items-center gap-1"
+                        >
+                          <span>Source: {incident.primarySourceName}</span>
+                          <ExternalLink className="h-2.5 w-2.5" />
+                        </a>
+                      </div>
+
+                      <p className="text-[9px] text-gray-500 italic bg-gray-50 p-1.5 rounded-md leading-tight">
+                        {incident.verificationNotice}
+                      </p>
+                    </div>
+                  </Popup>
+                </Marker>
+              </React.Fragment>
+            );
+          })}
       </MapContainer>
 
       {/* Floating HUD Controls (Recenter, Zoom In, Zoom Out) */}
@@ -497,6 +746,47 @@ export const SafetyLeafletMap: React.FC<SafetyLeafletMapProps> = ({
           −
         </button>
       </div>
+
+      {/* Missing Key Inline Overlay */}
+      {!cartoApiKey && (
+        <div className="absolute inset-0 z-[1000] flex flex-col items-center justify-center bg-[#FAF5F2]/90 backdrop-blur-xs p-6 text-center pointer-events-auto">
+          <div className="h-11 w-11 rounded-full bg-amber-100 flex items-center justify-center text-amber-700 mb-2.5 shadow-xs">
+            <AlertTriangle className="h-5 w-5" />
+          </div>
+          <h4 className="font-serif font-bold text-sm text-[#54204E] mb-1">
+            CARTO Basemaps Key Required
+          </h4>
+          <p className="text-xs text-[#817180] max-w-sm mb-3.5 leading-relaxed">
+            Safety Intelligence requires <code>VITE_CARTO_BASEMAP_API_KEY</code> configured in your
+            environment to stream Voyager basemap tiles.
+          </p>
+          <button
+            onClick={handleRetryTiles}
+            className="px-4 py-1.5 rounded-full bg-[#6E2D62] text-white text-xs font-semibold hover:bg-[#54204E] transition shadow-xs cursor-pointer flex items-center gap-1.5"
+          >
+            <RefreshCw className="h-3.5 w-3.5" />
+            <span>Retry Loading Map</span>
+          </button>
+        </div>
+      )}
+
+      {/* Tile Loading Error Banner */}
+      {hasTileError && Boolean(cartoApiKey) && (
+        <div className="absolute top-14 left-3 right-3 z-[1000] bg-amber-50/95 backdrop-blur-xs border border-amber-200 rounded-xl p-2.5 flex items-center justify-between text-xs text-amber-900 shadow-md pointer-events-auto">
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0" />
+            <span>
+              Unable to load CARTO basemap tiles. Please check your network or API key quota.
+            </span>
+          </div>
+          <button
+            onClick={handleRetryTiles}
+            className="ml-3 px-3 py-1 rounded-full bg-[#6E2D62] text-white font-semibold text-[11px] hover:bg-[#54204E] transition cursor-pointer shrink-0"
+          >
+            Retry
+          </button>
+        </div>
+      )}
     </div>
   );
 };
