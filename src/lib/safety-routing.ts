@@ -989,7 +989,9 @@ export async function reverseGeocodeCoordinate(
  * - transit -> null (Public transit schedules are not supported by road engine)
  */
 function getOsrmProfile(mode: TravelMode | string): string | null {
-  const normalized = String(mode || "").toLowerCase().trim();
+  const normalized = String(mode || "")
+    .toLowerCase()
+    .trim();
   switch (normalized) {
     case "walking":
     case "foot":
