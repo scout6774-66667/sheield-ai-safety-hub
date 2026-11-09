@@ -29,7 +29,7 @@ async function getAuthorizedUserId() {
     throw new Error("Unauthorized");
   }
   const payload = await verifyJWT(token);
-  if (!payload) {
+  if (!payload || !payload.userId || payload.userId === "demo-admin-id") {
     throw new Error("Unauthorized");
   }
   return payload.userId;
@@ -56,23 +56,6 @@ export const updatePersonalDetails = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }) => {
     const userId = await getAuthorizedUserId();
-
-    if (userId === "demo-admin-id") {
-      return {
-        success: true,
-        user: {
-          id: "demo-admin-id",
-          full_name: data.full_name,
-          username: data.username || "ananya_safety",
-          email: data.email,
-          phone: data.phone,
-          dob: data.dob || "1998-05-14",
-          gender: data.gender || "Female",
-          role: "ADMIN",
-          membership: "Premium User",
-        },
-      };
-    }
 
     // Check if username is taken (if provided)
     if (data.username) {
@@ -135,10 +118,6 @@ export const updateAddressDetails = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }) => {
     const userId = await getAuthorizedUserId();
-
-    if (userId === "demo-admin-id") {
-      return { success: true, user: { id: "demo-admin-id", ...data } };
-    }
 
     const updated = await db.user.update({
       where: { id: userId },
@@ -215,10 +194,6 @@ export const updateMedicalInfo = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const userId = await getAuthorizedUserId();
 
-    if (userId === "demo-admin-id") {
-      return { success: true, user: { id: "demo-admin-id", ...data } };
-    }
-
     const updated = await db.user.update({
       where: { id: userId },
       data: {
@@ -261,13 +236,6 @@ export const changeUserPassword = createServerFn({ method: "POST" })
       maxRequests: 5,
       keyPrefix: "pwd_change",
     });
-
-    if (userId === "demo-admin-id") {
-      if (data.currentPassword !== "Password123!") {
-        throw new Error("Current password is incorrect");
-      }
-      return { success: true };
-    }
 
     // Fetch user and check current password
     const user = await db.user.findUnique({
@@ -319,10 +287,6 @@ export const updateNotificationPreferences = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const userId = await getAuthorizedUserId();
 
-    if (userId === "demo-admin-id") {
-      return { success: true, user: { id: "demo-admin-id", ...data } };
-    }
-
     const updated = await db.user.update({
       where: { id: userId },
       data: {
@@ -359,10 +323,6 @@ export const updatePrivacySettings = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const userId = await getAuthorizedUserId();
 
-    if (userId === "demo-admin-id") {
-      return { success: true, user: { id: "demo-admin-id", ...data } };
-    }
-
     const updated = await db.user.update({
       where: { id: userId },
       data: {
@@ -393,10 +353,6 @@ export const updateAvatar = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }) => {
     const userId = await getAuthorizedUserId();
-
-    if (userId === "demo-admin-id") {
-      return { success: true, user: { id: "demo-admin-id", ...data } };
-    }
 
     const updated = await db.user.update({
       where: { id: userId },

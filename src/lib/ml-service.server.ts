@@ -18,12 +18,24 @@ async function getMlPaths() {
   };
 }
 
+async function getPythonBin(): Promise<string> {
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  const root = process.cwd();
+  const venvPython = path.join(root, ".venv", "bin", "python");
+  if (fs.existsSync(venvPython)) return venvPython;
+  const venvPython3 = path.join(root, ".venv", "bin", "python3");
+  if (fs.existsSync(venvPython3)) return venvPython3;
+  return "python3";
+}
+
 async function runPythonScript(scriptPath: string, args: string[] = [], timeout = 10000) {
   const { execFile } = await import("node:child_process");
   const { promisify } = await import("node:util");
   const execFileAsync = promisify(execFile);
   const { rootDir } = await getMlPaths();
-  return execFileAsync("python", [scriptPath, ...args], { timeout, cwd: rootDir });
+  const pythonBin = await getPythonBin();
+  return execFileAsync(pythonBin, [scriptPath, ...args], { timeout, cwd: rootDir });
 }
 
 export interface MLPredictionInput {

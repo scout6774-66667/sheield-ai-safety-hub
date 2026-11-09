@@ -591,7 +591,7 @@ export const NewsIncidentReviewPanel: React.FC = () => {
                 MODE: {(mlShadowData?.mode || "rules").toUpperCase()}
               </span>
               <span className="text-[11px] text-gray-500">
-                Model {mlShadowData?.modelVersion || "v1.1.0-tfidf-multilingual"} (EN, HI, BN)
+                Model {mlShadowData?.modelVersion || "v1.1.0-multilingual-rules"} (EN, HI, BN)
               </span>
             </div>
             <p className="text-[11px] text-gray-500 mt-0.5">
@@ -1725,10 +1725,11 @@ export const NewsIncidentReviewPanel: React.FC = () => {
                   Model Version
                 </span>
                 <span className="text-sm font-black text-blue-900 block truncate">
-                  {mlShadowData?.modelVersion || "v1.1.0-tfidf-multilingual"}
+                  {mlShadowData?.modelVersion || "v1.1.0-multilingual-rules"}
                 </span>
                 <p className="text-[11px] text-blue-600 mt-0.5">
-                  Languages: English (en), Hindi (hi), Bengali (bn) with Platt calibration
+                  Languages: English (en), Hindi (hi), Bengali (bn) (Rule-based heuristic
+                  classifier)
                 </p>
               </div>
 

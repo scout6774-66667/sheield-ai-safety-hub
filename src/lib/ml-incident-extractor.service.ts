@@ -144,7 +144,7 @@ export class MLEnhancedIncidentExtractor implements IncidentExtractorService {
       const ruleResult = await this.ruleExtractor.extractIncident(article);
 
       try {
-        const mlExtraction = defaultNewsClassifier.extractEntitiesWithEvidence(article);
+        const mlExtraction = await defaultNewsClassifier.extractEntitiesWithEvidenceAsync(article);
         const mlClass = mlExtraction.relevance;
 
         const ruleCat = ruleResult.candidate?.category || null;
@@ -191,7 +191,7 @@ export class MLEnhancedIncidentExtractor implements IncidentExtractorService {
 
     // Mode C: ML-Assisted Extraction
     // Uses ML models for candidate generation when confidence >= threshold, with rule fallback
-    const mlExtraction = defaultNewsClassifier.extractEntitiesWithEvidence(article);
+    const mlExtraction = await defaultNewsClassifier.extractEntitiesWithEvidenceAsync(article);
     const mlClass = mlExtraction.relevance;
 
     // If ML is uncertain or abstains, fall back to rule-based extractor with explicit badge

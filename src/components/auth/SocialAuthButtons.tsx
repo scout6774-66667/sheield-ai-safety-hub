@@ -36,6 +36,14 @@ export function SocialAuthButtons({ onSuccess }: SocialAuthButtonsProps) {
           });
 
           if (backendRes.error) {
+            console.warn("[SocialAuth] Google redirect authentication failed:", backendRes.error);
+            try {
+              const { getFirebaseAuth } = await import("@/lib/firebase");
+              const { signOut } = await import("firebase/auth");
+              await signOut(getFirebaseAuth());
+            } catch {
+              // Ignore cleanup errors
+            }
             toast.error(backendRes.error);
           } else {
             toast.success("Welcome to SHEield AI!");

@@ -12,7 +12,11 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
-import type { RouteOption, SafetyMapMarker } from "@/lib/safety-intelligence-types";
+import type {
+  RouteOption,
+  SafetyMapMarker,
+  ActiveJourneyResult,
+} from "@/lib/safety-intelligence-types";
 import type { ReportedIncidentMapItem } from "@/lib/incident-extraction-types";
 import type { SafetyLeafletMapProps, MapLayer } from "./SafetyLeafletMap";
 
@@ -30,6 +34,11 @@ interface SafetyMapProps {
     transitStopCount: number;
   };
   routes?: RouteOption[];
+  activeJourney?: ActiveJourneyResult | null;
+  selectedEndpoints?: {
+    from?: { name: string; lat: number; lng: number } | null;
+    to?: { name: string; lat: number; lng: number } | null;
+  };
   userLocation?: {
     name: string;
     coordinates: { lat: number; lng: number };
@@ -37,17 +46,31 @@ interface SafetyMapProps {
   reportedIncidents?: ReportedIncidentMapItem[];
   selectedReportedIncidentId?: string;
   onSelectReportedIncident?: (id: string) => void;
+  nearbyRadiusKm?: number;
+  onSearchThisArea?: (center: { lat: number; lng: number }) => void;
+  onSelectMarkerItem?: (id: string, type: string) => void;
+  mapPickingTarget?: "from" | "to" | null;
+  onCancelMapPick?: () => void;
+  onPickMapLocation?: (target: "from" | "to", coords: { lat: number; lng: number }) => void;
 }
 
 export const SafetyMap: React.FC<SafetyMapProps> = ({
-  activeRouteId = "recommended-safest",
+  activeRouteId = "fastest-baseline",
   onSelectRoute,
   mapFeatures,
   routes,
+  activeJourney,
+  selectedEndpoints,
   userLocation,
   reportedIncidents,
   selectedReportedIncidentId,
   onSelectReportedIncident,
+  nearbyRadiusKm,
+  onSearchThisArea,
+  onSelectMarkerItem,
+  mapPickingTarget,
+  onCancelMapPick,
+  onPickMapLocation,
 }) => {
   const [activeLayer, setActiveLayer] = useState<MapLayer>("safety");
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -172,16 +195,24 @@ export const SafetyMap: React.FC<SafetyMapProps> = ({
             onSelectRoute={onSelectRoute}
             mapFeatures={mapFeatures}
             routes={routes}
+            activeJourney={activeJourney}
+            selectedEndpoints={selectedEndpoints}
             userLocation={userLocation}
             isFullscreen={isFullscreen}
             reportedIncidents={reportedIncidents}
             selectedReportedIncidentId={selectedReportedIncidentId}
             onSelectReportedIncident={onSelectReportedIncident}
+            nearbyRadiusKm={nearbyRadiusKm}
+            onSearchThisArea={onSearchThisArea}
+            onSelectMarkerItem={onSelectMarkerItem}
+            mapPickingTarget={mapPickingTarget}
+            onCancelMapPick={onCancelMapPick}
+            onPickMapLocation={onPickMapLocation}
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center bg-[#FAF5F2] text-[#817180] gap-3">
             <Loader2 className="h-7 w-7 animate-spin text-[#6E2D62]" />
-            <p className="text-xs font-medium">Initializing Kolkata Geographic Safety Map...</p>
+            <p className="text-xs font-medium">Initializing West Bengal Geographic Safety Map...</p>
           </div>
         )}
       </div>

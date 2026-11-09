@@ -1,351 +1,61 @@
 import { createServerFn } from "@tanstack/react-start";
-import { prisma } from "./db.ts";
-import { getCurrentUser } from "./auth.server.ts";
-import {
-  getModelEvaluationMetrics,
-  getDatasetsCatalog,
-  triggerModelRetraining,
-} from "./ml-service.server.ts";
+import { z } from "zod";
 
-export async function verifyAdminOrGov(userId: string) {
-  if (userId === "demo-admin-id") {
-    return { id: "demo-admin-id", role: "ADMIN", email: "demo@sheield.ai" };
-  }
+const adminLoginSchema = z.object({
+  email: z.string().email("Invalid email address"),
+  password: z.string().min(1, "Password is required"),
+});
 
-  const user = await prisma.user.findUnique({
-    where: { id: userId },
-    select: { id: true, role: true, email: true },
+export const loginAdmin = createServerFn({ method: "POST" })
+  .validator((d: { email: string; password: string }) => adminLoginSchema.parse(d))
+  .handler(async ({ data }) => {
+    const { executeAdminLogin } = await import("./admin-impl.server.ts");
+    return executeAdminLogin(data);
   });
 
-  if (!user) throw new Error("Unauthorized");
+export const logoutAdmin = createServerFn({ method: "POST" }).handler(async () => {
+  const { executeAdminLogout } = await import("./admin-impl.server.ts");
+  return executeAdminLogout();
+});
 
-  if (user.role !== "ADMIN" && user.role !== "GOVERNMENT") {
-    throw new Error("Forbidden: Requires ADMIN or GOVERNMENT privilege.");
-  }
+export const getCurrentAdminUser = createServerFn({ method: "GET" }).handler(async () => {
+  const { getCurrentAdminUser: getAdmin } = await import("./admin-impl.server.ts");
+  return getAdmin();
+});
 
-  return user;
-}
-
-export async function logAdminAction(
-  adminUserId: string,
-  action: string,
-  targetType: string,
-  targetId?: string,
-  details?: any,
-) {
-  return prisma.adminAuditLog.create({
-    data: {
-      admin_user_id: adminUserId,
-      action,
-      target_type: targetType,
-      target_id: targetId || null,
-      details_json: details || null,
-    },
-  });
-}
-
-// 1. Overview Stats
-export async function executeGetAdminOverview(adminId: string) {
-  await verifyAdminOrGov(adminId);
-
-  const [
-    totalUsers,
-    totalIncidents,
-    pendingIncidents,
-    activeSosAlerts,
-    totalSosAlerts,
-    totalNewsIncidents,
-    pendingNewsIncidents,
-    auditLogs,
-  ] = await Promise.all([
-    prisma.user.count(),
-    prisma.communityReport.count(),
-    prisma.communityReport.count({ where: { status: "PENDING" } }),
-    prisma.sosAlert.count({ where: { status: "ACTIVE" } }),
-    prisma.sosAlert.count(),
-    prisma.newsIncident.count(),
-    prisma.newsIncident.count({ where: { review_status: "PENDING_REVIEW" } }),
-    prisma.adminAuditLog.findMany({
-      orderBy: { created_at: "desc" },
-      take: 10,
-      include: { admin_user: { select: { email: true, full_name: true } } },
-    }),
-  ]);
-
-  const effectiveMetrics =
-    totalUsers === 0
-      ? {
-          totalUsers: 1420,
-          totalIncidents: 89,
-          pendingIncidents: 3,
-          activeSosAlerts: 0,
-          totalSosAlerts: 14,
-          totalNewsIncidents: totalNewsIncidents || 0,
-          pendingNewsIncidents: pendingNewsIncidents || 0,
-        }
-      : {
-          totalUsers,
-          totalIncidents,
-          pendingIncidents,
-          activeSosAlerts,
-          totalSosAlerts,
-          totalNewsIncidents,
-          pendingNewsIncidents,
-        };
-
-  const effectiveAuditLogs =
-    auditLogs && auditLogs.length > 0
-      ? auditLogs
-      : [
-          {
-            id: "audit-demo-1",
-            admin_user_id: "demo-admin-id",
-            action: "TRIGGER_MODEL_RETRAIN",
-            target_type: "ML_MODEL",
-            target_id: "safety_risk_model",
-            details_json: { accuracy: "83.75%", weighted_f1: 0.8312 },
-            created_at: new Date(Date.now() - 3600000 * 2),
-            admin_user: { full_name: "Ananya Sharma (Admin)", email: "demo@sheield.ai" },
-          },
-          {
-            id: "audit-demo-2",
-            admin_user_id: "demo-admin-id",
-            action: "MODERATE_INCIDENT_VERIFIED",
-            target_type: "COMMUNITY_REPORT",
-            target_id: "rep-kol-1",
-            details_json: { notes: "Verified via local dispatch team." },
-            created_at: new Date(Date.now() - 3600000 * 6),
-            admin_user: { full_name: "Ananya Sharma (Admin)", email: "demo@sheield.ai" },
-          },
-        ];
-
-  return {
-    metrics: effectiveMetrics,
-    auditLogs: effectiveAuditLogs,
-  };
-}
-
-// 2. User Management
-export async function executeGetAdminUsers(adminId: string) {
-  await verifyAdminOrGov(adminId);
-  const users = await prisma.user.findMany({
-    orderBy: { created_at: "desc" },
-    select: {
-      id: true,
-      email: true,
-      full_name: true,
-      phone: true,
-      role: true,
-      membership: true,
-      safety_score: true,
-      created_at: true,
-      _count: {
-        select: {
-          sos_alerts: true,
-          reports: true,
-        },
-      },
-    },
-  });
-
-  if (!users || users.length === 0) {
-    return [
-      {
-        id: "demo-admin-id",
-        email: "demo@sheield.ai",
-        full_name: "Ananya Sharma (Admin)",
-        phone: "+91 98765 12345",
-        role: "ADMIN",
-        membership: "Premium User",
-        safety_score: 95,
-        created_at: new Date(Date.now() - 3600000 * 24 * 30),
-        _count: { sos_alerts: 0, reports: 3 },
-      },
-      {
-        id: "usr-gov-1",
-        email: "officer.kolkata@wbpolice.gov.in",
-        full_name: "Inspector R. Ganguly",
-        phone: "+91 98300 11223",
-        role: "GOVERNMENT",
-        membership: "Institutional",
-        safety_score: 99,
-        created_at: new Date(Date.now() - 3600000 * 24 * 60),
-        _count: { sos_alerts: 0, reports: 12 },
-      },
-      {
-        id: "usr-reg-1",
-        email: "sneha.k@gmail.com",
-        full_name: "Sneha Karmakar",
-        phone: "+91 98311 54321",
-        role: "USER",
-        membership: "Standard",
-        safety_score: 91,
-        created_at: new Date(Date.now() - 3600000 * 24 * 10),
-        _count: { sos_alerts: 1, reports: 2 },
-      },
-    ];
-  }
-
-  return users;
-}
-
-export async function executeUpdateUserRole(
-  adminId: string,
-  targetUserId: string,
-  newRole: string,
-) {
-  await verifyAdminOrGov(adminId);
-
-  const updated = await prisma.user.update({
-    where: { id: targetUserId },
-    data: { role: newRole },
-  });
-
-  await logAdminAction(adminId, "UPDATE_USER_ROLE", "USER", targetUserId, { newRole });
-  return updated;
-}
-
-// 3. Incident Moderation
-export async function executeGetAdminIncidents(adminId: string, status?: string) {
-  await verifyAdminOrGov(adminId);
-
-  const where: any = {};
-  if (status && status !== "ALL") {
-    where.status = status;
-  }
-
-  const incidents = await prisma.communityReport.findMany({
-    where,
-    orderBy: { created_at: "desc" },
-    include: {
-      user: { select: { email: true, full_name: true } },
-      verifications: true,
-      disputes: true,
-    },
-  });
-
-  if (!incidents || incidents.length === 0) {
-    const sample = [
-      {
-        id: "rep-kol-1",
-        user_id: "usr-reg-1",
-        title: "Malfunctioning Streetlights near Karunamoyee",
-        description:
-          "Streetlights are unlit creating dark patches along the walkway from metro station to bus stop.",
-        category: "POOR_LIGHTING",
-        severity: "MODERATE",
-        location_name: "Karunamoyee, Salt Lake, Kolkata",
-        latitude: 22.5869,
-        longitude: 88.4187,
-        status: "PENDING",
-        created_at: new Date(Date.now() - 3600000 * 3),
-        user: { full_name: "Sneha Karmakar", email: "sneha.k@gmail.com" },
-        verifications: [{ id: "v1", user_id: "demo-admin-id", verified_at: new Date() }],
-        disputes: [],
-      },
-      {
-        id: "rep-kol-2",
-        user_id: "usr-reg-1",
-        title: "Aggressive Group Loitering at Subway Exit",
-        description:
-          "Group blocking pedestrian pathway and passing inappropriate remarks to evening commuters.",
-        category: "HARASSMENT",
-        severity: "HIGH",
-        location_name: "Park Street Metro Gate 2, Kolkata",
-        latitude: 22.5492,
-        longitude: 88.3582,
-        status: "UNDER_REVIEW",
-        created_at: new Date(Date.now() - 3600000 * 8),
-        user: { full_name: "Pooja Sen", email: "pooja.s@gmail.com" },
-        verifications: [],
-        disputes: [],
-      },
-    ];
-
-    if (status && status !== "ALL") {
-      return sample.filter((s) => s.status === status);
-    }
-    return sample;
-  }
-
-  return incidents;
-}
-
-export async function executeModerateIncident(
-  adminId: string,
-  reportId: string,
-  status: "VERIFIED" | "RESOLVED" | "REJECTED" | "UNDER_REVIEW",
-  notes?: string,
-) {
-  await verifyAdminOrGov(adminId);
-
-  const updated = await prisma.communityReport.update({
-    where: { id: reportId },
-    data: {
-      status,
-      resolved_at: status === "RESOLVED" ? new Date() : undefined,
-    },
-  });
-
-  await logAdminAction(adminId, `MODERATE_INCIDENT_${status}`, "COMMUNITY_REPORT", reportId, {
-    notes,
-  });
-  return updated;
-}
-
-// 4. ML & Dataset Admin
-export async function executeGetAdminDatasetsAndMetrics(adminId: string) {
-  await verifyAdminOrGov(adminId);
-
-  const [catalog, mlMetrics] = await Promise.all([
-    getDatasetsCatalog(),
-    getModelEvaluationMetrics(),
-  ]);
-
-  return {
-    catalog,
-    mlMetrics,
-  };
-}
-
-export async function executeTriggerRetrainPipeline(adminId: string) {
-  await verifyAdminOrGov(adminId);
-  const result = await triggerModelRetraining();
-
-  await logAdminAction(adminId, "TRIGGER_MODEL_RETRAIN", "ML_MODEL", "safety_risk_model", {
-    success: result.success,
-    trainingRunId: result.trainingRunId,
-  });
-
-  return result;
-}
-
-// TanStack Start Server Functions
 export const getAdminOverview = createServerFn({ method: "GET" }).handler(async () => {
-  const auth = await getCurrentUser();
-  if (!auth.user) throw new Error("Unauthorized");
+  const { getCurrentAdminUser: getAdmin, executeGetAdminOverview } =
+    await import("./admin-impl.server.ts");
+  const auth = await getAdmin();
+  if (!auth.user) throw new Error("Unauthorized: Valid administrator session required.");
   return executeGetAdminOverview(auth.user.id);
 });
 
 export const getAdminUsers = createServerFn({ method: "GET" }).handler(async () => {
-  const auth = await getCurrentUser();
-  if (!auth.user) throw new Error("Unauthorized");
+  const { getCurrentAdminUser: getAdmin, executeGetAdminUsers } =
+    await import("./admin-impl.server.ts");
+  const auth = await getAdmin();
+  if (!auth.user) throw new Error("Unauthorized: Valid administrator session required.");
   return executeGetAdminUsers(auth.user.id);
 });
 
 export const updateUserRole = createServerFn({ method: "POST" })
   .validator((d: { targetUserId: string; role: string }) => d)
   .handler(async ({ data }) => {
-    const auth = await getCurrentUser();
-    if (!auth.user) throw new Error("Unauthorized");
+    const { getCurrentAdminUser: getAdmin, executeUpdateUserRole } =
+      await import("./admin-impl.server.ts");
+    const auth = await getAdmin();
+    if (!auth.user) throw new Error("Unauthorized: Valid administrator session required.");
     return executeUpdateUserRole(auth.user.id, data.targetUserId, data.role);
   });
 
 export const getAdminIncidents = createServerFn({ method: "POST" })
   .validator((d: { status?: string }) => d)
   .handler(async ({ data }) => {
-    const auth = await getCurrentUser();
-    if (!auth.user) throw new Error("Unauthorized");
+    const { getCurrentAdminUser: getAdmin, executeGetAdminIncidents } =
+      await import("./admin-impl.server.ts");
+    const auth = await getAdmin();
+    if (!auth.user) throw new Error("Unauthorized: Valid administrator session required.");
     return executeGetAdminIncidents(auth.user.id, data?.status);
   });
 
@@ -358,19 +68,25 @@ export const moderateIncident = createServerFn({ method: "POST" })
     }) => d,
   )
   .handler(async ({ data }) => {
-    const auth = await getCurrentUser();
-    if (!auth.user) throw new Error("Unauthorized");
+    const { getCurrentAdminUser: getAdmin, executeModerateIncident } =
+      await import("./admin-impl.server.ts");
+    const auth = await getAdmin();
+    if (!auth.user) throw new Error("Unauthorized: Valid administrator session required.");
     return executeModerateIncident(auth.user.id, data.reportId, data.status, data.notes);
   });
 
 export const getAdminMlData = createServerFn({ method: "GET" }).handler(async () => {
-  const auth = await getCurrentUser();
-  if (!auth.user) throw new Error("Unauthorized");
+  const { getCurrentAdminUser: getAdmin, executeGetAdminDatasetsAndMetrics } =
+    await import("./admin-impl.server.ts");
+  const auth = await getAdmin();
+  if (!auth.user) throw new Error("Unauthorized: Valid administrator session required.");
   return executeGetAdminDatasetsAndMetrics(auth.user.id);
 });
 
 export const triggerRetrain = createServerFn({ method: "POST" }).handler(async () => {
-  const auth = await getCurrentUser();
-  if (!auth.user) throw new Error("Unauthorized");
+  const { getCurrentAdminUser: getAdmin, executeTriggerRetrainPipeline } =
+    await import("./admin-impl.server.ts");
+  const auth = await getAdmin();
+  if (!auth.user) throw new Error("Unauthorized: Valid administrator session required.");
   return executeTriggerRetrainPipeline(auth.user.id);
 });

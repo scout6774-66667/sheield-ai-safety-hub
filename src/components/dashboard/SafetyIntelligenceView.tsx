@@ -10,6 +10,7 @@ import { SafetyFactorsCard } from "./safety-intelligence/SafetyFactorsCard";
 import {
   getSafetyIntelligenceData,
   planSaferRoute,
+  reverseGeocodePlace,
   DEFAULT_SAFETY_FACTOR_WEIGHTS,
 } from "@/lib/safety-intelligence.server";
 import { getReportedIncidentsForMap } from "@/lib/news-incident-admin.server";
@@ -19,6 +20,8 @@ import type {
   NearbyInsight,
   RouteOption,
   TimeFilterOption,
+  PlaceCandidate,
+  ActiveJourneyResult,
 } from "@/lib/safety-intelligence-types";
 import { toast } from "sonner";
 import {
@@ -43,7 +46,7 @@ interface SafetyIntelligenceViewProps {
 
 export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () => {
   const [timeFilter, setTimeFilter] = useState<TimeFilterOption>("Current Location");
-  const [activeRouteId, setActiveRouteId] = useState<string>("recommended-safest");
+  const [activeRouteId, setActiveRouteId] = useState<string>("fastest-baseline");
   const [isPlanningRoute, setIsPlanningRoute] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
@@ -52,6 +55,22 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
   const [showDataQualityModal, setShowDataQualityModal] = useState<boolean>(false);
   const [activeCoords, setActiveCoords] = useState<{ lat: number; lng: number } | null>(null);
   const [selectedAreaName, setSelectedAreaName] = useState<string>("Salt Lake, Sector V, Kolkata");
+  const [activeJourney, setActiveJourney] = useState<ActiveJourneyResult | null>(null);
+  const [selectedEndpoints, setSelectedEndpoints] = useState<{
+    from?: { name: string; lat: number; lng: number } | null;
+    to?: { name: string; lat: number; lng: number } | null;
+  }>({});
+  const [nearbyCenter, setNearbyCenter] = useState<{ name: string; lat: number; lng: number }>({
+    name: "Salt Lake, Sector V, Kolkata",
+    lat: 22.5735,
+    lng: 88.4331,
+  });
+
+  const handleInvalidateRoute = useCallback(() => {
+    setActiveJourney(null);
+    setData((prev) => ({ ...prev, routes: [] }));
+    setJourneyResult(null);
+  }, []);
 
   // Lifecycle & Concurrency Refs for Real-time Refresh
   const isFetchingRef = React.useRef<boolean>(false);
@@ -96,40 +115,7 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
       provider: "Open-Meteo",
     },
     nearbyInsights: [],
-    routes: [
-      {
-        id: "recommended-safest",
-        title: "Recommended Route",
-        badgeLabel: "Safest",
-        badgeVariant: "green",
-        score: 78,
-        distance: "6.2 km",
-        distanceMeters: 6200,
-        duration: "24 mins",
-        durationSeconds: 1440,
-        factors: ["Well lit arterial roads", "Higher public activity", "Near public transport"],
-        strokeColor: "#6E2D62",
-        strokeDash: false,
-        dataAvailability: "available",
-        limitations: [],
-      },
-      {
-        id: "alternative-1",
-        title: "Alternative Route 1",
-        badgeLabel: "Moderate",
-        badgeVariant: "amber",
-        score: 61,
-        distance: "6.8 km",
-        distanceMeters: 6800,
-        duration: "27 mins",
-        durationSeconds: 1620,
-        factors: ["Some poorly lit stretches", "Moderate traffic", "Fewer pedestrians at night"],
-        strokeColor: "#8C4BB1",
-        strokeDash: true,
-        dataAvailability: "available",
-        limitations: [],
-      },
-    ],
+    routes: [],
     factorWeights: DEFAULT_SAFETY_FACTOR_WEIGHTS,
     dataQuality: {
       availability: "available",
@@ -350,6 +336,50 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
   };
 
   // Safe Route Calculation Handler with Race-Condition Guard & Stage 3 Advisory Integration
+  const [mapPickingTarget, setMapPickingTarget] = useState<"from" | "to" | null>(null);
+  const [mapPickedLocation, setMapPickedLocation] = useState<{
+    target: "from" | "to";
+    candidate: PlaceCandidate;
+  } | null>(null);
+
+  const handleStartMapPick = (target: "from" | "to") => {
+    setMapPickingTarget(target);
+    toast.info(`Click anywhere on the map to set ${target === "from" ? "Origin" : "Destination"}`);
+  };
+
+  const handleCancelMapPick = () => {
+    setMapPickingTarget(null);
+  };
+
+  const handlePickMapLocation = async (
+    target: "from" | "to",
+    coords: { lat: number; lng: number },
+  ) => {
+    setMapPickingTarget(null);
+    try {
+      const resolved = await reverseGeocodePlace({ data: coords });
+      if (resolved) {
+        setMapPickedLocation({ target, candidate: resolved });
+        toast.success(
+          `Selected ${target === "from" ? "Origin" : "Destination"} on map: ${resolved.name || "Custom point"}`,
+        );
+      }
+    } catch (err) {
+      console.warn("Map pick reverse geocode notice:", err);
+      setMapPickedLocation({
+        target,
+        candidate: {
+          name: "Map Location",
+          displayName: `[Map Selected] Location (${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)})`,
+          lat: coords.lat,
+          lng: coords.lng,
+          type: "map_pin",
+          isMapSelected: true,
+        },
+      });
+    }
+  };
+
   const handlePlanRoute = async ({
     from,
     to,
@@ -364,7 +394,11 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
     toCoords?: { lat: number; lng: number };
   }) => {
     setIsPlanningRoute(true);
+    // Explicitly invalidate previous route while calculating new route
+    setActiveJourney(null);
+    setData((prev) => ({ ...prev, routes: [] }));
     const currentSeq = ++routeSearchSequenceRef.current;
+
     try {
       const res = await planSaferRoute({
         data: { from, to, travelMode: mode, fromCoords, toCoords },
@@ -375,21 +409,92 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
 
       if (res && res.routes && res.routes.length > 0) {
         setJourneyResult(res);
+        const preferredId =
+          (res as any).recommendedRouteId || (res as any).fastestRouteId || res.routes[0].id;
+
+        const authoritativeJourney: ActiveJourneyResult = {
+          requestId: (res as any).requestId || `req_${Date.now()}_${currentSeq}`,
+          origin: {
+            name: from,
+            displayName: (res as any).resolvedFrom?.displayName || from,
+            lat:
+              (res as any).resolvedFrom?.lat ||
+              fromCoords?.lat ||
+              (res.routes[0].geometry ? res.routes[0].geometry[0][1] : 22.57),
+            lng:
+              (res as any).resolvedFrom?.lng ||
+              fromCoords?.lng ||
+              (res.routes[0].geometry ? res.routes[0].geometry[0][0] : 88.36),
+          },
+          destination: {
+            name: to,
+            displayName: (res as any).resolvedTo?.displayName || to,
+            lat:
+              (res as any).resolvedTo?.lat ||
+              toCoords?.lat ||
+              (res.routes[0].geometry
+                ? res.routes[0].geometry[res.routes[0].geometry.length - 1][1]
+                : 22.55),
+            lng:
+              (res as any).resolvedTo?.lng ||
+              toCoords?.lng ||
+              (res.routes[0].geometry
+                ? res.routes[0].geometry[res.routes[0].geometry.length - 1][0]
+                : 88.35),
+          },
+          travelMode: mode,
+          routes: res.routes as RouteOption[],
+          activeRouteId: preferredId,
+          fastestRouteId: (res as any).fastestRouteId || res.routes[0].id,
+          recommendedRouteId: preferredId,
+          tradeoffExplanation: (res as any).tradeoffExplanation,
+          regionalAdvisories: (res as any).regionalAdvisories,
+          incidentServiceStatus: (res as any).incidentServiceStatus,
+          incidentServiceNotice: (res as any).incidentServiceNotice,
+          calculatedAt: new Date().toISOString(),
+        };
+
+        setActiveJourney(authoritativeJourney);
         setData((prev) => ({
           ...prev,
           routes: res.routes as RouteOption[],
         }));
-        const preferredId =
-          (res as any).recommendedRouteId || (res as any).fastestRouteId || res.routes[0].id;
         setActiveRouteId(preferredId);
+
+        // Requirement 6: Default Nearby Insights to selected journey origin
+        const originCoord = {
+          lat: authoritativeJourney.origin.lat,
+          lng: authoritativeJourney.origin.lng,
+        };
+        const originName = authoritativeJourney.origin.displayName;
+        setNearbyCenter({
+          name: originName,
+          lat: originCoord.lat,
+          lng: originCoord.lng,
+        });
+
+        // Trigger area evaluation and nearby insights for the origin locality
+        loadData(timeFilter, originCoord, originName, true);
+
         toast.success(
           `Found ${res.routes.length} real route alternative(s) for ${mode}. ${(res as any).tradeoffExplanation || ""}`,
         );
       } else {
-        toast.error("No navigable routes found for the given locations.");
+        setActiveJourney(null);
+        setJourneyResult(res);
+        setData((prev) => ({ ...prev, routes: [] }));
+        const explanation =
+          res?.tradeoffExplanation || "No navigable routes found for the given locations.";
+        if (res?.transitUnavailable) {
+          toast.warning(explanation);
+        } else {
+          toast.error(explanation);
+        }
       }
     } catch (err: unknown) {
       if (currentSeq !== routeSearchSequenceRef.current) return;
+      setActiveJourney(null);
+      setData((prev) => ({ ...prev, routes: [] }));
       const msg = err instanceof Error ? err.message : String(err);
       toast.error(msg || "Failed to calculate route safety");
     } finally {
@@ -524,16 +629,25 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
             activeRouteId={activeRouteId}
             onSelectRoute={(id) => setActiveRouteId(id)}
             mapFeatures={data.mapFeatures}
-            routes={data.routes}
-            userLocation={data.userLocation}
+            routes={activeJourney?.routes || data.routes}
+            activeJourney={activeJourney}
+            selectedEndpoints={selectedEndpoints}
+            userLocation={{
+              name: nearbyCenter.name,
+              coordinates: { lat: nearbyCenter.lat, lng: nearbyCenter.lng },
+            }}
             reportedIncidents={localityIncidents}
             selectedReportedIncidentId={selectedReportedIncidentId || undefined}
             onSelectReportedIncident={(id) => setSelectedReportedIncidentId(id)}
+            mapPickingTarget={mapPickingTarget}
+            onCancelMapPick={handleCancelMapPick}
+            onPickMapLocation={handlePickMapLocation}
           />
         </div>
         <div className="lg:col-span-4">
           <NearbyInsightsPanel
             insights={data.nearbyInsights}
+            locationName={nearbyCenter.name}
             onSelectInsight={handleSelectInsight}
           />
         </div>
@@ -746,21 +860,26 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
 
       {/* 4. Plan A Safer Route Card (Full Width) */}
       <RoutePlanner
-        initialFrom={data.userLocation.name}
-        initialTo="Park Street, Kolkata"
+        initialFrom=""
+        initialTo=""
         onPlanRoute={handlePlanRoute}
         isLoading={isPlanningRoute}
+        onStartMapPick={handleStartMapPick}
+        mapPickingTarget={mapPickingTarget}
+        mapPickedLocation={mapPickedLocation}
+        onInvalidateRoute={handleInvalidateRoute}
+        onEndpointsChange={setSelectedEndpoints}
       />
 
       {/* 5. Bottom Row: Route Comparison (Left ~68%) + Factors Affecting Safety Score (Right ~32%) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         <div className="lg:col-span-8">
           <RouteComparisonCards
-            routes={data.routes}
+            routes={activeJourney?.routes || data.routes}
             activeRouteId={activeRouteId}
             onSelectRoute={(id) => {
               setActiveRouteId(id);
-              const selected = data.routes.find((r) => r.id === id);
+              const selected = (activeJourney?.routes || data.routes).find((r) => r.id === id);
               toast.success(`Selected ${selected?.title || id}`);
             }}
             onSelectIncident={(id) => {
@@ -768,9 +887,15 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
               toast.info(`Focused on incident report #${id.slice(0, 8)} on map`);
             }}
             selectedIncidentId={selectedReportedIncidentId}
-            tradeoffExplanation={journeyResult?.tradeoffExplanation}
-            incidentServiceStatus={journeyResult?.incidentServiceStatus}
-            incidentServiceNotice={journeyResult?.incidentServiceNotice}
+            tradeoffExplanation={
+              activeJourney?.tradeoffExplanation || journeyResult?.tradeoffExplanation
+            }
+            incidentServiceStatus={
+              activeJourney?.incidentServiceStatus || journeyResult?.incidentServiceStatus
+            }
+            incidentServiceNotice={
+              activeJourney?.incidentServiceNotice || journeyResult?.incidentServiceNotice
+            }
           />
         </div>
         <div className="lg:col-span-4">

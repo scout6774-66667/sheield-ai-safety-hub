@@ -13,11 +13,20 @@ export type TimeFilterOption = "Current Location" | "Day" | "Night" | "Week" | "
 export type MapLayer = "safety" | "heatmap" | "safezones" | "transport" | "lighting";
 
 export interface PlaceCandidate {
+  id?: string | number;
+  name?: string;
   displayName: string;
+  locality?: string;
+  subdivision?: string;
+  district?: string;
+  state?: string;
+  postcode?: string;
   lat: number;
   lng: number;
   type: string;
   importance?: number;
+  isWestBengal?: boolean;
+  isMapSelected?: boolean;
 }
 
 // ---------------------------------------------------------------------------
@@ -91,6 +100,22 @@ export interface NearbyInsight {
   coordinates: { lat: number; lng: number } | null;
   createdAt: string;
   isResolved: boolean;
+
+  // Real metadata fields (Stage 2/3 Integration)
+  sourceType?: "NEWS" | "COMMUNITY" | "FACILITY" | "TRANSIT";
+  sourceName?: string;
+  sourceUrl?: string | null;
+  incidentDate?: string | null;
+  publishedDate?: string | null;
+  description?: string;
+  precision?: "PRECISE" | "LOCALITY" | "REGIONAL";
+  areaOverlap?: boolean;
+  areaOverlapLabel?: string | null;
+  distanceMeters?: number | null;
+  facilityType?: string | null;
+  operatingHours?: string | null;
+  contactPhone?: string | null;
+  canRoute?: boolean;
 }
 
 export interface RouteOption {
@@ -121,6 +146,36 @@ export interface RouteOption {
   recommendationBadge?: "Fastest Baseline" | "Fewer Incidents" | "Recommended" | "Alternative";
   recommendationReason?: string;
   advisorySummary?: string;
+}
+
+/**
+ * Authoritative active journey result model connecting planner inputs,
+ * OSRM geometry, map polyline/waypoint layers, and route comparison cards.
+ */
+export interface ActiveJourneyResult {
+  requestId: string;
+  origin: {
+    name: string;
+    displayName: string;
+    lat: number;
+    lng: number;
+  };
+  destination: {
+    name: string;
+    displayName: string;
+    lat: number;
+    lng: number;
+  };
+  travelMode: TravelMode;
+  routes: RouteOption[];
+  activeRouteId: string;
+  fastestRouteId: string;
+  recommendedRouteId: string;
+  tradeoffExplanation?: string;
+  regionalAdvisories?: MatchedRouteIncident[];
+  incidentServiceStatus?: "ok" | "empty" | "error";
+  incidentServiceNotice?: string;
+  calculatedAt: string;
 }
 
 export interface SafetyFactorWeight {
@@ -221,7 +276,9 @@ export const routeQueryInputSchema = z.object({
 export type RouteQueryInput = z.infer<typeof routeQueryInputSchema>;
 
 export interface JourneyPlanningResult {
+  requestId?: string;
   success: boolean;
+  transitUnavailable?: boolean;
   from: string;
   to: string;
   resolvedFrom: { displayName: string; lat: number; lng: number };

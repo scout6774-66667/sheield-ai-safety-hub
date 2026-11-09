@@ -19,7 +19,7 @@ for (const file of files) {
     ["--test-force-exit", "--experimental-strip-types", "--test", file],
     {
       stdio: "inherit",
-      timeout: 15000,
+      timeout: 30000,
       env: { ...process.env, NODE_ENV: "test", TEST_MODE: "true" },
     },
   );

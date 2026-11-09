@@ -123,20 +123,16 @@ export const getSafetyIntelligenceData = createServerFn({ method: "GET" })
         const payload = await verifyJWT(token);
         if (payload?.userId) {
           dbUserId = payload.userId;
-          if (payload.userId === "demo-admin-id") {
-            userName = "Ananya Sharma";
-          } else {
-            try {
-              const user = await db.user.findUnique({
-                where: { id: payload.userId },
-                select: { full_name: true, safety_score: true },
-              });
-              if (user?.full_name) {
-                userName = user.full_name;
-              }
-            } catch {
-              // use default
+          try {
+            const user = await db.user.findUnique({
+              where: { id: payload.userId },
+              select: { full_name: true, safety_score: true },
+            });
+            if (user?.full_name) {
+              userName = user.full_name;
             }
+          } catch {
+            // use default
           }
         }
       } catch (err) {
@@ -157,11 +153,11 @@ export const getSafetyIntelligenceData = createServerFn({ method: "GET" })
       lng,
     });
 
-    // Step 2: Query active community reports within geographic corridor
+    // Step 2: Query active community & intelligence context within geographic radius
     const communityContext = await getCommunitySafetyContext({
       lat,
       lng,
-      radiusKm: data.radiusKm ?? 5,
+      radiusKm: data.radiusKm ?? 1,
     });
 
     // Step 3: Query real-time weather & traffic conditions
@@ -181,52 +177,8 @@ export const getSafetyIntelligenceData = createServerFn({ method: "GET" })
       timeFilter: data.timeFilter,
     });
 
-    // Step 5: Compute real baseline route alternatives for the area corridor
-    let routes: RouteOption[] = [];
-    try {
-      const routeRes = await planSaferRouteWithContext({
-        from: locationName,
-        to: "Park Street, Kolkata",
-        travelMode: "walking",
-      });
-      routes = routeRes.routes;
-    } catch (routeErr) {
-      console.warn("Notice: Initial corridor route calculation fallback:", routeErr);
-      routes = [
-        {
-          id: "recommended-safest",
-          title: "Recommended Route",
-          badgeLabel: "Safest",
-          badgeVariant: "green",
-          score: 78,
-          distance: "6.2 km",
-          distanceMeters: 6200,
-          duration: "24 mins",
-          durationSeconds: 1440,
-          factors: ["Well lit arterial roads", "Higher public activity", "Near public transport"],
-          strokeColor: "#6E2D62",
-          strokeDash: false,
-          dataAvailability: "available",
-          limitations: ["Estimated based on primary avenues"],
-        },
-        {
-          id: "alternative-1",
-          title: "Alternative Route 1",
-          badgeLabel: "Moderate",
-          badgeVariant: "amber",
-          score: 61,
-          distance: "6.8 km",
-          distanceMeters: 6800,
-          duration: "27 mins",
-          durationSeconds: 1620,
-          factors: ["Some poorly lit stretches", "Moderate traffic", "Fewer pedestrians at night"],
-          strokeColor: "#8C4BB1",
-          strokeDash: true,
-          dataAvailability: "available",
-          limitations: ["Variable street lighting reported"],
-        },
-      ];
-    }
+    // Step 5: Routes are dynamically requested by the user rather than pre-fabricated
+    const routes: RouteOption[] = [];
 
     return {
       areaAssessment: scoringResult.areaAssessment,
@@ -309,4 +261,31 @@ export const searchPlaceCandidates = createServerFn({ method: "POST" })
     if (!data.query) return [];
     const { resolvePlaceCandidates } = await import("./safety-routing.ts");
     return await resolvePlaceCandidates(data.query);
+  });
+
+// ---------------------------------------------------------------------------
+// 4. Server Function: Reverse Geocode Map Selection or GPS Coordinates
+// ---------------------------------------------------------------------------
+export const reverseGeocodePlace = createServerFn({ method: "POST" })
+  .validator((data: unknown) => {
+    const payload =
+      data && typeof data === "object" && "data" in data
+        ? (data as Record<string, unknown>).data
+        : data;
+    const lat =
+      typeof (payload as any)?.lat === "number"
+        ? (payload as any).lat
+        : parseFloat((payload as any)?.lat);
+    const lng =
+      typeof (payload as any)?.lng === "number"
+        ? (payload as any).lng
+        : parseFloat((payload as any)?.lng);
+    if (isNaN(lat) || isNaN(lng)) {
+      throw new Error("Valid latitude and longitude coordinates required for reverse geocoding");
+    }
+    return { lat, lng };
+  })
+  .handler(async ({ data }) => {
+    const { reverseGeocodeCoordinate } = await import("./safety-routing.ts");
+    return await reverseGeocodeCoordinate(data.lat, data.lng);
   });

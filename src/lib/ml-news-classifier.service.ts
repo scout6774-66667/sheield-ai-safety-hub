@@ -23,9 +23,102 @@ import type {
 } from "./incident-extraction-types.ts";
 import { INDIAN_STATES_AND_UTS, stripHtmlTags, decodeHtmlEntities } from "./safety-news-utils.ts";
 
-export const ML_MODEL_VERSION = "v1.1.0-tfidf-multilingual";
+// Heuristic multilingual rule-based classifier version (transparently noted as rule-based)
+export const ML_MODEL_VERSION = "v1.1.0-multilingual-rules";
+export const TRAINED_SKLEARN_MODEL_VERSION = "v2.0.0-sklearn-calibrated";
 export const ABSTENTION_CONFIDENCE_THRESHOLD = 0.58;
 export const MIN_TEXT_LENGTH_FOR_INFERENCE = 40;
+
+async function getPythonExecutable(): Promise<string> {
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  const root = process.cwd();
+
+  if (process.env.PYTHON_BIN && fs.existsSync(process.env.PYTHON_BIN)) {
+    return process.env.PYTHON_BIN;
+  }
+
+  const venvPython = path.join(root, ".venv", "bin", "python");
+  if (fs.existsSync(venvPython)) {
+    return venvPython;
+  }
+
+  const venvPython3 = path.join(root, ".venv", "bin", "python3");
+  if (fs.existsSync(venvPython3)) {
+    return venvPython3;
+  }
+
+  return "python3";
+}
+
+/**
+ * Runs inference using the genuine trained Scikit-Learn artifact via Python worker.
+ * Returns null if the trained model file is absent or Python execution fails.
+ */
+export async function runPythonNewsClassifier(
+  article: ArticleInput,
+  timeoutMs = 8000,
+): Promise<MLClassificationResult | null> {
+  try {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const { execFile } = await import("node:child_process");
+    const { promisify } = await import("node:util");
+    const execFileAsync = promisify(execFile);
+
+    const root = process.cwd();
+    const modelPath = path.join(root, "backend", "ml", "models", "news_relevance_model.joblib");
+    if (!fs.existsSync(modelPath)) {
+      return null;
+    }
+
+    const scriptPath = path.join(root, "backend", "ml", "news_classifier", "predict_classifier.py");
+    if (!fs.existsSync(scriptPath)) {
+      return null;
+    }
+
+    const pythonBin = await getPythonExecutable();
+    const inputPayload = JSON.stringify({
+      title: article.title || "",
+      summary: article.summary || "",
+      content: article.content || "",
+    });
+
+    const { stdout } = await execFileAsync(pythonBin, [scriptPath, inputPayload], {
+      timeout: timeoutMs,
+      cwd: root,
+      maxBuffer: 1024 * 1024,
+    });
+
+    const jsonStart = stdout.indexOf("{");
+    const jsonEnd = stdout.lastIndexOf("}");
+    if (jsonStart !== -1 && jsonEnd !== -1) {
+      const parsed = JSON.parse(stdout.slice(jsonStart, jsonEnd + 1));
+      if (parsed.error) return null;
+
+      const lang = detectLanguage(`${article.title}\n${article.summary}`);
+      return {
+        primaryLabel: parsed.primaryLabel,
+        classProbabilities: parsed.classProbabilities,
+        rawScore: parsed.calibratedConfidence,
+        heuristicConfidenceScore: parsed.calibratedConfidence,
+        calibratedConfidence: parsed.calibratedConfidence,
+        isAbstained: parsed.isAbstained,
+        abstentionReason: parsed.abstentionReason,
+        detectedLanguage: lang,
+        predictedCategories: parsed.predictedCategories || [],
+        modelVersion: parsed.modelVersion || TRAINED_SKLEARN_MODEL_VERSION,
+        inferenceTimestamp: parsed.inferenceTimestamp || new Date().toISOString(),
+        is_genuine_ml: true,
+        inferenceLatencyMs: parsed.inferenceLatencyMs,
+      } as MLClassificationResult;
+    }
+  } catch (err) {
+    // Gracefully fall back to calibrated heuristic rules
+    console.warn("Python ML news inference notice; using calibrated fallback:", err);
+  }
+  return null;
+}
 
 // Multilingual lexicon weights (English, Hindi, Bengali)
 interface CategorySignal {
@@ -34,7 +127,7 @@ interface CategorySignal {
   weight: number;
 }
 
-const MULTILINGUAL_CATEGORY_SIGNALS: CategorySignal[] = [
+export const MULTILINGUAL_CATEGORY_SIGNALS: CategorySignal[] = [
   {
     category: "SEXUAL_ASSAULT",
     patterns: [
@@ -141,6 +234,18 @@ export class MultilingualNewsClassifier {
   readonly version = ML_MODEL_VERSION;
 
   /**
+   * Classifies news relevance using the genuine Scikit-Learn artifact when available,
+   * falling back to the calibrated rule engine if the artifact or Python runtime is missing.
+   */
+  async classifyNewsAsync(article: ArticleInput): Promise<MLClassificationResult> {
+    const mlResult = await runPythonNewsClassifier(article);
+    if (mlResult) {
+      return mlResult;
+    }
+    return this.classifyNews(article);
+  }
+
+  /**
    * Classifies news relevance and predicts all incident categories with calibrated probabilities.
    */
   classifyNews(article: ArticleInput): MLClassificationResult {
@@ -161,6 +266,7 @@ export class MultilingualNewsClassifier {
           INSUFFICIENT_INFO: 0.7,
         },
         rawScore: 0.1,
+        heuristicConfidenceScore: 0.85,
         calibratedConfidence: 0.85,
         isAbstained: true,
         abstentionReason: "Article text length is insufficient for reliable classification",
@@ -296,18 +402,20 @@ export class MultilingualNewsClassifier {
       }
     }
 
-    // 4. Calibrated Confidence (Margin-sensitive Platt adjustment)
+    // 4. Heuristic Confidence Score (Uncalibrated margin-sensitive score)
     const margin = maxProb - secondMaxProb;
-    let calibratedConfidence = maxProb * (0.7 + 0.3 * Math.min(1.0, margin * 2.5));
-    calibratedConfidence = Number(Math.min(0.97, Math.max(0.1, calibratedConfidence)).toFixed(3));
+    let heuristicConfidenceScore = maxProb * (0.7 + 0.3 * Math.min(1.0, margin * 2.5));
+    heuristicConfidenceScore = Number(
+      Math.min(0.97, Math.max(0.1, heuristicConfidenceScore)).toFixed(3),
+    );
 
     // 5. Abstention Evaluation
     let isAbstained = false;
     let abstentionReason: string | null = null;
 
-    if (calibratedConfidence < ABSTENTION_CONFIDENCE_THRESHOLD) {
+    if (heuristicConfidenceScore < ABSTENTION_CONFIDENCE_THRESHOLD) {
       isAbstained = true;
-      abstentionReason = `Confidence (${(calibratedConfidence * 100).toFixed(1)}%) below validation threshold (${(ABSTENTION_CONFIDENCE_THRESHOLD * 100).toFixed(0)}%)`;
+      abstentionReason = `Confidence (${(heuristicConfidenceScore * 100).toFixed(1)}%) below validation threshold (${(ABSTENTION_CONFIDENCE_THRESHOLD * 100).toFixed(0)}%)`;
     } else if (topLabel === "RELEVANT_INCIDENT" && predictedCategories.length === 0) {
       isAbstained = true;
       abstentionReason =
@@ -318,7 +426,8 @@ export class MultilingualNewsClassifier {
       primaryLabel: topLabel,
       classProbabilities,
       rawScore: Number(maxProb.toFixed(3)),
-      calibratedConfidence,
+      heuristicConfidenceScore,
+      calibratedConfidence: heuristicConfidenceScore,
       isAbstained,
       abstentionReason,
       detectedLanguage: lang,
@@ -330,17 +439,53 @@ export class MultilingualNewsClassifier {
 
   /**
    * Evidence-backed entity and span extraction with event-role disambiguation.
+   * Location and date extraction remain rule-based with role disambiguation.
    */
-  extractEntitiesWithEvidence(article: ArticleInput): MLExtractionResult {
+  async extractEntitiesWithEvidenceAsync(article: ArticleInput): Promise<MLExtractionResult> {
+    const classification = await this.classifyNewsAsync(article);
+    return this.extractEntitiesWithEvidence(article, classification);
+  }
+
+  /**
+   * Evidence-backed entity and span extraction with event-role disambiguation.
+   */
+  extractEntitiesWithEvidence(
+    article: ArticleInput,
+    overrideClassification?: MLClassificationResult,
+  ): MLExtractionResult {
     const text = `${article.title}\n${article.summary}\n${article.content || ""}`.trim();
-    const classification = this.classifyNews(article);
+    const classification = overrideClassification || this.classifyNews(article);
     const evidenceSpans: EvidenceSpan[] = [];
 
     // 1. Category Span Extraction
+    // Check predicted categories for textual evidence spans
     if (classification.predictedCategories.length > 0) {
-      const topCat = classification.predictedCategories[0].category;
-      const sig = MULTILINGUAL_CATEGORY_SIGNALS.find((s) => s.category === topCat);
-      if (sig) {
+      for (const predCat of classification.predictedCategories) {
+        const sig = MULTILINGUAL_CATEGORY_SIGNALS.find((s) => s.category === predCat.category);
+        if (sig) {
+          for (const pat of sig.patterns) {
+            const m = text.match(pat);
+            if (m && m.index !== undefined) {
+              evidenceSpans.push({
+                text: m[0],
+                startOffset: m.index,
+                endOffset: m.index + m[0].length,
+                fieldName: "category",
+                confidence: predCat.probability,
+              });
+              break;
+            }
+          }
+          if (evidenceSpans.some((s) => s.fieldName === "category")) {
+            break;
+          }
+        }
+      }
+    }
+
+    // Fallback: If top predicted categories didn't match literal span, extract from matched lexicon
+    if (!evidenceSpans.some((s) => s.fieldName === "category")) {
+      for (const sig of MULTILINGUAL_CATEGORY_SIGNALS) {
         for (const pat of sig.patterns) {
           const m = text.match(pat);
           if (m && m.index !== undefined) {
@@ -349,10 +494,13 @@ export class MultilingualNewsClassifier {
               startOffset: m.index,
               endOffset: m.index + m[0].length,
               fieldName: "category",
-              confidence: classification.predictedCategories[0].probability,
+              confidence: 0.75,
             });
             break;
           }
+        }
+        if (evidenceSpans.some((s) => s.fieldName === "category")) {
+          break;
         }
       }
     }

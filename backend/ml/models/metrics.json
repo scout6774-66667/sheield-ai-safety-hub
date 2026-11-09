@@ -65,37 +65,12 @@
     }
   },
   "confusion_matrix": {
-    "classes": [
-      "Low",
-      "Moderate",
-      "High",
-      "Critical"
-    ],
+    "classes": ["Low", "Moderate", "High", "Critical"],
     "matrix": [
-      [
-        115,
-        5,
-        0,
-        0
-      ],
-      [
-        16,
-        66,
-        1,
-        1
-      ],
-      [
-        0,
-        10,
-        17,
-        1
-      ],
-      [
-        0,
-        1,
-        4,
-        3
-      ]
+      [115, 5, 0, 0],
+      [16, 66, 1, 1],
+      [0, 10, 17, 1],
+      [0, 1, 4, 3]
     ]
   },
   "feature_importances": {

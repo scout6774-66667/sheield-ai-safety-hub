@@ -281,7 +281,7 @@ test("Admin Workflow - Preservation of administrator corrections during re-inges
   const incidentId = initialRes.incidentId!;
 
   // Step 2: Administrator reviews and makes manual corrections
-  const adminId = "demo-admin-id";
+  const adminId = "test-admin-id";
   const correctedSummary =
     "Verified commuter harassment at Ruby transit junction; prompt police action taken.";
   const correctedLocality = "Ruby Crossing, EM Bypass";

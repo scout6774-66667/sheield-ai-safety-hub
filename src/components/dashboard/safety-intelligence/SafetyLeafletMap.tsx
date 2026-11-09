@@ -8,6 +8,7 @@ import {
   Circle,
   Rectangle,
   useMap,
+  useMapEvents,
 } from "react-leaflet";
 import L from "leaflet";
 import {
@@ -17,8 +18,13 @@ import {
   RefreshCw,
   ExternalLink,
   Shield,
+  Search,
 } from "lucide-react";
-import type { RouteOption, SafetyMapMarker } from "@/lib/safety-intelligence-types";
+import type {
+  RouteOption,
+  SafetyMapMarker,
+  ActiveJourneyResult,
+} from "@/lib/safety-intelligence-types";
 import type { ReportedIncidentMapItem } from "@/lib/incident-extraction-types";
 
 export type MapLayer =
@@ -37,6 +43,11 @@ export interface SafetyLeafletMapProps {
     transitStopCount: number;
   };
   routes?: RouteOption[];
+  activeJourney?: ActiveJourneyResult | null;
+  selectedEndpoints?: {
+    from?: { name: string; lat: number; lng: number } | null;
+    to?: { name: string; lat: number; lng: number } | null;
+  };
   userLocation?: {
     name: string;
     coordinates: { lat: number; lng: number };
@@ -45,6 +56,12 @@ export interface SafetyLeafletMapProps {
   reportedIncidents?: ReportedIncidentMapItem[];
   selectedReportedIncidentId?: string;
   onSelectReportedIncident?: (id: string) => void;
+  nearbyRadiusKm?: number;
+  onSearchThisArea?: (center: { lat: number; lng: number }) => void;
+  onSelectMarkerItem?: (id: string, type: string) => void;
+  mapPickingTarget?: "from" | "to" | null;
+  onCancelMapPick?: () => void;
+  onPickMapLocation?: (target: "from" | "to", coords: { lat: number; lng: number }) => void;
 }
 
 // ---------------------------------------------------------------------------
@@ -222,16 +239,18 @@ function toLeafletLatLng(coord: [number, number]): [number, number] {
 function MapController({
   userCoords,
   activeRoute,
+  activeJourney,
   isFullscreen,
   focusedIncidentCoords,
 }: {
   userCoords: { lat: number; lng: number };
   activeRoute?: RouteOption;
+  activeJourney?: ActiveJourneyResult | null;
   isFullscreen?: boolean;
   focusedIncidentCoords?: { lat: number; lng: number } | null;
 }) {
   const map = useMap();
-  const hasFittedRoute = useRef<string | null>(null);
+  const lastFittedSignature = useRef<string | null>(null);
 
   // Resize invalidation whenever mount, tab becomes visible, or fullscreen state shifts
   useEffect(() => {
@@ -284,14 +303,18 @@ function MapController({
   // When active route changes, fit the map view to show the corridor
   useEffect(() => {
     if (activeRoute?.geometry && activeRoute.geometry.length > 1) {
-      if (hasFittedRoute.current !== activeRoute.id) {
-        hasFittedRoute.current = activeRoute.id;
+      const startCoord = activeRoute.geometry[0];
+      const endCoord = activeRoute.geometry[activeRoute.geometry.length - 1];
+      const currentSignature = `${activeJourney?.requestId || "std"}:${activeRoute.id}:${startCoord[0].toFixed(4)},${startCoord[1].toFixed(4)}->${endCoord[0].toFixed(4)},${endCoord[1].toFixed(4)}:${activeRoute.distanceMeters}`;
+
+      if (lastFittedSignature.current !== currentSignature) {
+        lastFittedSignature.current = currentSignature;
         const latLngs = activeRoute.geometry.map(toLeafletLatLng);
         try {
           const bounds = L.latLngBounds(latLngs);
           map.fitBounds(bounds, {
             padding: [45, 45],
-            maxZoom: 14,
+            maxZoom: 15,
             animate: true,
           });
         } catch {
@@ -299,7 +322,7 @@ function MapController({
         }
       }
     }
-  }, [activeRoute, map]);
+  }, [activeRoute, activeJourney, map]);
 
   return null;
 }
@@ -308,17 +331,64 @@ function MapController({
 // Main Leaflet Component (Client Only)
 // ---------------------------------------------------------------------------
 
+// ---------------------------------------------------------------------------
+// Map Drag Tracker for "Search this area"
+// ---------------------------------------------------------------------------
+
+function MapDragTracker({
+  onDragEnd,
+}: {
+  onDragEnd: (center: { lat: number; lng: number }) => void;
+}) {
+  useMapEvents({
+    dragend: (e) => {
+      const c = e.target.getCenter();
+      onDragEnd({ lat: c.lat, lng: c.lng });
+    },
+  });
+  return null;
+}
+
+// ---------------------------------------------------------------------------
+// Map Click Handler for "Pick on Map"
+// ---------------------------------------------------------------------------
+
+function MapClickHandler({
+  pickingTarget,
+  onPick,
+}: {
+  pickingTarget?: "from" | "to" | null;
+  onPick?: (coords: { lat: number; lng: number }) => void;
+}) {
+  useMapEvents({
+    click: (e) => {
+      if (pickingTarget && onPick) {
+        onPick({ lat: e.latlng.lat, lng: e.latlng.lng });
+      }
+    },
+  });
+  return null;
+}
+
 export const SafetyLeafletMap: React.FC<SafetyLeafletMapProps> = ({
   activeLayer,
-  activeRouteId = "recommended-safest",
+  activeRouteId = "fastest-baseline",
   onSelectRoute,
   mapFeatures,
   routes,
+  activeJourney,
+  selectedEndpoints,
   userLocation,
   isFullscreen,
   reportedIncidents,
   selectedReportedIncidentId,
   onSelectReportedIncident,
+  nearbyRadiusKm,
+  onSearchThisArea,
+  onSelectMarkerItem,
+  mapPickingTarget,
+  onCancelMapPick,
+  onPickMapLocation,
 }) => {
   const defaultCenter: [number, number] = [22.5726, 88.3639]; // Kolkata Center
   const center: [number, number] = userLocation?.coordinates
@@ -326,6 +396,15 @@ export const SafetyLeafletMap: React.FC<SafetyLeafletMapProps> = ({
     : defaultCenter;
 
   const [mapInstance, setMapInstance] = useState<L.Map | null>(null);
+  const [mapDragCenter, setMapDragCenter] = useState<{ lat: number; lng: number } | null>(null);
+
+  const showSearchThisArea = useMemo(() => {
+    if (!mapDragCenter || !userLocation?.coordinates) return false;
+    // Euclidean approximation for fast pan delta check
+    const dLat = Math.abs(mapDragCenter.lat - userLocation.coordinates.lat);
+    const dLng = Math.abs(mapDragCenter.lng - userLocation.coordinates.lng);
+    return dLat > 0.003 || dLng > 0.003;
+  }, [mapDragCenter, userLocation?.coordinates]);
 
   // CARTO Basemaps API Key from client environment
   const cartoApiKey = (
@@ -349,11 +428,20 @@ export const SafetyLeafletMap: React.FC<SafetyLeafletMapProps> = ({
     }
   };
 
-  // Active route
+  // Authoritative active route selection
+  const effectiveRoutes = useMemo(() => {
+    if (activeJourney && activeJourney.routes && activeJourney.routes.length > 0) {
+      return activeJourney.routes;
+    }
+    return routes || [];
+  }, [activeJourney, routes]);
+
   const activeRoute = useMemo(() => {
-    if (!routes || routes.length === 0) return undefined;
-    return routes.find((r) => r.id === activeRouteId) || routes[0];
-  }, [routes, activeRouteId]);
+    if (!effectiveRoutes || effectiveRoutes.length === 0) return undefined;
+    const currentActiveId =
+      activeRouteId || activeJourney?.activeRouteId || activeJourney?.recommendedRouteId;
+    return effectiveRoutes.find((r) => r.id === currentActiveId) || effectiveRoutes[0];
+  }, [effectiveRoutes, activeRouteId, activeJourney]);
 
   // Recenter handler
   const handleRecenter = () => {
@@ -415,6 +503,47 @@ export const SafetyLeafletMap: React.FC<SafetyLeafletMapProps> = ({
 
   return (
     <div className="relative w-full h-full">
+      {/* Floating "Pick on Map" Active Banner */}
+      {mapPickingTarget && (
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-[1003] pointer-events-auto">
+          <div className="bg-[#6E2D62] text-white px-4 py-2 rounded-full shadow-xl flex items-center gap-3 text-xs font-semibold border border-purple-300/40 animate-pulse">
+            <span className="flex h-2 w-2 relative">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+            </span>
+            <span>
+              Click map to select{" "}
+              <strong>{mapPickingTarget === "from" ? "Origin (From)" : "Destination (To)"}</strong>
+            </span>
+            {onCancelMapPick && (
+              <button
+                type="button"
+                onClick={onCancelMapPick}
+                className="bg-white/20 hover:bg-white/30 text-white px-2.5 py-0.5 rounded-full text-[11px] font-bold cursor-pointer transition"
+              >
+                Cancel
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Floating "Search this area" Button when map is panned */}
+      {showSearchThisArea && mapDragCenter && onSearchThisArea && !mapPickingTarget && (
+        <div className="absolute top-14 left-1/2 -translate-x-1/2 z-[1002] pointer-events-auto">
+          <button
+            onClick={() => {
+              onSearchThisArea(mapDragCenter);
+              setMapDragCenter(null);
+            }}
+            className="px-3 py-1.5 rounded-full text-xs font-bold bg-[#6E2D62] text-white shadow-lg hover:bg-[#54204E] transition-all cursor-pointer flex items-center gap-1.5 border border-white/60"
+          >
+            <Search className="h-3 w-3" />
+            <span>Search this area</span>
+          </button>
+        </div>
+      )}
+
       <MapContainer
         center={center}
         zoom={12}
@@ -423,6 +552,13 @@ export const SafetyLeafletMap: React.FC<SafetyLeafletMapProps> = ({
         className="w-full h-full z-0"
         ref={setMapInstance}
       >
+        <MapDragTracker onDragEnd={(c) => setMapDragCenter(c)} />
+        {mapPickingTarget && onPickMapLocation && (
+          <MapClickHandler
+            pickingTarget={mapPickingTarget}
+            onPick={(coords) => onPickMapLocation(mapPickingTarget, coords)}
+          />
+        )}
         {/* CARTO Voyager Raster Tile Layer with API Key */}
         {tileUrl && (
           <TileLayer
@@ -445,6 +581,7 @@ export const SafetyLeafletMap: React.FC<SafetyLeafletMapProps> = ({
         <MapController
           userCoords={userLocation?.coordinates || { lat: 22.5726, lng: 88.3639 }}
           activeRoute={activeRoute}
+          activeJourney={activeJourney}
           isFullscreen={isFullscreen}
           focusedIncidentCoords={
             focusedIncident ? { lat: focusedIncident.lat, lng: focusedIncident.lng } : null
@@ -480,19 +617,20 @@ export const SafetyLeafletMap: React.FC<SafetyLeafletMapProps> = ({
             </React.Fragment>
           ))}
 
-        {/* 2. Route Polylines */}
-        {routes &&
-          routes.map((route) => {
+        {/* 2. Route Polylines from authoritative journey */}
+        {effectiveRoutes &&
+          effectiveRoutes.map((route) => {
             if (!route.geometry || route.geometry.length < 2) return null;
-            const isSelected = route.id === activeRouteId;
+            const isSelected = route.id === (activeRoute?.id || activeRouteId);
             const latLngs = route.geometry.map(toLeafletLatLng);
+            const polylineKey = `${activeJourney?.requestId || "rt"}-${route.id}-${route.geometry[0]?.[0]}-${route.geometry[0]?.[1]}-${route.geometry.length}`;
 
             return (
               <Polyline
-                key={route.id}
+                key={polylineKey}
                 positions={latLngs}
                 pathOptions={{
-                  color: isSelected ? "#6E2D62" : "#8C4BB1",
+                  color: isSelected ? route.strokeColor || "#6E2D62" : "#8C4BB1",
                   weight: isSelected ? 5.5 : 4,
                   opacity: isSelected ? 0.95 : 0.65,
                   dashArray: isSelected ? undefined : "8, 6",
@@ -541,8 +679,14 @@ export const SafetyLeafletMap: React.FC<SafetyLeafletMapProps> = ({
               <Popup>
                 <div className="p-1 text-xs">
                   <span className="font-bold text-[#6E2D62]">Origin (A)</span>
-                  <p className="text-[11px] text-[#817180]">
-                    {userLocation?.name || "Starting Point"}
+                  <p className="text-[11px] text-[#302139] font-medium">
+                    {activeJourney?.origin?.displayName ||
+                      selectedEndpoints?.from?.name ||
+                      "Starting Point"}
+                  </p>
+                  <p className="text-[10px] text-[#817180]">
+                    {toLeafletLatLng(activeRoute.geometry[0])[0].toFixed(4)},{" "}
+                    {toLeafletLatLng(activeRoute.geometry[0])[1].toFixed(4)}
                   </p>
                 </div>
               </Popup>
@@ -554,30 +698,101 @@ export const SafetyLeafletMap: React.FC<SafetyLeafletMapProps> = ({
               <Popup>
                 <div className="p-1 text-xs">
                   <span className="font-bold text-[#F35B63]">Destination (B)</span>
-                  <p className="text-[11px] text-[#817180]">Target Location</p>
+                  <p className="text-[11px] text-[#302139] font-medium">
+                    {activeJourney?.destination?.displayName ||
+                      selectedEndpoints?.to?.name ||
+                      "Target Destination"}
+                  </p>
+                  <p className="text-[10px] text-[#817180]">
+                    {toLeafletLatLng(
+                      activeRoute.geometry[activeRoute.geometry.length - 1],
+                    )[0].toFixed(4)}
+                    ,{" "}
+                    {toLeafletLatLng(
+                      activeRoute.geometry[activeRoute.geometry.length - 1],
+                    )[1].toFixed(4)}
+                  </p>
                 </div>
               </Popup>
             </Marker>
           </>
         )}
 
-        {/* 4. User Location Marker */}
-        {userLocation?.coordinates && (
+        {/* 3B. Pre-route Selected Origin & Destination pins on base map */}
+        {!activeRoute && selectedEndpoints?.from && (
           <Marker
-            position={[userLocation.coordinates.lat, userLocation.coordinates.lng]}
-            icon={userLocationIcon}
+            position={[selectedEndpoints.from.lat, selectedEndpoints.from.lng]}
+            icon={originIcon}
           >
             <Popup>
               <div className="p-1 text-xs">
-                <span className="font-bold text-[#2563EB]">Your Location</span>
-                <p className="text-[11px] text-[#817180]">{userLocation.name}</p>
-                <p className="text-[10px] text-[#A69AA5]">
-                  {userLocation.coordinates.lat.toFixed(4)},{" "}
-                  {userLocation.coordinates.lng.toFixed(4)}
+                <span className="font-bold text-[#6E2D62]">Selected Origin (A)</span>
+                <p className="text-[11px] text-[#302139] font-medium">
+                  {selectedEndpoints.from.name}
+                </p>
+                <p className="text-[10px] text-[#817180]">
+                  {selectedEndpoints.from.lat.toFixed(4)}, {selectedEndpoints.from.lng.toFixed(4)}
                 </p>
               </div>
             </Popup>
           </Marker>
+        )}
+        {!activeRoute && selectedEndpoints?.to && (
+          <Marker
+            position={[selectedEndpoints.to.lat, selectedEndpoints.to.lng]}
+            icon={destinationIcon}
+          >
+            <Popup>
+              <div className="p-1 text-xs">
+                <span className="font-bold text-[#F35B63]">Selected Destination (B)</span>
+                <p className="text-[11px] text-[#302139] font-medium">
+                  {selectedEndpoints.to.name}
+                </p>
+                <p className="text-[10px] text-[#817180]">
+                  {selectedEndpoints.to.lat.toFixed(4)}, {selectedEndpoints.to.lng.toFixed(4)}
+                </p>
+              </div>
+            </Popup>
+          </Marker>
+        )}
+
+        {/* 4. User Location Marker & Search Radius Outline */}
+        {userLocation?.coordinates && (
+          <>
+            {typeof nearbyRadiusKm === "number" && (
+              <Circle
+                center={[userLocation.coordinates.lat, userLocation.coordinates.lng]}
+                radius={nearbyRadiusKm * 1000}
+                pathOptions={{
+                  color: "#2563EB",
+                  weight: 1.5,
+                  dashArray: "5, 5",
+                  fillColor: "#3B82F6",
+                  fillOpacity: 0.04,
+                }}
+              />
+            )}
+            <Marker
+              position={[userLocation.coordinates.lat, userLocation.coordinates.lng]}
+              icon={userLocationIcon}
+            >
+              <Popup>
+                <div className="p-1 text-xs">
+                  <span className="font-bold text-[#2563EB]">Search Center</span>
+                  <p className="text-[11px] text-[#817180]">{userLocation.name}</p>
+                  <p className="text-[10px] text-[#A69AA5]">
+                    {userLocation.coordinates.lat.toFixed(4)},{" "}
+                    {userLocation.coordinates.lng.toFixed(4)}
+                  </p>
+                  {typeof nearbyRadiusKm === "number" && (
+                    <p className="text-[10px] text-[#2563EB] font-bold mt-1">
+                      Active Radius: {nearbyRadiusKm} km
+                    </p>
+                  )}
+                </div>
+              </Popup>
+            </Marker>
+          </>
         )}
 
         {/* 5. Geographic Safety Markers */}
@@ -588,7 +803,14 @@ export const SafetyLeafletMap: React.FC<SafetyLeafletMapProps> = ({
           else if (marker.type === "transport") icon = transportIcon;
 
           return (
-            <Marker key={marker.id} position={[marker.lat, marker.lng]} icon={icon}>
+            <Marker
+              key={marker.id}
+              position={[marker.lat, marker.lng]}
+              icon={icon}
+              eventHandlers={{
+                click: () => onSelectMarkerItem?.(marker.id, marker.type),
+              }}
+            >
               <Popup>
                 <div className="p-1 max-w-[220px]">
                   <div className="flex items-center gap-1.5 mb-1.5">

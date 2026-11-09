@@ -137,3 +137,6 @@ ENV/
 *.joblib
 backend/ml/datasets/exports/
 backend/ml/checkpoints/
+backend/data/news_relevance_dataset.json
+backend/data/news_annotations.json
+backend/data/exports/

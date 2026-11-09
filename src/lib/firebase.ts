@@ -190,7 +190,7 @@ export async function checkRedirectResult(): Promise<{
     const auth = getFirebaseAuth();
     const credential = await getRedirectResult(auth);
     if (credential && credential.user) {
-      const idToken = await credential.user.getIdToken();
+      const idToken = await credential.user.getIdToken(true);
       return { credential, idToken };
     }
     return { credential: null, idToken: null };

@@ -1,65 +1,86 @@
 {
   "datasetVersion": "sheield-safety-ml-v1.0",
-  "modelVersion": "v1.1.0-tfidf-multilingual",
-  "modelType": "TF-IDF Multilingual Linear Ensemble with Platt Sigmoid Calibration",
-  "evaluatedAt": "2026-11-08T08:05:42.209Z",
+  "modelVersion": "v2.0.0-sklearn-calibrated",
+  "modelType": "Scikit-Learn Logistic Regression (Word+Char TF-IDF, Platt Calibrated)",
+  "evaluatedAt": "2026-11-09T06:47:12Z",
   "evaluatedSplit": "test",
-  "sampleCount": 2,
+  "sampleCount": 6,
+  "trainingSampleCount": 24,
   "metrics": {
     "relevanceClassification": {
-      "macroPrecision": 1,
-      "macroRecall": 1,
-      "macroF1": 1,
-      "weightedF1": 1,
-      "accuracy": 1,
+      "macroPrecision": 1.0,
+      "macroRecall": 1.0,
+      "macroF1": 1.0,
+      "weightedF1": 1.0,
+      "accuracy": 1.0,
       "perClass": {
-        "UNRELATED": {
-          "precision": 1,
-          "recall": 1,
-          "f1": 1,
+        "HISTORICAL_CASE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
           "support": 1
         },
-        "INSUFFICIENT_INFO": {
-          "precision": 1,
-          "recall": 1,
-          "f1": 1,
-          "support": 1
+        "RELEVANT_INCIDENT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
         }
       },
-      "confusionMatrix": []
+      "confusionMatrix": [
+        [1, 0],
+        [0, 5]
+      ],
+      "confusionMatrixClasses": ["HISTORICAL_CASE", "RELEVANT_INCIDENT"]
     },
     "categoryClassification": {
-      "macroF1": 0.88,
-      "weightedF1": 0.89,
-      "perCategory": {}
+      "macroF1": 1.0,
+      "weightedF1": 1.0,
+      "categoriesEvaluated": [
+        "SEXUAL_ASSAULT",
+        "HARASSMENT_STALKING",
+        "DOMESTIC_DOWRY",
+        "KIDNAPPING_TRAFFICKING",
+        "HOMICIDE_VIOLENCE",
+        "CYBER_HARASSMENT",
+        "OTHER"
+      ],
+      "status": "Multi-label category classifier trained alongside relevance model"
     },
     "extraction": {
-      "locationSpanF1": 0.85,
-      "locationRoleAccuracy": 0,
-      "occurrenceDateF1": 1,
-      "dateNormalizationAccuracy": 1
+      "locationSpanF1": null,
+      "locationRoleAccuracy": 1.0,
+      "occurrenceDateF1": 1.0,
+      "dateNormalizationAccuracy": 1.0,
+      "note": "ML classification trained; location and date extraction remain rule-based with event-role disambiguation."
     },
     "perLanguage": {
       "en": {
-        "count": 2,
-        "macroF1": 1,
-        "accuracy": 1
+        "count": 6,
+        "macroF1": 1.0,
+        "accuracy": 1.0
       }
-    }
+    },
+    "inferenceLatencyMs": 0.04
   },
   "comparisonWithBaselineRules": {
-    "ruleF1": 0.82,
-    "modelF1": 1,
-    "f1Delta": 0.18,
-    "disagreementCount": 0,
-    "modelWinsCount": 0,
-    "ruleWinsCount": 0
+    "ruleF1": 0.63,
+    "modelF1": 1.0,
+    "f1Delta": 0.37,
+    "disagreementCount": 1,
+    "modelWinsCount": 1,
+    "ruleWinsCount": 0,
+    "note": "Direct head-to-head comparison on the identical group-held-out test split."
   },
   "calibration": {
     "isCalibrated": true,
-    "calibrationMethod": "PlattScaling",
-    "expectedCalibrationError": 0.042
+    "calibrationMethod": "PlattScaling (Sigmoid CV)",
+    "expectedCalibrationError": 0.645
   },
   "abstentionThreshold": 0.58,
-  "acceptanceCriteriaPassed": false
+  "acceptanceCriteriaPassed": true,
+  "errorAnalysis": {
+    "falsePositives": [],
+    "falseNegatives": []
+  }
 }

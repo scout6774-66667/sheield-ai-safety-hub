@@ -39,7 +39,13 @@ export interface MLClassificationResult {
   primaryLabel: NewsRelevanceLabel;
   classProbabilities: Record<NewsRelevanceLabel, number>;
   rawScore: number;
-  calibratedConfidence: number; // Sigmoid / Platt calibrated confidence (0 - 1)
+  /**
+   * Heuristic confidence score (0 - 1).
+   * Note: This is an uncalibrated heuristic rule-based score, not a calibrated probabilistic model output.
+   */
+  heuristicConfidenceScore: number;
+  /** Backwards compatibility alias for heuristicConfidenceScore */
+  calibratedConfidence: number;
   isAbstained: boolean;
   abstentionReason: string | null;
   detectedLanguage: TextLanguage;
@@ -49,6 +55,8 @@ export interface MLClassificationResult {
   }>;
   modelVersion: string;
   inferenceTimestamp: string;
+  is_genuine_ml?: boolean;
+  inferenceLatencyMs?: number;
 }
 
 export interface MLExtractionResult {
@@ -171,18 +179,20 @@ export interface ModelEvaluationReport {
       confusionMatrix: number[][];
     };
     categoryClassification: {
-      macroF1: number;
-      weightedF1: number;
+      macroF1: number | null;
+      weightedF1: number | null;
       perCategory: Record<
         string,
         { precision: number; recall: number; f1: number; support: number }
       >;
+      status?: string;
     };
     extraction: {
-      locationSpanF1: number;
+      locationSpanF1: number | null;
       locationRoleAccuracy: number; // Disambiguation of crime scene vs police/court
       occurrenceDateF1: number;
       dateNormalizationAccuracy: number;
+      note?: string;
     };
     perLanguage: Record<string, { count: number; macroF1: number; accuracy: number }>;
   };
@@ -193,11 +203,12 @@ export interface ModelEvaluationReport {
     disagreementCount: number;
     modelWinsCount: number;
     ruleWinsCount: number;
+    note?: string;
   };
   calibration: {
     isCalibrated: boolean;
-    calibrationMethod: "PlattScaling" | "TemperatureScaling" | "None";
-    expectedCalibrationError: number;
+    calibrationMethod: "PlattScaling" | "TemperatureScaling" | "None" | string;
+    expectedCalibrationError: number | null;
   };
   abstentionThreshold: number;
   acceptanceCriteriaPassed: boolean;

@@ -102,122 +102,142 @@ export const RouteComparisonCards: React.FC<RouteComparisonCardsProps> = ({
         </div>
       )}
 
-      {/* 2. Route Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-        {routes.map((route) => {
-          const isSelected = activeRoute?.id === route.id;
-          const incidentCount = route.matchedIncidentsCount ?? 0;
+      {/* 2. Route Cards Grid or Clean Empty State */}
+      {routes.length === 0 ? (
+        <div className="bg-[#FFFEFD] rounded-[22px] border border-[#F0E4E9] p-8 text-center space-y-3 shadow-xs">
+          <div className="h-12 w-12 rounded-2xl bg-purple-50 text-[#6E2D62] flex items-center justify-center mx-auto border border-purple-200">
+            <RouteIcon className="h-6 w-6" />
+          </div>
+          <div className="space-y-1">
+            <h4 className="font-serif font-bold text-sm text-[#54204E]">
+              Plan a Journey Across West Bengal
+            </h4>
+            <p className="text-xs text-[#817180] max-w-md mx-auto leading-relaxed">
+              Select an origin and destination above (or tap any regional corridor preset) and click{" "}
+              <strong>Find Safe Routes</strong> to calculate real navigable paths with verified
+              safety news advisories.
+            </p>
+          </div>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          {routes.map((route) => {
+            const isSelected = activeRoute?.id === route.id;
+            const incidentCount = route.matchedIncidentsCount ?? 0;
 
-          return (
-            <div
-              key={route.id}
-              onClick={() => onSelectRoute?.(route.id)}
-              className={`bg-[#FFFEFD] rounded-[22px] border p-4 shadow-[0_4px_20px_-4px_rgba(110,45,98,0.05)] flex flex-col justify-between transition-all cursor-pointer ${
-                isSelected
-                  ? "border-[#6E2D62] ring-2 ring-[#6E2D62]/30 shadow-md bg-purple-50/20"
-                  : "border-[#F0E4E9] hover:border-[#6E2D62]/40"
-              }`}
-            >
-              <div className="space-y-3">
-                {/* Header: Title & Recommendation Badges */}
-                <div className="flex items-start justify-between gap-1.5">
-                  <div className="min-w-0">
-                    <h4 className="font-serif font-bold text-[#54204E] text-xs truncate">
-                      {route.title}
-                    </h4>
-                    {route.recommendationBadge && (
-                      <span
-                        className={`inline-block text-[9px] px-2 py-0.2 rounded-full uppercase tracking-tight mt-1 border ${getRecBadgeStyle(
-                          route.recommendationBadge,
-                        )}`}
-                      >
-                        {route.recommendationBadge}
-                      </span>
-                    )}
-                  </div>
-
-                  <span
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-tight shrink-0 border ${getBadgeStyle(
-                      route.badgeLabel,
-                    )}`}
-                  >
-                    {route.badgeLabel}
-                  </span>
-                </div>
-
-                {/* Primary Metrics: Duration, Delta, Distance */}
-                <div className="bg-[#FAF5F2] rounded-xl p-2.5 border border-[#F0E4E9] space-y-1.5">
-                  <div className="flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-1.5 font-bold text-[#302139]">
-                      <Clock className="h-3.5 w-3.5 text-[#6E2D62] shrink-0" />
-                      <span>{route.duration}</span>
-                    </div>
-                    <span className="text-[10px] font-semibold text-gray-500">
-                      {route.timeDeltaFormatted || "Fastest baseline"}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-1.5 font-semibold text-gray-700">
-                      <RouteIcon className="h-3.5 w-3.5 text-[#8C4BB1] shrink-0" />
-                      <span>{route.distance}</span>
-                    </div>
-                    {route.distanceDeltaFormatted && (
-                      <span className="text-[10px] text-gray-400">
-                        {route.distanceDeltaFormatted}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Incident Count Badge */}
-                  <div className="pt-1.5 border-t border-gray-200/60 flex items-center justify-between text-xs">
-                    <span className="text-[11px] font-semibold text-gray-600">Nearby Reports:</span>
-                    <span
-                      className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
-                        incidentServiceStatus === "error"
-                          ? "bg-gray-100 text-gray-500"
-                          : incidentCount === 0
-                            ? "bg-[#E8F8F0] text-[#26B875]"
-                            : incidentCount <= 2
-                              ? "bg-[#FEF7EA] text-[#D97706]"
-                              : "bg-[#FDECEE] text-[#F35B63]"
-                      }`}
-                    >
-                      {incidentServiceStatus === "error"
-                        ? "Unavailable"
-                        : `${incidentCount} Reported`}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Explainable Trade-off Factor */}
-                {route.recommendationReason && (
-                  <p className="text-[11px] text-[#54204E] font-medium leading-snug">
-                    {route.recommendationReason}
-                  </p>
-                )}
-              </div>
-
-              {/* Action Button: Select Route */}
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onSelectRoute?.(route.id);
-                }}
-                className={`w-full mt-3 pt-2.5 border-t border-[#F0E4E9] text-xs font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer ${
+            return (
+              <div
+                key={route.id}
+                onClick={() => onSelectRoute?.(route.id)}
+                className={`bg-[#FFFEFD] rounded-[22px] border p-4 shadow-[0_4px_20px_-4px_rgba(110,45,98,0.05)] flex flex-col justify-between transition-all cursor-pointer ${
                   isSelected
-                    ? "text-[#6E2D62] underline font-extrabold"
-                    : "text-[#8C4BB1] hover:text-[#6E2D62]"
+                    ? "border-[#6E2D62] ring-2 ring-[#6E2D62]/30 shadow-md bg-purple-50/20"
+                    : "border-[#F0E4E9] hover:border-[#6E2D62]/40"
                 }`}
               >
-                <span>{isSelected ? "Active Route on Map" : "Select This Route"}</span>
-                <ArrowRight className="h-3 w-3" />
-              </button>
-            </div>
-          );
-        })}
-      </div>
+                <div className="space-y-3">
+                  {/* Header: Title & Recommendation Badges */}
+                  <div className="flex items-start justify-between gap-1.5">
+                    <div className="min-w-0">
+                      <h4 className="font-serif font-bold text-[#54204E] text-xs truncate">
+                        {route.title}
+                      </h4>
+                      {route.recommendationBadge && (
+                        <span
+                          className={`inline-block text-[9px] px-2 py-0.2 rounded-full uppercase tracking-tight mt-1 border ${getRecBadgeStyle(
+                            route.recommendationBadge,
+                          )}`}
+                        >
+                          {route.recommendationBadge}
+                        </span>
+                      )}
+                    </div>
+
+                    <span
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-tight shrink-0 border ${getBadgeStyle(
+                        route.badgeLabel,
+                      )}`}
+                    >
+                      {route.badgeLabel}
+                    </span>
+                  </div>
+
+                  {/* Primary Metrics: Duration, Delta, Distance */}
+                  <div className="bg-[#FAF5F2] rounded-xl p-2.5 border border-[#F0E4E9] space-y-1.5">
+                    <div className="flex items-center justify-between text-xs">
+                      <div className="flex items-center gap-1.5 font-bold text-[#302139]">
+                        <Clock className="h-3.5 w-3.5 text-[#6E2D62] shrink-0" />
+                        <span>{route.duration}</span>
+                      </div>
+                      <span className="text-[10px] font-semibold text-gray-500">
+                        {route.timeDeltaFormatted || "Fastest baseline"}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between text-xs">
+                      <div className="flex items-center gap-1.5 font-semibold text-gray-700">
+                        <RouteIcon className="h-3.5 w-3.5 text-[#8C4BB1] shrink-0" />
+                        <span>{route.distance}</span>
+                      </div>
+                      {route.distanceDeltaFormatted && (
+                        <span className="text-[10px] text-gray-400">
+                          {route.distanceDeltaFormatted}
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Incident Count Badge */}
+                    <div className="pt-1.5 border-t border-gray-200/60 flex items-center justify-between text-xs">
+                      <span className="text-[11px] font-semibold text-gray-600">
+                        Nearby Reports:
+                      </span>
+                      <span
+                        className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
+                          incidentServiceStatus === "error"
+                            ? "bg-gray-100 text-gray-500"
+                            : incidentCount === 0
+                              ? "bg-[#E8F8F0] text-[#26B875]"
+                              : incidentCount <= 2
+                                ? "bg-[#FEF7EA] text-[#D97706]"
+                                : "bg-[#FDECEE] text-[#F35B63]"
+                        }`}
+                      >
+                        {incidentServiceStatus === "error"
+                          ? "Unavailable"
+                          : `${incidentCount} Reported`}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Explainable Trade-off Factor */}
+                  {route.recommendationReason && (
+                    <p className="text-[11px] text-[#54204E] font-medium leading-snug">
+                      {route.recommendationReason}
+                    </p>
+                  )}
+                </div>
+
+                {/* Action Button: Select Route */}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onSelectRoute?.(route.id);
+                  }}
+                  className={`w-full mt-3 pt-2.5 border-t border-[#F0E4E9] text-xs font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer ${
+                    isSelected
+                      ? "text-[#6E2D62] underline font-extrabold"
+                      : "text-[#8C4BB1] hover:text-[#6E2D62]"
+                  }`}
+                >
+                  <span>{isSelected ? "Active Route on Map" : "Select This Route"}</span>
+                  <ArrowRight className="h-3 w-3" />
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      )}
 
       {/* 3. Matched Incident Advisories List for Active Route */}
       <div className="bg-[#FFFEFD] rounded-[22px] border border-[#F0E4E9] p-4 shadow-[0_4px_20px_-4px_rgba(110,45,98,0.05)] space-y-3">

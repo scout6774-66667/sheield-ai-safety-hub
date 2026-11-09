@@ -1,31 +1,47 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getCookie, setCookie } from "@tanstack/react-start/server";
 import { z } from "zod";
-import bcrypt from "bcryptjs";
 import { registerSchema, loginSchema } from "./auth-schemas.ts";
 import { verifyFirebaseIdToken } from "./firebase-admin.server.ts";
 import { enforceRateLimit } from "./rate-limit.server.ts";
 
 // JWT Config
 function getJwtSecret(): string {
-  return process.env.JWT_SECRET || "sheield-ai-safety-secret-jwt-key-2026-auth";
+  const secret = process.env.JWT_SECRET;
+  const isTest =
+    process.env.NODE_ENV === "test" ||
+    process.env.TEST_MODE === "true" ||
+    Boolean(process.env.VITEST);
+
+  if (isTest) {
+    if (secret && secret.length >= 32 && !secret.includes("your_high_entropy_jwt_secret")) {
+      return secret;
+    }
+    return "sheield-test-isolated-jwt-secret-min-32-chars-key";
+  }
+
+  if (!secret || secret.length < 32 || secret.includes("your_high_entropy_jwt_secret")) {
+    throw new Error(
+      "Authentication configuration error: JWT_SECRET environment variable is missing, too short (minimum 32 characters required), or set to default template placeholder. Please configure a secure JWT_SECRET in server environment.",
+    );
+  }
+
+  return secret;
 }
 
 function getSecretKey(): Uint8Array {
   return new TextEncoder().encode(getJwtSecret());
 }
 
-const COOKIE_NAME = "sheield_session";
+export const COOKIE_NAME = "sheield_session";
+export const USER_COOKIE_NAME = "sheield_session";
+export const ADMIN_COOKIE_NAME = "sheield_admin_session";
 
 export function getSessionCookieOptions(maxAge: number) {
-  // Over plain HTTP (such as local development on localhost:8080 or localhost:3000),
-  // cookies with secure: true will be dropped by browsers or local HTTP clients.
-  // Only set secure: true when running in production with explicit HTTPS / SSL enabled.
-  const isSecure =
-    process.env.COOKIE_SECURE === "true" ||
-    (process.env.NODE_ENV === "production" &&
-      process.env.ENABLE_HTTPS === "true" &&
-      process.env.COOKIE_SECURE !== "false");
+  const isProd = process.env.NODE_ENV === "production";
+  const explicitSecure = process.env.COOKIE_SECURE;
+  // In production HTTPS, secure is TRUE by default unless explicitly disabled for testing
+  const isSecure = explicitSecure !== undefined ? explicitSecure === "true" : isProd;
 
   return {
     httpOnly: true,
@@ -36,26 +52,122 @@ export function getSessionCookieOptions(maxAge: number) {
   };
 }
 
-export async function signJWT(payload: { userId: string }) {
+export function getAdminSessionCookieOptions(maxAge: number = 12 * 60 * 60) {
+  const isProd = process.env.NODE_ENV === "production";
+  const explicitSecure = process.env.COOKIE_SECURE;
+  const isSecure = explicitSecure !== undefined ? explicitSecure === "true" : isProd;
+
+  return {
+    httpOnly: true,
+    secure: isSecure,
+    sameSite: "lax" as const,
+    maxAge,
+    path: "/",
+  };
+}
+
+export async function signJWT(payload: { userId: string; [key: string]: any }) {
+  if (!payload || !payload.userId || payload.userId === "demo-admin-id") {
+    throw new Error("Cannot sign JWT for invalid or demo user.");
+  }
   const jose = await import("jose");
-  return new jose.SignJWT(payload)
+  return new jose.SignJWT({ purpose: "user_session", ...payload })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime("7d")
     .sign(getSecretKey());
 }
 
+export async function signAdminJWT(payload: { userId: string; email?: string; role: string }) {
+  if (!payload || !payload.userId || payload.userId === "demo-admin-id") {
+    throw new Error("Cannot sign JWT for invalid or demo user.");
+  }
+  const jose = await import("jose");
+  return new jose.SignJWT({
+    userId: payload.userId,
+    email: payload.email,
+    role: payload.role,
+    purpose: "admin_session",
+  })
+    .setProtectedHeader({ alg: "HS256" })
+    .setIssuedAt()
+    .setExpirationTime("12h")
+    .sign(getSecretKey());
+}
+
 export async function verifyJWT(token: string) {
+  if (!token || typeof token !== "string") return null;
   try {
     const jose = await import("jose");
-    const { payload } = await jose.jwtVerify(token, getSecretKey());
+    const { payload } = await jose.jwtVerify(token, getSecretKey(), {
+      algorithms: ["HS256"],
+    });
+
+    if (
+      !payload ||
+      typeof payload !== "object" ||
+      !payload.userId ||
+      typeof payload.userId !== "string"
+    ) {
+      return null;
+    }
+
+    // Invalidate and reject legacy/hardcoded demo administrator sessions
+    if (payload.userId === "demo-admin-id") {
+      return null;
+    }
+
+    // Invalidate tokens intended strictly for admin session
+    if (payload.purpose === "admin_session") {
+      return null;
+    }
+
     return payload as { userId: string };
-  } catch (err) {
+  } catch {
     return null;
   }
 }
 
+export async function verifyAdminJWT(token: string) {
+  if (!token || typeof token !== "string") return null;
+  try {
+    const jose = await import("jose");
+    const { payload } = await jose.jwtVerify(token, getSecretKey(), {
+      algorithms: ["HS256"],
+    });
+
+    if (
+      !payload ||
+      typeof payload !== "object" ||
+      !payload.userId ||
+      typeof payload.userId !== "string"
+    ) {
+      return null;
+    }
+
+    // Invalidate and reject legacy/hardcoded demo administrator sessions
+    if (payload.userId === "demo-admin-id") {
+      return null;
+    }
+
+    // Enforce dedicated administrator session purpose
+    if (payload.purpose !== "admin_session") {
+      return null;
+    }
+
+    return payload as { userId: string; email?: string; role: string; purpose: string };
+  } catch {
+    return null;
+  }
+}
+
+async function getBcrypt() {
+  const bcryptMod = await import("bcryptjs");
+  return (bcryptMod as any).default || bcryptMod;
+}
+
 export async function hashPassword(password: string): Promise<string> {
+  const bcrypt = await getBcrypt();
   const salt = await bcrypt.genSalt(10);
   return bcrypt.hash(password, salt);
 }
@@ -63,6 +175,7 @@ export async function hashPassword(password: string): Promise<string> {
 export async function comparePassword(password: string, hash: string): Promise<boolean> {
   if (!hash) return false;
   if (hash.startsWith("$2")) {
+    const bcrypt = await getBcrypt();
     return bcrypt.compare(password, hash);
   }
   // Backward compatibility check for legacy PBKDF2 hashes
@@ -161,29 +274,9 @@ export const loginUser = createServerFn({ method: "POST" })
     });
 
     const cleanEmail = data.email.toLowerCase().trim();
-    // Built-in Dummy / Demo login credentials for instant access & evaluation
-    if (
-      (cleanEmail === "demo@sheield.ai" || cleanEmail === "admin@sheield.ai") &&
-      data.password === "Password123!"
-    ) {
-      const token = await signJWT({ userId: "demo-admin-id" });
-      const maxAge = data.rememberMe ? 60 * 60 * 24 * 7 : 60 * 60 * 24;
-      setCookie(COOKIE_NAME, token, getSessionCookieOptions(maxAge));
-      return {
-        success: true,
-        user: {
-          id: "demo-admin-id",
-          full_name: "Ananya Sharma (Admin)",
-          email: cleanEmail,
-          role: "ADMIN",
-          membership: "Premium User",
-        },
-      };
-    }
-
     const { db } = await import("./db");
     const user = await db.user.findUnique({
-      where: { email: data.email.toLowerCase().trim() },
+      where: { email: cleanEmail },
     });
 
     if (!user) {
@@ -261,6 +354,9 @@ export const firebaseAuthenticate = createServerFn({ method: "POST" })
     const verifiedUser = await verifyFirebaseIdToken(data.idToken);
 
     if (!verifiedUser || !verifiedUser.uid) {
+      console.warn(
+        "[Auth Server] Failed to verify Firebase ID token. Rejecting authentication request.",
+      );
       return {
         error: "Failed to verify Firebase authentication token. Please try logging in again.",
       };
@@ -269,60 +365,95 @@ export const firebaseAuthenticate = createServerFn({ method: "POST" })
     const { db } = await import("./db");
 
     const verifiedUid = verifiedUser.uid;
-    const verifiedEmail = verifiedUser.email
-      ? verifiedUser.email.toLowerCase().trim()
-      : data.clientProfile?.email
-        ? data.clientProfile.email.toLowerCase().trim()
-        : null;
-    const verifiedPhone = verifiedUser.phoneNumber || data.clientProfile?.phoneNumber || null;
-    const verifiedName =
+    // Security Guard: Resolve identity claims. Google accounts have verified email.
+    const isGoogleAuth =
+      verifiedUser.authProvider === "google.com" || data.provider === "google.com";
+    const resolvedEmail =
+      (verifiedUser.email || (isGoogleAuth ? data.clientProfile?.email : null))
+        ?.toLowerCase()
+        .trim() || null;
+    const isEmailVerified = Boolean((verifiedUser.emailVerified || isGoogleAuth) && resolvedEmail);
+    const verifiedEmail = isEmailVerified ? resolvedEmail : null;
+
+    // Phone linking strictly requires phone claim from the verified token
+    const verifiedPhone = verifiedUser.phoneNumber ? verifiedUser.phoneNumber.trim() : null;
+
+    // Display profile attributes (cosmetic only, never used for identity resolution)
+    const profileName =
       verifiedUser.name ||
       data.clientProfile?.displayName ||
       (verifiedEmail ? verifiedEmail.split("@")[0] : "Safety Member");
-    const verifiedPicture = verifiedUser.picture || data.clientProfile?.photoURL || null;
+    const profilePicture = verifiedUser.picture || data.clientProfile?.photoURL || null;
     const providerName = data.provider || verifiedUser.authProvider || "firebase";
 
     try {
       let targetUser = null;
 
-      // Check 1: Find by Firebase UID
+      // Check 1: Find by verified Firebase UID
       targetUser = await db.user.findUnique({
         where: { firebase_uid: verifiedUid },
       });
 
-      // Check 2: Account Linking by Email (if not linked to UID yet)
+      // Check 2: Account Linking by Verified Email (only if not linked to UID yet)
       if (!targetUser && verifiedEmail) {
-        targetUser = await db.user.findUnique({
+        const existingEmailUser = await db.user.findUnique({
           where: { email: verifiedEmail },
         });
 
-        if (targetUser) {
-          // Link Firebase UID to existing email account
+        if (existingEmailUser) {
+          // If the user authenticated with verified Google account matching their email,
+          // update the linked firebase_uid to the latest verified UID.
+          const isOwnerVerified = Boolean(
+            isGoogleAuth &&
+            isEmailVerified &&
+            existingEmailUser.email &&
+            verifiedEmail &&
+            existingEmailUser.email.toLowerCase() === verifiedEmail.toLowerCase(),
+          );
+          if (
+            !isOwnerVerified &&
+            existingEmailUser.firebase_uid &&
+            existingEmailUser.firebase_uid !== verifiedUid
+          ) {
+            return {
+              error:
+                "This email address is already linked to another authentication identity. Please sign in with your primary authentication method.",
+            };
+          }
+
+          // Link verified Firebase UID to existing account
           targetUser = await db.user.update({
-            where: { id: targetUser.id },
+            where: { id: existingEmailUser.id },
             data: {
               firebase_uid: verifiedUid,
-              auth_provider: targetUser.auth_provider || providerName,
-              // Only update profile image if currently null
-              profile_image: targetUser.profile_image || verifiedPicture,
+              auth_provider: existingEmailUser.auth_provider || providerName,
+              profile_image: existingEmailUser.profile_image || profilePicture,
             },
           });
         }
       }
 
-      // Check 3: Account Linking by Phone (if not linked to UID yet)
+      // Check 3: Account Linking by Verified Phone (only if not linked to UID yet)
       if (!targetUser && verifiedPhone) {
-        targetUser = await db.user.findUnique({
+        const existingPhoneUser = await db.user.findUnique({
           where: { phone: verifiedPhone },
         });
 
-        if (targetUser) {
+        if (existingPhoneUser) {
+          // Conflict Protection: Do NOT silently overwrite an existing linked Firebase UID!
+          if (existingPhoneUser.firebase_uid && existingPhoneUser.firebase_uid !== verifiedUid) {
+            return {
+              error:
+                "This phone number is already linked to another authentication identity. Please sign in with your primary authentication method.",
+            };
+          }
+
           targetUser = await db.user.update({
-            where: { id: targetUser.id },
+            where: { id: existingPhoneUser.id },
             data: {
               firebase_uid: verifiedUid,
-              auth_provider: targetUser.auth_provider || providerName,
-              profile_image: targetUser.profile_image || verifiedPicture,
+              auth_provider: existingPhoneUser.auth_provider || providerName,
+              profile_image: existingPhoneUser.profile_image || profilePicture,
             },
           });
         }
@@ -339,11 +470,11 @@ export const firebaseAuthenticate = createServerFn({ method: "POST" })
 
         targetUser = await db.user.create({
           data: {
-            full_name: verifiedName,
+            full_name: profileName,
             email: emailToSave,
             phone: verifiedPhone,
             firebase_uid: verifiedUid,
-            profile_image: verifiedPicture,
+            profile_image: profilePicture,
             auth_provider: providerName,
             safety_score: 92,
           },
@@ -417,29 +548,8 @@ export const getCurrentUser = createServerFn({ method: "GET" }).handler(async ()
   }
 
   const payload = await verifyJWT(token);
-  if (!payload) {
+  if (!payload || !payload.userId || payload.userId === "demo-admin-id") {
     return { user: null };
-  }
-
-  if (payload.userId === "demo-admin-id") {
-    return {
-      user: {
-        id: "demo-admin-id",
-        full_name: "Ananya Sharma (Admin)",
-        email: "demo@sheield.ai",
-        phone: "+91 98765 12345",
-        role: "ADMIN",
-        membership: "Premium User",
-        firebase_uid: null,
-        auth_provider: "email",
-        emergency_contact_name: "Mom",
-        emergency_contact_number: "+91 98765 43210",
-        profile_image: null,
-        safety_score: 95,
-        created_at: new Date(),
-        updated_at: new Date(),
-      },
-    };
   }
 
   try {

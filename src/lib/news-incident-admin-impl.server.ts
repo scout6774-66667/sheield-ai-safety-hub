@@ -1,5 +1,5 @@
 import { db } from "./db.ts";
-import { verifyAdminOrGov, logAdminAction } from "./admin.server.ts";
+import { verifyAdminOrGov, logAdminAction } from "./admin-impl.server.ts";
 import type {
   ExtractedIncidentCategory,
   IncidentReviewStatus,
@@ -786,11 +786,104 @@ export async function executeGetAdminMLShadowMetrics(adminId: string) {
     // ignore
   }
 
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  const hasJoblib = fs.existsSync(
+    path.join(process.cwd(), "backend", "ml", "models", "news_relevance_model.joblib"),
+  );
+
   return {
     mode: getExtractionExecutionMode(),
-    modelVersion: defaultNewsClassifier.version,
+    modelVersion: hasJoblib
+      ? offlineMetrics?.modelVersion || "v2.0.0-sklearn-calibrated"
+      : defaultNewsClassifier.version,
+    isGenuineMl: hasJoblib,
     shadowSummary: getShadowModeSummary(),
     recentShadowComparisons: getShadowComparisons().slice(-20),
     offlineMetrics,
+  };
+}
+
+// 11. Stage 4: News Annotation Queue for Administrators
+export async function executeGetAdminNewsAnnotationQueue(
+  adminId: string,
+  options?: { filterStatus?: "ALL" | "ANNOTATED" | "PENDING"; limit?: number; offset?: number },
+) {
+  await verifyAdminOrGov(adminId);
+  const { getNewsAnnotationQueue } = await import("./news-annotation.server.ts");
+  return getNewsAnnotationQueue(options);
+}
+
+// 12. Stage 4: Submit News Article Human Annotation
+export async function executeSubmitNewsArticleAnnotation(
+  adminId: string,
+  input: {
+    articleId: string;
+    relevance: any;
+    categories: any[];
+    reviewerNotes?: string;
+    incidentEntityId?: string;
+  },
+) {
+  await verifyAdminOrGov(adminId);
+  const { recordHumanAnnotation } = await import("./news-annotation.server.ts");
+  return recordHumanAnnotation(adminId, input);
+}
+
+// 13. Stage 4: Trigger News Classifier Retraining from Reviewed Data
+export async function executeTriggerNewsClassifierRetrain(adminId: string) {
+  await verifyAdminOrGov(adminId);
+  const { exportSafetyNewsDatasetFromDatabase } = await import("./ml-dataset-export.service.ts");
+  const { execFile } = await import("node:child_process");
+  const { promisify } = await import("node:util");
+  const execFileAsync = promisify(execFile);
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+
+  // Step 1: Export current human-annotated and reviewed dataset
+  const { manifest } = await exportSafetyNewsDatasetFromDatabase();
+
+  // Step 2: Resolve Python executable in .venv or system
+  const rootDir = process.cwd();
+  let pythonBin = "python3";
+  const venvPython = path.join(rootDir, ".venv", "bin", "python");
+  if (fs.existsSync(venvPython)) {
+    pythonBin = venvPython;
+  }
+
+  const trainScript = path.join(rootDir, "backend", "ml", "news_classifier", "train_classifier.py");
+
+  // Step 3: Run scikit-learn training script
+  const { stdout, stderr } = await execFileAsync(pythonBin, [trainScript], {
+    timeout: 60000,
+    cwd: rootDir,
+  });
+
+  // Step 4: Load freshly computed metrics
+  const metricsPath = path.join(
+    rootDir,
+    "backend",
+    "ml",
+    "models",
+    "news_classification_metrics.json",
+  );
+  let metrics = null;
+  if (fs.existsSync(metricsPath)) {
+    metrics = JSON.parse(fs.readFileSync(metricsPath, "utf-8"));
+  }
+
+  // Record audit log
+  await logAdminAction(adminId, "NEWS_CLASSIFIER_RETRAINED", "ML_MODEL", undefined, {
+    datasetManifest: manifest,
+    macroF1: metrics?.metrics?.relevanceClassification?.macroF1,
+    accuracy: metrics?.metrics?.relevanceClassification?.accuracy,
+    modelVersion: metrics?.modelVersion,
+  });
+
+  return {
+    success: true,
+    manifest,
+    metrics,
+    stdout,
   };
 }

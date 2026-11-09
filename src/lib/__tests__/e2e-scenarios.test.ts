@@ -16,7 +16,7 @@ import {
 } from "../journey-telemetry.ts";
 import { analyzeIncidentText } from "../incident-nlp.server.ts";
 import { computeSafetyRiskML, fetchModelEvaluationMetrics } from "../ml-service.server.ts";
-import { verifyAdminOrGov } from "../admin.server.ts";
+import { verifyAdminOrGov } from "../admin-impl.server.ts";
 
 test("Scenario A: Authentication & Profile Security", async () => {
   // 1. Password Hashing with Salt
@@ -170,10 +170,10 @@ test("Scenario E: Offline Emergency Support & Indian Registration Number", () =>
 });
 
 test("Scenario F: Admin Role-Based Access Control & Governance", async () => {
-  // Demo admin role access
-  const adminProfile = await verifyAdminOrGov("demo-admin-id");
-  assert.equal(adminProfile.role, "ADMIN");
-  assert.equal(adminProfile.email, "demo@sheield.ai");
+  // Rejection of demo admin bypass (backdoor removed)
+  await assert.rejects(async () => {
+    await verifyAdminOrGov("demo-admin-id");
+  }, /Unauthorized/);
 
   // Non-existent or unauthorized user rejection
   await assert.rejects(async () => {

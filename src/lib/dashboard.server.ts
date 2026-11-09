@@ -22,65 +22,8 @@ export const getDashboardData = createServerFn({ method: "GET" }).handler(async 
   }
 
   const userId = payload.userId;
-
-  if (userId === "demo-admin-id") {
-    return {
-      user: {
-        id: "demo-admin-id",
-        full_name: "Ananya Sharma",
-        email: "demo@sheield.ai",
-        phone: "+91 98765 12345",
-        role: "ADMIN",
-        membership: "Premium User",
-        safety_score: 95,
-        emergency_contact_name: "Mom",
-        emergency_contact_number: "+91 98765 43210",
-        profile_image: null,
-        preferences: {
-          risk_alerts: true,
-          silent_guardian: true,
-          location_sharing: true,
-        },
-        journeys: [
-          {
-            id: "j-demo-1",
-            from_name: "Salt Lake Sector V",
-            to_name: "Park Street, Kolkata",
-            duration: 24,
-            distance: 6.2,
-            risk_level: "Safe",
-            status: "Completed",
-          },
-          {
-            id: "j-demo-2",
-            from_name: "City Centre, Salt Lake",
-            to_name: "Salt Lake Sector V",
-            duration: 12,
-            distance: 3.1,
-            risk_level: "Safe",
-            status: "Completed",
-          },
-        ],
-        reports: [
-          {
-            id: "r-demo-1",
-            title: "Dim Streetlights near Sector V",
-            location: "College More, Salt Lake",
-            time_ago: "30 mins ago",
-            distance_away: "0.2 km",
-            risk_level: "Moderate",
-          },
-        ],
-        notifications: [
-          {
-            id: "n-demo-1",
-            title: "Journey Guardian Armed",
-            message: "Continuous telemetry & check-in monitor active.",
-            read: false,
-          },
-        ],
-      },
-    };
+  if (!userId || userId === "demo-admin-id") {
+    throw new Error("Unauthorized: Invalid session.");
   }
 
   // Retrieve user with relations
@@ -105,41 +48,8 @@ export const getDashboardData = createServerFn({ method: "GET" }).handler(async 
     console.warn("[Dashboard] Relational user query notice:", err);
   }
 
-  // Fallback to direct scalar query if relational query failed or returned null
   if (!user) {
-    try {
-      user = await db.user.findUnique({
-        where: { id: userId },
-      });
-    } catch (err) {
-      console.warn("[Dashboard] Direct user query notice:", err);
-    }
-  }
-
-  // If user is still not found (e.g. database offline or stale token), return resilient profile
-  if (!user) {
-    return {
-      user: {
-        id: userId,
-        full_name: "SHEield Member",
-        email: "member@sheield.ai",
-        phone: "+91 98765 43210",
-        role: "USER",
-        membership: "Premium User",
-        safety_score: 95,
-        emergency_contact_name: "Mom",
-        emergency_contact_number: "+91 98765 43210",
-        profile_image: null,
-        preferences: {
-          risk_alerts: true,
-          silent_guardian: true,
-          location_sharing: true,
-        },
-        journeys: [],
-        reports: [],
-        notifications: [],
-      },
-    };
+    throw new Error("User account not found.");
   }
 
   // Ensure default structures exist on user

@@ -33,40 +33,8 @@ async function getAuthUserId(): Promise<string> {
 
 // 2. Fetch authenticated user with community profile
 async function getAuthUserWithCommunity(db: any, userId: string) {
-  if (userId === "demo-admin-id") {
-    return {
-      user: {
-        id: "demo-admin-id",
-        full_name: "Ananya Sharma (Admin)",
-        role: "ADMIN",
-        address_city: "Kolkata",
-        profile_image: null,
-        community_profile: {
-          id: "cp-demo",
-          handle: "ananya_safety",
-          display_name: "Ananya S.",
-          bio: "Safety advocate & administrator at SHEield AI",
-          reputation_score: 98,
-          is_verified: true,
-          badges: ["ADMIN", "FOUNDER", "SAFETY_HERO"],
-          status: "APPROVED",
-        },
-      },
-      profile: {
-        id: "cp-demo",
-        handle: "ananya_safety",
-        display_name: "Ananya S.",
-        bio: "Safety advocate & administrator at SHEield AI",
-        reputation_score: 98,
-        is_verified: true,
-        badges: ["ADMIN", "FOUNDER", "SAFETY_HERO"],
-        status: "APPROVED",
-      },
-      displayName: "Ananya S.",
-      isModerator: true,
-      city: "Kolkata",
-      status: "APPROVED",
-    };
+  if (!userId || userId === "demo-admin-id") {
+    throw new Error("Unauthorized: Invalid session.");
   }
 
   const user = await db.user.findUnique({
