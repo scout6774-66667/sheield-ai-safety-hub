@@ -8,6 +8,10 @@ import os
 import sys
 import json
 import time
+import warnings
+
+# Suppress serialization/version warnings on stdout
+warnings.filterwarnings("ignore")
 
 CURRENT_FILE = os.path.abspath(__file__)
 NEWS_CLASSIFIER_DIR = os.path.dirname(CURRENT_FILE)

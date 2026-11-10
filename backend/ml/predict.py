@@ -8,6 +8,11 @@ import os
 import sys
 import json
 import logging
+import warnings
+
+# Suppress serialization/version warnings on stdout
+warnings.filterwarnings("ignore")
+
 import joblib
 import numpy as np
 import pandas as pd
@@ -28,9 +33,10 @@ def load_model():
         return _model_cache
 
     if not os.path.exists(MODEL_ARTIFACT_PATH):
-        # Auto-train if model artifact not found
-        from train import train_model
-        train_model()
+        raise FileNotFoundError(
+            f"Required model artifact not found at '{MODEL_ARTIFACT_PATH}'. "
+            "Automated background retraining during inference is disabled to preserve reproducible artifacts."
+        )
 
     _model_cache = joblib.load(MODEL_ARTIFACT_PATH)
     return _model_cache

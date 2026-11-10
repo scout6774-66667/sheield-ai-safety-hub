@@ -20,7 +20,12 @@ for (const file of files) {
     {
       stdio: "inherit",
       timeout: 30000,
-      env: { ...process.env, NODE_ENV: "test", TEST_MODE: "true" },
+      env: {
+        ...process.env,
+        NODE_ENV: "test",
+        TEST_MODE: "true",
+        JWT_SECRET: process.env.JWT_SECRET || "sheield-ci-isolated-jwt-secret-min-32-chars-key",
+      },
     },
   );
 

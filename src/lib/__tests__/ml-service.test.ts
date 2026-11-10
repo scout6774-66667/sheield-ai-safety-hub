@@ -61,3 +61,28 @@ test("ML Service - Retrieves evaluation metrics from trained artifact", async ()
     assert.equal(metrics.model_version, "v1.0.0-rf-ensemble");
   }
 });
+
+test("ML Service - Fallback mode transparently reports rule-based index with null confidence", async () => {
+  const fallbackResult = await computeSafetyRiskML(
+    {
+      crime_rate_benchmark: 86.5,
+      hour_of_day: 23,
+      is_night: 1,
+      lighting_score: 40.0,
+      nearby_active_hazards: 1,
+      nearby_critical_incidents: 0,
+    },
+    null,
+    { forceFallback: true },
+  );
+
+  assert.ok(fallbackResult);
+  assert.equal(fallbackResult.is_genuine_ml, false);
+  assert.equal(fallbackResult.assessment_method, "RULE_BASED_EVIDENCE_INDEX");
+  assert.equal(fallbackResult.inference_status, "MODEL_INFERENCE_DISABLED");
+  assert.equal(fallbackResult.confidence, null); // Honest: no fabricated confidence
+  assert.ok(fallbackResult.numerical_risk_score >= 0 && fallbackResult.numerical_risk_score <= 100);
+  assert.ok(fallbackResult.safety_score >= 0 && fallbackResult.safety_score <= 100);
+  assert.ok(typeof fallbackResult.explainable_summary === "string");
+  assert.ok(fallbackResult.governance_reason?.includes("Production XGBoost inference is disabled"));
+});

@@ -22,6 +22,9 @@ async function getPythonBin(): Promise<string> {
   const fs = await import("node:fs");
   const path = await import("node:path");
   const root = process.cwd();
+  if (process.env.PYTHON_BIN && fs.existsSync(process.env.PYTHON_BIN)) {
+    return process.env.PYTHON_BIN;
+  }
   const venvPython = path.join(root, ".venv", "bin", "python");
   if (fs.existsSync(venvPython)) return venvPython;
   const venvPython3 = path.join(root, ".venv", "bin", "python3");
