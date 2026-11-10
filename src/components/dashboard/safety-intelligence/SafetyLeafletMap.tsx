@@ -62,6 +62,13 @@ export interface SafetyLeafletMapProps {
   mapPickingTarget?: "from" | "to" | null;
   onCancelMapPick?: () => void;
   onPickMapLocation?: (target: "from" | "to", coords: { lat: number; lng: number }) => void;
+  focusedFeature?: {
+    id: string;
+    type?: string;
+    coords?: { lat: number; lng: number } | null;
+    bbox?: [number, number, number, number] | null;
+    title?: string;
+  } | null;
 }
 
 // ---------------------------------------------------------------------------
@@ -232,6 +239,94 @@ function toLeafletLatLng(coord: [number, number]): [number, number] {
   return [coord[0], coord[1]];
 }
 
+function getFocusedMarkerIcon(type: string): L.DivIcon {
+  let bg = "#F35B63";
+  let svg = `
+    <svg style="transform: rotate(45deg); width: 14px; height: 14px; color: #ffffff;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+      <line x1="12" y1="9" x2="12" y2="13"/>
+      <line x1="12" y1="17" x2="12.01" y2="17"/>
+    </svg>
+  `;
+  if (type === "safe_zone") {
+    bg = "#26B875";
+    svg = `
+      <svg style="transform: rotate(45deg); width: 14px; height: 14px; color: #ffffff;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="m9 12 2 2 4-4"/>
+      </svg>
+    `;
+  } else if (type === "lighting") {
+    bg = "#F5B83D";
+    svg = `
+      <svg style="transform: rotate(45deg); width: 14px; height: 14px; color: #ffffff;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+        <path d="M9 18h6"/>
+        <path d="M10 22h4"/>
+      </svg>
+    `;
+  } else if (type === "transport") {
+    bg = "#8C4BB1";
+    svg = `
+      <svg style="transform: rotate(45deg); width: 14px; height: 14px; color: #ffffff;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 6v6"/>
+        <path d="M15 6v6"/>
+        <path d="M2 12h19.6"/>
+        <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.6-.5-1-1-1H3c-.5 0-1 .4-1 1 0 .4.1.8.2 1.2.3 1.1.8 2.8.8 2.8h3"/>
+        <circle cx="7" cy="18" r="2"/>
+        <path d="M9 18h5"/>
+        <circle cx="16" cy="18" r="2"/>
+      </svg>
+    `;
+  }
+
+  return L.divIcon({
+    className: "sheield-focused-marker",
+    html: `
+      <div style="position: relative; cursor: pointer; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));">
+        <div style="position: absolute; width: 40px; height: 40px; top: -6px; left: -6px; border-radius: 50%; background: ${bg}33; animation: pulse 1.5s infinite;"></div>
+        <div style="width: 28px; height: 28px; border-radius: 50% 50% 50% 0; background: ${bg}; transform: rotate(-45deg); display: flex; align-items: center; justify-content: center; border: 2.5px solid #F5B83D;">
+          ${svg}
+        </div>
+      </div>
+    `,
+    iconSize: [28, 28],
+    iconAnchor: [14, 28],
+    popupAnchor: [0, -28],
+  });
+}
+
+function AutoPopupMarker({
+  position,
+  icon,
+  isOpen,
+  eventHandlers,
+  children,
+}: {
+  position: [number, number];
+  icon: L.DivIcon;
+  isOpen?: boolean;
+  eventHandlers?: any;
+  children: React.ReactNode;
+}) {
+  const markerRef = useRef<L.Marker | null>(null);
+
+  useEffect(() => {
+    if (isOpen && markerRef.current) {
+      const timer = setTimeout(() => {
+        markerRef.current?.openPopup();
+      }, 200);
+      return () => clearTimeout(timer);
+    }
+  }, [isOpen]);
+
+  return (
+    <Marker ref={markerRef} position={position} icon={icon} eventHandlers={eventHandlers}>
+      {children}
+    </Marker>
+  );
+}
+
 // ---------------------------------------------------------------------------
 // Map Controller: Viewport Management, InvalidateSize, and Auto-Bounds
 // ---------------------------------------------------------------------------
@@ -242,12 +337,20 @@ function MapController({
   activeJourney,
   isFullscreen,
   focusedIncidentCoords,
+  focusedFeature,
 }: {
   userCoords: { lat: number; lng: number };
   activeRoute?: RouteOption;
   activeJourney?: ActiveJourneyResult | null;
   isFullscreen?: boolean;
   focusedIncidentCoords?: { lat: number; lng: number } | null;
+  focusedFeature?: {
+    id: string;
+    type?: string;
+    coords?: { lat: number; lng: number } | null;
+    bbox?: [number, number, number, number] | null;
+    title?: string;
+  } | null;
 }) {
   const map = useMap();
   const lastFittedSignature = useRef<string | null>(null);
@@ -299,6 +402,32 @@ function MapController({
       map.flyTo([focusedIncidentCoords.lat, focusedIncidentCoords.lng], 15, { animate: true });
     }
   }, [focusedIncidentCoords, map]);
+
+  // When focusedFeature changes, fly to its coords or fit bounds to its bbox
+  useEffect(() => {
+    if (!focusedFeature) return;
+    if (focusedFeature.bbox && focusedFeature.bbox.length === 4) {
+      try {
+        const bounds = L.latLngBounds(
+          [focusedFeature.bbox[0], focusedFeature.bbox[1]],
+          [focusedFeature.bbox[2], focusedFeature.bbox[3]],
+        );
+        map.fitBounds(bounds, { padding: [50, 50], maxZoom: 16, animate: true });
+        return;
+      } catch {
+        // fallback to coords if bbox fit fails
+      }
+    }
+    if (
+      focusedFeature.coords &&
+      typeof focusedFeature.coords.lat === "number" &&
+      typeof focusedFeature.coords.lng === "number" &&
+      !isNaN(focusedFeature.coords.lat) &&
+      !isNaN(focusedFeature.coords.lng)
+    ) {
+      map.flyTo([focusedFeature.coords.lat, focusedFeature.coords.lng], 16, { animate: true });
+    }
+  }, [focusedFeature, map]);
 
   // When active route changes, fit the map view to show the corridor
   useEffect(() => {
@@ -389,6 +518,7 @@ export const SafetyLeafletMap: React.FC<SafetyLeafletMapProps> = ({
   mapPickingTarget,
   onCancelMapPick,
   onPickMapLocation,
+  focusedFeature,
 }) => {
   const defaultCenter: [number, number] = [22.5726, 88.3639]; // Kolkata Center
   const center: [number, number] = userLocation?.coordinates
@@ -586,6 +716,7 @@ export const SafetyLeafletMap: React.FC<SafetyLeafletMapProps> = ({
           focusedIncidentCoords={
             focusedIncident ? { lat: focusedIncident.lat, lng: focusedIncident.lng } : null
           }
+          focusedFeature={focusedFeature}
         />
 
         {/* 1. Heatmap layer circles */}
@@ -651,10 +782,15 @@ export const SafetyLeafletMap: React.FC<SafetyLeafletMapProps> = ({
                             ? "bg-[#E8F8F0] text-[#26B875]"
                             : route.badgeVariant === "amber"
                               ? "bg-[#FEF7EA] text-[#D97706]"
-                              : "bg-[#FDECEE] text-[#F35B63]"
+                              : route.badgeVariant === "red"
+                                ? "bg-[#FDECEE] text-[#F35B63]"
+                                : "bg-gray-100 text-gray-700 border border-gray-200"
                         }`}
                       >
-                        {route.badgeLabel} • {route.score}
+                        {route.badgeLabel}
+                        {route.score !== null && route.score !== undefined
+                          ? ` • ${route.score}`
+                          : ""}
                       </span>
                     </div>
                     <p className="text-[11px] text-[#817180]">
@@ -797,16 +933,22 @@ export const SafetyLeafletMap: React.FC<SafetyLeafletMapProps> = ({
 
         {/* 5. Geographic Safety Markers */}
         {filteredMarkers.map((marker) => {
+          const isFocused = focusedFeature?.id === marker.id;
           let icon = incidentIcon;
           if (marker.type === "safe_zone") icon = safeZoneIcon;
           else if (marker.type === "lighting") icon = lightingIcon;
           else if (marker.type === "transport") icon = transportIcon;
 
+          if (isFocused) {
+            icon = getFocusedMarkerIcon(marker.type);
+          }
+
           return (
-            <Marker
+            <AutoPopupMarker
               key={marker.id}
               position={[marker.lat, marker.lng]}
               icon={icon}
+              isOpen={isFocused}
               eventHandlers={{
                 click: () => onSelectMarkerItem?.(marker.id, marker.type),
               }}
@@ -849,14 +991,15 @@ export const SafetyLeafletMap: React.FC<SafetyLeafletMapProps> = ({
                   </div>
                 </div>
               </Popup>
-            </Marker>
+            </AutoPopupMarker>
           );
         })}
 
         {/* 6. Confirmed Safety News Incidents Layer */}
         {(activeLayer === "reported_incidents" || activeLayer === "safety") &&
           eligibleReportedIncidents.map((incident) => {
-            const isSelected = incident.id === selectedReportedIncidentId;
+            const isSelected =
+              incident.id === selectedReportedIncidentId || incident.id === focusedFeature?.id;
             const icon = isSelected ? selectedReportedIncidentIcon : reportedIncidentIcon;
 
             return (
@@ -878,9 +1021,10 @@ export const SafetyLeafletMap: React.FC<SafetyLeafletMapProps> = ({
                   />
                 )}
 
-                <Marker
+                <AutoPopupMarker
                   position={[incident.lat, incident.lng]}
                   icon={icon}
+                  isOpen={isSelected}
                   eventHandlers={{
                     click: () => onSelectReportedIncident?.(incident.id),
                   }}
@@ -938,7 +1082,7 @@ export const SafetyLeafletMap: React.FC<SafetyLeafletMapProps> = ({
                       </p>
                     </div>
                   </Popup>
-                </Marker>
+                </AutoPopupMarker>
               </React.Fragment>
             );
           })}

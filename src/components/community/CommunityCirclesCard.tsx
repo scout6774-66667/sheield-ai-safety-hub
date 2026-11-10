@@ -17,6 +17,8 @@ interface CircleItem {
 interface CommunityCirclesCardProps {
   circles: CircleItem[];
   loading: boolean;
+  error?: string | null;
+  onRetry?: () => void;
   onSelectCircle: (circleId: string) => void;
   onCircleUpdated: () => void;
   isApproved: boolean;
@@ -27,6 +29,8 @@ interface CommunityCirclesCardProps {
 export function CommunityCirclesCard({
   circles,
   loading,
+  error,
+  onRetry,
   onSelectCircle,
   onCircleUpdated,
   isApproved,
@@ -187,6 +191,18 @@ export function CommunityCirclesCard({
           <div className="space-y-2">
             {loading ? (
               <div className="py-6 text-center text-xs text-[#8B5B7D]">Loading circles...</div>
+            ) : error ? (
+              <div className="py-6 text-center text-xs text-[#8B5B7D] space-y-2">
+                <p className="font-semibold text-[#4A1535]">{error}</p>
+                {onRetry && (
+                  <button
+                    onClick={onRetry}
+                    className="px-3.5 py-1 rounded-full bg-[#5C1D4A] text-white text-[11px] font-semibold hover:bg-[#4A1535] transition cursor-pointer"
+                  >
+                    Try again
+                  </button>
+                )}
+              </div>
             ) : circles.length === 0 ? (
               <div className="py-6 text-center text-xs text-[#8B5B7D] space-y-1.5">
                 <div className="h-9 w-9 mx-auto rounded-full bg-[#FAF1F6] flex items-center justify-center text-[#5C1D4A]">

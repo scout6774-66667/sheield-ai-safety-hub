@@ -1,0 +1,36 @@
+{
+  "manifest_version": "v1.0.0",
+  "model_architecture": "XGBRegressor",
+  "objective": "reg:squarederror",
+  "target": {
+    "name": "next_period_violent_crime_rate_per_lakh",
+    "unit": "crimes_per_lakh_population",
+    "type": "continuous"
+  },
+  "features": [
+    {
+      "name": "prior_violent_crime_rate",
+      "type": "float",
+      "description": "Registered violent crimes per lakh in prior observation year"
+    },
+    {
+      "name": "prior_crimes_against_women_rate",
+      "type": "float",
+      "description": "Crimes against women rate per lakh in prior observation year"
+    },
+    {
+      "name": "prior_kidnapping_rate",
+      "type": "float",
+      "description": "Kidnapping and abduction rate per lakh in prior observation year"
+    },
+    {
+      "name": "prior_baseline_safety_index",
+      "type": "float",
+      "description": "Normalized benchmark safety baseline score (0-100) in prior observation year"
+    }
+  ],
+  "governance": {
+    "is_production_enabled": false,
+    "fallback_method": "RULE_BASED_EVIDENCE_INDEX"
+  }
+}

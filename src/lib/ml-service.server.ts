@@ -62,7 +62,7 @@ export interface MLPredictionResult {
   predicted_risk_level: "Low" | "Moderate" | "High" | "Critical";
   numerical_risk_score: number;
   safety_score: number;
-  confidence: number;
+  confidence: number | null;
   class_probabilities: Record<string, number>;
   contributing_factors: Array<{
     factor: string;
@@ -74,6 +74,11 @@ export interface MLPredictionResult {
   model_version: string;
   prediction_timestamp: string;
   is_genuine_ml: boolean;
+  assessment_method?: "RULE_BASED_EVIDENCE_INDEX" | "ML_INFERENCE" | "UNAVAILABLE";
+  inference_status?: "MODEL_INFERENCE_DISABLED" | "ACTIVE" | "INSUFFICIENT_DATA";
+  governance_reason?: string;
+  prediction_target?: string;
+  geographic_resolution?: string;
 }
 
 /**
@@ -83,46 +88,58 @@ export interface MLPredictionResult {
 export async function computeSafetyRiskML(
   data: MLPredictionInput,
   userId?: string | null,
+  options?: { forceFallback?: boolean },
 ): Promise<MLPredictionResult> {
-  try {
-    const inputStr = JSON.stringify(data);
-    const { predictScript } = await getMlPaths();
-    const { stdout } = await runPythonScript(predictScript, [inputStr], 10000);
+  // If not explicitly forced into rule-based fallback, attempt genuine Python ML inference
+  if (!options?.forceFallback && process.env.FORCE_ML_FALLBACK !== "true") {
+    try {
+      const inputStr = JSON.stringify(data);
+      const { predictScript } = await getMlPaths();
+      const { stdout } = await runPythonScript(predictScript, [inputStr], 10000);
 
-    const jsonStart = stdout.indexOf("{");
-    const jsonEnd = stdout.lastIndexOf("}");
-    if (jsonStart !== -1 && jsonEnd !== -1) {
-      const jsonStr = stdout.slice(jsonStart, jsonEnd + 1);
-      const result: MLPredictionResult = JSON.parse(jsonStr);
+      const jsonStart = stdout.indexOf("{");
+      const jsonEnd = stdout.lastIndexOf("}");
+      if (jsonStart !== -1 && jsonEnd !== -1) {
+        const jsonStr = stdout.slice(jsonStart, jsonEnd + 1);
+        const result: MLPredictionResult = JSON.parse(jsonStr);
 
-      if (userId) {
-        try {
-          const { db } = await import("./db.ts");
-          await db.mLPredictionLog.create({
-            data: {
-              user_id: userId,
-              latitude: data.latitude || null,
-              longitude: data.longitude || null,
-              location_name: data.location_name || "Current Sector",
-              predicted_risk_level: result.predicted_risk_level,
-              numerical_score: result.numerical_risk_score,
-              confidence: result.confidence,
-              contributing_factors: result.contributing_factors as any,
-              model_version: result.model_version,
-            },
-          });
-        } catch (dbErr) {
-          console.warn("Notice: Failed to persist MLPredictionLog:", dbErr);
+        if (userId) {
+          try {
+            const { db } = await import("./db.ts");
+            await db.mLPredictionLog.create({
+              data: {
+                user_id: userId,
+                latitude: data.latitude || null,
+                longitude: data.longitude || null,
+                location_name: data.location_name || "Current Sector",
+                predicted_risk_level: result.predicted_risk_level,
+                numerical_score: result.numerical_risk_score,
+                confidence: result.confidence ?? 0,
+                contributing_factors: result.contributing_factors as any,
+                model_version: result.model_version,
+              },
+            });
+          } catch (dbErr) {
+            console.warn("Notice: Failed to persist MLPredictionLog:", dbErr);
+          }
         }
-      }
 
-      return result;
+        return {
+          ...result,
+          assessment_method: "ML_INFERENCE",
+          inference_status: "ACTIVE",
+          prediction_target: "Contextual transit safety risk",
+          geographic_resolution: "LOCAL",
+        };
+      }
+    } catch (err) {
+      console.warn("Python ML inference notice; using calibrated rule-based fallback:", err);
     }
-  } catch (err) {
-    console.warn("Python ML inference notice; using calibrated fallback:", err);
   }
 
-  // Calibrated Heuristic Fallback
+  // Transparent Rule-Based Fallback
+  // When genuine ML inference is unavailable, disabled, or bypassed per data governance (N < 100 threshold),
+  // we transparently report rule-based scores with NO invented confidence and NO fake ML claims.
   const hour = data.hour_of_day ?? new Date().getHours();
   const isNight = data.is_night ?? (hour >= 22 || hour < 5 ? 1 : 0);
   const lighting = data.lighting_score ?? 75;
@@ -151,12 +168,12 @@ export async function computeSafetyRiskML(
     predicted_risk_level: category as any,
     numerical_risk_score: score,
     safety_score: 100 - score,
-    confidence: 0.75,
+    confidence: null, // Honest: No synthetic confidence percentage manufactured
     class_probabilities: {
-      Low: category === "Low" ? 0.75 : 0.1,
-      Moderate: category === "Moderate" ? 0.75 : 0.15,
-      High: category === "High" ? 0.75 : 0.1,
-      Critical: category === "Critical" ? 0.75 : 0.05,
+      Low: category === "Low" ? 1.0 : 0.0,
+      Moderate: category === "Moderate" ? 1.0 : 0.0,
+      High: category === "High" ? 1.0 : 0.0,
+      Critical: category === "Critical" ? 1.0 : 0.0,
     },
     contributing_factors: [
       {
@@ -184,10 +201,16 @@ export async function computeSafetyRiskML(
         impact: hazards > 0 ? "elevated_risk" : "neutral",
       },
     ],
-    explainable_summary: `Calibrated baseline risk evaluation: ${category} risk level observed.`,
-    model_version: "v1.0.0-rf-ensemble",
+    explainable_summary: `Rule-based evidence index active: Production XGBoost inference is disabled due to insufficient real district-year training observations (N=15 NCRB records, 5 longitudinal pairs < 100 required threshold). Heuristic scoring is transparently reported as rule-based, not machine learning.`,
+    model_version: "rule-based-fallback-v2.2.0",
     prediction_timestamp: new Date().toISOString(),
-    is_genuine_ml: true,
+    is_genuine_ml: false,
+    assessment_method: "RULE_BASED_EVIDENCE_INDEX",
+    inference_status: "MODEL_INFERENCE_DISABLED",
+    governance_reason:
+      "Production XGBoost inference is disabled: empirical sample size (N=15 NCRB records, 5 longitudinal pairs) is below the required 100 district-year threshold. Safety Intelligence relies on the verified rule-based evidence index.",
+    prediction_target: "District-level annual violent crime rate (t+1)",
+    geographic_resolution: "DISTRICT",
   };
 }
 

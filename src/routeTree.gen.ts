@@ -12,12 +12,15 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MobileRouteImport } from './routes/mobile'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as SafetyIntelligenceRouteImport } from './routes/safety-intelligence'
 import { Route as SafetyNewsRouteImport } from './routes/safety-news'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
@@ -38,6 +41,11 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -53,6 +61,11 @@ const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
   path: '/forgot-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -66,6 +79,11 @@ const MobileRoute = MobileRouteImport.update({
 const ProfileRoute = ProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SafetyIntelligenceRoute = SafetyIntelligenceRouteImport.update({
+  id: '/safety-intelligence',
+  path: '/safety-intelligence',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SafetyNewsRoute = SafetyNewsRouteImport.update({
@@ -93,12 +111,15 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
+  '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/features': typeof FeaturesRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/login': typeof LoginRoute
   '/mobile': typeof MobileRoute
   '/profile': typeof ProfileRoute
+  '/safety-intelligence': typeof SafetyIntelligenceRoute
   '/safety-news': typeof SafetyNewsRoute
   '/signup': typeof SignupRoute
   '/admin/login': typeof AdminLoginRoute
@@ -107,12 +128,15 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/features': typeof FeaturesRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/login': typeof LoginRoute
   '/mobile': typeof MobileRoute
   '/profile': typeof ProfileRoute
+  '/safety-intelligence': typeof SafetyIntelligenceRoute
   '/safety-news': typeof SafetyNewsRoute
   '/signup': typeof SignupRoute
   '/admin/login': typeof AdminLoginRoute
@@ -123,12 +147,15 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
+  '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/features': typeof FeaturesRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/login': typeof LoginRoute
   '/mobile': typeof MobileRoute
   '/profile': typeof ProfileRoute
+  '/safety-intelligence': typeof SafetyIntelligenceRoute
   '/safety-news': typeof SafetyNewsRoute
   '/signup': typeof SignupRoute
   '/admin/login': typeof AdminLoginRoute
@@ -140,12 +167,15 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/contact'
     | '/dashboard'
     | '/features'
     | '/forgot-password'
+    | '/how-it-works'
     | '/login'
     | '/mobile'
     | '/profile'
+    | '/safety-intelligence'
     | '/safety-news'
     | '/signup'
     | '/admin/login'
@@ -154,12 +184,15 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/contact'
     | '/dashboard'
     | '/features'
     | '/forgot-password'
+    | '/how-it-works'
     | '/login'
     | '/mobile'
     | '/profile'
+    | '/safety-intelligence'
     | '/safety-news'
     | '/signup'
     | '/admin/login'
@@ -169,12 +202,15 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/contact'
     | '/dashboard'
     | '/features'
     | '/forgot-password'
+    | '/how-it-works'
     | '/login'
     | '/mobile'
     | '/profile'
+    | '/safety-intelligence'
     | '/safety-news'
     | '/signup'
     | '/admin/login'
@@ -185,12 +221,15 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRouteWithChildren
+  ContactRoute: typeof ContactRoute
   DashboardRoute: typeof DashboardRoute
   FeaturesRoute: typeof FeaturesRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
+  HowItWorksRoute: typeof HowItWorksRoute
   LoginRoute: typeof LoginRoute
   MobileRoute: typeof MobileRoute
   ProfileRoute: typeof ProfileRoute
+  SafetyIntelligenceRoute: typeof SafetyIntelligenceRoute
   SafetyNewsRoute: typeof SafetyNewsRoute
   SignupRoute: typeof SignupRoute
 }
@@ -218,6 +257,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
@@ -239,6 +285,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ForgotPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
@@ -258,6 +311,13 @@ declare module '@tanstack/react-router' {
       path: '/profile'
       fullPath: '/profile'
       preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/safety-intelligence': {
+      id: '/safety-intelligence'
+      path: '/safety-intelligence'
+      fullPath: '/safety-intelligence'
+      preLoaderRoute: typeof SafetyIntelligenceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/safety-news': {
@@ -307,12 +367,15 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AdminRoute: AdminRouteWithChildren,
+  ContactRoute: ContactRoute,
   DashboardRoute: DashboardRoute,
   FeaturesRoute: FeaturesRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
+  HowItWorksRoute: HowItWorksRoute,
   LoginRoute: LoginRoute,
   MobileRoute: MobileRoute,
   ProfileRoute: ProfileRoute,
+  SafetyIntelligenceRoute: SafetyIntelligenceRoute,
   SafetyNewsRoute: SafetyNewsRoute,
   SignupRoute: SignupRoute,
 }

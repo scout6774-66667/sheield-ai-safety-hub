@@ -180,6 +180,38 @@ export const KeyInsightsCard: React.FC<KeyInsightsCardProps> = ({ insights, onIn
               {selectedInsight.description}
             </p>
 
+            {/* Evidence, Method & Coverage Grid */}
+            {(selectedInsight.calculationMethod ||
+              selectedInsight.geographicCoverage ||
+              selectedInsight.dateRange) && (
+              <div className="bg-[#FAF5F2] p-3 rounded-2xl border border-[#F0E4E9] space-y-1.5 text-xs">
+                {selectedInsight.calculationMethod && (
+                  <div className="flex justify-between gap-2">
+                    <span className="text-[#817180] shrink-0">Method:</span>
+                    <span className="font-medium text-[#54204E] text-right truncate">
+                      {selectedInsight.calculationMethod}
+                    </span>
+                  </div>
+                )}
+                {selectedInsight.geographicCoverage && (
+                  <div className="flex justify-between gap-2">
+                    <span className="text-[#817180] shrink-0">Coverage:</span>
+                    <span className="font-medium text-[#302139] text-right truncate">
+                      {selectedInsight.geographicCoverage}
+                    </span>
+                  </div>
+                )}
+                {selectedInsight.dateRange && (
+                  <div className="flex justify-between gap-2">
+                    <span className="text-[#817180] shrink-0">Date Range:</span>
+                    <span className="font-medium text-[#302139] text-right">
+                      {selectedInsight.dateRange}
+                    </span>
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* Supporting Factors */}
             {selectedInsight.supportingFactors && selectedInsight.supportingFactors.length > 0 && (
               <div>
@@ -207,9 +239,13 @@ export const KeyInsightsCard: React.FC<KeyInsightsCardProps> = ({ insights, onIn
                 <span className="text-[10px] font-bold text-[#D97706] block mb-0.5">
                   Scope & Spatial Limitations
                 </span>
-                <p className="text-[11px] text-[#92400E] leading-snug">
-                  {selectedInsight.limitations[0]}
-                </p>
+                <ul className="space-y-0.5">
+                  {selectedInsight.limitations.map((lim, idx) => (
+                    <li key={idx} className="text-[11px] text-[#92400E] leading-snug">
+                      • {lim}
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
 

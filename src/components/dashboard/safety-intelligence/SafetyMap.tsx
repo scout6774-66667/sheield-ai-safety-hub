@@ -52,6 +52,19 @@ interface SafetyMapProps {
   mapPickingTarget?: "from" | "to" | null;
   onCancelMapPick?: () => void;
   onPickMapLocation?: (target: "from" | "to", coords: { lat: number; lng: number }) => void;
+  focusedFeature?: {
+    id: string;
+    type?: string;
+    coords?: { lat: number; lng: number } | null;
+    bbox?: [number, number, number, number] | null;
+    title?: string;
+  } | null;
+  sourceHealth?: {
+    community: "available" | "unavailable" | "partial";
+    news: "available" | "unavailable" | "partial";
+    safeZones: "available" | "unavailable" | "partial";
+    transit: "available" | "unavailable" | "partial";
+  };
 }
 
 export const SafetyMap: React.FC<SafetyMapProps> = ({
@@ -65,18 +78,50 @@ export const SafetyMap: React.FC<SafetyMapProps> = ({
   reportedIncidents,
   selectedReportedIncidentId,
   onSelectReportedIncident,
-  nearbyRadiusKm,
+  nearbyRadiusKm = 1,
   onSearchThisArea,
   onSelectMarkerItem,
   mapPickingTarget,
   onCancelMapPick,
   onPickMapLocation,
+  focusedFeature,
+  sourceHealth,
 }) => {
   const [activeLayer, setActiveLayer] = useState<MapLayer>("safety");
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isClient, setIsClient] = useState(false);
   const [LeafletMapComponent, setLeafletMapComponent] =
     useState<React.ComponentType<SafetyLeafletMapProps> | null>(null);
+
+  // Auto-enable relevant layer when a feature is selected from Nearby Insights
+  useEffect(() => {
+    if (!focusedFeature) return;
+    if (
+      focusedFeature.type === "safe_zone" &&
+      activeLayer !== "safezones" &&
+      activeLayer !== "safety"
+    ) {
+      setActiveLayer("safezones");
+    } else if (
+      focusedFeature.type === "lighting" &&
+      activeLayer !== "lighting" &&
+      activeLayer !== "safety"
+    ) {
+      setActiveLayer("lighting");
+    } else if (
+      focusedFeature.type === "transport" &&
+      activeLayer !== "transport" &&
+      activeLayer !== "safety"
+    ) {
+      setActiveLayer("transport");
+    } else if (
+      focusedFeature.type === "incident" &&
+      activeLayer !== "reported_incidents" &&
+      activeLayer !== "safety"
+    ) {
+      setActiveLayer("safety");
+    }
+  }, [focusedFeature]);
 
   useEffect(() => {
     setIsClient(true);
@@ -107,36 +152,51 @@ export const SafetyMap: React.FC<SafetyMapProps> = ({
         {/* Layer Filter Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-[calc(100%-48px)] scrollbar-none pointer-events-auto">
           {[
-            { id: "safety", label: "Safety Map", icon: MapIcon, count: null },
+            {
+              id: "safety",
+              label: "Safety Map",
+              icon: MapIcon,
+              count: null,
+              tooltip: `All safety features within ${nearbyRadiusKm} km circle`,
+            },
             {
               id: "reported_incidents",
               label: "Reported Incidents",
               icon: Newspaper,
               count: reportedIncidents?.length ?? 0,
+              tooltip: "Verified city-wide safety news reports on map",
             },
             {
               id: "heatmap",
               label: "Crime Heatmap",
               icon: Flame,
-              count: mapFeatures?.incidentCount,
+              count:
+                sourceHealth?.community === "unavailable" && sourceHealth?.news === "unavailable"
+                  ? "—"
+                  : mapFeatures?.incidentCount,
+              tooltip: `Active incidents in ${nearbyRadiusKm} km search circle`,
             },
             {
               id: "safezones",
               label: "Safe Zones",
               icon: ShieldCheck,
-              count: mapFeatures?.safeZonesCount,
+              count: sourceHealth?.safeZones === "unavailable" ? "—" : mapFeatures?.safeZonesCount,
+              tooltip: `Verified police, hospitals, and shelters within ${nearbyRadiusKm} km circle`,
             },
             {
               id: "transport",
               label: "Public Transport",
               icon: Bus,
-              count: mapFeatures?.transitStopCount,
+              count: sourceHealth?.transit === "unavailable" ? "—" : mapFeatures?.transitStopCount,
+              tooltip: `Transit nodes and metro stations within ${nearbyRadiusKm} km circle`,
             },
             {
               id: "lighting",
               label: "Lighting",
               icon: Sun,
-              count: mapFeatures?.lightingIssueCount,
+              count:
+                sourceHealth?.community === "unavailable" ? "—" : mapFeatures?.lightingIssueCount,
+              tooltip: `Reported lighting outages in ${nearbyRadiusKm} km search circle`,
             },
           ].map((layer) => {
             const Icon = layer.icon;
@@ -144,11 +204,16 @@ export const SafetyMap: React.FC<SafetyMapProps> = ({
             return (
               <button
                 key={layer.id}
+                title={layer.tooltip}
                 onClick={() => {
                   setActiveLayer(layer.id as MapLayer);
-                  if (layer.count === 0 && layer.id !== "safety") {
+                  if (layer.count === "—") {
                     toast.info(
-                      `No active ${layer.label.toLowerCase()} reports recorded in this immediate sector.`,
+                      `${layer.label} telemetry feed is currently offline or unreachable.`,
+                    );
+                  } else if (layer.count === 0 && layer.id !== "safety") {
+                    toast.info(
+                      `No active ${layer.label.toLowerCase()} reports recorded in this ${nearbyRadiusKm} km sector.`,
                     );
                   } else {
                     toast.success(`Switched to ${layer.label} layer`);
@@ -162,15 +227,16 @@ export const SafetyMap: React.FC<SafetyMapProps> = ({
               >
                 <Icon className={`h-3.5 w-3.5 ${isActive ? "text-white" : "text-[#6E2D62]"}`} />
                 <span>{layer.label}</span>
-                {typeof layer.count === "number" && (
-                  <span
-                    className={`ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
-                      isActive ? "bg-white/25 text-white" : "bg-[#F8EBF0] text-[#6E2D62]"
-                    }`}
-                  >
-                    {layer.count}
-                  </span>
-                )}
+                {(typeof layer.count === "number" || typeof layer.count === "string") &&
+                  layer.count !== null && (
+                    <span
+                      className={`ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
+                        isActive ? "bg-white/25 text-white" : "bg-[#F8EBF0] text-[#6E2D62]"
+                      }`}
+                    >
+                      {layer.count}
+                    </span>
+                  )}
               </button>
             );
           })}
@@ -208,6 +274,7 @@ export const SafetyMap: React.FC<SafetyMapProps> = ({
             mapPickingTarget={mapPickingTarget}
             onCancelMapPick={onCancelMapPick}
             onPickMapLocation={onPickMapLocation}
+            focusedFeature={focusedFeature}
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center bg-[#FAF5F2] text-[#817180] gap-3">

@@ -90,6 +90,7 @@ export function HerCommunityView({
   // Circles & Live chat data
   const [circles, setCircles] = useState<any[]>([]);
   const [circlesLoading, setCirclesLoading] = useState(true);
+  const [circlesError, setCirclesError] = useState<string | null>(null);
   const [liveChatData, setLiveChatData] = useState<{ group: any; messages: any[] }>({
     group: null,
     messages: [],
@@ -132,12 +133,16 @@ export function HerCommunityView({
   // Load Circles (strictly gated by membership approval)
   const loadCircles = async () => {
     setCirclesLoading(true);
+    setCirclesError(null);
     try {
       const res = await getCommunityCircles();
       if (res.success) {
         setCircles(res.circles);
+        setCirclesError(null);
       }
-    } catch {
+    } catch (err: any) {
+      console.warn("Could not load community circles:", err);
+      setCirclesError(err?.message || "Couldn't load community circles");
       setCircles([]);
     } finally {
       setCirclesLoading(false);
@@ -181,7 +186,7 @@ export function HerCommunityView({
 
     loadHeader().then((res) => {
       if (!isMounted) return;
-      const approved = res?.membershipStatus === "APPROVED" || res?.isModerator;
+      const approved = res?.membershipStatus === "APPROVED";
       if (approved) {
         loadCircles();
         loadLiveChat();
@@ -216,7 +221,7 @@ export function HerCommunityView({
     setActiveTab("CHAT");
   };
 
-  const isApproved = headerData.membershipStatus === "APPROVED" || headerData.isModerator;
+  const isApproved = headerData.membershipStatus === "APPROVED";
 
   const initials = headerData.displayName
     ? headerData.displayName
@@ -498,6 +503,8 @@ export function HerCommunityView({
             <CommunityCirclesCard
               circles={circles}
               loading={circlesLoading}
+              error={circlesError}
+              onRetry={loadCircles}
               onSelectCircle={handleSelectCircleToChat}
               onCircleUpdated={loadCircles}
               isApproved={isApproved}

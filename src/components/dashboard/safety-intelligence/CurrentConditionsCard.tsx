@@ -206,7 +206,25 @@ export const CurrentConditionsCard: React.FC<CurrentConditionsCardProps> = ({
                 <span className="font-bold text-base text-[#302139]">
                   {data.rainProbability !== null ? `${data.rainProbability}%` : "Not detected"}
                 </span>
-                <p className="text-[10px] text-[#817180] mt-0.5">{data.rainChance}</p>
+                <p className="text-[10px] text-[#817180] mt-0.5">
+                  {data.forecastPeriod || data.rainChance}
+                </p>
+              </div>
+
+              <div className="bg-white p-2.5 rounded-xl border border-[#F0E4E9]">
+                <span className="text-[10px] text-[#817180] font-semibold uppercase block">
+                  Humidity & Wind
+                </span>
+                <span className="font-bold text-base text-[#302139]">
+                  {data.humidity !== null && data.humidity !== undefined
+                    ? `${data.humidity}% RH`
+                    : "--"}
+                </span>
+                <p className="text-[10px] text-[#817180] mt-0.5">
+                  {data.windSpeedKmH !== null && data.windSpeedKmH !== undefined
+                    ? `${data.windSpeedKmH} km/h wind`
+                    : "Wind unmeasured"}
+                </p>
               </div>
 
               <div className="bg-white p-2.5 rounded-xl border border-[#F0E4E9]">
@@ -218,15 +236,24 @@ export const CurrentConditionsCard: React.FC<CurrentConditionsCardProps> = ({
                     ? `${(data.visibilityMeters / 1000).toFixed(1)} km`
                     : data.visibility}
                 </span>
-                <p className="text-[10px] text-[#817180] mt-0.5">Sensor-reported</p>
+                <p className="text-[10px] text-[#817180] mt-0.5">NWP-model reported</p>
               </div>
 
-              <div className="bg-white p-2.5 rounded-xl border border-[#F0E4E9]">
+              <div className="bg-white p-2.5 rounded-xl border border-[#F0E4E9] col-span-2">
                 <span className="text-[10px] text-[#817180] font-semibold uppercase block">
-                  Traffic Telemetry
+                  Live Traffic Telemetry
                 </span>
-                <span className="font-bold text-xs text-[#817180] block mt-1">Unavailable</span>
-                <p className="text-[10px] text-[#A69AA5] mt-0.5">Commercial feed unconfigured</p>
+                <div className="flex items-center justify-between mt-1">
+                  <span className="font-bold text-xs text-[#817180]">
+                    Live traffic data unavailable
+                  </span>
+                  <span className="text-[9px] font-semibold text-[#8C4BB1] bg-[#F8EBF0] px-2 py-0.5 rounded-full">
+                    Sensor feed unconfigured
+                  </span>
+                </div>
+                <p className="text-[10px] text-[#A69AA5] mt-0.5">
+                  SHEield AI lacks real-time traffic sensor hardware for this coordinate point.
+                </p>
               </div>
             </div>
 
@@ -237,7 +264,13 @@ export const CurrentConditionsCard: React.FC<CurrentConditionsCardProps> = ({
                 <span className="font-medium text-[#54204E]">{data.provider}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#817180]">Station Observation:</span>
+                <span className="text-[#817180]">Cache Status:</span>
+                <span className="font-medium text-[#26B875]">
+                  {data.cacheStatus || (data.updatedAgo.includes("Cached") ? "CACHED" : "LIVE")}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#817180]">Model Observation Time:</span>
                 <span className="font-medium">
                   {data.observedAt ? new Date(data.observedAt).toLocaleTimeString() : "Unavailable"}
                 </span>

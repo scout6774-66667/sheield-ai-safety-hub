@@ -269,131 +269,261 @@ export async function seedHistoricalCrimeRecords(): Promise<IngestionStatistics>
   return stats;
 }
 
+export interface HistoricalCrimeQueryParams {
+  locationName?: string;
+  lat?: number | null;
+  lng?: number | null;
+  district?: string | null;
+  city?: string | null;
+  subdivision?: string | null;
+  locality?: string | null;
+  state?: string | null;
+}
+
 /**
  * Match a location name or coordinates to a historical crime database record.
  */
-export async function getHistoricalCrimeContext(params: {
-  locationName?: string;
-  lat?: number;
-  lng?: number;
-}): Promise<HistoricalCrimeContextResult> {
+export async function getHistoricalCrimeContext(
+  params: HistoricalCrimeQueryParams,
+): Promise<HistoricalCrimeContextResult> {
   const { db } = await import("./db.ts");
 
-  // Ensure database has historical records seeded
-  const recordCount = await db.historicalCrimeRecord.count();
-  if (recordCount === 0) {
-    try {
-      await seedHistoricalCrimeRecords();
-    } catch (seedErr) {
-      console.warn("Notice: Auto-seeding historical records encountered error:", seedErr);
+  // Ensure database has historical records seeded with error resilience
+  try {
+    const recordCount = await db.historicalCrimeRecord.count();
+    if (recordCount === 0) {
+      try {
+        await seedHistoricalCrimeRecords();
+      } catch (seedErr) {
+        console.warn("Notice: Auto-seeding historical records encountered error:", seedErr);
+      }
     }
+  } catch (countErr) {
+    console.warn("Notice: Historical crime record count check fallback:", countErr);
   }
 
   const queryText = (params.locationName || "").toLowerCase();
+  const inputDistrict = (params.district || "").toLowerCase().trim();
+  const inputCity = (params.city || "").toLowerCase().trim();
+  const inputLocality = (params.locality || "").toLowerCase().trim();
+  const inputSubdivision = (params.subdivision || "").toLowerCase().trim();
+  const inputState = (params.state || "").toLowerCase().trim();
 
-  // Mapping known geographical patterns to jurisdictions
-  let targetCity: string | null = null;
+  let targetEntity: string | null = null;
   let targetLevel: "METROPOLITAN" | "DISTRICT" | "STATE" = "METROPOLITAN";
+  let matchingBasis = "";
 
+  // 1. Structured Administrative District Check (Highest Priority)
   if (
-    queryText.includes("kolkata") ||
-    queryText.includes("salt lake") ||
-    queryText.includes("sector v") ||
-    queryText.includes("new town") ||
-    queryText.includes("bidhannagar") ||
-    queryText.includes("park street") ||
-    (params.lat &&
-      params.lat >= 22.4 &&
-      params.lat <= 22.8 &&
-      params.lng &&
-      params.lng >= 88.2 &&
-      params.lng <= 88.6)
+    inputDistrict.includes("north 24 parganas") ||
+    inputDistrict.includes("north twenty four parganas")
   ) {
-    targetCity = "Kolkata";
+    targetEntity = "North 24 Parganas";
+    targetLevel = "DISTRICT";
+    matchingBasis = "Administrative District Metadata (North 24 Parganas)";
+  } else if (inputDistrict === "kolkata" || inputCity === "kolkata municipal corporation") {
+    targetEntity = "Kolkata";
+    targetLevel = "METROPOLITAN";
+    matchingBasis = "Administrative District Metadata (Kolkata Metropolitan)";
   } else if (
-    queryText.includes("delhi") ||
-    queryText.includes("ncr") ||
-    queryText.includes("connaught") ||
-    (params.lat &&
-      params.lat >= 28.4 &&
-      params.lat <= 28.9 &&
-      params.lng &&
-      params.lng >= 76.9 &&
-      params.lng <= 77.4)
+    inputDistrict.includes("south 24 parganas") ||
+    inputDistrict === "howrah" ||
+    inputDistrict === "hooghly" ||
+    inputDistrict === "darjeeling" ||
+    inputDistrict === "nadia" ||
+    inputDistrict.includes("bardhaman") ||
+    inputDistrict.includes("medinipur") ||
+    inputDistrict.includes("dinajpur") ||
+    inputDistrict === "malda" ||
+    inputDistrict === "murshidabad" ||
+    inputDistrict === "birbhum" ||
+    inputDistrict === "bankura" ||
+    inputDistrict === "purulia" ||
+    inputDistrict === "jalpaiguri" ||
+    inputDistrict === "alipurduar" ||
+    inputDistrict === "cooch behar" ||
+    inputDistrict === "kalimpong" ||
+    inputDistrict === "jhargram"
   ) {
-    targetCity = "Delhi";
-  } else if (
-    queryText.includes("mumbai") ||
-    queryText.includes("bandra") ||
-    queryText.includes("andheri") ||
-    (params.lat &&
-      params.lat >= 18.8 &&
-      params.lat <= 19.3 &&
-      params.lng &&
-      params.lng >= 72.7 &&
-      params.lng <= 73.1)
-  ) {
-    targetCity = "Mumbai";
-  } else if (
-    queryText.includes("bengaluru") ||
-    queryText.includes("bangalore") ||
-    queryText.includes("koramangala") ||
-    (params.lat &&
-      params.lat >= 12.8 &&
-      params.lat <= 13.2 &&
-      params.lng &&
-      params.lng >= 77.4 &&
-      params.lng <= 77.8)
-  ) {
-    targetCity = "Bengaluru";
-  } else if (
-    queryText.includes("chennai") ||
-    (params.lat &&
-      params.lat >= 12.9 &&
-      params.lat <= 13.2 &&
-      params.lng &&
-      params.lng >= 80.1 &&
-      params.lng <= 80.4)
-  ) {
-    targetCity = "Chennai";
-  } else if (
-    queryText.includes("hyderabad") ||
-    (params.lat &&
-      params.lat >= 17.2 &&
-      params.lat <= 17.6 &&
-      params.lng &&
-      params.lng >= 78.3 &&
-      params.lng <= 78.6)
-  ) {
-    targetCity = "Hyderabad";
-  } else if (
-    queryText.includes("pune") ||
-    (params.lat &&
-      params.lat >= 18.4 &&
-      params.lat <= 18.7 &&
-      params.lng &&
-      params.lng >= 73.7 &&
-      params.lng <= 74.0)
-  ) {
-    targetCity = "Pune";
+    targetEntity = "West Bengal";
+    targetLevel = "STATE";
+    matchingBasis = `Broader Regional Context: West Bengal state aggregate (District "${params.district}" unindexed in local NCRB tables)`;
   }
 
-  if (!targetCity) {
-    // If no match found, check if query contains any city in DB
-    const allRecords = await db.historicalCrimeRecord.findMany({
-      select: { district_city: true, geographic_level: true },
-    });
-    for (const rec of allRecords) {
-      if (queryText.includes(rec.district_city.toLowerCase())) {
-        targetCity = rec.district_city;
-        targetLevel = rec.geographic_level as "METROPOLITAN" | "DISTRICT" | "STATE";
-        break;
-      }
+  // 2. Verified Locality & Municipality Matching (Prioritize Specific over Generic Postal Suffix)
+  if (!targetEntity) {
+    const NORTH_24_PARGANAS_LOCALITIES = [
+      "belgharia",
+      "barasat",
+      "kamarhati",
+      "barrackpore",
+      "bidhannagar",
+      "salt lake",
+      "sector v",
+      "new town",
+      "madhyamgram",
+      "habra",
+      "naihati",
+      "titagarh",
+      "panihati",
+      "khardaha",
+      "dum dum",
+      "rajarhat",
+      "basirhat",
+      "bongaon",
+      "kankinara",
+      "bhatpara",
+      "sodepur",
+      "agarpara",
+      "ghola",
+      "birati",
+    ];
+
+    const isNorth24ParganasLocality = NORTH_24_PARGANAS_LOCALITIES.some(
+      (loc) =>
+        queryText.includes(loc) ||
+        inputLocality.includes(loc) ||
+        inputSubdivision.includes(loc) ||
+        inputCity.includes(loc),
+    );
+
+    if (isNorth24ParganasLocality) {
+      targetEntity = "North 24 Parganas";
+      targetLevel = "DISTRICT";
+      matchingBasis = "Verified locality administrative mapping to North 24 Parganas district";
     }
   }
 
-  // If still no jurisdiction found, return explicit "unavailable"
-  if (!targetCity) {
+  // 3. Kolkata Municipal Core Locality Matching
+  if (!targetEntity) {
+    const KOLKATA_CORE_LOCALITIES = [
+      "park street",
+      "alipore",
+      "ballygunge",
+      "esplanade",
+      "shyambazar",
+      "bhowanipore",
+      "bhowanipur",
+      "jadavpur",
+      "behala",
+      "tollygunge",
+      "gariahat",
+      "kalighat",
+      "dhakuria",
+      "sealdah",
+      "howrah bridge",
+      "college street",
+      "maidan",
+      "dalhousie",
+      "bowbazar",
+      "entally",
+      "burrabazar",
+      "babu ghat",
+      "princep ghat",
+      "new market",
+    ];
+
+    const isKolkataCore = KOLKATA_CORE_LOCALITIES.some(
+      (loc) => queryText.includes(loc) || inputLocality.includes(loc),
+    );
+
+    if (isKolkataCore) {
+      targetEntity = "Kolkata";
+      targetLevel = "METROPOLITAN";
+      matchingBasis = "Verified core locality mapping to Kolkata Municipal Corporation";
+    }
+  }
+
+  // 4. Other National Metropolitan Cities
+  if (!targetEntity) {
+    if (
+      queryText.includes("delhi") ||
+      queryText.includes("connaught") ||
+      queryText.includes("ncr")
+    ) {
+      targetEntity = "Delhi";
+      targetLevel = "METROPOLITAN";
+      matchingBasis = "Metropolitan Area Match (Delhi)";
+    } else if (
+      queryText.includes("mumbai") ||
+      queryText.includes("bandra") ||
+      queryText.includes("andheri")
+    ) {
+      targetEntity = "Mumbai";
+      targetLevel = "METROPOLITAN";
+      matchingBasis = "Metropolitan Area Match (Mumbai)";
+    } else if (
+      queryText.includes("bengaluru") ||
+      queryText.includes("bangalore") ||
+      queryText.includes("koramangala")
+    ) {
+      targetEntity = "Bengaluru";
+      targetLevel = "METROPOLITAN";
+      matchingBasis = "Metropolitan Area Match (Bengaluru)";
+    } else if (queryText.includes("chennai")) {
+      targetEntity = "Chennai";
+      targetLevel = "METROPOLITAN";
+      matchingBasis = "Metropolitan Area Match (Chennai)";
+    } else if (queryText.includes("hyderabad")) {
+      targetEntity = "Hyderabad";
+      targetLevel = "METROPOLITAN";
+      matchingBasis = "Metropolitan Area Match (Hyderabad)";
+    } else if (queryText.includes("pune")) {
+      targetEntity = "Pune";
+      targetLevel = "METROPOLITAN";
+      matchingBasis = "Metropolitan Area Match (Pune)";
+    }
+  }
+
+  // 5. Strict Direct "Kolkata" City Query (Only if not a known suburban area)
+  if (!targetEntity) {
+    if (queryText === "kolkata" || queryText.startsWith("kolkata,")) {
+      targetEntity = "Kolkata";
+      targetLevel = "METROPOLITAN";
+      matchingBasis = "Direct Kolkata metropolitan query";
+    }
+  }
+
+  // 5b. Precise Geographic Coordinate Bounding for District / Municipal Demarcation
+  if (!targetEntity && typeof params.lat === "number" && typeof params.lng === "number") {
+    const lat = params.lat;
+    const lng = params.lng;
+    // North 24 Parganas corridor (Belgharia, Kamarhati, Barasat, Barrackpore, Bidhannagar/New Town northern belt)
+    if (lat >= 22.62 && lat <= 23.25 && lng >= 88.35 && lng <= 89.1) {
+      targetEntity = "North 24 Parganas";
+      targetLevel = "DISTRICT";
+      matchingBasis =
+        "Geographic coordinate bounding to North 24 Parganas district (NCRB District Resolution)";
+    } else if (lat >= 22.45 && lat < 22.62 && lng >= 88.28 && lng <= 88.43) {
+      targetEntity = "Kolkata";
+      targetLevel = "METROPOLITAN";
+      matchingBasis =
+        "Geographic coordinate bounding to Kolkata Municipal Corporation (NCRB Metropolitan Resolution)";
+    }
+  }
+
+  // 6. Broader State Fallback for Unindexed West Bengal Locations
+  if (!targetEntity) {
+    const isWbLocation =
+      inputState.includes("west bengal") ||
+      queryText.includes("west bengal") ||
+      (typeof params.lat === "number" &&
+        params.lat >= 21.5 &&
+        params.lat <= 27.5 &&
+        typeof params.lng === "number" &&
+        params.lng >= 85.8 &&
+        params.lng <= 89.9);
+
+    if (isWbLocation) {
+      targetEntity = "West Bengal";
+      targetLevel = "STATE";
+      matchingBasis =
+        "Broader Regional Context: West Bengal state aggregate (Locality lacks specific municipal/district crime tables)";
+    }
+  }
+
+  // 7. If still no jurisdiction found, return explicit "unavailable"
+  if (!targetEntity) {
     return {
       availability: "unavailable",
       geographicLevel: null,
@@ -408,25 +538,53 @@ export async function getHistoricalCrimeContext(params: {
       explanation:
         "No official NCRB historical crime benchmark available for this specific jurisdiction.",
       limitations: [
-        "Historical records available only for major Indian Metropolitan cities and state aggregates.",
+        "Historical records available only for indexed Indian Metropolitan cities, select districts, and state aggregates.",
         "Area-level crime counts are not assumed to represent hyper-local street-level danger.",
       ],
     };
   }
 
-  // Fetch record from DB
-  const record = await db.historicalCrimeRecord.findFirst({
-    where: {
-      district_city: { equals: targetCity, mode: "insensitive" },
-    },
-    orderBy: { year: "desc" },
-  });
+  // Fetch record from DB with in-memory benchmark fallback
+  let matchedRecord: ValidatedHistoricalCrimeRecord | null = null;
+  try {
+    const dbRecord = await db.historicalCrimeRecord.findFirst({
+      where: {
+        district_city: { equals: targetEntity, mode: "insensitive" },
+      },
+      orderBy: { year: "desc" },
+    });
 
-  if (!record) {
+    if (dbRecord) {
+      matchedRecord = {
+        state_ut: dbRecord.state_ut,
+        district_city: dbRecord.district_city,
+        geographic_level: dbRecord.geographic_level as "METROPOLITAN" | "DISTRICT" | "STATE",
+        year: dbRecord.year,
+        violent_crime_count: dbRecord.violent_crime_count,
+        crimes_against_women: dbRecord.crimes_against_women,
+        kidnapping_abduction: dbRecord.kidnapping_abduction,
+        population_benchmark: dbRecord.population_benchmark ?? null,
+        rate_per_lakh: dbRecord.rate_per_lakh ?? null,
+        safety_index_baseline: dbRecord.safety_index_baseline,
+        source_attribution: dbRecord.source_attribution,
+      };
+    }
+  } catch {
+    // DB offline or unavailable
+  }
+
+  if (!matchedRecord) {
+    matchedRecord =
+      rawNCRBMetropolitanBenchmark.find(
+        (r) => r.district_city.toLowerCase() === targetEntity!.toLowerCase(),
+      ) || null;
+  }
+
+  if (!matchedRecord) {
     return {
       availability: "unavailable",
       geographicLevel: null,
-      matchedEntity: targetCity,
+      matchedEntity: targetEntity,
       stateUt: null,
       reportingYear: null,
       baselineScore: null,
@@ -434,26 +592,38 @@ export async function getHistoricalCrimeContext(params: {
       crimesAgainstWomenCount: null,
       ratePerLakh: null,
       sourceAttribution: null,
-      explanation: `Historical crime records query for ${targetCity} returned no matching record.`,
-      limitations: ["Database record missing for target city."],
+      explanation: `Historical crime records query for ${targetEntity} returned no matching record.`,
+      limitations: ["Database record missing for target entity."],
     };
   }
 
+  const isStateFallback = matchedRecord.geographic_level === "STATE";
+  const explanation = isStateFallback
+    ? `Broader Regional Context: Derived from West Bengal state aggregate records (${matchedRecord.year}). Specific municipal/district crime records are unindexed for this locality (${matchingBasis}). Baseline score: ${matchedRecord.safety_index_baseline.toFixed(1)}/100.`
+    : `Historical baseline derived from ${matchedRecord.geographic_level.toLowerCase()} records for ${matchedRecord.district_city} (${matchedRecord.year}). Matching basis: ${matchingBasis}. Baseline score: ${matchedRecord.safety_index_baseline.toFixed(1)}/100.`;
+
+  const limitations = isStateFallback
+    ? [
+        `Geographic resolution: STATE level (${matchedRecord.state_ut}). NCRB state compendium; not a localized city or street measurement.`,
+        "NCRB statistics reflect annual aggregate reporting, not real-time or street-level hazard.",
+      ]
+    : [
+        `Geographic resolution: ${matchedRecord.geographic_level} level (${matchedRecord.district_city}, ${matchedRecord.state_ut}).`,
+        "NCRB statistics reflect annual aggregate reporting, not real-time or street-level hazard.",
+      ];
+
   return {
     availability: "available",
-    geographicLevel: record.geographic_level as "METROPOLITAN" | "DISTRICT" | "STATE",
-    matchedEntity: record.district_city,
-    stateUt: record.state_ut,
-    reportingYear: record.year,
-    baselineScore: record.safety_index_baseline,
-    violentCrimeCount: record.violent_crime_count,
-    crimesAgainstWomenCount: record.crimes_against_women,
-    ratePerLakh: record.rate_per_lakh,
-    sourceAttribution: record.source_attribution,
-    explanation: `Historical baseline derived from ${record.geographic_level.toLowerCase()} records for ${record.district_city} (${record.year}). Baseline score: ${record.safety_index_baseline.toFixed(1)}/100.`,
-    limitations: [
-      `Geographic resolution: ${record.geographic_level} level (${record.district_city}, ${record.state_ut}).`,
-      "NCRB statistics reflect annual aggregate reporting, not real-time or street-level hazard.",
-    ],
+    geographicLevel: matchedRecord.geographic_level,
+    matchedEntity: matchedRecord.district_city,
+    stateUt: matchedRecord.state_ut,
+    reportingYear: matchedRecord.year,
+    baselineScore: matchedRecord.safety_index_baseline,
+    violentCrimeCount: matchedRecord.violent_crime_count,
+    crimesAgainstWomenCount: matchedRecord.crimes_against_women,
+    ratePerLakh: matchedRecord.rate_per_lakh ?? null,
+    sourceAttribution: matchedRecord.source_attribution,
+    explanation,
+    limitations,
   };
 }

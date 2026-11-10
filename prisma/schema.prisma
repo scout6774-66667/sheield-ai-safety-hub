@@ -5,6 +5,10 @@ datasource db {
 
 generator client {
   provider = "prisma-client-js"
+}
+
+generator clientCustom {
+  provider = "prisma-client-js"
   output   = "../src/generated/prisma"
 }
 
@@ -515,6 +519,8 @@ model CommunityPost {
   pinned_by_id        String?
   support_count       Int                   @default(0)
   comment_count       Int                   @default(0)
+  audience            String                @default("ALL_MEMBERS") // "ALL_MEMBERS", "CIRCLE"
+  edited_at           DateTime?
   created_at          DateTime              @default(now())
   updated_at          DateTime              @updatedAt
 
@@ -523,6 +529,7 @@ model CommunityPost {
   comments            CommunityPostComment[]
   reactions           CommunityPostReaction[]
   bookmarks           CommunityPostBookmark[]
+  attachments         CommunityPostAttachment[]
 
   @@index([user_id])
   @@index([group_id])
@@ -530,6 +537,41 @@ model CommunityPost {
   @@index([status])
   @@index([created_at])
   @@index([is_pinned])
+  @@index([audience])
+}
+
+model CommunityPostAttachment {
+  id            String        @id @default(uuid())
+  post_id       String
+  storage_key   String
+  file_name     String
+  mime_type     String
+  file_size     Int
+  width         Int?
+  height        Int?
+  alt_text      String?
+  thumbnail_key String?
+  created_at    DateTime      @default(now())
+
+  post          CommunityPost @relation(fields: [post_id], references: [id], onDelete: Cascade)
+
+  @@index([post_id])
+}
+
+model CommunityPendingMedia {
+  id          String   @id @default(uuid())
+  user_id     String
+  storage_key String
+  file_name   String
+  mime_type   String
+  file_size   Int
+  alt_text    String?
+  status      String   @default("PENDING") // "PENDING", "ATTACHED", "ABANDONED"
+  created_at  DateTime @default(now())
+  expires_at  DateTime
+
+  @@index([user_id, status])
+  @@index([expires_at])
 }
 
 model CommunityPostComment {
@@ -538,6 +580,7 @@ model CommunityPostComment {
   user_id    String
   content    String
   status     String        @default("ACTIVE") // "ACTIVE", "REMOVED"
+  edited_at  DateTime?
   created_at DateTime      @default(now())
   updated_at DateTime      @updatedAt
 
@@ -971,5 +1014,19 @@ model AdminAuditLog {
 
   @@index([admin_user_id])
   @@index([action])
+  @@index([created_at])
+}
+
+model SupportInquiry {
+  id         String   @id @default(uuid())
+  name       String
+  email      String
+  subject    String
+  message    String
+  status     String   @default("PENDING") // PENDING, REVIEWED, RESOLVED
+  ip_address String?
+  created_at DateTime @default(now())
+
+  @@index([status])
   @@index([created_at])
 }

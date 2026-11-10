@@ -23,6 +23,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { loadAllHumanAnnotations } from "./news-annotation.server.ts";
+import { isKnownSyntheticOrTestUrl } from "./evidence-validator.server.ts";
 
 export const DATASET_SCHEMA_VERSION = "sheield-safety-ml-v1.0";
 
@@ -743,9 +744,24 @@ export async function exportSafetyNewsDatasetFromDatabase(options?: {
   let totalRedactions = 0;
 
   for (const art of articles) {
+    // Exclude synthetic/test URLs and quarantined sources from training datasets
+    if (isKnownSyntheticOrTestUrl(art.source_url)) {
+      continue;
+    }
+
+    const linkedIncident = incidentMapByUrl.get(art.source_url);
+    if (
+      linkedIncident?.rejection_reason &&
+      linkedIncident.rejection_reason.startsWith("QUARANTINED_")
+    ) {
+      continue;
+    }
+
     // Check if human annotation exists
     const humanAnno = humanAnnotations.get(art.id) || humanAnnotations.get(art.source_url);
-    const linkedIncident = incidentMapByUrl.get(art.source_url);
+    if (humanAnno?.articleUrl && isKnownSyntheticOrTestUrl(humanAnno.articleUrl)) {
+      continue;
+    }
 
     // Only include articles that have genuine human review or reviewed incident linkage
     if (!humanAnno?.isReviewed && !linkedIncident) {

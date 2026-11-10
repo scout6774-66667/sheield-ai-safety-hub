@@ -127,7 +127,7 @@ test("Geocoding Governance - Editing incident location fields invalidates confir
       }),
       primary_source_name: "The Times of India",
       primary_source_url:
-        "https://timesofindia.indiatimes.com/city/kolkata/harassment-stale-test-1",
+        "https://timesofindia.indiatimes.com/city/kolkata/harassment-sector-five-investigation",
       article_published_at: new Date(),
     },
   });
@@ -181,7 +181,8 @@ test("Geocoding Confirmation - Candidate confirmation validates precision and In
         },
       ],
       primary_source_name: "Deccan Herald",
-      primary_source_url: "https://deccanherald.com/city/bengaluru/assault-indiranagar-test-2",
+      primary_source_url:
+        "https://deccanherald.com/city/bengaluru/assault-indiranagar-night-investigation",
       article_published_at: new Date(),
     },
   });
@@ -223,7 +224,7 @@ test("Geocoding Confirmation - Controlled manual coordinate entry requires reaso
       state: "West Bengal",
       location_precision: "LOCALITY",
       primary_source_name: "Ei Samay",
-      primary_source_url: "https://eisamay.com/kolkata/cyber-stalking-manual-test-3",
+      primary_source_url: "https://eisamay.com/kolkata/gariahat-online-stalking-investigation",
       article_published_at: new Date(),
     },
   });
@@ -296,7 +297,8 @@ test("Map Data Service - City-only records retain CITY precision and are exclude
       latitude: 22.5726,
       longitude: 88.3639,
       primary_source_name: "The Hindu",
-      primary_source_url: "https://thehindu.com/news/national/kolkata-city-advisory-test-4",
+      primary_source_url:
+        "https://thehindu.com/news/national/kolkata-city-advisory-awareness-drive",
       article_published_at: new Date(),
     },
   });
@@ -330,7 +332,8 @@ test("Map Data Service - Privacy protection: excludes reviewer internal notes an
         "PRIVATE_ADMIN_INTERNAL_NOTE: Victim is student at departmental lab. Do not contact.",
       location_excerpt: "Sensitive victim residence excerpt here.",
       primary_source_name: "Anandabazar Patrika",
-      primary_source_url: "https://anandabazar.com/west-bengal/kolkata/jadavpur-privacy-test-5",
+      primary_source_url:
+        "https://anandabazar.com/west-bengal/kolkata/jadavpur-privacy-evaluation-report",
       article_published_at: new Date(),
     },
   });
@@ -369,7 +372,7 @@ test("Map Data Service - Unknown incident occurrence dates are preserved as expl
       incident_date_start: null, // Unknown occurrence date!
       article_published_at: new Date("2026-11-07T08:00:00Z"),
       primary_source_name: "The Telegraph",
-      primary_source_url: "https://telegraphindia.com/metro/esplanade-unknown-date-test-6",
+      primary_source_url: "https://telegraphindia.com/metro/esplanade-commuter-safety-report",
     },
   });
 

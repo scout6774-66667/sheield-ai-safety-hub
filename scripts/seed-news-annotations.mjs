@@ -427,7 +427,27 @@ const SEED_ANNOTATIONS = [
   },
 ];
 
-fs.writeFileSync(ANNOTATIONS_FILE, JSON.stringify(SEED_ANNOTATIONS, null, 2), "utf-8");
+function isSyntheticUrl(url) {
+  if (!url) return false;
+  const lower = url.toLowerCase();
+  return (
+    lower.includes("manual-test") ||
+    lower.includes("-test-") ||
+    lower.endsWith("-test") ||
+    lower.includes("test-incident") ||
+    lower.includes(".local") ||
+    lower.includes("salt-lake-incident-coverage-") ||
+    lower.includes("admin-preservation-test") ||
+    lower.includes("example.com")
+  );
+}
+
+// Quarantine/exclude synthetic and test items so only genuine news annotations are seeded
+const GENUINE_SEED_ANNOTATIONS = SEED_ANNOTATIONS.filter(
+  (a) => !isSyntheticUrl(a.articleUrl) && !a.articleId?.startsWith("test-"),
+);
+
+fs.writeFileSync(ANNOTATIONS_FILE, JSON.stringify(GENUINE_SEED_ANNOTATIONS, null, 2), "utf-8");
 console.log(
-  `[SUCCESS] Seeded ${SEED_ANNOTATIONS.length} verified human annotations to ${ANNOTATIONS_FILE}`,
+  `[SUCCESS] Seeded ${GENUINE_SEED_ANNOTATIONS.length} verified genuine annotations to ${ANNOTATIONS_FILE} (${SEED_ANNOTATIONS.length - GENUINE_SEED_ANNOTATIONS.length} synthetic test items excluded)`,
 );

@@ -74,7 +74,8 @@ export interface MatchedRouteIncident {
   displayLocation: string;
   distanceMeters: number | null;
   proximityDescription: string;
-  matchType: "POINT_PROXIMITY" | "BBOX_OVERLAP" | "REGIONAL_CONTEXT";
+  matchType: "POINT_PROXIMITY" | "BBOX_OVERLAP" | "REGIONAL_CONTEXT" | "HISTORICAL_CONTEXT";
+  isHistorical?: boolean;
   incidentDateStart: string | null;
   incidentDateEnd: string | null;
   incidentDateUncertain: boolean;
@@ -99,6 +100,7 @@ export interface RouteMatchingResult {
   distanceDeltaFormatted: string;
   matchedIncidents: MatchedRouteIncident[];
   matchedIncidentsCount: number;
+  historicalIncidentsCount: number;
   regionalAdvisoriesCount: number;
   recommendationBadge: "Fastest Baseline" | "Fewer Incidents" | "Recommended" | "Alternative";
   recommendationReason: string;
@@ -295,7 +297,31 @@ export function isPointInBufferedBbox(
 }
 
 /**
+ * Determines whether two 2D line segments [p1, p2] and [p3, p4] intersect.
+ */
+function lineSegmentsCross(
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  x3: number,
+  y3: number,
+  x4: number,
+  y4: number,
+): boolean {
+  const ccw = (ax: number, ay: number, bx: number, by: number, cx: number, cy: number) =>
+    (cy - ay) * (bx - ax) > (by - ay) * (cx - ax);
+
+  return (
+    ccw(x1, y1, x3, y3, x4, y4) !== ccw(x2, y2, x3, y3, x4, y4) &&
+    ccw(x1, y1, x2, y2, x3, y3) !== ccw(x1, y1, x2, y2, x4, y4)
+  );
+}
+
+/**
  * Checks whether a locality bounding box overlaps a route polyline corridor.
+ * Works deterministically even when the bounding box centroid or corners are far outside the corridor,
+ * by testing polyline vertices inside the buffered box and segment intersection against box edges.
  */
 export function bboxIntersectsRouteCorridor(
   bbox: [number, number, number, number],
@@ -303,18 +329,62 @@ export function bboxIntersectsRouteCorridor(
   corridorBufferMeters: number = 300,
   isLngLatOrder: boolean = true,
 ): boolean {
+  if (!polyline || polyline.length === 0) return false;
+
   const [south, west, north, east] = bbox;
+  const latBufferDeg = corridorBufferMeters / 111320;
+  const avgLat = (south + north) / 2;
+  const lngBufferDeg =
+    corridorBufferMeters / (111320 * Math.max(0.1, Math.cos(avgLat * DEG_TO_RAD)));
+
+  const bSouth = south - latBufferDeg;
+  const bNorth = north + latBufferDeg;
+  const bWest = west - lngBufferDeg;
+  const bEast = east + lngBufferDeg;
+
+  const getLat = (pt: [number, number]) => (isLngLatOrder ? pt[1] : pt[0]);
+  const getLng = (pt: [number, number]) => (isLngLatOrder ? pt[0] : pt[1]);
+
+  // 1. Direct Vertex Check: Is any point along the polyline inside the buffered box?
+  for (const pt of polyline) {
+    const pLat = getLat(pt);
+    const pLng = getLng(pt);
+    if (pLat >= bSouth && pLat <= bNorth && pLng >= bWest && pLng <= bEast) {
+      return true;
+    }
+  }
+
+  // 2. Segment Edge Crossing Check: Does any polyline segment cross any of the 4 bounding box boundary edges?
+  const boxEdges: Array<[number, number, number, number]> = [
+    [south, west, south, east], // South edge
+    [south, east, north, east], // East edge
+    [north, east, north, west], // North edge
+    [north, west, south, west], // West edge
+  ];
+
+  for (let i = 0; i < polyline.length - 1; i++) {
+    const aLat = getLat(polyline[i]);
+    const aLng = getLng(polyline[i]);
+    const bLat = getLat(polyline[i + 1]);
+    const bLng = getLng(polyline[i + 1]);
+
+    for (const [eLat1, eLng1, eLat2, eLng2] of boxEdges) {
+      if (lineSegmentsCross(aLng, aLat, bLng, bLat, eLng1, eLat1, eLng2, eLat2)) {
+        return true;
+      }
+    }
+  }
+
+  // 3. Fast centroid proximity check
   const centerLat = (south + north) / 2;
   const centerLng = (west + east) / 2;
-
-  // 1. Fast check: is center close to polyline?
   const centerDist = pointToPolylineDistanceMeters(centerLat, centerLng, polyline, isLngLatOrder);
   const bboxRadiusMeters = haversineMeters(south, west, north, east) / 2;
   if (centerDist.minDistanceMeters <= bboxRadiusMeters + corridorBufferMeters) {
     return true;
   }
 
-  // 2. Check each corner
+  // 4. Corner proximity check
   const corners = [
     [south, west],
     [south, east],
@@ -348,10 +418,12 @@ export function evaluateIncidentEligibility(
   options?: {
     maxAgeDays?: number;
     now?: Date;
+    allowHistorical?: boolean;
   },
 ): {
   isEligible: boolean;
   isRecent: boolean;
+  isHistorical: boolean;
   isUncertainDate: boolean;
   isBroadRegionalOnly: boolean;
   exclusionReason?: string;
@@ -359,12 +431,14 @@ export function evaluateIncidentEligibility(
 } {
   const maxAgeDays = options?.maxAgeDays ?? MAX_INCIDENT_AGE_DAYS_DEFAULT;
   const now = options?.now ?? new Date();
+  const allowHistorical = options?.allowHistorical ?? false;
 
   // 1. Review and Confirmation guards
   if (incident.reviewStatus !== "APPROVED") {
     return {
       isEligible: false,
       isRecent: false,
+      isHistorical: false,
       isUncertainDate: false,
       isBroadRegionalOnly: false,
       exclusionReason: `Review status is ${incident.reviewStatus}; only APPROVED records qualify`,
@@ -376,6 +450,7 @@ export function evaluateIncidentEligibility(
     return {
       isEligible: false,
       isRecent: false,
+      isHistorical: false,
       isUncertainDate: false,
       isBroadRegionalOnly: false,
       exclusionReason: `Geocoding status is ${incident.geocodingStatus}; only CONFIRMED locations qualify`,
@@ -393,6 +468,7 @@ export function evaluateIncidentEligibility(
     return {
       isEligible: false,
       isRecent: false,
+      isHistorical: false,
       isUncertainDate: false,
       isBroadRegionalOnly: false,
       exclusionReason: "Missing valid geographical coordinates",
@@ -424,6 +500,7 @@ export function evaluateIncidentEligibility(
     return {
       isEligible: false,
       isRecent: false,
+      isHistorical: false,
       isUncertainDate: true,
       isBroadRegionalOnly,
       exclusionReason:
@@ -436,23 +513,12 @@ export function evaluateIncidentEligibility(
   const ageMs = now.getTime() - occurrenceDateParsed.getTime();
   const ageDays = ageMs / (1000 * 60 * 60 * 24);
 
-  // If incident occurred before configured window, it is not recent (even if article was published yesterday)
-  if (ageDays > maxAgeDays) {
-    return {
-      isEligible: false,
-      isRecent: false,
-      isUncertainDate,
-      isBroadRegionalOnly,
-      exclusionReason: `Incident occurred ${Math.round(ageDays)} days ago (exceeds ${maxAgeDays}-day recency limit)`,
-      occurrenceDateParsed,
-    };
-  }
-
   // Future date sanity check (> 2 days in future)
   if (ageDays < -2) {
     return {
       isEligible: false,
       isRecent: false,
+      isHistorical: false,
       isUncertainDate: true,
       isBroadRegionalOnly,
       exclusionReason: "Incident occurrence date is in the future",
@@ -460,9 +526,35 @@ export function evaluateIncidentEligibility(
     };
   }
 
+  // If incident occurred before configured window:
+  // If allowHistorical is true, it qualifies as an approved historical context incident.
+  // Otherwise, conservative policy excludes it from recent proximity evaluation.
+  if (ageDays > maxAgeDays) {
+    if (allowHistorical) {
+      return {
+        isEligible: true,
+        isRecent: false,
+        isHistorical: true,
+        isUncertainDate,
+        isBroadRegionalOnly,
+        occurrenceDateParsed,
+      };
+    }
+    return {
+      isEligible: false,
+      isRecent: false,
+      isHistorical: true,
+      isUncertainDate,
+      isBroadRegionalOnly,
+      exclusionReason: `Incident occurred ${Math.round(ageDays)} days ago (exceeds ${maxAgeDays}-day recency limit)`,
+      occurrenceDateParsed,
+    };
+  }
+
   return {
     isEligible: true,
     isRecent: true,
+    isHistorical: false,
     isUncertainDate,
     isBroadRegionalOnly,
     occurrenceDateParsed,
@@ -487,6 +579,8 @@ export function matchIncidentsToRouteGeometry(params: {
 }): {
   routeId: string;
   matchedIncidents: MatchedRouteIncident[];
+  recentIncidents: MatchedRouteIncident[];
+  historicalIncidents: MatchedRouteIncident[];
   regionalIncidents: MatchedRouteIncident[];
   ineligibleCount: number;
 } {
@@ -500,7 +594,14 @@ export function matchIncidentsToRouteGeometry(params: {
   } = params;
 
   if (!routeGeometry || routeGeometry.length === 0) {
-    return { routeId, matchedIncidents: [], regionalIncidents: [], ineligibleCount: 0 };
+    return {
+      routeId,
+      matchedIncidents: [],
+      recentIncidents: [],
+      historicalIncidents: [],
+      regionalIncidents: [],
+      ineligibleCount: 0,
+    };
   }
 
   const routeBbox = computePolylineBbox(routeGeometry, true);
@@ -509,7 +610,11 @@ export function matchIncidentsToRouteGeometry(params: {
   let ineligibleCount = 0;
 
   for (const incident of incidents) {
-    const eligibility = evaluateIncidentEligibility(incident, { maxAgeDays, now });
+    const eligibility = evaluateIncidentEligibility(incident, {
+      maxAgeDays,
+      now,
+      allowHistorical: true,
+    });
     if (!eligibility.isEligible) {
       ineligibleCount++;
       continue;
@@ -582,6 +687,10 @@ export function matchIncidentsToRouteGeometry(params: {
       hasBboxOverlap = bboxIntersectsRouteCorridor(bboxCoords, routeGeometry, 250, true);
     }
 
+    const occurrenceYear = eligibility.occurrenceDateParsed
+      ? eligibility.occurrenceDateParsed.getFullYear()
+      : "Past";
+
     // Match condition A: Point is within proximity threshold (e.g. <= 500m)
     if (distMeters <= proximityThresholdMeters) {
       matchedIncidents.push({
@@ -592,8 +701,11 @@ export function matchIncidentsToRouteGeometry(params: {
         locationPrecision: incident.locationPrecision,
         displayLocation,
         distanceMeters: distMeters,
-        proximityDescription: `Approx. ${distMeters}m from route corridor near ${displayLocation}`,
-        matchType: "POINT_PROXIMITY",
+        proximityDescription: eligibility.isHistorical
+          ? `Historical context (${occurrenceYear}): Approx. ${distMeters}m from route corridor near ${displayLocation}`
+          : `Approx. ${distMeters}m from route corridor near ${displayLocation}`,
+        matchType: eligibility.isHistorical ? "HISTORICAL_CONTEXT" : "POINT_PROXIMITY",
+        isHistorical: eligibility.isHistorical,
         incidentDateStart: incident.incidentDateStart
           ? new Date(incident.incidentDateStart).toISOString()
           : null,
@@ -605,8 +717,9 @@ export function matchIncidentsToRouteGeometry(params: {
         articlePublishedAt: new Date(incident.articlePublishedAt).toISOString(),
         primarySourceName: incident.primarySourceName,
         primarySourceUrl: incident.primarySourceUrl,
-        reviewStatusNote:
-          "Reviewed for publication; approximate locality (does not establish exact street crime scene)",
+        reviewStatusNote: eligibility.isHistorical
+          ? "Reviewed historical context report (does not alter present-day route safety score)"
+          : "Reviewed for publication; approximate locality (does not establish exact street crime scene)",
         confidenceScore: incident.confidenceScore || null,
         coordinates: { lat, lng },
         bbox: bboxCoords,
@@ -622,10 +735,13 @@ export function matchIncidentsToRouteGeometry(params: {
         locationPrecision: incident.locationPrecision,
         displayLocation,
         distanceMeters: null,
-        proximityDescription: isBroadLocality
-          ? `Reported locality extent of ${displayLocation} intersects journey corridor`
-          : `Approximate reported area of ${displayLocation} overlaps journey corridor`,
-        matchType: "BBOX_OVERLAP",
+        proximityDescription: eligibility.isHistorical
+          ? `Historical context (${occurrenceYear}): Reported locality extent of ${displayLocation} intersects journey corridor`
+          : isBroadLocality
+            ? `Reported locality extent of ${displayLocation} intersects journey corridor`
+            : `Approximate reported area of ${displayLocation} overlaps journey corridor`,
+        matchType: eligibility.isHistorical ? "HISTORICAL_CONTEXT" : "BBOX_OVERLAP",
+        isHistorical: eligibility.isHistorical,
         incidentDateStart: incident.incidentDateStart
           ? new Date(incident.incidentDateStart).toISOString()
           : null,
@@ -637,7 +753,9 @@ export function matchIncidentsToRouteGeometry(params: {
         articlePublishedAt: new Date(incident.articlePublishedAt).toISOString(),
         primarySourceName: incident.primarySourceName,
         primarySourceUrl: incident.primarySourceUrl,
-        reviewStatusNote: "Reported area boundary overlap; approximate locality coverage",
+        reviewStatusNote: eligibility.isHistorical
+          ? "Reviewed historical context report (does not alter present-day route safety score)"
+          : "Reported area boundary overlap; approximate locality coverage",
         confidenceScore: incident.confidenceScore || null,
         coordinates: { lat, lng },
         bbox: bboxCoords,
@@ -653,9 +771,14 @@ export function matchIncidentsToRouteGeometry(params: {
     new Map(regionalIncidents.map((i) => [i.incidentId, i])).values(),
   );
 
+  const recentIncidents = uniqueMatched.filter((i) => !i.isHistorical);
+  const historicalIncidents = uniqueMatched.filter((i) => i.isHistorical);
+
   return {
     routeId,
     matchedIncidents: uniqueMatched,
+    recentIncidents,
+    historicalIncidents,
     regionalIncidents: uniqueRegional,
     ineligibleCount,
   };
@@ -689,7 +812,8 @@ export function compareRouteAlternatives(
 
   const baselineRoute = routes[fastestIndex];
   const baselineIncidents = matchesByRouteId.get(baselineRoute.id) || [];
-  const baselineCount = baselineIncidents.length;
+  const baselineRecentIncidents = baselineIncidents.filter((i) => !i.isHistorical);
+  const baselineCount = baselineRecentIncidents.length;
 
   const results: RouteMatchingResult[] = [];
 
@@ -697,7 +821,10 @@ export function compareRouteAlternatives(
     const r = routes[i];
     const isFastest = i === fastestIndex;
     const incidents = matchesByRouteId.get(r.id) || [];
-    const count = incidents.length;
+    const recentIncidents = incidents.filter((i) => !i.isHistorical);
+    const historicalIncidents = incidents.filter((i) => i.isHistorical);
+    const count = recentIncidents.length;
+    const histCount = historicalIncidents.length;
 
     const timeDeltaSeconds = Math.max(0, r.durationSeconds - baselineRoute.durationSeconds);
     const distanceDeltaMeters = r.distanceMeters - baselineRoute.distanceMeters;
@@ -725,7 +852,12 @@ export function compareRouteAlternatives(
     if (isFastest) {
       if (count === 0) {
         badge = "Recommended";
-        reason = "Fastest route with 0 nearby reported incidents.";
+        reason =
+          histCount > 0
+            ? `Fastest route with 0 recent reported incidents (${histCount} historical context report${
+                histCount === 1 ? "" : "s"
+              } noted).`
+            : "Fastest route with 0 nearby reported incidents.";
       } else {
         badge = "Fastest Baseline";
         reason = `Fastest route (${Math.round(r.durationSeconds / 60)} mins) with ${count} nearby reported incident${
@@ -733,7 +865,7 @@ export function compareRouteAlternatives(
         }.`;
       }
     } else {
-      // Alternative route comparison
+      // Alternative route comparison using recent incidents count
       if (count < baselineCount) {
         badge = "Fewer Incidents";
         reason = `Fewer nearby incidents (${count} vs ${baselineCount}) with ${timeDeltaFormatted} trade-off.`;
@@ -750,10 +882,16 @@ export function compareRouteAlternatives(
 
     const advisorySummary =
       count === 0
-        ? "No recently reported incidents matched this route corridor."
+        ? histCount > 0
+          ? `No recently reported incidents matched this route corridor (${histCount} reviewed historical report${
+              histCount === 1 ? "" : "s"
+            } noted as context).`
+          : "No recently reported incidents matched this route corridor."
         : `${count} recently reported incident${
             count === 1 ? "" : "s"
-          } identified along or near this corridor.`;
+          } identified along or near this corridor${
+            histCount > 0 ? ` (${histCount} historical context)` : ""
+          }.`;
 
     results.push({
       routeId: r.id,
@@ -766,6 +904,7 @@ export function compareRouteAlternatives(
       distanceDeltaFormatted,
       matchedIncidents: incidents,
       matchedIncidentsCount: count,
+      historicalIncidentsCount: histCount,
       regionalAdvisoriesCount,
       recommendationBadge: badge,
       recommendationReason: reason,
@@ -774,7 +913,7 @@ export function compareRouteAlternatives(
   }
 
   // Determine overall recommended route:
-  // If an alternative has fewer incidents with a reasonable trade-off (<= 15 mins or <= 25% extra time), promote to Recommended
+  // If an alternative has fewer recent incidents with a reasonable trade-off (<= 15 mins or <= 25% extra time), promote to Recommended
   const fewerIncidentsAlt = results.find(
     (res) =>
       !res.isFastest &&

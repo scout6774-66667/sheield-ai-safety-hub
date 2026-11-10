@@ -411,8 +411,37 @@ exports.Prisma.CommunityPostScalarFieldEnum = {
   pinned_by_id: 'pinned_by_id',
   support_count: 'support_count',
   comment_count: 'comment_count',
+  audience: 'audience',
+  edited_at: 'edited_at',
   created_at: 'created_at',
   updated_at: 'updated_at'
+};
+
+exports.Prisma.CommunityPostAttachmentScalarFieldEnum = {
+  id: 'id',
+  post_id: 'post_id',
+  storage_key: 'storage_key',
+  file_name: 'file_name',
+  mime_type: 'mime_type',
+  file_size: 'file_size',
+  width: 'width',
+  height: 'height',
+  alt_text: 'alt_text',
+  thumbnail_key: 'thumbnail_key',
+  created_at: 'created_at'
+};
+
+exports.Prisma.CommunityPendingMediaScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  storage_key: 'storage_key',
+  file_name: 'file_name',
+  mime_type: 'mime_type',
+  file_size: 'file_size',
+  alt_text: 'alt_text',
+  status: 'status',
+  created_at: 'created_at',
+  expires_at: 'expires_at'
 };
 
 exports.Prisma.CommunityPostCommentScalarFieldEnum = {
@@ -421,6 +450,7 @@ exports.Prisma.CommunityPostCommentScalarFieldEnum = {
   user_id: 'user_id',
   content: 'content',
   status: 'status',
+  edited_at: 'edited_at',
   created_at: 'created_at',
   updated_at: 'updated_at'
 };
@@ -674,6 +704,17 @@ exports.Prisma.AdminAuditLogScalarFieldEnum = {
   created_at: 'created_at'
 };
 
+exports.Prisma.SupportInquiryScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  subject: 'subject',
+  message: 'message',
+  status: 'status',
+  ip_address: 'ip_address',
+  created_at: 'created_at'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -860,6 +901,8 @@ exports.Prisma.ModelName = {
   CommunityGroup: 'CommunityGroup',
   CommunityGroupMember: 'CommunityGroupMember',
   CommunityPost: 'CommunityPost',
+  CommunityPostAttachment: 'CommunityPostAttachment',
+  CommunityPendingMedia: 'CommunityPendingMedia',
   CommunityPostComment: 'CommunityPostComment',
   CommunityPostReaction: 'CommunityPostReaction',
   CommunityPostBookmark: 'CommunityPostBookmark',
@@ -878,7 +921,8 @@ exports.Prisma.ModelName = {
   DatasetMetadata: 'DatasetMetadata',
   MLTrainingRun: 'MLTrainingRun',
   MLPredictionLog: 'MLPredictionLog',
-  AdminAuditLog: 'AdminAuditLog'
+  AdminAuditLog: 'AdminAuditLog',
+  SupportInquiry: 'SupportInquiry'
 };
 
 /**

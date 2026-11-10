@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import {
   X,
   Search,
@@ -23,9 +23,16 @@ interface NearbyInsightsModalProps {
   insights: NearbyInsight[];
   locationName: string;
   radiusKm: number;
+  initialCategory?: InsightCategoryFilter;
   onRadiusChange: (radius: 1 | 3 | 5) => void;
   onSelectInsight: (insight: NearbyInsight) => void;
   onGetDirections?: (destination: string, coords?: { lat: number; lng: number }) => void;
+  sourceHealth?: {
+    community: "available" | "unavailable" | "partial";
+    news: "available" | "unavailable" | "partial";
+    safeZones: "available" | "unavailable" | "partial";
+    transit: "available" | "unavailable" | "partial";
+  };
 }
 
 export const NearbyInsightsModal: React.FC<NearbyInsightsModalProps> = ({
@@ -34,22 +41,61 @@ export const NearbyInsightsModal: React.FC<NearbyInsightsModalProps> = ({
   insights,
   locationName,
   radiusKm,
+  initialCategory = "all",
   onRadiusChange,
   onSelectInsight,
   onGetDirections,
+  sourceHealth,
 }) => {
-  const [selectedFilter, setSelectedFilter] = useState<InsightCategoryFilter>("all");
+  const [selectedFilter, setSelectedFilter] = useState<InsightCategoryFilter>(initialCategory);
   const [searchQuery, setSearchQuery] = useState("");
+
+  useEffect(() => {
+    if (isOpen && initialCategory) {
+      setSelectedFilter(initialCategory);
+    }
+  }, [isOpen, initialCategory]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
+
+  const isIncidentsUnavailable =
+    sourceHealth?.community === "unavailable" && sourceHealth?.news === "unavailable";
+  const isSafeZonesUnavailable = sourceHealth?.safeZones === "unavailable";
+  const isTransportUnavailable = sourceHealth?.transit === "unavailable";
+  const isLightingUnavailable = sourceHealth?.community === "unavailable";
 
   const counts = useMemo(() => {
     return {
       all: insights.length,
-      incident: insights.filter((i) => i.category === "incident").length,
-      safe_zone: insights.filter((i) => i.category === "safe_zone").length,
-      transport: insights.filter((i) => i.category === "transport").length,
-      lighting: insights.filter((i) => i.category === "lighting").length,
+      incident: isIncidentsUnavailable
+        ? "—"
+        : insights.filter((i) => i.category === "incident").length,
+      safe_zone: isSafeZonesUnavailable
+        ? "—"
+        : insights.filter((i) => i.category === "safe_zone").length,
+      transport: isTransportUnavailable
+        ? "—"
+        : insights.filter((i) => i.category === "transport").length,
+      lighting: isLightingUnavailable
+        ? "—"
+        : insights.filter((i) => i.category === "lighting").length,
     };
-  }, [insights]);
+  }, [
+    insights,
+    isIncidentsUnavailable,
+    isSafeZonesUnavailable,
+    isTransportUnavailable,
+    isLightingUnavailable,
+  ]);
 
   const filteredInsights = useMemo(() => {
     return insights.filter((item) => {
@@ -112,12 +158,16 @@ export const NearbyInsightsModal: React.FC<NearbyInsightsModalProps> = ({
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-in fade-in duration-200">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 animate-in fade-in duration-200"
+      onClick={onClose}
+    >
       <div
         className="bg-white rounded-3xl border border-[#F0E4E9] shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden"
         role="dialog"
         aria-modal="true"
         aria-labelledby="nearby-insights-modal-title"
+        onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
         <div className="px-6 py-4 border-b border-[#F0E4E9] flex items-center justify-between shrink-0 bg-[#FFFEFD]">
@@ -342,16 +392,26 @@ export const NearbyInsightsModal: React.FC<NearbyInsightsModalProps> = ({
 
                   {/* Action Buttons */}
                   <div className="flex items-center gap-1.5">
-                    <button
-                      onClick={() => {
-                        onClose();
-                        onSelectInsight(item);
-                      }}
-                      className="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#6E2D62] text-white hover:bg-[#54204E] transition cursor-pointer flex items-center gap-1"
-                    >
-                      <MapPin className="h-3 w-3" />
-                      <span>Show on Map</span>
-                    </button>
+                    {item.coordinates || (item.bbox && item.bbox.length === 4) ? (
+                      <button
+                        onClick={() => {
+                          onClose();
+                          onSelectInsight(item);
+                        }}
+                        className="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#6E2D62] text-white hover:bg-[#54204E] transition cursor-pointer flex items-center gap-1"
+                      >
+                        <MapPin className="h-3 w-3" />
+                        <span>Show on Map</span>
+                      </button>
+                    ) : (
+                      <span
+                        className="px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-400 flex items-center gap-1 cursor-not-allowed"
+                        title="Specific map coordinates unavailable for this broad report"
+                      >
+                        <MapPin className="h-3 w-3" />
+                        <span>Location approximate</span>
+                      </span>
+                    )}
 
                     {item.sourceUrl && (
                       <a

@@ -150,6 +150,7 @@ export async function getLiveEnvironmentalConditions(params: {
   if (cached && Date.now() - cached.cachedAt < CACHE_TTL_MS) {
     return {
       ...cached.data,
+      cacheStatus: "CACHED",
       updatedAgo: formatFreshness(cached.cachedAt, true),
     };
   }
@@ -179,6 +180,12 @@ export async function getLiveEnvironmentalConditions(params: {
     const current = data.current;
     const temp =
       typeof current.temperature_2m === "number" ? Math.round(current.temperature_2m) : null;
+    const humidity =
+      typeof current.relative_humidity_2m === "number"
+        ? Math.round(current.relative_humidity_2m)
+        : null;
+    const windSpeedKmH =
+      typeof current.wind_speed_10m === "number" ? Math.round(current.wind_speed_10m) : null;
     const weatherCode = typeof current.weather_code === "number" ? current.weather_code : 0;
     const { condition, iconName, fallbackRainChance, fallbackVisibility } =
       mapWmoCodeToCondition(weatherCode);
@@ -186,13 +193,15 @@ export async function getLiveEnvironmentalConditions(params: {
     // Parse supported rain probability if provider supplies it
     let rainProbability: number | null = null;
     let rainChance = fallbackRainChance;
+    let forecastPeriod = "Observation period: Current window";
     if (
       data.hourly &&
       Array.isArray(data.hourly.precipitation_probability) &&
       typeof data.hourly.precipitation_probability[0] === "number"
     ) {
       rainProbability = data.hourly.precipitation_probability[0];
-      rainChance = `${rainProbability}% rain probability`;
+      rainChance = `${rainProbability}% rain probability (Next 1-hr forecast)`;
+      forecastPeriod = "Forecast period: Next 1 hour";
     }
 
     // Parse supported atmospheric visibility if provider supplies it
@@ -215,9 +224,9 @@ export async function getLiveEnvironmentalConditions(params: {
     // Traffic Integration:
     // Live traffic congestion is independent from routing geometry.
     // If commercial traffic telemetry is unconfigured, display explicit unavailable status.
-    const traffic = "Traffic data unavailable (No sensor feed)";
+    const traffic = "Live traffic data unavailable (Provider unconfigured)";
     const trafficStatus: "available" | "unavailable" = "unavailable";
-    const trafficProvider = "Unconfigured (Requires commercial sensor telemetry)";
+    const trafficProvider = "Unconfigured (Requires municipal sensor or commercial telemetry)";
 
     const result: CurrentConditionData = {
       temperature: temp,
@@ -226,16 +235,25 @@ export async function getLiveEnvironmentalConditions(params: {
       iconName,
       rainChance,
       rainProbability,
+      forecastPeriod,
       visibility,
       visibilityMeters,
+      humidity,
+      windSpeedKmH,
       traffic,
       trafficStatus,
       trafficProvider,
       updatedAgo: "Updated just now",
       fetchedAt: nowIso,
       observedAt,
+      cacheStatus: "LIVE",
       availability: "available",
       provider: "Open-Meteo Global Meteorological Service",
+      limitations: [
+        "Atmospheric measurements provided by Open-Meteo NWP forecast model.",
+        "Rain probability represents model-predicted chance over the next hour; not confirmation of active rain.",
+        "Live traffic congestion telemetry is unconfigured for this sensor grid.",
+      ],
     };
 
     weatherCache.set(cacheKey, { data: result, cachedAt: Date.now() });

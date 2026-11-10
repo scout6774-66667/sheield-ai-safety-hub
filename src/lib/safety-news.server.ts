@@ -26,54 +26,6 @@ async function requireAuthUserId(): Promise<string> {
   return userId;
 }
 
-const FALLBACK_NEWS = [
-  {
-    id: "news-1",
-    title: "Kolkata Police Launches 24/7 All-Women Mobile Night Patrol 'The Winners'",
-    summary:
-      "Special motorized quick-reaction teams deployed across Salt Lake, Park Street, and transit junctions to ensure immediate assistance for female commuters.",
-    source_name: "The Telegraph Metro",
-    source_url: "https://www.telegraphindia.com",
-    thumbnail_url:
-      "https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=600&auto=format&fit=crop&q=80",
-    location_tag: "Salt Lake, Kolkata, West Bengal",
-    category: "POLICY_LAW",
-    content_warning: null,
-    source_type: "VERIFIED_MEDIA",
-    published_at: new Date(Date.now() - 3600000 * 5),
-  },
-  {
-    id: "news-2",
-    title: "Over 400 High-Mast Smart LED Streetlights Commissioned Along EM Bypass",
-    summary:
-      "Urban infrastructure safety audit leads to illuminated transit corridors, CCTV surveillance poles, and panic buttons installed at public bus stops.",
-    source_name: "Times of India City",
-    source_url: "https://timesofindia.indiatimes.com",
-    thumbnail_url:
-      "https://images.unsplash.com/photo-1517649763962-0c623266ddc0?w=600&auto=format&fit=crop&q=80",
-    location_tag: "EM Bypass, West Bengal",
-    category: "INFRASTRUCTURE",
-    content_warning: null,
-    source_type: "VERIFIED_MEDIA",
-    published_at: new Date(Date.now() - 3600000 * 18),
-  },
-  {
-    id: "news-3",
-    title: "Emergency Ride Verification Protocol Made Mandatory for Cab Aggregators",
-    summary:
-      "RTO regulations now mandate digital verification checkpoints, automated route monitoring, and live location sharing with emergency services.",
-    source_name: "National Safety Bureau",
-    source_url: "https://mha.gov.in",
-    thumbnail_url:
-      "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&auto=format&fit=crop&q=80",
-    location_tag: "National (All India)",
-    category: "COMMUNITY_INITIATIVE",
-    content_warning: null,
-    source_type: "GOVERNMENT_CIRCULAR",
-    published_at: new Date(Date.now() - 3600000 * 36),
-  },
-];
-
 // 1. Get Safety News Preview (for Community right column preview)
 export const getSafetyNewsPreview = createServerFn({ method: "GET" }).handler(async () => {
   const { db } = await import("./db");
@@ -105,8 +57,12 @@ export const getSafetyNewsPreview = createServerFn({ method: "GET" }).handler(as
     }
   }
 
+  // Honest empty state: Never use synthetic fallback articles
   if (articles.length === 0) {
-    articles = FALLBACK_NEWS;
+    return {
+      success: true,
+      articles: [],
+    };
   }
 
   return {
@@ -299,26 +255,6 @@ export const getSafetyNewsFeed = createServerFn({ method: "GET" })
       } catch {
         // ignore
       }
-    }
-
-    // Only fallback if table is completely empty across the database
-    const dbTotal = await db.safetyNewsArticle.count({ where: { status: "PUBLISHED" } });
-    if (dbTotal === 0 && total === 0 && articles.length === 0) {
-      let filtered = [...FALLBACK_NEWS];
-      if (data?.category && data.category !== "ALL") {
-        filtered = filtered.filter((n) => n.category === data.category);
-      }
-      if (data?.search && data.search.trim()) {
-        const q = data.search.trim().toLowerCase();
-        filtered = filtered.filter(
-          (n) =>
-            n.title.toLowerCase().includes(q) ||
-            n.summary.toLowerCase().includes(q) ||
-            n.source_name.toLowerCase().includes(q),
-        );
-      }
-      total = filtered.length;
-      articles = filtered.slice(skip, skip + limit);
     }
 
     return {

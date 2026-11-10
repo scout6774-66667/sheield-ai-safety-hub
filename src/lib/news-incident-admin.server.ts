@@ -167,3 +167,14 @@ export const triggerNewsClassifierRetrain = createServerFn({ method: "POST" }).h
   if (!auth.user) throw new Error("Unauthorized: Valid administrator session required.");
   return executeTriggerNewsClassifierRetrain(auth.user.id);
 });
+
+// Stage 5: Verify Incident Source URL Evidence & Auto-Quarantine Broken Links
+export const verifyIncidentEvidence = createServerFn({ method: "POST" })
+  .validator((d: { incidentId: string }) => d)
+  .handler(async ({ data }) => {
+    const { getCurrentAdminUser } = await import("./admin-impl.server.ts");
+    const { executeVerifyIncidentEvidence } = await import("./news-incident-admin-impl.server.ts");
+    const auth = await getCurrentAdminUser();
+    if (!auth.user) throw new Error("Unauthorized: Valid administrator session required.");
+    return executeVerifyIncidentEvidence(auth.user.id, data.incidentId);
+  });

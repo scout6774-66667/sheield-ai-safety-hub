@@ -62,21 +62,27 @@ export function CommunityChatRoomsView({
   const [openMsgMenuId, setOpenMsgMenuId] = useState<string | null>(null);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const isFetchingRef = useRef(false);
+  const consecutiveErrorsRef = useRef(0);
 
   const fetchMessages = async (showLoading = false) => {
-    if (!activeCircleId || !activeCircle?.isMember) return;
+    if (!activeCircleId || !activeCircle?.isMember || isFetchingRef.current) return;
     if (showLoading) setLoading(true);
+    isFetchingRef.current = true;
 
     try {
       const res = await getGroupChatMessages({ data: { groupId: activeCircleId } });
       if (res.success) {
         setMessages(res.messages);
+        consecutiveErrorsRef.current = 0;
       }
     } catch (err: any) {
+      consecutiveErrorsRef.current++;
       if (showLoading) {
         toast.error(err.message || "Failed to load chat messages.");
       }
     } finally {
+      isFetchingRef.current = false;
       if (showLoading) setLoading(false);
     }
   };
@@ -89,13 +95,32 @@ export function CommunityChatRoomsView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeCircleId]);
 
-  // Authenticated polling (every 4 seconds) while room is open
+  // Authenticated polling while room is open with visibility guard and backoff
   useEffect(() => {
     if (!activeCircleId || !activeCircle?.isMember) return;
-    const interval = setInterval(() => {
-      fetchMessages(false);
-    }, 4000);
-    return () => clearInterval(interval);
+    let timer: NodeJS.Timeout | null = null;
+    let isCancelled = false;
+
+    const scheduleNextPoll = () => {
+      if (isCancelled) return;
+      const errorCount = consecutiveErrorsRef.current;
+      const delay =
+        errorCount > 0 ? Math.min(30000, 4000 * Math.pow(2, Math.min(errorCount, 3))) : 4000;
+      timer = setTimeout(async () => {
+        if (isCancelled) return;
+        if (typeof document !== "undefined" && document.visibilityState === "visible") {
+          await fetchMessages(false);
+        }
+        scheduleNextPoll();
+      }, delay);
+    };
+
+    scheduleNextPoll();
+
+    return () => {
+      isCancelled = true;
+      if (timer) clearTimeout(timer);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeCircleId, activeCircle?.isMember]);
 

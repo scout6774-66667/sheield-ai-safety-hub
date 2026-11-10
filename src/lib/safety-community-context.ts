@@ -13,6 +13,7 @@
 
 import type { NearbyInsight, SafetyMapMarker } from "./safety-intelligence-types.ts";
 import { getNearbyTransitHubs } from "./safety-transit.server.ts";
+import { isKnownSyntheticOrTestUrl } from "./evidence-validator.server.ts";
 
 export interface EvaluatedCommunityReport {
   id: string;
@@ -62,6 +63,27 @@ export interface CommunitySafetyContextResult {
   limitations: string[];
   sourceHealth?: NearbySourceHealth;
   searchRadiusMeters?: number;
+}
+
+/**
+ * Calculates a conservative geographic bounding box around a center point for a given radius in kilometers.
+ * Margin factor expands the box to ensure boundary candidates and edge overlaps are included.
+ */
+export function calculateBoundingBox(
+  lat: number,
+  lng: number,
+  radiusKm: number,
+  marginFactor = 1.15,
+): { minLat: number; maxLat: number; minLng: number; maxLng: number } {
+  const deltaLat = (radiusKm / 111.0) * marginFactor;
+  const cosLat = Math.cos((lat * Math.PI) / 180);
+  const deltaLng = (radiusKm / (111.0 * Math.max(0.1, cosLat))) * marginFactor;
+  return {
+    minLat: lat - deltaLat,
+    maxLat: lat + deltaLat,
+    minLng: lng - deltaLng,
+    maxLng: lng + deltaLng,
+  };
 }
 
 /**
@@ -181,10 +203,13 @@ export async function getCommunitySafetyContext(params: {
   ]);
 
   try {
+    const commBbox = calculateBoundingBox(centerLat, centerLng, radiusKm, 1.15);
     const rawReports = await db.communityReport.findMany({
       where: {
         status: { not: "REJECTED" },
         created_at: { gte: cutoffTime },
+        latitude: { not: null, gte: commBbox.minLat, lte: commBbox.maxLat },
+        longitude: { not: null, gte: commBbox.minLng, lte: commBbox.maxLng },
       },
       select: {
         id: true,
@@ -202,26 +227,25 @@ export async function getCommunitySafetyContext(params: {
         resolved_at: true,
       },
       orderBy: { created_at: "desc" },
-      take: 50,
     });
 
     for (const report of rawReports) {
       if (legacyDemoTitles.has(report.title)) {
         continue;
       }
-      let distanceMeters: number | null = null;
+      if (report.latitude === null || report.longitude === null) {
+        continue;
+      }
 
-      if (report.latitude !== null && report.longitude !== null) {
-        distanceMeters = calculateHaversineDistance(
-          centerLat,
-          centerLng,
-          report.latitude,
-          report.longitude,
-        );
+      const distanceMeters = calculateHaversineDistance(
+        centerLat,
+        centerLng,
+        report.latitude,
+        report.longitude,
+      );
 
-        if (distanceMeters > radiusMeters) {
-          continue;
-        }
+      if (distanceMeters > radiusMeters) {
+        continue;
       }
 
       const ageHours = (Date.now() - report.created_at.getTime()) / (1000 * 60 * 60);
@@ -359,15 +383,15 @@ export async function getCommunitySafetyContext(params: {
   // 2. Approved & Geographically Confirmed Safety News Incidents
   // =========================================================================
   try {
+    const newsBbox = calculateBoundingBox(centerLat, centerLng, radiusKm + 5.5, 1.15);
     const rawNews = await db.newsIncident.findMany({
       where: {
         review_status: "APPROVED",
         geocoding_status: "CONFIRMED",
-        latitude: { not: null },
-        longitude: { not: null },
+        latitude: { not: null, gte: newsBbox.minLat, lte: newsBbox.maxLat },
+        longitude: { not: null, gte: newsBbox.minLng, lte: newsBbox.maxLng },
       },
       orderBy: { article_published_at: "desc" },
-      take: 80,
       select: {
         id: true,
         category: true,
@@ -394,12 +418,11 @@ export async function getCommunitySafetyContext(params: {
     for (const inc of rawNews) {
       if (inc.latitude === null || inc.longitude === null) continue;
 
-      // Exclude broad regional records (CITY, DISTRICT, STATE) from localized nearby count
-      const isRegional =
-        inc.location_precision === "CITY" ||
-        inc.location_precision === "DISTRICT" ||
-        inc.location_precision === "STATE";
-      if (isRegional) continue;
+      // Exclude synthetic or test URLs from community context
+      if (isKnownSyntheticOrTestUrl(inc.primary_source_url)) continue;
+
+      // Exclude broad regional records (CITY, DISTRICT, STATE, UNKNOWN) from localized nearby count and pinpoint pins
+      if (inc.location_precision !== "LOCALITY") continue;
 
       const d = calculateHaversineDistance(centerLat, centerLng, inc.latitude, inc.longitude);
 
@@ -483,6 +506,10 @@ export async function getCommunitySafetyContext(params: {
         areaOverlap: isAreaOverlap,
         areaOverlapLabel,
         canRoute: false,
+        bbox:
+          Array.isArray(inc.geocoding_bbox) && inc.geocoding_bbox.length === 4
+            ? (inc.geocoding_bbox as [number, number, number, number])
+            : null,
       });
 
       allMapMarkers.push({
@@ -510,9 +537,13 @@ export async function getCommunitySafetyContext(params: {
   let totalFacilitiesCount = 0;
   try {
     let facilities: any[] = [];
+    const facBbox = calculateBoundingBox(centerLat, centerLng, radiusKm, 1.15);
     try {
       facilities = await db.safetyFacility.findMany({
-        take: 100,
+        where: {
+          latitude: { gte: facBbox.minLat, lte: facBbox.maxLat },
+          longitude: { gte: facBbox.minLng, lte: facBbox.maxLng },
+        },
       });
     } catch {
       // DB offline fallback

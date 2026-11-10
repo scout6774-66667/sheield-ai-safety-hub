@@ -10,12 +10,19 @@ import {
   ShieldCheck,
   UserCheck,
   AlertTriangle,
+  AlertCircle,
   Trash2,
   Flag,
   ArrowRight,
   Send,
   RefreshCw,
   Sparkles,
+  Edit2,
+  Check,
+  X,
+  Lock,
+  Globe,
+  Image as ImageIcon,
 } from "lucide-react";
 import {
   getCommunityFeed,
@@ -25,7 +32,12 @@ import {
   getPostComments,
   createPostComment,
   moderatePostAction,
+  editCommunityPostCaption,
+  editPostComment,
+  deletePostComment,
 } from "@/lib/her-community.server";
+import { CommunityImageViewerModal } from "./CommunityImageViewerModal";
+import { CommunityAuthorProfileModal } from "./CommunityAuthorProfileModal";
 import { toast } from "sonner";
 import { formatDistanceToNow } from "date-fns";
 
@@ -37,7 +49,11 @@ interface CommunityFeedViewProps {
     isModerator?: boolean;
   };
   onOpenGuidelines: () => void;
-  onOpenReportModal: (targetType: "POST" | "USER", targetId: string, targetName: string) => void;
+  onOpenReportModal: (
+    targetType: "POST" | "COMMENT" | "MESSAGE" | "USER",
+    targetId: string,
+    targetName: string,
+  ) => void;
   refreshTrigger: number;
   isApproved?: boolean;
 }
@@ -52,15 +68,48 @@ export function CommunityFeedView({
   const [filter, setFilter] = useState<"ALL" | "FOLLOWING" | "NEARBY">("ALL");
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [feedError, setFeedError] = useState<string | null>(null);
   const [pinnedPosts, setPinnedPosts] = useState<any[]>([]);
   const [posts, setPosts] = useState<any[]>([]);
   const [nextCursor, setNextCursor] = useState<string | null>(null);
 
-  // Comments drawer/expansion state: Map of postId -> { isOpen: boolean, loading: boolean, comments: any[], newComment: string }
+  // Expanded caption state (postId -> boolean)
+  const [expandedCaptions, setExpandedCaptions] = useState<Record<string, boolean>>({});
+
+  // Inline post editing state
+  const [editingPostId, setEditingPostId] = useState<string | null>(null);
+  const [editPostContent, setEditPostContent] = useState("");
+  const [isSavingPostEdit, setIsSavingPostEdit] = useState(false);
+
+  // Photo viewer modal state
+  const [photoViewerState, setPhotoViewerState] = useState<{
+    isOpen: boolean;
+    attachments: any[];
+    initialIndex: number;
+    authorName: string;
+  }>({
+    isOpen: false,
+    attachments: [],
+    initialIndex: 0,
+    authorName: "",
+  });
+
+  // Author profile modal state
+  const [selectedAuthorId, setSelectedAuthorId] = useState<string | null>(null);
+
+  // Comments drawer state: Map of postId -> { isOpen: boolean, loading: boolean, comments: any[], text: string, submitting: boolean, editingCommentId: string | null, editCommentText: string }
   const [commentThreads, setCommentThreads] = useState<
     Record<
       string,
-      { isOpen: boolean; loading: boolean; comments: any[]; text: string; submitting: boolean }
+      {
+        isOpen: boolean;
+        loading: boolean;
+        comments: any[];
+        text: string;
+        submitting: boolean;
+        editingCommentId?: string | null;
+        editCommentText?: string;
+      }
     >
   >({});
 
@@ -90,6 +139,7 @@ export function CommunityFeedView({
       setLoadingMore(true);
     } else {
       setLoading(true);
+      setFeedError(null);
     }
 
     try {
@@ -111,9 +161,18 @@ export function CommunityFeedView({
           setPosts(res.posts || []);
         }
         setNextCursor(res.nextCursor || null);
+        setFeedError(null);
       }
     } catch (err: any) {
-      toast.error(err.message || "Failed to load community feed.");
+      const cleanMsg =
+        err?.message && !err.message.includes("invocation") && !err.message.includes("prisma")
+          ? err.message
+          : "Couldn't load community posts. Please try again.";
+      if (isLoadMore) {
+        toast.error("Couldn't load more posts. Please try again.");
+      } else {
+        setFeedError(cleanMsg);
+      }
     } finally {
       setLoading(false);
       setLoadingMore(false);
@@ -125,51 +184,50 @@ export function CommunityFeedView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filter, refreshTrigger, userCoords]);
 
-  // Handle Support reaction
+  // Handle Support reaction (Optimistic UI with clean rollback)
   const handleSupport = async (postId: string) => {
-    // Optimistic UI update
+    const previousPost = posts.find((p) => p.id === postId);
+    if (!previousPost) return;
+
+    const newHasSupported = !previousPost.hasSupported;
+    const newCount = newHasSupported
+      ? previousPost.supportCount + 1
+      : Math.max(0, previousPost.supportCount - 1);
+
     setPosts((prev) =>
-      prev.map((p) => {
-        if (p.id === postId) {
-          const newHasSupported = !p.hasSupported;
-          return {
-            ...p,
-            hasSupported: newHasSupported,
-            supportCount: newHasSupported ? p.supportCount + 1 : Math.max(0, p.supportCount - 1),
-          };
-        }
-        return p;
-      }),
+      prev.map((p) =>
+        p.id === postId ? { ...p, hasSupported: newHasSupported, supportCount: newCount } : p,
+      ),
     );
 
     try {
       const res = await togglePostSupport({ data: { postId } });
       if (!res.success) {
-        loadFeed(false);
+        // Rollback
+        setPosts((prev) => prev.map((p) => (p.id === postId ? previousPost : p)));
       }
     } catch {
-      loadFeed(false);
+      // Rollback
+      setPosts((prev) => prev.map((p) => (p.id === postId ? previousPost : p)));
     }
   };
 
   // Handle Bookmark
   const handleBookmark = async (postId: string) => {
-    setPosts((prev) =>
-      prev.map((p) => {
-        if (p.id === postId) {
-          return { ...p, hasSaved: !p.hasSaved };
-        }
-        return p;
-      }),
-    );
+    const previousPost = posts.find((p) => p.id === postId);
+    if (!previousPost) return;
+
+    setPosts((prev) => prev.map((p) => (p.id === postId ? { ...p, hasSaved: !p.hasSaved } : p)));
 
     try {
       const res = await togglePostBookmark({ data: { postId } });
       if (res.success) {
         toast.success(res.saved ? "Post saved to your bookmarks." : "Post removed from bookmarks.");
+      } else {
+        setPosts((prev) => prev.map((p) => (p.id === postId ? previousPost : p)));
       }
     } catch {
-      loadFeed(false);
+      setPosts((prev) => prev.map((p) => (p.id === postId ? previousPost : p)));
     }
   };
 
@@ -268,6 +326,56 @@ export function CommunityFeedView({
     }
   };
 
+  // Edit comment
+  const handleSaveCommentEdit = async (postId: string, commentId: string, newText: string) => {
+    if (!newText.trim()) return;
+    try {
+      const res = await editPostComment({
+        data: { commentId, content: newText.trim() },
+      });
+      if (res.success) {
+        toast.success("Comment updated.");
+        setCommentThreads((prev) => ({
+          ...prev,
+          [postId]: {
+            ...prev[postId],
+            editingCommentId: null,
+            comments: prev[postId].comments.map((c) =>
+              c.id === commentId ? { ...c, content: res.content, editedAt: res.editedAt } : c,
+            ),
+          },
+        }));
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Failed to update comment.");
+    }
+  };
+
+  // Delete comment
+  const handleDeleteComment = async (postId: string, commentId: string) => {
+    if (!confirm("Are you sure you want to delete this comment?")) return;
+    try {
+      const res = await deletePostComment({ data: { commentId } });
+      if (res.success) {
+        toast.success("Comment deleted.");
+        setCommentThreads((prev) => ({
+          ...prev,
+          [postId]: {
+            ...prev[postId],
+            comments: prev[postId].comments.filter((c) => c.id !== commentId),
+          },
+        }));
+        setPosts((prev) =>
+          prev.map((p) =>
+            p.id === postId ? { ...p, commentCount: Math.max(0, p.commentCount - 1) } : p,
+          ),
+        );
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Failed to delete comment.");
+    }
+  };
+
   // Delete post
   const handleDeletePost = async (postId: string) => {
     if (!confirm("Are you sure you want to remove this post?")) return;
@@ -283,13 +391,182 @@ export function CommunityFeedView({
     setOpenMenuPostId(null);
   };
 
+  // Start caption edit
+  const handleStartEditPost = (post: any) => {
+    setEditingPostId(post.id);
+    setEditPostContent(post.content || "");
+    setOpenMenuPostId(null);
+  };
+
+  // Save caption edit
+  const handleSavePostEdit = async (postId: string) => {
+    setIsSavingPostEdit(true);
+    try {
+      const res = await editCommunityPostCaption({
+        data: { postId, caption: editPostContent.trim() },
+      });
+      if (res.success) {
+        toast.success("Caption updated successfully.");
+        setPosts((prev) =>
+          prev.map((p) =>
+            p.id === postId ? { ...p, content: res.content, editedAt: res.editedAt } : p,
+          ),
+        );
+        setEditingPostId(null);
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Failed to update post caption.");
+    } finally {
+      setIsSavingPostEdit(false);
+    }
+  };
+
+  // Render Post Attachments Grid
+  const renderAttachmentsGrid = (attachments: any[], authorName: string) => {
+    if (!attachments || attachments.length === 0) return null;
+
+    const count = attachments.length;
+
+    const openViewer = (index: number) => {
+      setPhotoViewerState({
+        isOpen: true,
+        attachments,
+        initialIndex: index,
+        authorName,
+      });
+    };
+
+    if (count === 1) {
+      return (
+        <div
+          onClick={() => openViewer(0)}
+          className="rounded-2xl overflow-hidden border border-[#F1D6E2] max-h-96 w-full bg-black/5 cursor-pointer hover:opacity-95 transition"
+        >
+          <img
+            src={attachments[0].url}
+            alt={attachments[0].altText || "Community post image"}
+            className="w-full h-full object-cover max-h-96"
+          />
+        </div>
+      );
+    }
+
+    if (count === 2) {
+      return (
+        <div className="grid grid-cols-2 gap-2 rounded-2xl overflow-hidden">
+          {attachments.map((att, idx) => (
+            <div
+              key={att.id || idx}
+              onClick={() => openViewer(idx)}
+              className="h-56 overflow-hidden border border-[#F1D6E2] bg-black/5 cursor-pointer hover:opacity-95 transition rounded-xl"
+            >
+              <img
+                src={att.url}
+                alt={att.altText || `Photo ${idx + 1}`}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    if (count === 3) {
+      return (
+        <div className="grid grid-cols-3 gap-2 rounded-2xl overflow-hidden h-64">
+          <div
+            onClick={() => openViewer(0)}
+            className="col-span-2 h-full overflow-hidden border border-[#F1D6E2] bg-black/5 cursor-pointer hover:opacity-95 transition rounded-xl"
+          >
+            <img
+              src={attachments[0].url}
+              alt={attachments[0].altText || "Photo 1"}
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="col-span-1 flex flex-col gap-2 h-full">
+            {attachments.slice(1, 3).map((att, idx) => (
+              <div
+                key={att.id || idx + 1}
+                onClick={() => openViewer(idx + 1)}
+                className="h-[calc(50%-4px)] overflow-hidden border border-[#F1D6E2] bg-black/5 cursor-pointer hover:opacity-95 transition rounded-xl"
+              >
+                <img
+                  src={att.url}
+                  alt={att.altText || `Photo ${idx + 2}`}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    if (count === 4) {
+      return (
+        <div className="grid grid-cols-2 gap-2 rounded-2xl overflow-hidden h-72">
+          {attachments.map((att, idx) => (
+            <div
+              key={att.id || idx}
+              onClick={() => openViewer(idx)}
+              className="h-34 overflow-hidden border border-[#F1D6E2] bg-black/5 cursor-pointer hover:opacity-95 transition rounded-xl"
+            >
+              <img
+                src={att.url}
+                alt={att.altText || `Photo ${idx + 1}`}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    // 5 photos
+    return (
+      <div className="space-y-2 rounded-2xl overflow-hidden">
+        <div className="grid grid-cols-2 gap-2 h-44">
+          {attachments.slice(0, 2).map((att, idx) => (
+            <div
+              key={att.id || idx}
+              onClick={() => openViewer(idx)}
+              className="h-full overflow-hidden border border-[#F1D6E2] bg-black/5 cursor-pointer hover:opacity-95 transition rounded-xl"
+            >
+              <img
+                src={att.url}
+                alt={att.altText || `Photo ${idx + 1}`}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          ))}
+        </div>
+        <div className="grid grid-cols-3 gap-2 h-36">
+          {attachments.slice(2, 5).map((att, idx) => (
+            <div
+              key={att.id || idx + 2}
+              onClick={() => openViewer(idx + 2)}
+              className="h-full overflow-hidden border border-[#F1D6E2] bg-black/5 cursor-pointer hover:opacity-95 transition rounded-xl"
+            >
+              <img
+                src={att.url}
+                alt={att.altText || `Photo ${idx + 3}`}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
   return (
     <div className="space-y-4">
       {/* Feed Filter Pills matching image */}
       <div className="flex items-center gap-2">
         <button
           onClick={() => setFilter("ALL")}
-          className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
+          className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
             filter === "ALL"
               ? "bg-[#5C1D4A] text-white shadow-xs"
               : "bg-white text-[#7A4C6D] border border-[#F1D6E2] hover:bg-[#FAF1F6]"
@@ -300,7 +577,7 @@ export function CommunityFeedView({
 
         <button
           onClick={() => setFilter("FOLLOWING")}
-          className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
+          className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
             filter === "FOLLOWING"
               ? "bg-[#5C1D4A] text-white shadow-xs"
               : "bg-white text-[#7A4C6D] border border-[#F1D6E2] hover:bg-[#FAF1F6]"
@@ -312,7 +589,7 @@ export function CommunityFeedView({
 
         <button
           onClick={() => setFilter("NEARBY")}
-          className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
+          className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
             filter === "NEARBY"
               ? "bg-[#5C1D4A] text-white shadow-xs"
               : "bg-white text-[#7A4C6D] border border-[#F1D6E2] hover:bg-[#FAF1F6]"
@@ -329,9 +606,28 @@ export function CommunityFeedView({
           <RefreshCw className="h-4 w-4 animate-spin text-[#5C1D4A]" />
           Loading community feed...
         </div>
+      ) : feedError ? (
+        <div className="bg-white rounded-3xl p-10 text-center border border-[#F1D6E2] space-y-3 shadow-2xs">
+          <div className="h-12 w-12 rounded-full bg-[#FAF1F6] text-[#5C1D4A] flex items-center justify-center mx-auto">
+            <AlertCircle className="h-6 w-6" />
+          </div>
+          <h3 className="font-serif text-lg font-bold text-[#4A1535]">
+            Couldn't load community posts
+          </h3>
+          <p className="text-xs text-[#7A4C6D] max-w-sm mx-auto">{feedError}</p>
+          <div className="pt-2">
+            <button
+              onClick={() => loadFeed(false)}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#5C1D4A] text-white text-xs font-semibold hover:bg-[#4A1535] transition shadow-xs cursor-pointer"
+            >
+              <RefreshCw className="h-3.5 w-3.5" />
+              Try again
+            </button>
+          </div>
+        </div>
       ) : (
         <div className="space-y-4">
-          {/* Pinned Moderator Card(s) matching reference image */}
+          {/* Pinned Moderator Card(s) */}
           {pinnedPosts.map((pin) => (
             <div
               key={pin.id}
@@ -339,7 +635,10 @@ export function CommunityFeedView({
             >
               {/* Header */}
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
+                <div
+                  onClick={() => setSelectedAuthorId(pin.author?.id)}
+                  className="flex items-center gap-2.5 cursor-pointer hover:opacity-80 transition"
+                >
                   <div className="h-8 w-8 rounded-full bg-[#FAF1F6] text-[#5C1D4A] flex items-center justify-center border border-[#F1D6E2]">
                     <ShieldCheck className="h-4 w-4" />
                   </div>
@@ -360,6 +659,11 @@ export function CommunityFeedView({
                 <p className="text-xs md:text-sm text-[#5A365F] leading-relaxed">{pin.content}</p>
               </div>
 
+              {/* Attachments if any */}
+              {pin.attachments &&
+                pin.attachments.length > 0 &&
+                renderAttachmentsGrid(pin.attachments, "Community Moderator")}
+
               {/* Action Link */}
               <div className="pt-1">
                 <button
@@ -373,54 +677,18 @@ export function CommunityFeedView({
             </div>
           ))}
 
-          {/* Static Community Safety Guidance Card */}
-          {filter === "ALL" && pinnedPosts.length === 0 && (
-            <div className="bg-white rounded-3xl p-5 md:p-6 border border-[#F1D6E2] shadow-[0_2px_8px_rgba(92,29,74,0.04)] space-y-3 relative overflow-hidden">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <div className="h-8 w-8 rounded-full bg-[#FAF1F6] text-[#5C1D4A] flex items-center justify-center border border-[#F1D6E2]">
-                    <ShieldCheck className="h-4 w-4" />
-                  </div>
-                  <span className="font-semibold text-xs text-[#4A1535]">Community Guidelines</span>
-                </div>
-
-                <div className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FAF1F6] text-[#5C1D4A] border border-[#EDCFDD] text-[11px] font-semibold">
-                  <ShieldCheck className="h-3 w-3" />
-                  <span>Guidelines</span>
-                </div>
-              </div>
-
-              <div className="space-y-1">
-                <h4 className="font-serif text-xl font-bold text-[#4A1535]">You belong here.</h4>
-                <p className="text-xs md:text-sm text-[#5A365F] leading-relaxed">
-                  Be kind. Protect personal details. Report harmful content.
-                </p>
-              </div>
-
-              <div className="pt-1">
-                <button
-                  onClick={onOpenGuidelines}
-                  className="text-xs font-semibold text-[#5C1D4A] hover:underline flex items-center gap-1 cursor-pointer"
-                >
-                  <span>Read community guidelines</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* Feed Post List */}
-          {posts.length === 0 ? (
-            <div className="bg-white rounded-3xl p-12 text-center border border-[#F1D6E2] space-y-2">
-              <div className="h-12 w-12 mx-auto rounded-full bg-[#FAF1F6] flex items-center justify-center text-[#5C1D4A]">
+          {/* Empty State */}
+          {posts.length === 0 && pinnedPosts.length === 0 ? (
+            <div className="bg-white rounded-3xl p-12 text-center border border-[#F1D6E2] space-y-3 shadow-2xs">
+              <div className="h-12 w-12 rounded-full bg-[#FAF1F6] text-[#5C1D4A] flex items-center justify-center mx-auto">
                 <MessageSquare className="h-6 w-6" />
               </div>
-              <h4 className="font-serif text-lg font-bold text-[#4A1535]">No posts yet.</h4>
-              <p className="text-xs text-[#8B5B7D] max-w-sm mx-auto">
+              <h3 className="font-serif text-lg font-bold text-[#4A1535]">No Posts Yet</h3>
+              <p className="text-xs text-[#7A4C6D] max-w-sm mx-auto">
                 {filter === "FOLLOWING"
-                  ? "You haven't followed any members yet or the members you follow haven't posted."
+                  ? "You are not following anyone yet, or members you follow haven't posted."
                   : filter === "NEARBY"
-                    ? "No community updates in your immediate vicinity yet."
+                    ? "No safety posts or discussions tagged near your approximate location."
                     : "Be the first to share an update, safety alert, or discussion with Her Community."}
               </p>
             </div>
@@ -428,6 +696,9 @@ export function CommunityFeedView({
             posts.map((post) => {
               const timeAgo = formatDistanceToNow(new Date(post.createdAt), { addSuffix: true });
               const thread = commentThreads[post.id];
+              const isEditing = editingPostId === post.id;
+              const isLongCaption = post.content && post.content.length > 300;
+              const isExpanded = expandedCaptions[post.id];
 
               return (
                 <div
@@ -437,7 +708,10 @@ export function CommunityFeedView({
                   {/* Top: Author & Category */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="h-10 w-10 rounded-full overflow-hidden bg-[#FAF1F6] text-[#5C1D4A] font-bold text-xs flex items-center justify-center shrink-0 border border-[#EDCFDD]">
+                      <div
+                        onClick={() => setSelectedAuthorId(post.author.id)}
+                        className="h-10 w-10 rounded-full overflow-hidden bg-[#FAF1F6] text-[#5C1D4A] font-bold text-xs flex items-center justify-center shrink-0 border border-[#EDCFDD] cursor-pointer hover:opacity-85 transition"
+                      >
                         {post.author.avatarUrl ? (
                           <img
                             src={post.author.avatarUrl}
@@ -458,9 +732,12 @@ export function CommunityFeedView({
 
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="font-serif font-bold text-sm text-[#4A1535]">
+                          <button
+                            onClick={() => setSelectedAuthorId(post.author.id)}
+                            className="font-serif font-bold text-sm text-[#4A1535] hover:text-[#5C1D4A] transition cursor-pointer text-left"
+                          >
                             {post.author.name}
-                          </span>
+                          </button>
                           {post.author.isModerator && (
                             <span className="text-[10px] px-1.5 py-0.2 bg-[#FAF1F6] text-[#5C1D4A] border border-[#EDCFDD] rounded-full font-bold">
                               Mod
@@ -471,15 +748,28 @@ export function CommunityFeedView({
                           <span>Community member</span>
                           <span>•</span>
                           <span>{timeAgo}</span>
+                          {post.editedAt && (
+                            <>
+                              <span>•</span>
+                              <span className="italic text-[10px] text-[#8B5B7D]">(edited)</span>
+                            </>
+                          )}
                         </div>
                       </div>
                     </div>
 
-                    {/* Category badge top right */}
+                    {/* Category & Dropdown Menu */}
                     <div className="flex items-center gap-2">
-                      <span className="text-[11px] font-semibold text-[#5C1D4A] bg-[#FAF1F6] px-3 py-1 rounded-full border border-[#EDCFDD]">
-                        {post.category || "Local update"}
-                      </span>
+                      {post.group ? (
+                        <span className="text-[11px] font-semibold text-[#5C1D4A] bg-[#FAF1F6] px-2.5 py-0.5 rounded-full border border-[#EDCFDD] flex items-center gap-1">
+                          <Lock className="h-3 w-3" />
+                          <span>{post.group.name}</span>
+                        </span>
+                      ) : (
+                        <span className="text-[11px] font-semibold text-[#5C1D4A] bg-[#FAF1F6] px-3 py-1 rounded-full border border-[#EDCFDD]">
+                          {post.category || "Local update"}
+                        </span>
+                      )}
 
                       {/* Dropdown menu */}
                       <div className="relative">
@@ -487,17 +777,18 @@ export function CommunityFeedView({
                           onClick={() =>
                             setOpenMenuPostId(openMenuPostId === post.id ? null : post.id)
                           }
-                          className="h-7 w-7 rounded-full flex items-center justify-center text-[#8B5B7D] hover:bg-[#FAF1F6] hover:text-[#4A1535]"
+                          aria-label="Post options"
+                          className="h-7 w-7 rounded-full flex items-center justify-center text-[#8B5B7D] hover:bg-[#FAF1F6] hover:text-[#4A1535] cursor-pointer"
                         >
                           <MoreVertical className="h-4 w-4" />
                         </button>
 
                         {openMenuPostId === post.id && (
-                          <div className="absolute right-0 top-8 z-30 w-44 bg-white rounded-2xl shadow-xl border border-[#F1D6E2] py-1.5 text-xs">
+                          <div className="absolute right-0 top-8 z-30 w-48 bg-white rounded-2xl shadow-xl border border-[#F1D6E2] py-1.5 text-xs">
                             {!post.isOwner && (
                               <button
                                 onClick={() => handleFollow(post.author.id, post.author.name)}
-                                className="w-full text-left px-3.5 py-2 hover:bg-[#FAF1F6] text-[#4A1535] flex items-center gap-2"
+                                className="w-full text-left px-3.5 py-2 hover:bg-[#FAF1F6] text-[#4A1535] flex items-center gap-2 cursor-pointer"
                               >
                                 <UserCheck className="h-3.5 w-3.5 text-[#5C1D4A]" />
                                 <span>
@@ -508,12 +799,22 @@ export function CommunityFeedView({
                               </button>
                             )}
 
+                            {(post.isOwner || currentUser.isModerator) && (
+                              <button
+                                onClick={() => handleStartEditPost(post)}
+                                className="w-full text-left px-3.5 py-2 hover:bg-[#FAF1F6] text-[#4A1535] flex items-center gap-2 cursor-pointer"
+                              >
+                                <Edit2 className="h-3.5 w-3.5 text-[#5C1D4A]" />
+                                <span>Edit caption</span>
+                              </button>
+                            )}
+
                             <button
                               onClick={() => {
                                 onOpenReportModal("POST", post.id, `Post by ${post.author.name}`);
                                 setOpenMenuPostId(null);
                               }}
-                              className="w-full text-left px-3.5 py-2 hover:bg-[#FAF1F6] text-red-600 flex items-center gap-2"
+                              className="w-full text-left px-3.5 py-2 hover:bg-[#FAF1F6] text-red-600 flex items-center gap-2 cursor-pointer"
                             >
                               <Flag className="h-3.5 w-3.5" />
                               <span>Report content</span>
@@ -522,7 +823,7 @@ export function CommunityFeedView({
                             {(post.isOwner || currentUser.isModerator) && (
                               <button
                                 onClick={() => handleDeletePost(post.id)}
-                                className="w-full text-left px-3.5 py-2 hover:bg-red-50 text-red-600 flex items-center gap-2 border-t border-[#F5E5EF] mt-1"
+                                className="w-full text-left px-3.5 py-2 hover:bg-red-50 text-red-600 flex items-center gap-2 border-t border-[#F5E5EF] mt-1 cursor-pointer"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                                 <span>Delete post</span>
@@ -539,10 +840,57 @@ export function CommunityFeedView({
                     <h4 className="font-serif font-bold text-base text-[#4A1535]">{post.title}</h4>
                   )}
 
-                  {/* Body Content */}
-                  <p className="text-xs md:text-sm text-[#4A1535] leading-relaxed whitespace-pre-wrap">
-                    {post.content}
-                  </p>
+                  {/* Body Content or Editing Form */}
+                  {isEditing ? (
+                    <div className="space-y-2 p-3 bg-[#FAF5F8] rounded-2xl border border-[#F1D6E2]">
+                      <textarea
+                        value={editPostContent}
+                        onChange={(e) => setEditPostContent(e.target.value)}
+                        rows={3}
+                        className="w-full p-2.5 rounded-xl border border-[#F1D6E2] bg-white text-xs md:text-sm text-[#4A1535] focus:outline-none focus:border-[#5C1D4A]"
+                      />
+                      <div className="flex items-center justify-end gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setEditingPostId(null)}
+                          className="px-3 py-1 text-xs text-[#7A4C6D] hover:text-[#4A1535] cursor-pointer"
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          type="button"
+                          disabled={isSavingPostEdit}
+                          onClick={() => handleSavePostEdit(post.id)}
+                          className="px-4 py-1.5 rounded-full bg-[#5C1D4A] text-white text-xs font-semibold hover:bg-[#4A1535] transition disabled:opacity-50 cursor-pointer"
+                        >
+                          {isSavingPostEdit ? "Saving..." : "Save"}
+                        </button>
+                      </div>
+                    </div>
+                  ) : post.content ? (
+                    <div>
+                      <p className="text-xs md:text-sm text-[#4A1535] leading-relaxed whitespace-pre-wrap">
+                        {isLongCaption && !isExpanded
+                          ? post.content.slice(0, 300) + "..."
+                          : post.content}
+                      </p>
+                      {isLongCaption && (
+                        <button
+                          onClick={() =>
+                            setExpandedCaptions((prev) => ({ ...prev, [post.id]: !isExpanded }))
+                          }
+                          className="text-xs font-semibold text-[#5C1D4A] hover:underline mt-1 cursor-pointer"
+                        >
+                          {isExpanded ? "Show less" : "Read more"}
+                        </button>
+                      )}
+                    </div>
+                  ) : null}
+
+                  {/* Photo Attachments Gallery */}
+                  {post.attachments &&
+                    post.attachments.length > 0 &&
+                    renderAttachmentsGrid(post.attachments, post.author.name)}
 
                   {/* Shared News Card Attachment */}
                   {post.newsUrl && (
@@ -561,7 +909,7 @@ export function CommunityFeedView({
                     </a>
                   )}
 
-                  {/* Location & Verification Status Tag Pill matching reference image */}
+                  {/* Location & Verification Status Tag Pill */}
                   {post.locationName && (
                     <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAF5F8] border border-[#EDCFDD] text-xs text-[#5C1D4A]">
                       <MapPin className="h-3.5 w-3.5 text-[#5C1D4A]" />
@@ -628,22 +976,124 @@ export function CommunityFeedView({
                             No comments yet. Share your thoughts or support.
                           </div>
                         ) : (
-                          thread.comments.map((c) => (
-                            <div
-                              key={c.id}
-                              className="p-3 rounded-2xl bg-[#FAF5F8]/70 border border-[#F1D6E2] text-xs space-y-1"
-                            >
-                              <div className="flex items-center justify-between">
-                                <span className="font-semibold text-[#4A1535]">
-                                  {c.author.name}
-                                </span>
-                                <span className="text-[10px] text-[#8B5B7D]">
-                                  {formatDistanceToNow(new Date(c.createdAt), { addSuffix: true })}
-                                </span>
+                          thread.comments.map((c) => {
+                            const isCommentAuthor = c.isOwner || c.author.id === currentUser.id;
+                            const isEditingComment = thread.editingCommentId === c.id;
+
+                            return (
+                              <div
+                                key={c.id}
+                                className="p-3 rounded-2xl bg-[#FAF5F8]/70 border border-[#F1D6E2] text-xs space-y-1.5"
+                              >
+                                <div className="flex items-center justify-between">
+                                  <div
+                                    onClick={() => setSelectedAuthorId(c.author.id)}
+                                    className="flex items-center gap-1.5 cursor-pointer hover:opacity-85"
+                                  >
+                                    <span className="font-semibold text-[#4A1535]">
+                                      {c.author.name}
+                                    </span>
+                                    <span className="text-[10px] text-[#8B5B7D]">
+                                      {formatDistanceToNow(new Date(c.createdAt), {
+                                        addSuffix: true,
+                                      })}
+                                    </span>
+                                    {c.editedAt && (
+                                      <span className="text-[10px] italic text-[#8B5B7D]">
+                                        (edited)
+                                      </span>
+                                    )}
+                                  </div>
+
+                                  <div className="flex items-center gap-1">
+                                    {isCommentAuthor && !isEditingComment && (
+                                      <button
+                                        onClick={() =>
+                                          setCommentThreads((prev) => ({
+                                            ...prev,
+                                            [post.id]: {
+                                              ...prev[post.id],
+                                              editingCommentId: c.id,
+                                              editCommentText: c.content,
+                                            },
+                                          }))
+                                        }
+                                        title="Edit comment"
+                                        className="p-1 text-[#8B5B7D] hover:text-[#5C1D4A] cursor-pointer"
+                                      >
+                                        <Edit2 className="h-3 w-3" />
+                                      </button>
+                                    )}
+
+                                    {(isCommentAuthor ||
+                                      post.isOwner ||
+                                      currentUser.isModerator) && (
+                                      <button
+                                        onClick={() => handleDeleteComment(post.id, c.id)}
+                                        title="Delete comment"
+                                        className="p-1 text-[#8B5B7D] hover:text-red-600 cursor-pointer"
+                                      >
+                                        <Trash2 className="h-3 w-3" />
+                                      </button>
+                                    )}
+                                  </div>
+                                </div>
+
+                                {isEditingComment ? (
+                                  <div className="space-y-1.5 pt-1">
+                                    <input
+                                      type="text"
+                                      value={thread.editCommentText || ""}
+                                      onChange={(e) =>
+                                        setCommentThreads((prev) => ({
+                                          ...prev,
+                                          [post.id]: {
+                                            ...prev[post.id],
+                                            editCommentText: e.target.value,
+                                          },
+                                        }))
+                                      }
+                                      className="w-full px-2.5 py-1.5 rounded-lg border border-[#F1D6E2] bg-white text-xs text-[#4A1535] focus:outline-none focus:border-[#5C1D4A]"
+                                    />
+                                    <div className="flex items-center justify-end gap-1.5">
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          setCommentThreads((prev) => ({
+                                            ...prev,
+                                            [post.id]: {
+                                              ...prev[post.id],
+                                              editingCommentId: null,
+                                            },
+                                          }))
+                                        }
+                                        className="px-2 py-0.5 text-[11px] text-[#7A4C6D] hover:text-[#4A1535] cursor-pointer"
+                                      >
+                                        Cancel
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          handleSaveCommentEdit(
+                                            post.id,
+                                            c.id,
+                                            thread.editCommentText || "",
+                                          )
+                                        }
+                                        className="px-3 py-0.5 rounded-full bg-[#5C1D4A] text-white text-[11px] font-semibold hover:bg-[#4A1535] cursor-pointer"
+                                      >
+                                        Save
+                                      </button>
+                                    </div>
+                                  </div>
+                                ) : (
+                                  <p className="text-[#5A365F] leading-relaxed whitespace-pre-wrap">
+                                    {c.content}
+                                  </p>
+                                )}
                               </div>
-                              <p className="text-[#5A365F] leading-relaxed">{c.content}</p>
-                            </div>
-                          ))
+                            );
+                          })
                         )}
                       </div>
 
@@ -667,7 +1117,7 @@ export function CommunityFeedView({
                         <button
                           type="submit"
                           disabled={thread.submitting || !thread.text.trim()}
-                          className="px-4 py-2 rounded-full bg-[#5C1D4A] text-white text-xs font-semibold hover:bg-[#4A1535] transition disabled:opacity-50"
+                          className="px-4 py-2 rounded-full bg-[#5C1D4A] text-white text-xs font-semibold hover:bg-[#4A1535] transition disabled:opacity-50 cursor-pointer"
                         >
                           Send
                         </button>
@@ -685,7 +1135,7 @@ export function CommunityFeedView({
               <button
                 onClick={() => loadFeed(true)}
                 disabled={loadingMore}
-                className="px-6 py-2.5 rounded-full border border-[#F1D6E2] bg-white text-xs font-semibold text-[#5C1D4A] hover:bg-[#FAF1F6] transition shadow-2xs"
+                className="px-6 py-2.5 rounded-full border border-[#F1D6E2] bg-white text-xs font-semibold text-[#5C1D4A] hover:bg-[#FAF1F6] transition shadow-2xs cursor-pointer"
               >
                 {loadingMore ? "Loading more posts..." : "Load more posts"}
               </button>
@@ -693,6 +1143,23 @@ export function CommunityFeedView({
           )}
         </div>
       )}
+
+      {/* Lightbox Photo Viewer Modal */}
+      <CommunityImageViewerModal
+        isOpen={photoViewerState.isOpen}
+        onClose={() => setPhotoViewerState((prev) => ({ ...prev, isOpen: false }))}
+        attachments={photoViewerState.attachments}
+        initialIndex={photoViewerState.initialIndex}
+        postAuthorName={photoViewerState.authorName}
+      />
+
+      {/* Author Profile Modal */}
+      <CommunityAuthorProfileModal
+        isOpen={Boolean(selectedAuthorId)}
+        onClose={() => setSelectedAuthorId(null)}
+        targetUserId={selectedAuthorId}
+        onOpenReportModal={(type, id, name) => onOpenReportModal(type, id, name)}
+      />
     </div>
   );
 }

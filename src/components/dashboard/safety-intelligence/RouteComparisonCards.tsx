@@ -41,11 +41,17 @@ export const RouteComparisonCards: React.FC<RouteComparisonCardsProps> = ({
   const getBadgeStyle = (badgeLabel: RouteOption["badgeLabel"]) => {
     switch (badgeLabel) {
       case "Safest":
+      case "Fewer reported incidents":
         return "bg-[#E8F8F0] text-[#26B875] border border-[#C6EFD9]";
+      case "Fastest":
+        return "bg-blue-50 text-blue-700 border border-blue-200";
       case "Moderate":
         return "bg-[#FEF7EA] text-[#D97706] border border-[#FDE68A]";
       case "Higher Risk":
         return "bg-[#FDECEE] text-[#F35B63] border border-[#FAD4D8]";
+      case "Incident info unavailable":
+        return "bg-amber-50 text-amber-800 border border-amber-200";
+      case "Alternative":
       default:
         return "bg-gray-100 text-gray-700 border border-gray-200";
     }
@@ -95,9 +101,9 @@ export const RouteComparisonCards: React.FC<RouteComparisonCardsProps> = ({
         <div className="p-3 bg-amber-50/80 rounded-xl border border-amber-200 text-xs text-amber-900 flex items-start gap-2">
           <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
           <div>
-            <strong>Incident Advisory Data Unavailable:</strong>{" "}
+            <strong>Incident information unavailable:</strong>{" "}
             {incidentServiceNotice ||
-              "The news incident cross-matching service could not be queried. Routes reflect standard road network navigation without safety news cross-matching."}
+              "Route advisories could not be assessed because news incident cross-matching is currently unavailable. Routes reflect navigation-based travel time only."}
           </div>
         </div>
       )}
@@ -194,17 +200,25 @@ export const RouteComparisonCards: React.FC<RouteComparisonCardsProps> = ({
                       <span
                         className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
                           incidentServiceStatus === "error"
-                            ? "bg-gray-100 text-gray-500"
+                            ? "bg-amber-50 text-amber-800 border border-amber-200"
                             : incidentCount === 0
-                              ? "bg-[#E8F8F0] text-[#26B875]"
+                              ? (route.historicalIncidentsCount ?? 0) > 0
+                                ? "bg-purple-50 text-[#6E2D62] border border-purple-200"
+                                : "bg-gray-100 text-gray-700 border border-gray-200"
                               : incidentCount <= 2
-                                ? "bg-[#FEF7EA] text-[#D97706]"
-                                : "bg-[#FDECEE] text-[#F35B63]"
+                                ? "bg-[#FEF7EA] text-[#D97706] border border-[#FDE68A]"
+                                : "bg-[#FDECEE] text-[#F35B63] border border-[#FAD4D8]"
                         }`}
                       >
                         {incidentServiceStatus === "error"
-                          ? "Unavailable"
-                          : `${incidentCount} Reported`}
+                          ? "Incident information unavailable"
+                          : incidentCount === 0
+                            ? (route.historicalIncidentsCount ?? 0) > 0
+                              ? `0 Recent (${route.historicalIncidentsCount} Historical)`
+                              : "No matching reports found"
+                            : (route.historicalIncidentsCount ?? 0) > 0
+                              ? `${incidentCount} Recent (${route.historicalIncidentsCount} Hist)`
+                              : `${incidentCount} Reported`}
                       </span>
                     </div>
                   </div>
@@ -294,6 +308,11 @@ export const RouteComparisonCards: React.FC<RouteComparisonCardsProps> = ({
                       <span className="px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase bg-purple-100 text-[#6E2D62] border border-purple-200">
                         {adv.categoryLabel}
                       </span>
+                      {adv.isHistorical && (
+                        <span className="px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase bg-blue-100 text-blue-800 border border-blue-200">
+                          Historical Context
+                        </span>
+                      )}
                       <span className="px-1.5 py-0.2 rounded-md text-[9px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
                         {adv.proximityDescription}
                       </span>

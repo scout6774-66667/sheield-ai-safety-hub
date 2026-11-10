@@ -119,6 +119,16 @@ export type CommunityGroupMember = $Result.DefaultSelection<Prisma.$CommunityGro
  */
 export type CommunityPost = $Result.DefaultSelection<Prisma.$CommunityPostPayload>
 /**
+ * Model CommunityPostAttachment
+ * 
+ */
+export type CommunityPostAttachment = $Result.DefaultSelection<Prisma.$CommunityPostAttachmentPayload>
+/**
+ * Model CommunityPendingMedia
+ * 
+ */
+export type CommunityPendingMedia = $Result.DefaultSelection<Prisma.$CommunityPendingMediaPayload>
+/**
  * Model CommunityPostComment
  * 
  */
@@ -213,6 +223,11 @@ export type MLPredictionLog = $Result.DefaultSelection<Prisma.$MLPredictionLogPa
  * 
  */
 export type AdminAuditLog = $Result.DefaultSelection<Prisma.$AdminAuditLogPayload>
+/**
+ * Model SupportInquiry
+ * 
+ */
+export type SupportInquiry = $Result.DefaultSelection<Prisma.$SupportInquiryPayload>
 
 /**
  * Enums
@@ -806,6 +821,26 @@ export class PrismaClient<
   get communityPost(): Prisma.CommunityPostDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.communityPostAttachment`: Exposes CRUD operations for the **CommunityPostAttachment** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CommunityPostAttachments
+    * const communityPostAttachments = await prisma.communityPostAttachment.findMany()
+    * ```
+    */
+  get communityPostAttachment(): Prisma.CommunityPostAttachmentDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.communityPendingMedia`: Exposes CRUD operations for the **CommunityPendingMedia** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CommunityPendingMedias
+    * const communityPendingMedias = await prisma.communityPendingMedia.findMany()
+    * ```
+    */
+  get communityPendingMedia(): Prisma.CommunityPendingMediaDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.communityPostComment`: Exposes CRUD operations for the **CommunityPostComment** model.
     * Example usage:
     * ```ts
@@ -994,6 +1029,16 @@ export class PrismaClient<
     * ```
     */
   get adminAuditLog(): Prisma.AdminAuditLogDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.supportInquiry`: Exposes CRUD operations for the **SupportInquiry** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SupportInquiries
+    * const supportInquiries = await prisma.supportInquiry.findMany()
+    * ```
+    */
+  get supportInquiry(): Prisma.SupportInquiryDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1456,6 +1501,8 @@ export namespace Prisma {
     CommunityGroup: 'CommunityGroup',
     CommunityGroupMember: 'CommunityGroupMember',
     CommunityPost: 'CommunityPost',
+    CommunityPostAttachment: 'CommunityPostAttachment',
+    CommunityPendingMedia: 'CommunityPendingMedia',
     CommunityPostComment: 'CommunityPostComment',
     CommunityPostReaction: 'CommunityPostReaction',
     CommunityPostBookmark: 'CommunityPostBookmark',
@@ -1474,7 +1521,8 @@ export namespace Prisma {
     DatasetMetadata: 'DatasetMetadata',
     MLTrainingRun: 'MLTrainingRun',
     MLPredictionLog: 'MLPredictionLog',
-    AdminAuditLog: 'AdminAuditLog'
+    AdminAuditLog: 'AdminAuditLog',
+    SupportInquiry: 'SupportInquiry'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1493,7 +1541,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "communityReport" | "communityVerification" | "communityMembershipAuditLog" | "communityDispute" | "communityFlag" | "session" | "loginHistory" | "passwordReset" | "journey" | "journeyEvent" | "report" | "notification" | "userPreference" | "rideVerification" | "historicalCrimeRecord" | "safetyAssessmentSnapshot" | "communityMemberProfile" | "communityGroup" | "communityGroupMember" | "communityPost" | "communityPostComment" | "communityPostReaction" | "communityPostBookmark" | "communityFollow" | "communityChatMessage" | "communityChatReadState" | "communityBlock" | "communityContentReport" | "safetyNewsArticle" | "safetyNewsSyncState" | "safetyNewsBookmark" | "newsIncident" | "newsIncidentArticle" | "sosAlert" | "safetyFacility" | "datasetMetadata" | "mLTrainingRun" | "mLPredictionLog" | "adminAuditLog"
+      modelProps: "user" | "communityReport" | "communityVerification" | "communityMembershipAuditLog" | "communityDispute" | "communityFlag" | "session" | "loginHistory" | "passwordReset" | "journey" | "journeyEvent" | "report" | "notification" | "userPreference" | "rideVerification" | "historicalCrimeRecord" | "safetyAssessmentSnapshot" | "communityMemberProfile" | "communityGroup" | "communityGroupMember" | "communityPost" | "communityPostAttachment" | "communityPendingMedia" | "communityPostComment" | "communityPostReaction" | "communityPostBookmark" | "communityFollow" | "communityChatMessage" | "communityChatReadState" | "communityBlock" | "communityContentReport" | "safetyNewsArticle" | "safetyNewsSyncState" | "safetyNewsBookmark" | "newsIncident" | "newsIncidentArticle" | "sosAlert" | "safetyFacility" | "datasetMetadata" | "mLTrainingRun" | "mLPredictionLog" | "adminAuditLog" | "supportInquiry"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3051,6 +3099,154 @@ export namespace Prisma {
           }
         }
       }
+      CommunityPostAttachment: {
+        payload: Prisma.$CommunityPostAttachmentPayload<ExtArgs>
+        fields: Prisma.CommunityPostAttachmentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CommunityPostAttachmentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityPostAttachmentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CommunityPostAttachmentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityPostAttachmentPayload>
+          }
+          findFirst: {
+            args: Prisma.CommunityPostAttachmentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityPostAttachmentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CommunityPostAttachmentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityPostAttachmentPayload>
+          }
+          findMany: {
+            args: Prisma.CommunityPostAttachmentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityPostAttachmentPayload>[]
+          }
+          create: {
+            args: Prisma.CommunityPostAttachmentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityPostAttachmentPayload>
+          }
+          createMany: {
+            args: Prisma.CommunityPostAttachmentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CommunityPostAttachmentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityPostAttachmentPayload>[]
+          }
+          delete: {
+            args: Prisma.CommunityPostAttachmentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityPostAttachmentPayload>
+          }
+          update: {
+            args: Prisma.CommunityPostAttachmentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityPostAttachmentPayload>
+          }
+          deleteMany: {
+            args: Prisma.CommunityPostAttachmentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CommunityPostAttachmentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CommunityPostAttachmentUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityPostAttachmentPayload>[]
+          }
+          upsert: {
+            args: Prisma.CommunityPostAttachmentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityPostAttachmentPayload>
+          }
+          aggregate: {
+            args: Prisma.CommunityPostAttachmentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCommunityPostAttachment>
+          }
+          groupBy: {
+            args: Prisma.CommunityPostAttachmentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CommunityPostAttachmentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CommunityPostAttachmentCountArgs<ExtArgs>
+            result: $Utils.Optional<CommunityPostAttachmentCountAggregateOutputType> | number
+          }
+        }
+      }
+      CommunityPendingMedia: {
+        payload: Prisma.$CommunityPendingMediaPayload<ExtArgs>
+        fields: Prisma.CommunityPendingMediaFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CommunityPendingMediaFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityPendingMediaPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CommunityPendingMediaFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityPendingMediaPayload>
+          }
+          findFirst: {
+            args: Prisma.CommunityPendingMediaFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityPendingMediaPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CommunityPendingMediaFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityPendingMediaPayload>
+          }
+          findMany: {
+            args: Prisma.CommunityPendingMediaFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityPendingMediaPayload>[]
+          }
+          create: {
+            args: Prisma.CommunityPendingMediaCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityPendingMediaPayload>
+          }
+          createMany: {
+            args: Prisma.CommunityPendingMediaCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CommunityPendingMediaCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityPendingMediaPayload>[]
+          }
+          delete: {
+            args: Prisma.CommunityPendingMediaDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityPendingMediaPayload>
+          }
+          update: {
+            args: Prisma.CommunityPendingMediaUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityPendingMediaPayload>
+          }
+          deleteMany: {
+            args: Prisma.CommunityPendingMediaDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CommunityPendingMediaUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CommunityPendingMediaUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityPendingMediaPayload>[]
+          }
+          upsert: {
+            args: Prisma.CommunityPendingMediaUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunityPendingMediaPayload>
+          }
+          aggregate: {
+            args: Prisma.CommunityPendingMediaAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCommunityPendingMedia>
+          }
+          groupBy: {
+            args: Prisma.CommunityPendingMediaGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CommunityPendingMediaGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CommunityPendingMediaCountArgs<ExtArgs>
+            result: $Utils.Optional<CommunityPendingMediaCountAggregateOutputType> | number
+          }
+        }
+      }
       CommunityPostComment: {
         payload: Prisma.$CommunityPostCommentPayload<ExtArgs>
         fields: Prisma.CommunityPostCommentFieldRefs
@@ -4457,6 +4653,80 @@ export namespace Prisma {
           }
         }
       }
+      SupportInquiry: {
+        payload: Prisma.$SupportInquiryPayload<ExtArgs>
+        fields: Prisma.SupportInquiryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SupportInquiryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportInquiryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SupportInquiryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportInquiryPayload>
+          }
+          findFirst: {
+            args: Prisma.SupportInquiryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportInquiryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SupportInquiryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportInquiryPayload>
+          }
+          findMany: {
+            args: Prisma.SupportInquiryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportInquiryPayload>[]
+          }
+          create: {
+            args: Prisma.SupportInquiryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportInquiryPayload>
+          }
+          createMany: {
+            args: Prisma.SupportInquiryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SupportInquiryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportInquiryPayload>[]
+          }
+          delete: {
+            args: Prisma.SupportInquiryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportInquiryPayload>
+          }
+          update: {
+            args: Prisma.SupportInquiryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportInquiryPayload>
+          }
+          deleteMany: {
+            args: Prisma.SupportInquiryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SupportInquiryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SupportInquiryUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportInquiryPayload>[]
+          }
+          upsert: {
+            args: Prisma.SupportInquiryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportInquiryPayload>
+          }
+          aggregate: {
+            args: Prisma.SupportInquiryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSupportInquiry>
+          }
+          groupBy: {
+            args: Prisma.SupportInquiryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SupportInquiryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SupportInquiryCountArgs<ExtArgs>
+            result: $Utils.Optional<SupportInquiryCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -4574,6 +4844,8 @@ export namespace Prisma {
     communityGroup?: CommunityGroupOmit
     communityGroupMember?: CommunityGroupMemberOmit
     communityPost?: CommunityPostOmit
+    communityPostAttachment?: CommunityPostAttachmentOmit
+    communityPendingMedia?: CommunityPendingMediaOmit
     communityPostComment?: CommunityPostCommentOmit
     communityPostReaction?: CommunityPostReactionOmit
     communityPostBookmark?: CommunityPostBookmarkOmit
@@ -4593,6 +4865,7 @@ export namespace Prisma {
     mLTrainingRun?: MLTrainingRunOmit
     mLPredictionLog?: MLPredictionLogOmit
     adminAuditLog?: AdminAuditLogOmit
+    supportInquiry?: SupportInquiryOmit
   }
 
   /* Types for Logging */
@@ -5106,12 +5379,14 @@ export namespace Prisma {
     comments: number
     reactions: number
     bookmarks: number
+    attachments: number
   }
 
   export type CommunityPostCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     comments?: boolean | CommunityPostCountOutputTypeCountCommentsArgs
     reactions?: boolean | CommunityPostCountOutputTypeCountReactionsArgs
     bookmarks?: boolean | CommunityPostCountOutputTypeCountBookmarksArgs
+    attachments?: boolean | CommunityPostCountOutputTypeCountAttachmentsArgs
   }
 
   // Custom InputTypes
@@ -5144,6 +5419,13 @@ export namespace Prisma {
    */
   export type CommunityPostCountOutputTypeCountBookmarksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: CommunityPostBookmarkWhereInput
+  }
+
+  /**
+   * CommunityPostCountOutputType without action
+   */
+  export type CommunityPostCountOutputTypeCountAttachmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommunityPostAttachmentWhereInput
   }
 
 
@@ -29012,6 +29294,8 @@ export namespace Prisma {
     pinned_by_id: string | null
     support_count: number | null
     comment_count: number | null
+    audience: string | null
+    edited_at: Date | null
     created_at: Date | null
     updated_at: Date | null
   }
@@ -29040,6 +29324,8 @@ export namespace Prisma {
     pinned_by_id: string | null
     support_count: number | null
     comment_count: number | null
+    audience: string | null
+    edited_at: Date | null
     created_at: Date | null
     updated_at: Date | null
   }
@@ -29068,6 +29354,8 @@ export namespace Prisma {
     pinned_by_id: number
     support_count: number
     comment_count: number
+    audience: number
+    edited_at: number
     created_at: number
     updated_at: number
     _all: number
@@ -29112,6 +29400,8 @@ export namespace Prisma {
     pinned_by_id?: true
     support_count?: true
     comment_count?: true
+    audience?: true
+    edited_at?: true
     created_at?: true
     updated_at?: true
   }
@@ -29140,6 +29430,8 @@ export namespace Prisma {
     pinned_by_id?: true
     support_count?: true
     comment_count?: true
+    audience?: true
+    edited_at?: true
     created_at?: true
     updated_at?: true
   }
@@ -29168,6 +29460,8 @@ export namespace Prisma {
     pinned_by_id?: true
     support_count?: true
     comment_count?: true
+    audience?: true
+    edited_at?: true
     created_at?: true
     updated_at?: true
     _all?: true
@@ -29283,6 +29577,8 @@ export namespace Prisma {
     pinned_by_id: string | null
     support_count: number
     comment_count: number
+    audience: string
+    edited_at: Date | null
     created_at: Date
     updated_at: Date
     _count: CommunityPostCountAggregateOutputType | null
@@ -29330,6 +29626,8 @@ export namespace Prisma {
     pinned_by_id?: boolean
     support_count?: boolean
     comment_count?: boolean
+    audience?: boolean
+    edited_at?: boolean
     created_at?: boolean
     updated_at?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -29337,6 +29635,7 @@ export namespace Prisma {
     comments?: boolean | CommunityPost$commentsArgs<ExtArgs>
     reactions?: boolean | CommunityPost$reactionsArgs<ExtArgs>
     bookmarks?: boolean | CommunityPost$bookmarksArgs<ExtArgs>
+    attachments?: boolean | CommunityPost$attachmentsArgs<ExtArgs>
     _count?: boolean | CommunityPostCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["communityPost"]>
 
@@ -29364,6 +29663,8 @@ export namespace Prisma {
     pinned_by_id?: boolean
     support_count?: boolean
     comment_count?: boolean
+    audience?: boolean
+    edited_at?: boolean
     created_at?: boolean
     updated_at?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -29394,6 +29695,8 @@ export namespace Prisma {
     pinned_by_id?: boolean
     support_count?: boolean
     comment_count?: boolean
+    audience?: boolean
+    edited_at?: boolean
     created_at?: boolean
     updated_at?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -29424,17 +29727,20 @@ export namespace Prisma {
     pinned_by_id?: boolean
     support_count?: boolean
     comment_count?: boolean
+    audience?: boolean
+    edited_at?: boolean
     created_at?: boolean
     updated_at?: boolean
   }
 
-  export type CommunityPostOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "user_id" | "group_id" | "community_report_id" | "post_type" | "title" | "content" | "category" | "location_name" | "latitude" | "longitude" | "incident_time" | "evidence_url" | "news_url" | "news_title" | "news_source" | "status" | "verification_status" | "is_pinned" | "pinned_at" | "pinned_by_id" | "support_count" | "comment_count" | "created_at" | "updated_at", ExtArgs["result"]["communityPost"]>
+  export type CommunityPostOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "user_id" | "group_id" | "community_report_id" | "post_type" | "title" | "content" | "category" | "location_name" | "latitude" | "longitude" | "incident_time" | "evidence_url" | "news_url" | "news_title" | "news_source" | "status" | "verification_status" | "is_pinned" | "pinned_at" | "pinned_by_id" | "support_count" | "comment_count" | "audience" | "edited_at" | "created_at" | "updated_at", ExtArgs["result"]["communityPost"]>
   export type CommunityPostInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
     group?: boolean | CommunityPost$groupArgs<ExtArgs>
     comments?: boolean | CommunityPost$commentsArgs<ExtArgs>
     reactions?: boolean | CommunityPost$reactionsArgs<ExtArgs>
     bookmarks?: boolean | CommunityPost$bookmarksArgs<ExtArgs>
+    attachments?: boolean | CommunityPost$attachmentsArgs<ExtArgs>
     _count?: boolean | CommunityPostCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type CommunityPostIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -29454,6 +29760,7 @@ export namespace Prisma {
       comments: Prisma.$CommunityPostCommentPayload<ExtArgs>[]
       reactions: Prisma.$CommunityPostReactionPayload<ExtArgs>[]
       bookmarks: Prisma.$CommunityPostBookmarkPayload<ExtArgs>[]
+      attachments: Prisma.$CommunityPostAttachmentPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -29479,6 +29786,8 @@ export namespace Prisma {
       pinned_by_id: string | null
       support_count: number
       comment_count: number
+      audience: string
+      edited_at: Date | null
       created_at: Date
       updated_at: Date
     }, ExtArgs["result"]["communityPost"]>
@@ -29880,6 +30189,7 @@ export namespace Prisma {
     comments<T extends CommunityPost$commentsArgs<ExtArgs> = {}>(args?: Subset<T, CommunityPost$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityPostCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     reactions<T extends CommunityPost$reactionsArgs<ExtArgs> = {}>(args?: Subset<T, CommunityPost$reactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityPostReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     bookmarks<T extends CommunityPost$bookmarksArgs<ExtArgs> = {}>(args?: Subset<T, CommunityPost$bookmarksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityPostBookmarkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    attachments<T extends CommunityPost$attachmentsArgs<ExtArgs> = {}>(args?: Subset<T, CommunityPost$attachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityPostAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -29932,6 +30242,8 @@ export namespace Prisma {
     readonly pinned_by_id: FieldRef<"CommunityPost", 'String'>
     readonly support_count: FieldRef<"CommunityPost", 'Int'>
     readonly comment_count: FieldRef<"CommunityPost", 'Int'>
+    readonly audience: FieldRef<"CommunityPost", 'String'>
+    readonly edited_at: FieldRef<"CommunityPost", 'DateTime'>
     readonly created_at: FieldRef<"CommunityPost", 'DateTime'>
     readonly updated_at: FieldRef<"CommunityPost", 'DateTime'>
   }
@@ -30421,6 +30733,30 @@ export namespace Prisma {
   }
 
   /**
+   * CommunityPost.attachments
+   */
+  export type CommunityPost$attachmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityPostAttachment
+     */
+    select?: CommunityPostAttachmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityPostAttachment
+     */
+    omit?: CommunityPostAttachmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityPostAttachmentInclude<ExtArgs> | null
+    where?: CommunityPostAttachmentWhereInput
+    orderBy?: CommunityPostAttachmentOrderByWithRelationInput | CommunityPostAttachmentOrderByWithRelationInput[]
+    cursor?: CommunityPostAttachmentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CommunityPostAttachmentScalarFieldEnum | CommunityPostAttachmentScalarFieldEnum[]
+  }
+
+  /**
    * CommunityPost without action
    */
   export type CommunityPostDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -30440,6 +30776,2278 @@ export namespace Prisma {
 
 
   /**
+   * Model CommunityPostAttachment
+   */
+
+  export type AggregateCommunityPostAttachment = {
+    _count: CommunityPostAttachmentCountAggregateOutputType | null
+    _avg: CommunityPostAttachmentAvgAggregateOutputType | null
+    _sum: CommunityPostAttachmentSumAggregateOutputType | null
+    _min: CommunityPostAttachmentMinAggregateOutputType | null
+    _max: CommunityPostAttachmentMaxAggregateOutputType | null
+  }
+
+  export type CommunityPostAttachmentAvgAggregateOutputType = {
+    file_size: number | null
+    width: number | null
+    height: number | null
+  }
+
+  export type CommunityPostAttachmentSumAggregateOutputType = {
+    file_size: number | null
+    width: number | null
+    height: number | null
+  }
+
+  export type CommunityPostAttachmentMinAggregateOutputType = {
+    id: string | null
+    post_id: string | null
+    storage_key: string | null
+    file_name: string | null
+    mime_type: string | null
+    file_size: number | null
+    width: number | null
+    height: number | null
+    alt_text: string | null
+    thumbnail_key: string | null
+    created_at: Date | null
+  }
+
+  export type CommunityPostAttachmentMaxAggregateOutputType = {
+    id: string | null
+    post_id: string | null
+    storage_key: string | null
+    file_name: string | null
+    mime_type: string | null
+    file_size: number | null
+    width: number | null
+    height: number | null
+    alt_text: string | null
+    thumbnail_key: string | null
+    created_at: Date | null
+  }
+
+  export type CommunityPostAttachmentCountAggregateOutputType = {
+    id: number
+    post_id: number
+    storage_key: number
+    file_name: number
+    mime_type: number
+    file_size: number
+    width: number
+    height: number
+    alt_text: number
+    thumbnail_key: number
+    created_at: number
+    _all: number
+  }
+
+
+  export type CommunityPostAttachmentAvgAggregateInputType = {
+    file_size?: true
+    width?: true
+    height?: true
+  }
+
+  export type CommunityPostAttachmentSumAggregateInputType = {
+    file_size?: true
+    width?: true
+    height?: true
+  }
+
+  export type CommunityPostAttachmentMinAggregateInputType = {
+    id?: true
+    post_id?: true
+    storage_key?: true
+    file_name?: true
+    mime_type?: true
+    file_size?: true
+    width?: true
+    height?: true
+    alt_text?: true
+    thumbnail_key?: true
+    created_at?: true
+  }
+
+  export type CommunityPostAttachmentMaxAggregateInputType = {
+    id?: true
+    post_id?: true
+    storage_key?: true
+    file_name?: true
+    mime_type?: true
+    file_size?: true
+    width?: true
+    height?: true
+    alt_text?: true
+    thumbnail_key?: true
+    created_at?: true
+  }
+
+  export type CommunityPostAttachmentCountAggregateInputType = {
+    id?: true
+    post_id?: true
+    storage_key?: true
+    file_name?: true
+    mime_type?: true
+    file_size?: true
+    width?: true
+    height?: true
+    alt_text?: true
+    thumbnail_key?: true
+    created_at?: true
+    _all?: true
+  }
+
+  export type CommunityPostAttachmentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CommunityPostAttachment to aggregate.
+     */
+    where?: CommunityPostAttachmentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityPostAttachments to fetch.
+     */
+    orderBy?: CommunityPostAttachmentOrderByWithRelationInput | CommunityPostAttachmentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CommunityPostAttachmentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityPostAttachments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityPostAttachments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CommunityPostAttachments
+    **/
+    _count?: true | CommunityPostAttachmentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CommunityPostAttachmentAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CommunityPostAttachmentSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CommunityPostAttachmentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CommunityPostAttachmentMaxAggregateInputType
+  }
+
+  export type GetCommunityPostAttachmentAggregateType<T extends CommunityPostAttachmentAggregateArgs> = {
+        [P in keyof T & keyof AggregateCommunityPostAttachment]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCommunityPostAttachment[P]>
+      : GetScalarType<T[P], AggregateCommunityPostAttachment[P]>
+  }
+
+
+
+
+  export type CommunityPostAttachmentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommunityPostAttachmentWhereInput
+    orderBy?: CommunityPostAttachmentOrderByWithAggregationInput | CommunityPostAttachmentOrderByWithAggregationInput[]
+    by: CommunityPostAttachmentScalarFieldEnum[] | CommunityPostAttachmentScalarFieldEnum
+    having?: CommunityPostAttachmentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CommunityPostAttachmentCountAggregateInputType | true
+    _avg?: CommunityPostAttachmentAvgAggregateInputType
+    _sum?: CommunityPostAttachmentSumAggregateInputType
+    _min?: CommunityPostAttachmentMinAggregateInputType
+    _max?: CommunityPostAttachmentMaxAggregateInputType
+  }
+
+  export type CommunityPostAttachmentGroupByOutputType = {
+    id: string
+    post_id: string
+    storage_key: string
+    file_name: string
+    mime_type: string
+    file_size: number
+    width: number | null
+    height: number | null
+    alt_text: string | null
+    thumbnail_key: string | null
+    created_at: Date
+    _count: CommunityPostAttachmentCountAggregateOutputType | null
+    _avg: CommunityPostAttachmentAvgAggregateOutputType | null
+    _sum: CommunityPostAttachmentSumAggregateOutputType | null
+    _min: CommunityPostAttachmentMinAggregateOutputType | null
+    _max: CommunityPostAttachmentMaxAggregateOutputType | null
+  }
+
+  type GetCommunityPostAttachmentGroupByPayload<T extends CommunityPostAttachmentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CommunityPostAttachmentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CommunityPostAttachmentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CommunityPostAttachmentGroupByOutputType[P]>
+            : GetScalarType<T[P], CommunityPostAttachmentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CommunityPostAttachmentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    post_id?: boolean
+    storage_key?: boolean
+    file_name?: boolean
+    mime_type?: boolean
+    file_size?: boolean
+    width?: boolean
+    height?: boolean
+    alt_text?: boolean
+    thumbnail_key?: boolean
+    created_at?: boolean
+    post?: boolean | CommunityPostDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["communityPostAttachment"]>
+
+  export type CommunityPostAttachmentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    post_id?: boolean
+    storage_key?: boolean
+    file_name?: boolean
+    mime_type?: boolean
+    file_size?: boolean
+    width?: boolean
+    height?: boolean
+    alt_text?: boolean
+    thumbnail_key?: boolean
+    created_at?: boolean
+    post?: boolean | CommunityPostDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["communityPostAttachment"]>
+
+  export type CommunityPostAttachmentSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    post_id?: boolean
+    storage_key?: boolean
+    file_name?: boolean
+    mime_type?: boolean
+    file_size?: boolean
+    width?: boolean
+    height?: boolean
+    alt_text?: boolean
+    thumbnail_key?: boolean
+    created_at?: boolean
+    post?: boolean | CommunityPostDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["communityPostAttachment"]>
+
+  export type CommunityPostAttachmentSelectScalar = {
+    id?: boolean
+    post_id?: boolean
+    storage_key?: boolean
+    file_name?: boolean
+    mime_type?: boolean
+    file_size?: boolean
+    width?: boolean
+    height?: boolean
+    alt_text?: boolean
+    thumbnail_key?: boolean
+    created_at?: boolean
+  }
+
+  export type CommunityPostAttachmentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "post_id" | "storage_key" | "file_name" | "mime_type" | "file_size" | "width" | "height" | "alt_text" | "thumbnail_key" | "created_at", ExtArgs["result"]["communityPostAttachment"]>
+  export type CommunityPostAttachmentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    post?: boolean | CommunityPostDefaultArgs<ExtArgs>
+  }
+  export type CommunityPostAttachmentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    post?: boolean | CommunityPostDefaultArgs<ExtArgs>
+  }
+  export type CommunityPostAttachmentIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    post?: boolean | CommunityPostDefaultArgs<ExtArgs>
+  }
+
+  export type $CommunityPostAttachmentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CommunityPostAttachment"
+    objects: {
+      post: Prisma.$CommunityPostPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      post_id: string
+      storage_key: string
+      file_name: string
+      mime_type: string
+      file_size: number
+      width: number | null
+      height: number | null
+      alt_text: string | null
+      thumbnail_key: string | null
+      created_at: Date
+    }, ExtArgs["result"]["communityPostAttachment"]>
+    composites: {}
+  }
+
+  type CommunityPostAttachmentGetPayload<S extends boolean | null | undefined | CommunityPostAttachmentDefaultArgs> = $Result.GetResult<Prisma.$CommunityPostAttachmentPayload, S>
+
+  type CommunityPostAttachmentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CommunityPostAttachmentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CommunityPostAttachmentCountAggregateInputType | true
+    }
+
+  export interface CommunityPostAttachmentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CommunityPostAttachment'], meta: { name: 'CommunityPostAttachment' } }
+    /**
+     * Find zero or one CommunityPostAttachment that matches the filter.
+     * @param {CommunityPostAttachmentFindUniqueArgs} args - Arguments to find a CommunityPostAttachment
+     * @example
+     * // Get one CommunityPostAttachment
+     * const communityPostAttachment = await prisma.communityPostAttachment.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CommunityPostAttachmentFindUniqueArgs>(args: SelectSubset<T, CommunityPostAttachmentFindUniqueArgs<ExtArgs>>): Prisma__CommunityPostAttachmentClient<$Result.GetResult<Prisma.$CommunityPostAttachmentPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CommunityPostAttachment that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CommunityPostAttachmentFindUniqueOrThrowArgs} args - Arguments to find a CommunityPostAttachment
+     * @example
+     * // Get one CommunityPostAttachment
+     * const communityPostAttachment = await prisma.communityPostAttachment.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CommunityPostAttachmentFindUniqueOrThrowArgs>(args: SelectSubset<T, CommunityPostAttachmentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CommunityPostAttachmentClient<$Result.GetResult<Prisma.$CommunityPostAttachmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CommunityPostAttachment that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityPostAttachmentFindFirstArgs} args - Arguments to find a CommunityPostAttachment
+     * @example
+     * // Get one CommunityPostAttachment
+     * const communityPostAttachment = await prisma.communityPostAttachment.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CommunityPostAttachmentFindFirstArgs>(args?: SelectSubset<T, CommunityPostAttachmentFindFirstArgs<ExtArgs>>): Prisma__CommunityPostAttachmentClient<$Result.GetResult<Prisma.$CommunityPostAttachmentPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CommunityPostAttachment that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityPostAttachmentFindFirstOrThrowArgs} args - Arguments to find a CommunityPostAttachment
+     * @example
+     * // Get one CommunityPostAttachment
+     * const communityPostAttachment = await prisma.communityPostAttachment.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CommunityPostAttachmentFindFirstOrThrowArgs>(args?: SelectSubset<T, CommunityPostAttachmentFindFirstOrThrowArgs<ExtArgs>>): Prisma__CommunityPostAttachmentClient<$Result.GetResult<Prisma.$CommunityPostAttachmentPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CommunityPostAttachments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityPostAttachmentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CommunityPostAttachments
+     * const communityPostAttachments = await prisma.communityPostAttachment.findMany()
+     * 
+     * // Get first 10 CommunityPostAttachments
+     * const communityPostAttachments = await prisma.communityPostAttachment.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const communityPostAttachmentWithIdOnly = await prisma.communityPostAttachment.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CommunityPostAttachmentFindManyArgs>(args?: SelectSubset<T, CommunityPostAttachmentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityPostAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CommunityPostAttachment.
+     * @param {CommunityPostAttachmentCreateArgs} args - Arguments to create a CommunityPostAttachment.
+     * @example
+     * // Create one CommunityPostAttachment
+     * const CommunityPostAttachment = await prisma.communityPostAttachment.create({
+     *   data: {
+     *     // ... data to create a CommunityPostAttachment
+     *   }
+     * })
+     * 
+     */
+    create<T extends CommunityPostAttachmentCreateArgs>(args: SelectSubset<T, CommunityPostAttachmentCreateArgs<ExtArgs>>): Prisma__CommunityPostAttachmentClient<$Result.GetResult<Prisma.$CommunityPostAttachmentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CommunityPostAttachments.
+     * @param {CommunityPostAttachmentCreateManyArgs} args - Arguments to create many CommunityPostAttachments.
+     * @example
+     * // Create many CommunityPostAttachments
+     * const communityPostAttachment = await prisma.communityPostAttachment.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CommunityPostAttachmentCreateManyArgs>(args?: SelectSubset<T, CommunityPostAttachmentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CommunityPostAttachments and returns the data saved in the database.
+     * @param {CommunityPostAttachmentCreateManyAndReturnArgs} args - Arguments to create many CommunityPostAttachments.
+     * @example
+     * // Create many CommunityPostAttachments
+     * const communityPostAttachment = await prisma.communityPostAttachment.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CommunityPostAttachments and only return the `id`
+     * const communityPostAttachmentWithIdOnly = await prisma.communityPostAttachment.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CommunityPostAttachmentCreateManyAndReturnArgs>(args?: SelectSubset<T, CommunityPostAttachmentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityPostAttachmentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CommunityPostAttachment.
+     * @param {CommunityPostAttachmentDeleteArgs} args - Arguments to delete one CommunityPostAttachment.
+     * @example
+     * // Delete one CommunityPostAttachment
+     * const CommunityPostAttachment = await prisma.communityPostAttachment.delete({
+     *   where: {
+     *     // ... filter to delete one CommunityPostAttachment
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CommunityPostAttachmentDeleteArgs>(args: SelectSubset<T, CommunityPostAttachmentDeleteArgs<ExtArgs>>): Prisma__CommunityPostAttachmentClient<$Result.GetResult<Prisma.$CommunityPostAttachmentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CommunityPostAttachment.
+     * @param {CommunityPostAttachmentUpdateArgs} args - Arguments to update one CommunityPostAttachment.
+     * @example
+     * // Update one CommunityPostAttachment
+     * const communityPostAttachment = await prisma.communityPostAttachment.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CommunityPostAttachmentUpdateArgs>(args: SelectSubset<T, CommunityPostAttachmentUpdateArgs<ExtArgs>>): Prisma__CommunityPostAttachmentClient<$Result.GetResult<Prisma.$CommunityPostAttachmentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CommunityPostAttachments.
+     * @param {CommunityPostAttachmentDeleteManyArgs} args - Arguments to filter CommunityPostAttachments to delete.
+     * @example
+     * // Delete a few CommunityPostAttachments
+     * const { count } = await prisma.communityPostAttachment.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CommunityPostAttachmentDeleteManyArgs>(args?: SelectSubset<T, CommunityPostAttachmentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CommunityPostAttachments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityPostAttachmentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CommunityPostAttachments
+     * const communityPostAttachment = await prisma.communityPostAttachment.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CommunityPostAttachmentUpdateManyArgs>(args: SelectSubset<T, CommunityPostAttachmentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CommunityPostAttachments and returns the data updated in the database.
+     * @param {CommunityPostAttachmentUpdateManyAndReturnArgs} args - Arguments to update many CommunityPostAttachments.
+     * @example
+     * // Update many CommunityPostAttachments
+     * const communityPostAttachment = await prisma.communityPostAttachment.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CommunityPostAttachments and only return the `id`
+     * const communityPostAttachmentWithIdOnly = await prisma.communityPostAttachment.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CommunityPostAttachmentUpdateManyAndReturnArgs>(args: SelectSubset<T, CommunityPostAttachmentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityPostAttachmentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CommunityPostAttachment.
+     * @param {CommunityPostAttachmentUpsertArgs} args - Arguments to update or create a CommunityPostAttachment.
+     * @example
+     * // Update or create a CommunityPostAttachment
+     * const communityPostAttachment = await prisma.communityPostAttachment.upsert({
+     *   create: {
+     *     // ... data to create a CommunityPostAttachment
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CommunityPostAttachment we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CommunityPostAttachmentUpsertArgs>(args: SelectSubset<T, CommunityPostAttachmentUpsertArgs<ExtArgs>>): Prisma__CommunityPostAttachmentClient<$Result.GetResult<Prisma.$CommunityPostAttachmentPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CommunityPostAttachments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityPostAttachmentCountArgs} args - Arguments to filter CommunityPostAttachments to count.
+     * @example
+     * // Count the number of CommunityPostAttachments
+     * const count = await prisma.communityPostAttachment.count({
+     *   where: {
+     *     // ... the filter for the CommunityPostAttachments we want to count
+     *   }
+     * })
+    **/
+    count<T extends CommunityPostAttachmentCountArgs>(
+      args?: Subset<T, CommunityPostAttachmentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CommunityPostAttachmentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CommunityPostAttachment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityPostAttachmentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CommunityPostAttachmentAggregateArgs>(args: Subset<T, CommunityPostAttachmentAggregateArgs>): Prisma.PrismaPromise<GetCommunityPostAttachmentAggregateType<T>>
+
+    /**
+     * Group by CommunityPostAttachment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityPostAttachmentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CommunityPostAttachmentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CommunityPostAttachmentGroupByArgs['orderBy'] }
+        : { orderBy?: CommunityPostAttachmentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CommunityPostAttachmentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCommunityPostAttachmentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CommunityPostAttachment model
+   */
+  readonly fields: CommunityPostAttachmentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CommunityPostAttachment.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CommunityPostAttachmentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    post<T extends CommunityPostDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CommunityPostDefaultArgs<ExtArgs>>): Prisma__CommunityPostClient<$Result.GetResult<Prisma.$CommunityPostPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CommunityPostAttachment model
+   */
+  interface CommunityPostAttachmentFieldRefs {
+    readonly id: FieldRef<"CommunityPostAttachment", 'String'>
+    readonly post_id: FieldRef<"CommunityPostAttachment", 'String'>
+    readonly storage_key: FieldRef<"CommunityPostAttachment", 'String'>
+    readonly file_name: FieldRef<"CommunityPostAttachment", 'String'>
+    readonly mime_type: FieldRef<"CommunityPostAttachment", 'String'>
+    readonly file_size: FieldRef<"CommunityPostAttachment", 'Int'>
+    readonly width: FieldRef<"CommunityPostAttachment", 'Int'>
+    readonly height: FieldRef<"CommunityPostAttachment", 'Int'>
+    readonly alt_text: FieldRef<"CommunityPostAttachment", 'String'>
+    readonly thumbnail_key: FieldRef<"CommunityPostAttachment", 'String'>
+    readonly created_at: FieldRef<"CommunityPostAttachment", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CommunityPostAttachment findUnique
+   */
+  export type CommunityPostAttachmentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityPostAttachment
+     */
+    select?: CommunityPostAttachmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityPostAttachment
+     */
+    omit?: CommunityPostAttachmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityPostAttachmentInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityPostAttachment to fetch.
+     */
+    where: CommunityPostAttachmentWhereUniqueInput
+  }
+
+  /**
+   * CommunityPostAttachment findUniqueOrThrow
+   */
+  export type CommunityPostAttachmentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityPostAttachment
+     */
+    select?: CommunityPostAttachmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityPostAttachment
+     */
+    omit?: CommunityPostAttachmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityPostAttachmentInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityPostAttachment to fetch.
+     */
+    where: CommunityPostAttachmentWhereUniqueInput
+  }
+
+  /**
+   * CommunityPostAttachment findFirst
+   */
+  export type CommunityPostAttachmentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityPostAttachment
+     */
+    select?: CommunityPostAttachmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityPostAttachment
+     */
+    omit?: CommunityPostAttachmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityPostAttachmentInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityPostAttachment to fetch.
+     */
+    where?: CommunityPostAttachmentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityPostAttachments to fetch.
+     */
+    orderBy?: CommunityPostAttachmentOrderByWithRelationInput | CommunityPostAttachmentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CommunityPostAttachments.
+     */
+    cursor?: CommunityPostAttachmentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityPostAttachments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityPostAttachments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CommunityPostAttachments.
+     */
+    distinct?: CommunityPostAttachmentScalarFieldEnum | CommunityPostAttachmentScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityPostAttachment findFirstOrThrow
+   */
+  export type CommunityPostAttachmentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityPostAttachment
+     */
+    select?: CommunityPostAttachmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityPostAttachment
+     */
+    omit?: CommunityPostAttachmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityPostAttachmentInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityPostAttachment to fetch.
+     */
+    where?: CommunityPostAttachmentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityPostAttachments to fetch.
+     */
+    orderBy?: CommunityPostAttachmentOrderByWithRelationInput | CommunityPostAttachmentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CommunityPostAttachments.
+     */
+    cursor?: CommunityPostAttachmentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityPostAttachments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityPostAttachments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CommunityPostAttachments.
+     */
+    distinct?: CommunityPostAttachmentScalarFieldEnum | CommunityPostAttachmentScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityPostAttachment findMany
+   */
+  export type CommunityPostAttachmentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityPostAttachment
+     */
+    select?: CommunityPostAttachmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityPostAttachment
+     */
+    omit?: CommunityPostAttachmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityPostAttachmentInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunityPostAttachments to fetch.
+     */
+    where?: CommunityPostAttachmentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityPostAttachments to fetch.
+     */
+    orderBy?: CommunityPostAttachmentOrderByWithRelationInput | CommunityPostAttachmentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CommunityPostAttachments.
+     */
+    cursor?: CommunityPostAttachmentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityPostAttachments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityPostAttachments.
+     */
+    skip?: number
+    distinct?: CommunityPostAttachmentScalarFieldEnum | CommunityPostAttachmentScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityPostAttachment create
+   */
+  export type CommunityPostAttachmentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityPostAttachment
+     */
+    select?: CommunityPostAttachmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityPostAttachment
+     */
+    omit?: CommunityPostAttachmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityPostAttachmentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CommunityPostAttachment.
+     */
+    data: XOR<CommunityPostAttachmentCreateInput, CommunityPostAttachmentUncheckedCreateInput>
+  }
+
+  /**
+   * CommunityPostAttachment createMany
+   */
+  export type CommunityPostAttachmentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CommunityPostAttachments.
+     */
+    data: CommunityPostAttachmentCreateManyInput | CommunityPostAttachmentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CommunityPostAttachment createManyAndReturn
+   */
+  export type CommunityPostAttachmentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityPostAttachment
+     */
+    select?: CommunityPostAttachmentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityPostAttachment
+     */
+    omit?: CommunityPostAttachmentOmit<ExtArgs> | null
+    /**
+     * The data used to create many CommunityPostAttachments.
+     */
+    data: CommunityPostAttachmentCreateManyInput | CommunityPostAttachmentCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityPostAttachmentIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CommunityPostAttachment update
+   */
+  export type CommunityPostAttachmentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityPostAttachment
+     */
+    select?: CommunityPostAttachmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityPostAttachment
+     */
+    omit?: CommunityPostAttachmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityPostAttachmentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CommunityPostAttachment.
+     */
+    data: XOR<CommunityPostAttachmentUpdateInput, CommunityPostAttachmentUncheckedUpdateInput>
+    /**
+     * Choose, which CommunityPostAttachment to update.
+     */
+    where: CommunityPostAttachmentWhereUniqueInput
+  }
+
+  /**
+   * CommunityPostAttachment updateMany
+   */
+  export type CommunityPostAttachmentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CommunityPostAttachments.
+     */
+    data: XOR<CommunityPostAttachmentUpdateManyMutationInput, CommunityPostAttachmentUncheckedUpdateManyInput>
+    /**
+     * Filter which CommunityPostAttachments to update
+     */
+    where?: CommunityPostAttachmentWhereInput
+    /**
+     * Limit how many CommunityPostAttachments to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CommunityPostAttachment updateManyAndReturn
+   */
+  export type CommunityPostAttachmentUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityPostAttachment
+     */
+    select?: CommunityPostAttachmentSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityPostAttachment
+     */
+    omit?: CommunityPostAttachmentOmit<ExtArgs> | null
+    /**
+     * The data used to update CommunityPostAttachments.
+     */
+    data: XOR<CommunityPostAttachmentUpdateManyMutationInput, CommunityPostAttachmentUncheckedUpdateManyInput>
+    /**
+     * Filter which CommunityPostAttachments to update
+     */
+    where?: CommunityPostAttachmentWhereInput
+    /**
+     * Limit how many CommunityPostAttachments to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityPostAttachmentIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CommunityPostAttachment upsert
+   */
+  export type CommunityPostAttachmentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityPostAttachment
+     */
+    select?: CommunityPostAttachmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityPostAttachment
+     */
+    omit?: CommunityPostAttachmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityPostAttachmentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CommunityPostAttachment to update in case it exists.
+     */
+    where: CommunityPostAttachmentWhereUniqueInput
+    /**
+     * In case the CommunityPostAttachment found by the `where` argument doesn't exist, create a new CommunityPostAttachment with this data.
+     */
+    create: XOR<CommunityPostAttachmentCreateInput, CommunityPostAttachmentUncheckedCreateInput>
+    /**
+     * In case the CommunityPostAttachment was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CommunityPostAttachmentUpdateInput, CommunityPostAttachmentUncheckedUpdateInput>
+  }
+
+  /**
+   * CommunityPostAttachment delete
+   */
+  export type CommunityPostAttachmentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityPostAttachment
+     */
+    select?: CommunityPostAttachmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityPostAttachment
+     */
+    omit?: CommunityPostAttachmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityPostAttachmentInclude<ExtArgs> | null
+    /**
+     * Filter which CommunityPostAttachment to delete.
+     */
+    where: CommunityPostAttachmentWhereUniqueInput
+  }
+
+  /**
+   * CommunityPostAttachment deleteMany
+   */
+  export type CommunityPostAttachmentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CommunityPostAttachments to delete
+     */
+    where?: CommunityPostAttachmentWhereInput
+    /**
+     * Limit how many CommunityPostAttachments to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CommunityPostAttachment without action
+   */
+  export type CommunityPostAttachmentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityPostAttachment
+     */
+    select?: CommunityPostAttachmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityPostAttachment
+     */
+    omit?: CommunityPostAttachmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunityPostAttachmentInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CommunityPendingMedia
+   */
+
+  export type AggregateCommunityPendingMedia = {
+    _count: CommunityPendingMediaCountAggregateOutputType | null
+    _avg: CommunityPendingMediaAvgAggregateOutputType | null
+    _sum: CommunityPendingMediaSumAggregateOutputType | null
+    _min: CommunityPendingMediaMinAggregateOutputType | null
+    _max: CommunityPendingMediaMaxAggregateOutputType | null
+  }
+
+  export type CommunityPendingMediaAvgAggregateOutputType = {
+    file_size: number | null
+  }
+
+  export type CommunityPendingMediaSumAggregateOutputType = {
+    file_size: number | null
+  }
+
+  export type CommunityPendingMediaMinAggregateOutputType = {
+    id: string | null
+    user_id: string | null
+    storage_key: string | null
+    file_name: string | null
+    mime_type: string | null
+    file_size: number | null
+    alt_text: string | null
+    status: string | null
+    created_at: Date | null
+    expires_at: Date | null
+  }
+
+  export type CommunityPendingMediaMaxAggregateOutputType = {
+    id: string | null
+    user_id: string | null
+    storage_key: string | null
+    file_name: string | null
+    mime_type: string | null
+    file_size: number | null
+    alt_text: string | null
+    status: string | null
+    created_at: Date | null
+    expires_at: Date | null
+  }
+
+  export type CommunityPendingMediaCountAggregateOutputType = {
+    id: number
+    user_id: number
+    storage_key: number
+    file_name: number
+    mime_type: number
+    file_size: number
+    alt_text: number
+    status: number
+    created_at: number
+    expires_at: number
+    _all: number
+  }
+
+
+  export type CommunityPendingMediaAvgAggregateInputType = {
+    file_size?: true
+  }
+
+  export type CommunityPendingMediaSumAggregateInputType = {
+    file_size?: true
+  }
+
+  export type CommunityPendingMediaMinAggregateInputType = {
+    id?: true
+    user_id?: true
+    storage_key?: true
+    file_name?: true
+    mime_type?: true
+    file_size?: true
+    alt_text?: true
+    status?: true
+    created_at?: true
+    expires_at?: true
+  }
+
+  export type CommunityPendingMediaMaxAggregateInputType = {
+    id?: true
+    user_id?: true
+    storage_key?: true
+    file_name?: true
+    mime_type?: true
+    file_size?: true
+    alt_text?: true
+    status?: true
+    created_at?: true
+    expires_at?: true
+  }
+
+  export type CommunityPendingMediaCountAggregateInputType = {
+    id?: true
+    user_id?: true
+    storage_key?: true
+    file_name?: true
+    mime_type?: true
+    file_size?: true
+    alt_text?: true
+    status?: true
+    created_at?: true
+    expires_at?: true
+    _all?: true
+  }
+
+  export type CommunityPendingMediaAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CommunityPendingMedia to aggregate.
+     */
+    where?: CommunityPendingMediaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityPendingMedias to fetch.
+     */
+    orderBy?: CommunityPendingMediaOrderByWithRelationInput | CommunityPendingMediaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CommunityPendingMediaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityPendingMedias from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityPendingMedias.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CommunityPendingMedias
+    **/
+    _count?: true | CommunityPendingMediaCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CommunityPendingMediaAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CommunityPendingMediaSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CommunityPendingMediaMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CommunityPendingMediaMaxAggregateInputType
+  }
+
+  export type GetCommunityPendingMediaAggregateType<T extends CommunityPendingMediaAggregateArgs> = {
+        [P in keyof T & keyof AggregateCommunityPendingMedia]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCommunityPendingMedia[P]>
+      : GetScalarType<T[P], AggregateCommunityPendingMedia[P]>
+  }
+
+
+
+
+  export type CommunityPendingMediaGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommunityPendingMediaWhereInput
+    orderBy?: CommunityPendingMediaOrderByWithAggregationInput | CommunityPendingMediaOrderByWithAggregationInput[]
+    by: CommunityPendingMediaScalarFieldEnum[] | CommunityPendingMediaScalarFieldEnum
+    having?: CommunityPendingMediaScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CommunityPendingMediaCountAggregateInputType | true
+    _avg?: CommunityPendingMediaAvgAggregateInputType
+    _sum?: CommunityPendingMediaSumAggregateInputType
+    _min?: CommunityPendingMediaMinAggregateInputType
+    _max?: CommunityPendingMediaMaxAggregateInputType
+  }
+
+  export type CommunityPendingMediaGroupByOutputType = {
+    id: string
+    user_id: string
+    storage_key: string
+    file_name: string
+    mime_type: string
+    file_size: number
+    alt_text: string | null
+    status: string
+    created_at: Date
+    expires_at: Date
+    _count: CommunityPendingMediaCountAggregateOutputType | null
+    _avg: CommunityPendingMediaAvgAggregateOutputType | null
+    _sum: CommunityPendingMediaSumAggregateOutputType | null
+    _min: CommunityPendingMediaMinAggregateOutputType | null
+    _max: CommunityPendingMediaMaxAggregateOutputType | null
+  }
+
+  type GetCommunityPendingMediaGroupByPayload<T extends CommunityPendingMediaGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CommunityPendingMediaGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CommunityPendingMediaGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CommunityPendingMediaGroupByOutputType[P]>
+            : GetScalarType<T[P], CommunityPendingMediaGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CommunityPendingMediaSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    user_id?: boolean
+    storage_key?: boolean
+    file_name?: boolean
+    mime_type?: boolean
+    file_size?: boolean
+    alt_text?: boolean
+    status?: boolean
+    created_at?: boolean
+    expires_at?: boolean
+  }, ExtArgs["result"]["communityPendingMedia"]>
+
+  export type CommunityPendingMediaSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    user_id?: boolean
+    storage_key?: boolean
+    file_name?: boolean
+    mime_type?: boolean
+    file_size?: boolean
+    alt_text?: boolean
+    status?: boolean
+    created_at?: boolean
+    expires_at?: boolean
+  }, ExtArgs["result"]["communityPendingMedia"]>
+
+  export type CommunityPendingMediaSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    user_id?: boolean
+    storage_key?: boolean
+    file_name?: boolean
+    mime_type?: boolean
+    file_size?: boolean
+    alt_text?: boolean
+    status?: boolean
+    created_at?: boolean
+    expires_at?: boolean
+  }, ExtArgs["result"]["communityPendingMedia"]>
+
+  export type CommunityPendingMediaSelectScalar = {
+    id?: boolean
+    user_id?: boolean
+    storage_key?: boolean
+    file_name?: boolean
+    mime_type?: boolean
+    file_size?: boolean
+    alt_text?: boolean
+    status?: boolean
+    created_at?: boolean
+    expires_at?: boolean
+  }
+
+  export type CommunityPendingMediaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "user_id" | "storage_key" | "file_name" | "mime_type" | "file_size" | "alt_text" | "status" | "created_at" | "expires_at", ExtArgs["result"]["communityPendingMedia"]>
+
+  export type $CommunityPendingMediaPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CommunityPendingMedia"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      user_id: string
+      storage_key: string
+      file_name: string
+      mime_type: string
+      file_size: number
+      alt_text: string | null
+      status: string
+      created_at: Date
+      expires_at: Date
+    }, ExtArgs["result"]["communityPendingMedia"]>
+    composites: {}
+  }
+
+  type CommunityPendingMediaGetPayload<S extends boolean | null | undefined | CommunityPendingMediaDefaultArgs> = $Result.GetResult<Prisma.$CommunityPendingMediaPayload, S>
+
+  type CommunityPendingMediaCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CommunityPendingMediaFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CommunityPendingMediaCountAggregateInputType | true
+    }
+
+  export interface CommunityPendingMediaDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CommunityPendingMedia'], meta: { name: 'CommunityPendingMedia' } }
+    /**
+     * Find zero or one CommunityPendingMedia that matches the filter.
+     * @param {CommunityPendingMediaFindUniqueArgs} args - Arguments to find a CommunityPendingMedia
+     * @example
+     * // Get one CommunityPendingMedia
+     * const communityPendingMedia = await prisma.communityPendingMedia.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CommunityPendingMediaFindUniqueArgs>(args: SelectSubset<T, CommunityPendingMediaFindUniqueArgs<ExtArgs>>): Prisma__CommunityPendingMediaClient<$Result.GetResult<Prisma.$CommunityPendingMediaPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CommunityPendingMedia that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CommunityPendingMediaFindUniqueOrThrowArgs} args - Arguments to find a CommunityPendingMedia
+     * @example
+     * // Get one CommunityPendingMedia
+     * const communityPendingMedia = await prisma.communityPendingMedia.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CommunityPendingMediaFindUniqueOrThrowArgs>(args: SelectSubset<T, CommunityPendingMediaFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CommunityPendingMediaClient<$Result.GetResult<Prisma.$CommunityPendingMediaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CommunityPendingMedia that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityPendingMediaFindFirstArgs} args - Arguments to find a CommunityPendingMedia
+     * @example
+     * // Get one CommunityPendingMedia
+     * const communityPendingMedia = await prisma.communityPendingMedia.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CommunityPendingMediaFindFirstArgs>(args?: SelectSubset<T, CommunityPendingMediaFindFirstArgs<ExtArgs>>): Prisma__CommunityPendingMediaClient<$Result.GetResult<Prisma.$CommunityPendingMediaPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CommunityPendingMedia that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityPendingMediaFindFirstOrThrowArgs} args - Arguments to find a CommunityPendingMedia
+     * @example
+     * // Get one CommunityPendingMedia
+     * const communityPendingMedia = await prisma.communityPendingMedia.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CommunityPendingMediaFindFirstOrThrowArgs>(args?: SelectSubset<T, CommunityPendingMediaFindFirstOrThrowArgs<ExtArgs>>): Prisma__CommunityPendingMediaClient<$Result.GetResult<Prisma.$CommunityPendingMediaPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CommunityPendingMedias that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityPendingMediaFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CommunityPendingMedias
+     * const communityPendingMedias = await prisma.communityPendingMedia.findMany()
+     * 
+     * // Get first 10 CommunityPendingMedias
+     * const communityPendingMedias = await prisma.communityPendingMedia.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const communityPendingMediaWithIdOnly = await prisma.communityPendingMedia.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CommunityPendingMediaFindManyArgs>(args?: SelectSubset<T, CommunityPendingMediaFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityPendingMediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CommunityPendingMedia.
+     * @param {CommunityPendingMediaCreateArgs} args - Arguments to create a CommunityPendingMedia.
+     * @example
+     * // Create one CommunityPendingMedia
+     * const CommunityPendingMedia = await prisma.communityPendingMedia.create({
+     *   data: {
+     *     // ... data to create a CommunityPendingMedia
+     *   }
+     * })
+     * 
+     */
+    create<T extends CommunityPendingMediaCreateArgs>(args: SelectSubset<T, CommunityPendingMediaCreateArgs<ExtArgs>>): Prisma__CommunityPendingMediaClient<$Result.GetResult<Prisma.$CommunityPendingMediaPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CommunityPendingMedias.
+     * @param {CommunityPendingMediaCreateManyArgs} args - Arguments to create many CommunityPendingMedias.
+     * @example
+     * // Create many CommunityPendingMedias
+     * const communityPendingMedia = await prisma.communityPendingMedia.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CommunityPendingMediaCreateManyArgs>(args?: SelectSubset<T, CommunityPendingMediaCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CommunityPendingMedias and returns the data saved in the database.
+     * @param {CommunityPendingMediaCreateManyAndReturnArgs} args - Arguments to create many CommunityPendingMedias.
+     * @example
+     * // Create many CommunityPendingMedias
+     * const communityPendingMedia = await prisma.communityPendingMedia.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CommunityPendingMedias and only return the `id`
+     * const communityPendingMediaWithIdOnly = await prisma.communityPendingMedia.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CommunityPendingMediaCreateManyAndReturnArgs>(args?: SelectSubset<T, CommunityPendingMediaCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityPendingMediaPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CommunityPendingMedia.
+     * @param {CommunityPendingMediaDeleteArgs} args - Arguments to delete one CommunityPendingMedia.
+     * @example
+     * // Delete one CommunityPendingMedia
+     * const CommunityPendingMedia = await prisma.communityPendingMedia.delete({
+     *   where: {
+     *     // ... filter to delete one CommunityPendingMedia
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CommunityPendingMediaDeleteArgs>(args: SelectSubset<T, CommunityPendingMediaDeleteArgs<ExtArgs>>): Prisma__CommunityPendingMediaClient<$Result.GetResult<Prisma.$CommunityPendingMediaPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CommunityPendingMedia.
+     * @param {CommunityPendingMediaUpdateArgs} args - Arguments to update one CommunityPendingMedia.
+     * @example
+     * // Update one CommunityPendingMedia
+     * const communityPendingMedia = await prisma.communityPendingMedia.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CommunityPendingMediaUpdateArgs>(args: SelectSubset<T, CommunityPendingMediaUpdateArgs<ExtArgs>>): Prisma__CommunityPendingMediaClient<$Result.GetResult<Prisma.$CommunityPendingMediaPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CommunityPendingMedias.
+     * @param {CommunityPendingMediaDeleteManyArgs} args - Arguments to filter CommunityPendingMedias to delete.
+     * @example
+     * // Delete a few CommunityPendingMedias
+     * const { count } = await prisma.communityPendingMedia.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CommunityPendingMediaDeleteManyArgs>(args?: SelectSubset<T, CommunityPendingMediaDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CommunityPendingMedias.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityPendingMediaUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CommunityPendingMedias
+     * const communityPendingMedia = await prisma.communityPendingMedia.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CommunityPendingMediaUpdateManyArgs>(args: SelectSubset<T, CommunityPendingMediaUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CommunityPendingMedias and returns the data updated in the database.
+     * @param {CommunityPendingMediaUpdateManyAndReturnArgs} args - Arguments to update many CommunityPendingMedias.
+     * @example
+     * // Update many CommunityPendingMedias
+     * const communityPendingMedia = await prisma.communityPendingMedia.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CommunityPendingMedias and only return the `id`
+     * const communityPendingMediaWithIdOnly = await prisma.communityPendingMedia.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CommunityPendingMediaUpdateManyAndReturnArgs>(args: SelectSubset<T, CommunityPendingMediaUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityPendingMediaPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CommunityPendingMedia.
+     * @param {CommunityPendingMediaUpsertArgs} args - Arguments to update or create a CommunityPendingMedia.
+     * @example
+     * // Update or create a CommunityPendingMedia
+     * const communityPendingMedia = await prisma.communityPendingMedia.upsert({
+     *   create: {
+     *     // ... data to create a CommunityPendingMedia
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CommunityPendingMedia we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CommunityPendingMediaUpsertArgs>(args: SelectSubset<T, CommunityPendingMediaUpsertArgs<ExtArgs>>): Prisma__CommunityPendingMediaClient<$Result.GetResult<Prisma.$CommunityPendingMediaPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CommunityPendingMedias.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityPendingMediaCountArgs} args - Arguments to filter CommunityPendingMedias to count.
+     * @example
+     * // Count the number of CommunityPendingMedias
+     * const count = await prisma.communityPendingMedia.count({
+     *   where: {
+     *     // ... the filter for the CommunityPendingMedias we want to count
+     *   }
+     * })
+    **/
+    count<T extends CommunityPendingMediaCountArgs>(
+      args?: Subset<T, CommunityPendingMediaCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CommunityPendingMediaCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CommunityPendingMedia.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityPendingMediaAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CommunityPendingMediaAggregateArgs>(args: Subset<T, CommunityPendingMediaAggregateArgs>): Prisma.PrismaPromise<GetCommunityPendingMediaAggregateType<T>>
+
+    /**
+     * Group by CommunityPendingMedia.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommunityPendingMediaGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CommunityPendingMediaGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CommunityPendingMediaGroupByArgs['orderBy'] }
+        : { orderBy?: CommunityPendingMediaGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CommunityPendingMediaGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCommunityPendingMediaGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CommunityPendingMedia model
+   */
+  readonly fields: CommunityPendingMediaFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CommunityPendingMedia.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CommunityPendingMediaClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CommunityPendingMedia model
+   */
+  interface CommunityPendingMediaFieldRefs {
+    readonly id: FieldRef<"CommunityPendingMedia", 'String'>
+    readonly user_id: FieldRef<"CommunityPendingMedia", 'String'>
+    readonly storage_key: FieldRef<"CommunityPendingMedia", 'String'>
+    readonly file_name: FieldRef<"CommunityPendingMedia", 'String'>
+    readonly mime_type: FieldRef<"CommunityPendingMedia", 'String'>
+    readonly file_size: FieldRef<"CommunityPendingMedia", 'Int'>
+    readonly alt_text: FieldRef<"CommunityPendingMedia", 'String'>
+    readonly status: FieldRef<"CommunityPendingMedia", 'String'>
+    readonly created_at: FieldRef<"CommunityPendingMedia", 'DateTime'>
+    readonly expires_at: FieldRef<"CommunityPendingMedia", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CommunityPendingMedia findUnique
+   */
+  export type CommunityPendingMediaFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityPendingMedia
+     */
+    select?: CommunityPendingMediaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityPendingMedia
+     */
+    omit?: CommunityPendingMediaOmit<ExtArgs> | null
+    /**
+     * Filter, which CommunityPendingMedia to fetch.
+     */
+    where: CommunityPendingMediaWhereUniqueInput
+  }
+
+  /**
+   * CommunityPendingMedia findUniqueOrThrow
+   */
+  export type CommunityPendingMediaFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityPendingMedia
+     */
+    select?: CommunityPendingMediaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityPendingMedia
+     */
+    omit?: CommunityPendingMediaOmit<ExtArgs> | null
+    /**
+     * Filter, which CommunityPendingMedia to fetch.
+     */
+    where: CommunityPendingMediaWhereUniqueInput
+  }
+
+  /**
+   * CommunityPendingMedia findFirst
+   */
+  export type CommunityPendingMediaFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityPendingMedia
+     */
+    select?: CommunityPendingMediaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityPendingMedia
+     */
+    omit?: CommunityPendingMediaOmit<ExtArgs> | null
+    /**
+     * Filter, which CommunityPendingMedia to fetch.
+     */
+    where?: CommunityPendingMediaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityPendingMedias to fetch.
+     */
+    orderBy?: CommunityPendingMediaOrderByWithRelationInput | CommunityPendingMediaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CommunityPendingMedias.
+     */
+    cursor?: CommunityPendingMediaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityPendingMedias from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityPendingMedias.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CommunityPendingMedias.
+     */
+    distinct?: CommunityPendingMediaScalarFieldEnum | CommunityPendingMediaScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityPendingMedia findFirstOrThrow
+   */
+  export type CommunityPendingMediaFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityPendingMedia
+     */
+    select?: CommunityPendingMediaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityPendingMedia
+     */
+    omit?: CommunityPendingMediaOmit<ExtArgs> | null
+    /**
+     * Filter, which CommunityPendingMedia to fetch.
+     */
+    where?: CommunityPendingMediaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityPendingMedias to fetch.
+     */
+    orderBy?: CommunityPendingMediaOrderByWithRelationInput | CommunityPendingMediaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CommunityPendingMedias.
+     */
+    cursor?: CommunityPendingMediaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityPendingMedias from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityPendingMedias.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CommunityPendingMedias.
+     */
+    distinct?: CommunityPendingMediaScalarFieldEnum | CommunityPendingMediaScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityPendingMedia findMany
+   */
+  export type CommunityPendingMediaFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityPendingMedia
+     */
+    select?: CommunityPendingMediaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityPendingMedia
+     */
+    omit?: CommunityPendingMediaOmit<ExtArgs> | null
+    /**
+     * Filter, which CommunityPendingMedias to fetch.
+     */
+    where?: CommunityPendingMediaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommunityPendingMedias to fetch.
+     */
+    orderBy?: CommunityPendingMediaOrderByWithRelationInput | CommunityPendingMediaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CommunityPendingMedias.
+     */
+    cursor?: CommunityPendingMediaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommunityPendingMedias from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommunityPendingMedias.
+     */
+    skip?: number
+    distinct?: CommunityPendingMediaScalarFieldEnum | CommunityPendingMediaScalarFieldEnum[]
+  }
+
+  /**
+   * CommunityPendingMedia create
+   */
+  export type CommunityPendingMediaCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityPendingMedia
+     */
+    select?: CommunityPendingMediaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityPendingMedia
+     */
+    omit?: CommunityPendingMediaOmit<ExtArgs> | null
+    /**
+     * The data needed to create a CommunityPendingMedia.
+     */
+    data: XOR<CommunityPendingMediaCreateInput, CommunityPendingMediaUncheckedCreateInput>
+  }
+
+  /**
+   * CommunityPendingMedia createMany
+   */
+  export type CommunityPendingMediaCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CommunityPendingMedias.
+     */
+    data: CommunityPendingMediaCreateManyInput | CommunityPendingMediaCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CommunityPendingMedia createManyAndReturn
+   */
+  export type CommunityPendingMediaCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityPendingMedia
+     */
+    select?: CommunityPendingMediaSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityPendingMedia
+     */
+    omit?: CommunityPendingMediaOmit<ExtArgs> | null
+    /**
+     * The data used to create many CommunityPendingMedias.
+     */
+    data: CommunityPendingMediaCreateManyInput | CommunityPendingMediaCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CommunityPendingMedia update
+   */
+  export type CommunityPendingMediaUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityPendingMedia
+     */
+    select?: CommunityPendingMediaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityPendingMedia
+     */
+    omit?: CommunityPendingMediaOmit<ExtArgs> | null
+    /**
+     * The data needed to update a CommunityPendingMedia.
+     */
+    data: XOR<CommunityPendingMediaUpdateInput, CommunityPendingMediaUncheckedUpdateInput>
+    /**
+     * Choose, which CommunityPendingMedia to update.
+     */
+    where: CommunityPendingMediaWhereUniqueInput
+  }
+
+  /**
+   * CommunityPendingMedia updateMany
+   */
+  export type CommunityPendingMediaUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CommunityPendingMedias.
+     */
+    data: XOR<CommunityPendingMediaUpdateManyMutationInput, CommunityPendingMediaUncheckedUpdateManyInput>
+    /**
+     * Filter which CommunityPendingMedias to update
+     */
+    where?: CommunityPendingMediaWhereInput
+    /**
+     * Limit how many CommunityPendingMedias to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CommunityPendingMedia updateManyAndReturn
+   */
+  export type CommunityPendingMediaUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityPendingMedia
+     */
+    select?: CommunityPendingMediaSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityPendingMedia
+     */
+    omit?: CommunityPendingMediaOmit<ExtArgs> | null
+    /**
+     * The data used to update CommunityPendingMedias.
+     */
+    data: XOR<CommunityPendingMediaUpdateManyMutationInput, CommunityPendingMediaUncheckedUpdateManyInput>
+    /**
+     * Filter which CommunityPendingMedias to update
+     */
+    where?: CommunityPendingMediaWhereInput
+    /**
+     * Limit how many CommunityPendingMedias to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CommunityPendingMedia upsert
+   */
+  export type CommunityPendingMediaUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityPendingMedia
+     */
+    select?: CommunityPendingMediaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityPendingMedia
+     */
+    omit?: CommunityPendingMediaOmit<ExtArgs> | null
+    /**
+     * The filter to search for the CommunityPendingMedia to update in case it exists.
+     */
+    where: CommunityPendingMediaWhereUniqueInput
+    /**
+     * In case the CommunityPendingMedia found by the `where` argument doesn't exist, create a new CommunityPendingMedia with this data.
+     */
+    create: XOR<CommunityPendingMediaCreateInput, CommunityPendingMediaUncheckedCreateInput>
+    /**
+     * In case the CommunityPendingMedia was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CommunityPendingMediaUpdateInput, CommunityPendingMediaUncheckedUpdateInput>
+  }
+
+  /**
+   * CommunityPendingMedia delete
+   */
+  export type CommunityPendingMediaDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityPendingMedia
+     */
+    select?: CommunityPendingMediaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityPendingMedia
+     */
+    omit?: CommunityPendingMediaOmit<ExtArgs> | null
+    /**
+     * Filter which CommunityPendingMedia to delete.
+     */
+    where: CommunityPendingMediaWhereUniqueInput
+  }
+
+  /**
+   * CommunityPendingMedia deleteMany
+   */
+  export type CommunityPendingMediaDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CommunityPendingMedias to delete
+     */
+    where?: CommunityPendingMediaWhereInput
+    /**
+     * Limit how many CommunityPendingMedias to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CommunityPendingMedia without action
+   */
+  export type CommunityPendingMediaDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunityPendingMedia
+     */
+    select?: CommunityPendingMediaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CommunityPendingMedia
+     */
+    omit?: CommunityPendingMediaOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Model CommunityPostComment
    */
 
@@ -30455,6 +33063,7 @@ export namespace Prisma {
     user_id: string | null
     content: string | null
     status: string | null
+    edited_at: Date | null
     created_at: Date | null
     updated_at: Date | null
   }
@@ -30465,6 +33074,7 @@ export namespace Prisma {
     user_id: string | null
     content: string | null
     status: string | null
+    edited_at: Date | null
     created_at: Date | null
     updated_at: Date | null
   }
@@ -30475,6 +33085,7 @@ export namespace Prisma {
     user_id: number
     content: number
     status: number
+    edited_at: number
     created_at: number
     updated_at: number
     _all: number
@@ -30487,6 +33098,7 @@ export namespace Prisma {
     user_id?: true
     content?: true
     status?: true
+    edited_at?: true
     created_at?: true
     updated_at?: true
   }
@@ -30497,6 +33109,7 @@ export namespace Prisma {
     user_id?: true
     content?: true
     status?: true
+    edited_at?: true
     created_at?: true
     updated_at?: true
   }
@@ -30507,6 +33120,7 @@ export namespace Prisma {
     user_id?: true
     content?: true
     status?: true
+    edited_at?: true
     created_at?: true
     updated_at?: true
     _all?: true
@@ -30590,6 +33204,7 @@ export namespace Prisma {
     user_id: string
     content: string
     status: string
+    edited_at: Date | null
     created_at: Date
     updated_at: Date
     _count: CommunityPostCommentCountAggregateOutputType | null
@@ -30617,6 +33232,7 @@ export namespace Prisma {
     user_id?: boolean
     content?: boolean
     status?: boolean
+    edited_at?: boolean
     created_at?: boolean
     updated_at?: boolean
     post?: boolean | CommunityPostDefaultArgs<ExtArgs>
@@ -30629,6 +33245,7 @@ export namespace Prisma {
     user_id?: boolean
     content?: boolean
     status?: boolean
+    edited_at?: boolean
     created_at?: boolean
     updated_at?: boolean
     post?: boolean | CommunityPostDefaultArgs<ExtArgs>
@@ -30641,6 +33258,7 @@ export namespace Prisma {
     user_id?: boolean
     content?: boolean
     status?: boolean
+    edited_at?: boolean
     created_at?: boolean
     updated_at?: boolean
     post?: boolean | CommunityPostDefaultArgs<ExtArgs>
@@ -30653,11 +33271,12 @@ export namespace Prisma {
     user_id?: boolean
     content?: boolean
     status?: boolean
+    edited_at?: boolean
     created_at?: boolean
     updated_at?: boolean
   }
 
-  export type CommunityPostCommentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "post_id" | "user_id" | "content" | "status" | "created_at" | "updated_at", ExtArgs["result"]["communityPostComment"]>
+  export type CommunityPostCommentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "post_id" | "user_id" | "content" | "status" | "edited_at" | "created_at" | "updated_at", ExtArgs["result"]["communityPostComment"]>
   export type CommunityPostCommentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     post?: boolean | CommunityPostDefaultArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -30683,6 +33302,7 @@ export namespace Prisma {
       user_id: string
       content: string
       status: string
+      edited_at: Date | null
       created_at: Date
       updated_at: Date
     }, ExtArgs["result"]["communityPostComment"]>
@@ -31115,6 +33735,7 @@ export namespace Prisma {
     readonly user_id: FieldRef<"CommunityPostComment", 'String'>
     readonly content: FieldRef<"CommunityPostComment", 'String'>
     readonly status: FieldRef<"CommunityPostComment", 'String'>
+    readonly edited_at: FieldRef<"CommunityPostComment", 'DateTime'>
     readonly created_at: FieldRef<"CommunityPostComment", 'DateTime'>
     readonly updated_at: FieldRef<"CommunityPostComment", 'DateTime'>
   }
@@ -52129,6 +54750,1040 @@ export namespace Prisma {
 
 
   /**
+   * Model SupportInquiry
+   */
+
+  export type AggregateSupportInquiry = {
+    _count: SupportInquiryCountAggregateOutputType | null
+    _min: SupportInquiryMinAggregateOutputType | null
+    _max: SupportInquiryMaxAggregateOutputType | null
+  }
+
+  export type SupportInquiryMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    email: string | null
+    subject: string | null
+    message: string | null
+    status: string | null
+    ip_address: string | null
+    created_at: Date | null
+  }
+
+  export type SupportInquiryMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    email: string | null
+    subject: string | null
+    message: string | null
+    status: string | null
+    ip_address: string | null
+    created_at: Date | null
+  }
+
+  export type SupportInquiryCountAggregateOutputType = {
+    id: number
+    name: number
+    email: number
+    subject: number
+    message: number
+    status: number
+    ip_address: number
+    created_at: number
+    _all: number
+  }
+
+
+  export type SupportInquiryMinAggregateInputType = {
+    id?: true
+    name?: true
+    email?: true
+    subject?: true
+    message?: true
+    status?: true
+    ip_address?: true
+    created_at?: true
+  }
+
+  export type SupportInquiryMaxAggregateInputType = {
+    id?: true
+    name?: true
+    email?: true
+    subject?: true
+    message?: true
+    status?: true
+    ip_address?: true
+    created_at?: true
+  }
+
+  export type SupportInquiryCountAggregateInputType = {
+    id?: true
+    name?: true
+    email?: true
+    subject?: true
+    message?: true
+    status?: true
+    ip_address?: true
+    created_at?: true
+    _all?: true
+  }
+
+  export type SupportInquiryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SupportInquiry to aggregate.
+     */
+    where?: SupportInquiryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupportInquiries to fetch.
+     */
+    orderBy?: SupportInquiryOrderByWithRelationInput | SupportInquiryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SupportInquiryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupportInquiries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupportInquiries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SupportInquiries
+    **/
+    _count?: true | SupportInquiryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SupportInquiryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SupportInquiryMaxAggregateInputType
+  }
+
+  export type GetSupportInquiryAggregateType<T extends SupportInquiryAggregateArgs> = {
+        [P in keyof T & keyof AggregateSupportInquiry]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSupportInquiry[P]>
+      : GetScalarType<T[P], AggregateSupportInquiry[P]>
+  }
+
+
+
+
+  export type SupportInquiryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SupportInquiryWhereInput
+    orderBy?: SupportInquiryOrderByWithAggregationInput | SupportInquiryOrderByWithAggregationInput[]
+    by: SupportInquiryScalarFieldEnum[] | SupportInquiryScalarFieldEnum
+    having?: SupportInquiryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SupportInquiryCountAggregateInputType | true
+    _min?: SupportInquiryMinAggregateInputType
+    _max?: SupportInquiryMaxAggregateInputType
+  }
+
+  export type SupportInquiryGroupByOutputType = {
+    id: string
+    name: string
+    email: string
+    subject: string
+    message: string
+    status: string
+    ip_address: string | null
+    created_at: Date
+    _count: SupportInquiryCountAggregateOutputType | null
+    _min: SupportInquiryMinAggregateOutputType | null
+    _max: SupportInquiryMaxAggregateOutputType | null
+  }
+
+  type GetSupportInquiryGroupByPayload<T extends SupportInquiryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SupportInquiryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SupportInquiryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SupportInquiryGroupByOutputType[P]>
+            : GetScalarType<T[P], SupportInquiryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SupportInquirySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    email?: boolean
+    subject?: boolean
+    message?: boolean
+    status?: boolean
+    ip_address?: boolean
+    created_at?: boolean
+  }, ExtArgs["result"]["supportInquiry"]>
+
+  export type SupportInquirySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    email?: boolean
+    subject?: boolean
+    message?: boolean
+    status?: boolean
+    ip_address?: boolean
+    created_at?: boolean
+  }, ExtArgs["result"]["supportInquiry"]>
+
+  export type SupportInquirySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    email?: boolean
+    subject?: boolean
+    message?: boolean
+    status?: boolean
+    ip_address?: boolean
+    created_at?: boolean
+  }, ExtArgs["result"]["supportInquiry"]>
+
+  export type SupportInquirySelectScalar = {
+    id?: boolean
+    name?: boolean
+    email?: boolean
+    subject?: boolean
+    message?: boolean
+    status?: boolean
+    ip_address?: boolean
+    created_at?: boolean
+  }
+
+  export type SupportInquiryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "subject" | "message" | "status" | "ip_address" | "created_at", ExtArgs["result"]["supportInquiry"]>
+
+  export type $SupportInquiryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SupportInquiry"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      email: string
+      subject: string
+      message: string
+      status: string
+      ip_address: string | null
+      created_at: Date
+    }, ExtArgs["result"]["supportInquiry"]>
+    composites: {}
+  }
+
+  type SupportInquiryGetPayload<S extends boolean | null | undefined | SupportInquiryDefaultArgs> = $Result.GetResult<Prisma.$SupportInquiryPayload, S>
+
+  type SupportInquiryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SupportInquiryFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SupportInquiryCountAggregateInputType | true
+    }
+
+  export interface SupportInquiryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SupportInquiry'], meta: { name: 'SupportInquiry' } }
+    /**
+     * Find zero or one SupportInquiry that matches the filter.
+     * @param {SupportInquiryFindUniqueArgs} args - Arguments to find a SupportInquiry
+     * @example
+     * // Get one SupportInquiry
+     * const supportInquiry = await prisma.supportInquiry.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SupportInquiryFindUniqueArgs>(args: SelectSubset<T, SupportInquiryFindUniqueArgs<ExtArgs>>): Prisma__SupportInquiryClient<$Result.GetResult<Prisma.$SupportInquiryPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SupportInquiry that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SupportInquiryFindUniqueOrThrowArgs} args - Arguments to find a SupportInquiry
+     * @example
+     * // Get one SupportInquiry
+     * const supportInquiry = await prisma.supportInquiry.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SupportInquiryFindUniqueOrThrowArgs>(args: SelectSubset<T, SupportInquiryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SupportInquiryClient<$Result.GetResult<Prisma.$SupportInquiryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SupportInquiry that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupportInquiryFindFirstArgs} args - Arguments to find a SupportInquiry
+     * @example
+     * // Get one SupportInquiry
+     * const supportInquiry = await prisma.supportInquiry.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SupportInquiryFindFirstArgs>(args?: SelectSubset<T, SupportInquiryFindFirstArgs<ExtArgs>>): Prisma__SupportInquiryClient<$Result.GetResult<Prisma.$SupportInquiryPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SupportInquiry that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupportInquiryFindFirstOrThrowArgs} args - Arguments to find a SupportInquiry
+     * @example
+     * // Get one SupportInquiry
+     * const supportInquiry = await prisma.supportInquiry.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SupportInquiryFindFirstOrThrowArgs>(args?: SelectSubset<T, SupportInquiryFindFirstOrThrowArgs<ExtArgs>>): Prisma__SupportInquiryClient<$Result.GetResult<Prisma.$SupportInquiryPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SupportInquiries that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupportInquiryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SupportInquiries
+     * const supportInquiries = await prisma.supportInquiry.findMany()
+     * 
+     * // Get first 10 SupportInquiries
+     * const supportInquiries = await prisma.supportInquiry.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const supportInquiryWithIdOnly = await prisma.supportInquiry.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SupportInquiryFindManyArgs>(args?: SelectSubset<T, SupportInquiryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupportInquiryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SupportInquiry.
+     * @param {SupportInquiryCreateArgs} args - Arguments to create a SupportInquiry.
+     * @example
+     * // Create one SupportInquiry
+     * const SupportInquiry = await prisma.supportInquiry.create({
+     *   data: {
+     *     // ... data to create a SupportInquiry
+     *   }
+     * })
+     * 
+     */
+    create<T extends SupportInquiryCreateArgs>(args: SelectSubset<T, SupportInquiryCreateArgs<ExtArgs>>): Prisma__SupportInquiryClient<$Result.GetResult<Prisma.$SupportInquiryPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SupportInquiries.
+     * @param {SupportInquiryCreateManyArgs} args - Arguments to create many SupportInquiries.
+     * @example
+     * // Create many SupportInquiries
+     * const supportInquiry = await prisma.supportInquiry.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SupportInquiryCreateManyArgs>(args?: SelectSubset<T, SupportInquiryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SupportInquiries and returns the data saved in the database.
+     * @param {SupportInquiryCreateManyAndReturnArgs} args - Arguments to create many SupportInquiries.
+     * @example
+     * // Create many SupportInquiries
+     * const supportInquiry = await prisma.supportInquiry.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SupportInquiries and only return the `id`
+     * const supportInquiryWithIdOnly = await prisma.supportInquiry.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SupportInquiryCreateManyAndReturnArgs>(args?: SelectSubset<T, SupportInquiryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupportInquiryPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SupportInquiry.
+     * @param {SupportInquiryDeleteArgs} args - Arguments to delete one SupportInquiry.
+     * @example
+     * // Delete one SupportInquiry
+     * const SupportInquiry = await prisma.supportInquiry.delete({
+     *   where: {
+     *     // ... filter to delete one SupportInquiry
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SupportInquiryDeleteArgs>(args: SelectSubset<T, SupportInquiryDeleteArgs<ExtArgs>>): Prisma__SupportInquiryClient<$Result.GetResult<Prisma.$SupportInquiryPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SupportInquiry.
+     * @param {SupportInquiryUpdateArgs} args - Arguments to update one SupportInquiry.
+     * @example
+     * // Update one SupportInquiry
+     * const supportInquiry = await prisma.supportInquiry.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SupportInquiryUpdateArgs>(args: SelectSubset<T, SupportInquiryUpdateArgs<ExtArgs>>): Prisma__SupportInquiryClient<$Result.GetResult<Prisma.$SupportInquiryPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SupportInquiries.
+     * @param {SupportInquiryDeleteManyArgs} args - Arguments to filter SupportInquiries to delete.
+     * @example
+     * // Delete a few SupportInquiries
+     * const { count } = await prisma.supportInquiry.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SupportInquiryDeleteManyArgs>(args?: SelectSubset<T, SupportInquiryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SupportInquiries.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupportInquiryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SupportInquiries
+     * const supportInquiry = await prisma.supportInquiry.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SupportInquiryUpdateManyArgs>(args: SelectSubset<T, SupportInquiryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SupportInquiries and returns the data updated in the database.
+     * @param {SupportInquiryUpdateManyAndReturnArgs} args - Arguments to update many SupportInquiries.
+     * @example
+     * // Update many SupportInquiries
+     * const supportInquiry = await prisma.supportInquiry.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SupportInquiries and only return the `id`
+     * const supportInquiryWithIdOnly = await prisma.supportInquiry.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SupportInquiryUpdateManyAndReturnArgs>(args: SelectSubset<T, SupportInquiryUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupportInquiryPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SupportInquiry.
+     * @param {SupportInquiryUpsertArgs} args - Arguments to update or create a SupportInquiry.
+     * @example
+     * // Update or create a SupportInquiry
+     * const supportInquiry = await prisma.supportInquiry.upsert({
+     *   create: {
+     *     // ... data to create a SupportInquiry
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SupportInquiry we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SupportInquiryUpsertArgs>(args: SelectSubset<T, SupportInquiryUpsertArgs<ExtArgs>>): Prisma__SupportInquiryClient<$Result.GetResult<Prisma.$SupportInquiryPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SupportInquiries.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupportInquiryCountArgs} args - Arguments to filter SupportInquiries to count.
+     * @example
+     * // Count the number of SupportInquiries
+     * const count = await prisma.supportInquiry.count({
+     *   where: {
+     *     // ... the filter for the SupportInquiries we want to count
+     *   }
+     * })
+    **/
+    count<T extends SupportInquiryCountArgs>(
+      args?: Subset<T, SupportInquiryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SupportInquiryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SupportInquiry.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupportInquiryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SupportInquiryAggregateArgs>(args: Subset<T, SupportInquiryAggregateArgs>): Prisma.PrismaPromise<GetSupportInquiryAggregateType<T>>
+
+    /**
+     * Group by SupportInquiry.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupportInquiryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SupportInquiryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SupportInquiryGroupByArgs['orderBy'] }
+        : { orderBy?: SupportInquiryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SupportInquiryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSupportInquiryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SupportInquiry model
+   */
+  readonly fields: SupportInquiryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SupportInquiry.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SupportInquiryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SupportInquiry model
+   */
+  interface SupportInquiryFieldRefs {
+    readonly id: FieldRef<"SupportInquiry", 'String'>
+    readonly name: FieldRef<"SupportInquiry", 'String'>
+    readonly email: FieldRef<"SupportInquiry", 'String'>
+    readonly subject: FieldRef<"SupportInquiry", 'String'>
+    readonly message: FieldRef<"SupportInquiry", 'String'>
+    readonly status: FieldRef<"SupportInquiry", 'String'>
+    readonly ip_address: FieldRef<"SupportInquiry", 'String'>
+    readonly created_at: FieldRef<"SupportInquiry", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SupportInquiry findUnique
+   */
+  export type SupportInquiryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportInquiry
+     */
+    select?: SupportInquirySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportInquiry
+     */
+    omit?: SupportInquiryOmit<ExtArgs> | null
+    /**
+     * Filter, which SupportInquiry to fetch.
+     */
+    where: SupportInquiryWhereUniqueInput
+  }
+
+  /**
+   * SupportInquiry findUniqueOrThrow
+   */
+  export type SupportInquiryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportInquiry
+     */
+    select?: SupportInquirySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportInquiry
+     */
+    omit?: SupportInquiryOmit<ExtArgs> | null
+    /**
+     * Filter, which SupportInquiry to fetch.
+     */
+    where: SupportInquiryWhereUniqueInput
+  }
+
+  /**
+   * SupportInquiry findFirst
+   */
+  export type SupportInquiryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportInquiry
+     */
+    select?: SupportInquirySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportInquiry
+     */
+    omit?: SupportInquiryOmit<ExtArgs> | null
+    /**
+     * Filter, which SupportInquiry to fetch.
+     */
+    where?: SupportInquiryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupportInquiries to fetch.
+     */
+    orderBy?: SupportInquiryOrderByWithRelationInput | SupportInquiryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SupportInquiries.
+     */
+    cursor?: SupportInquiryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupportInquiries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupportInquiries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SupportInquiries.
+     */
+    distinct?: SupportInquiryScalarFieldEnum | SupportInquiryScalarFieldEnum[]
+  }
+
+  /**
+   * SupportInquiry findFirstOrThrow
+   */
+  export type SupportInquiryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportInquiry
+     */
+    select?: SupportInquirySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportInquiry
+     */
+    omit?: SupportInquiryOmit<ExtArgs> | null
+    /**
+     * Filter, which SupportInquiry to fetch.
+     */
+    where?: SupportInquiryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupportInquiries to fetch.
+     */
+    orderBy?: SupportInquiryOrderByWithRelationInput | SupportInquiryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SupportInquiries.
+     */
+    cursor?: SupportInquiryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupportInquiries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupportInquiries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SupportInquiries.
+     */
+    distinct?: SupportInquiryScalarFieldEnum | SupportInquiryScalarFieldEnum[]
+  }
+
+  /**
+   * SupportInquiry findMany
+   */
+  export type SupportInquiryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportInquiry
+     */
+    select?: SupportInquirySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportInquiry
+     */
+    omit?: SupportInquiryOmit<ExtArgs> | null
+    /**
+     * Filter, which SupportInquiries to fetch.
+     */
+    where?: SupportInquiryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupportInquiries to fetch.
+     */
+    orderBy?: SupportInquiryOrderByWithRelationInput | SupportInquiryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SupportInquiries.
+     */
+    cursor?: SupportInquiryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupportInquiries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupportInquiries.
+     */
+    skip?: number
+    distinct?: SupportInquiryScalarFieldEnum | SupportInquiryScalarFieldEnum[]
+  }
+
+  /**
+   * SupportInquiry create
+   */
+  export type SupportInquiryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportInquiry
+     */
+    select?: SupportInquirySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportInquiry
+     */
+    omit?: SupportInquiryOmit<ExtArgs> | null
+    /**
+     * The data needed to create a SupportInquiry.
+     */
+    data: XOR<SupportInquiryCreateInput, SupportInquiryUncheckedCreateInput>
+  }
+
+  /**
+   * SupportInquiry createMany
+   */
+  export type SupportInquiryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SupportInquiries.
+     */
+    data: SupportInquiryCreateManyInput | SupportInquiryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SupportInquiry createManyAndReturn
+   */
+  export type SupportInquiryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportInquiry
+     */
+    select?: SupportInquirySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportInquiry
+     */
+    omit?: SupportInquiryOmit<ExtArgs> | null
+    /**
+     * The data used to create many SupportInquiries.
+     */
+    data: SupportInquiryCreateManyInput | SupportInquiryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SupportInquiry update
+   */
+  export type SupportInquiryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportInquiry
+     */
+    select?: SupportInquirySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportInquiry
+     */
+    omit?: SupportInquiryOmit<ExtArgs> | null
+    /**
+     * The data needed to update a SupportInquiry.
+     */
+    data: XOR<SupportInquiryUpdateInput, SupportInquiryUncheckedUpdateInput>
+    /**
+     * Choose, which SupportInquiry to update.
+     */
+    where: SupportInquiryWhereUniqueInput
+  }
+
+  /**
+   * SupportInquiry updateMany
+   */
+  export type SupportInquiryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SupportInquiries.
+     */
+    data: XOR<SupportInquiryUpdateManyMutationInput, SupportInquiryUncheckedUpdateManyInput>
+    /**
+     * Filter which SupportInquiries to update
+     */
+    where?: SupportInquiryWhereInput
+    /**
+     * Limit how many SupportInquiries to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SupportInquiry updateManyAndReturn
+   */
+  export type SupportInquiryUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportInquiry
+     */
+    select?: SupportInquirySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportInquiry
+     */
+    omit?: SupportInquiryOmit<ExtArgs> | null
+    /**
+     * The data used to update SupportInquiries.
+     */
+    data: XOR<SupportInquiryUpdateManyMutationInput, SupportInquiryUncheckedUpdateManyInput>
+    /**
+     * Filter which SupportInquiries to update
+     */
+    where?: SupportInquiryWhereInput
+    /**
+     * Limit how many SupportInquiries to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SupportInquiry upsert
+   */
+  export type SupportInquiryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportInquiry
+     */
+    select?: SupportInquirySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportInquiry
+     */
+    omit?: SupportInquiryOmit<ExtArgs> | null
+    /**
+     * The filter to search for the SupportInquiry to update in case it exists.
+     */
+    where: SupportInquiryWhereUniqueInput
+    /**
+     * In case the SupportInquiry found by the `where` argument doesn't exist, create a new SupportInquiry with this data.
+     */
+    create: XOR<SupportInquiryCreateInput, SupportInquiryUncheckedCreateInput>
+    /**
+     * In case the SupportInquiry was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SupportInquiryUpdateInput, SupportInquiryUncheckedUpdateInput>
+  }
+
+  /**
+   * SupportInquiry delete
+   */
+  export type SupportInquiryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportInquiry
+     */
+    select?: SupportInquirySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportInquiry
+     */
+    omit?: SupportInquiryOmit<ExtArgs> | null
+    /**
+     * Filter which SupportInquiry to delete.
+     */
+    where: SupportInquiryWhereUniqueInput
+  }
+
+  /**
+   * SupportInquiry deleteMany
+   */
+  export type SupportInquiryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SupportInquiries to delete
+     */
+    where?: SupportInquiryWhereInput
+    /**
+     * Limit how many SupportInquiries to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SupportInquiry without action
+   */
+  export type SupportInquiryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportInquiry
+     */
+    select?: SupportInquirySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportInquiry
+     */
+    omit?: SupportInquiryOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -52492,11 +56147,46 @@ export namespace Prisma {
     pinned_by_id: 'pinned_by_id',
     support_count: 'support_count',
     comment_count: 'comment_count',
+    audience: 'audience',
+    edited_at: 'edited_at',
     created_at: 'created_at',
     updated_at: 'updated_at'
   };
 
   export type CommunityPostScalarFieldEnum = (typeof CommunityPostScalarFieldEnum)[keyof typeof CommunityPostScalarFieldEnum]
+
+
+  export const CommunityPostAttachmentScalarFieldEnum: {
+    id: 'id',
+    post_id: 'post_id',
+    storage_key: 'storage_key',
+    file_name: 'file_name',
+    mime_type: 'mime_type',
+    file_size: 'file_size',
+    width: 'width',
+    height: 'height',
+    alt_text: 'alt_text',
+    thumbnail_key: 'thumbnail_key',
+    created_at: 'created_at'
+  };
+
+  export type CommunityPostAttachmentScalarFieldEnum = (typeof CommunityPostAttachmentScalarFieldEnum)[keyof typeof CommunityPostAttachmentScalarFieldEnum]
+
+
+  export const CommunityPendingMediaScalarFieldEnum: {
+    id: 'id',
+    user_id: 'user_id',
+    storage_key: 'storage_key',
+    file_name: 'file_name',
+    mime_type: 'mime_type',
+    file_size: 'file_size',
+    alt_text: 'alt_text',
+    status: 'status',
+    created_at: 'created_at',
+    expires_at: 'expires_at'
+  };
+
+  export type CommunityPendingMediaScalarFieldEnum = (typeof CommunityPendingMediaScalarFieldEnum)[keyof typeof CommunityPendingMediaScalarFieldEnum]
 
 
   export const CommunityPostCommentScalarFieldEnum: {
@@ -52505,6 +56195,7 @@ export namespace Prisma {
     user_id: 'user_id',
     content: 'content',
     status: 'status',
+    edited_at: 'edited_at',
     created_at: 'created_at',
     updated_at: 'updated_at'
   };
@@ -52813,6 +56504,20 @@ export namespace Prisma {
   };
 
   export type AdminAuditLogScalarFieldEnum = (typeof AdminAuditLogScalarFieldEnum)[keyof typeof AdminAuditLogScalarFieldEnum]
+
+
+  export const SupportInquiryScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    email: 'email',
+    subject: 'subject',
+    message: 'message',
+    status: 'status',
+    ip_address: 'ip_address',
+    created_at: 'created_at'
+  };
+
+  export type SupportInquiryScalarFieldEnum = (typeof SupportInquiryScalarFieldEnum)[keyof typeof SupportInquiryScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -54975,6 +58680,8 @@ export namespace Prisma {
     pinned_by_id?: StringNullableFilter<"CommunityPost"> | string | null
     support_count?: IntFilter<"CommunityPost"> | number
     comment_count?: IntFilter<"CommunityPost"> | number
+    audience?: StringFilter<"CommunityPost"> | string
+    edited_at?: DateTimeNullableFilter<"CommunityPost"> | Date | string | null
     created_at?: DateTimeFilter<"CommunityPost"> | Date | string
     updated_at?: DateTimeFilter<"CommunityPost"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -54982,6 +58689,7 @@ export namespace Prisma {
     comments?: CommunityPostCommentListRelationFilter
     reactions?: CommunityPostReactionListRelationFilter
     bookmarks?: CommunityPostBookmarkListRelationFilter
+    attachments?: CommunityPostAttachmentListRelationFilter
   }
 
   export type CommunityPostOrderByWithRelationInput = {
@@ -55008,6 +58716,8 @@ export namespace Prisma {
     pinned_by_id?: SortOrderInput | SortOrder
     support_count?: SortOrder
     comment_count?: SortOrder
+    audience?: SortOrder
+    edited_at?: SortOrderInput | SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
     user?: UserOrderByWithRelationInput
@@ -55015,6 +58725,7 @@ export namespace Prisma {
     comments?: CommunityPostCommentOrderByRelationAggregateInput
     reactions?: CommunityPostReactionOrderByRelationAggregateInput
     bookmarks?: CommunityPostBookmarkOrderByRelationAggregateInput
+    attachments?: CommunityPostAttachmentOrderByRelationAggregateInput
   }
 
   export type CommunityPostWhereUniqueInput = Prisma.AtLeast<{
@@ -55044,6 +58755,8 @@ export namespace Prisma {
     pinned_by_id?: StringNullableFilter<"CommunityPost"> | string | null
     support_count?: IntFilter<"CommunityPost"> | number
     comment_count?: IntFilter<"CommunityPost"> | number
+    audience?: StringFilter<"CommunityPost"> | string
+    edited_at?: DateTimeNullableFilter<"CommunityPost"> | Date | string | null
     created_at?: DateTimeFilter<"CommunityPost"> | Date | string
     updated_at?: DateTimeFilter<"CommunityPost"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -55051,6 +58764,7 @@ export namespace Prisma {
     comments?: CommunityPostCommentListRelationFilter
     reactions?: CommunityPostReactionListRelationFilter
     bookmarks?: CommunityPostBookmarkListRelationFilter
+    attachments?: CommunityPostAttachmentListRelationFilter
   }, "id">
 
   export type CommunityPostOrderByWithAggregationInput = {
@@ -55077,6 +58791,8 @@ export namespace Prisma {
     pinned_by_id?: SortOrderInput | SortOrder
     support_count?: SortOrder
     comment_count?: SortOrder
+    audience?: SortOrder
+    edited_at?: SortOrderInput | SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
     _count?: CommunityPostCountOrderByAggregateInput
@@ -55113,8 +58829,176 @@ export namespace Prisma {
     pinned_by_id?: StringNullableWithAggregatesFilter<"CommunityPost"> | string | null
     support_count?: IntWithAggregatesFilter<"CommunityPost"> | number
     comment_count?: IntWithAggregatesFilter<"CommunityPost"> | number
+    audience?: StringWithAggregatesFilter<"CommunityPost"> | string
+    edited_at?: DateTimeNullableWithAggregatesFilter<"CommunityPost"> | Date | string | null
     created_at?: DateTimeWithAggregatesFilter<"CommunityPost"> | Date | string
     updated_at?: DateTimeWithAggregatesFilter<"CommunityPost"> | Date | string
+  }
+
+  export type CommunityPostAttachmentWhereInput = {
+    AND?: CommunityPostAttachmentWhereInput | CommunityPostAttachmentWhereInput[]
+    OR?: CommunityPostAttachmentWhereInput[]
+    NOT?: CommunityPostAttachmentWhereInput | CommunityPostAttachmentWhereInput[]
+    id?: StringFilter<"CommunityPostAttachment"> | string
+    post_id?: StringFilter<"CommunityPostAttachment"> | string
+    storage_key?: StringFilter<"CommunityPostAttachment"> | string
+    file_name?: StringFilter<"CommunityPostAttachment"> | string
+    mime_type?: StringFilter<"CommunityPostAttachment"> | string
+    file_size?: IntFilter<"CommunityPostAttachment"> | number
+    width?: IntNullableFilter<"CommunityPostAttachment"> | number | null
+    height?: IntNullableFilter<"CommunityPostAttachment"> | number | null
+    alt_text?: StringNullableFilter<"CommunityPostAttachment"> | string | null
+    thumbnail_key?: StringNullableFilter<"CommunityPostAttachment"> | string | null
+    created_at?: DateTimeFilter<"CommunityPostAttachment"> | Date | string
+    post?: XOR<CommunityPostScalarRelationFilter, CommunityPostWhereInput>
+  }
+
+  export type CommunityPostAttachmentOrderByWithRelationInput = {
+    id?: SortOrder
+    post_id?: SortOrder
+    storage_key?: SortOrder
+    file_name?: SortOrder
+    mime_type?: SortOrder
+    file_size?: SortOrder
+    width?: SortOrderInput | SortOrder
+    height?: SortOrderInput | SortOrder
+    alt_text?: SortOrderInput | SortOrder
+    thumbnail_key?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    post?: CommunityPostOrderByWithRelationInput
+  }
+
+  export type CommunityPostAttachmentWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: CommunityPostAttachmentWhereInput | CommunityPostAttachmentWhereInput[]
+    OR?: CommunityPostAttachmentWhereInput[]
+    NOT?: CommunityPostAttachmentWhereInput | CommunityPostAttachmentWhereInput[]
+    post_id?: StringFilter<"CommunityPostAttachment"> | string
+    storage_key?: StringFilter<"CommunityPostAttachment"> | string
+    file_name?: StringFilter<"CommunityPostAttachment"> | string
+    mime_type?: StringFilter<"CommunityPostAttachment"> | string
+    file_size?: IntFilter<"CommunityPostAttachment"> | number
+    width?: IntNullableFilter<"CommunityPostAttachment"> | number | null
+    height?: IntNullableFilter<"CommunityPostAttachment"> | number | null
+    alt_text?: StringNullableFilter<"CommunityPostAttachment"> | string | null
+    thumbnail_key?: StringNullableFilter<"CommunityPostAttachment"> | string | null
+    created_at?: DateTimeFilter<"CommunityPostAttachment"> | Date | string
+    post?: XOR<CommunityPostScalarRelationFilter, CommunityPostWhereInput>
+  }, "id">
+
+  export type CommunityPostAttachmentOrderByWithAggregationInput = {
+    id?: SortOrder
+    post_id?: SortOrder
+    storage_key?: SortOrder
+    file_name?: SortOrder
+    mime_type?: SortOrder
+    file_size?: SortOrder
+    width?: SortOrderInput | SortOrder
+    height?: SortOrderInput | SortOrder
+    alt_text?: SortOrderInput | SortOrder
+    thumbnail_key?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    _count?: CommunityPostAttachmentCountOrderByAggregateInput
+    _avg?: CommunityPostAttachmentAvgOrderByAggregateInput
+    _max?: CommunityPostAttachmentMaxOrderByAggregateInput
+    _min?: CommunityPostAttachmentMinOrderByAggregateInput
+    _sum?: CommunityPostAttachmentSumOrderByAggregateInput
+  }
+
+  export type CommunityPostAttachmentScalarWhereWithAggregatesInput = {
+    AND?: CommunityPostAttachmentScalarWhereWithAggregatesInput | CommunityPostAttachmentScalarWhereWithAggregatesInput[]
+    OR?: CommunityPostAttachmentScalarWhereWithAggregatesInput[]
+    NOT?: CommunityPostAttachmentScalarWhereWithAggregatesInput | CommunityPostAttachmentScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CommunityPostAttachment"> | string
+    post_id?: StringWithAggregatesFilter<"CommunityPostAttachment"> | string
+    storage_key?: StringWithAggregatesFilter<"CommunityPostAttachment"> | string
+    file_name?: StringWithAggregatesFilter<"CommunityPostAttachment"> | string
+    mime_type?: StringWithAggregatesFilter<"CommunityPostAttachment"> | string
+    file_size?: IntWithAggregatesFilter<"CommunityPostAttachment"> | number
+    width?: IntNullableWithAggregatesFilter<"CommunityPostAttachment"> | number | null
+    height?: IntNullableWithAggregatesFilter<"CommunityPostAttachment"> | number | null
+    alt_text?: StringNullableWithAggregatesFilter<"CommunityPostAttachment"> | string | null
+    thumbnail_key?: StringNullableWithAggregatesFilter<"CommunityPostAttachment"> | string | null
+    created_at?: DateTimeWithAggregatesFilter<"CommunityPostAttachment"> | Date | string
+  }
+
+  export type CommunityPendingMediaWhereInput = {
+    AND?: CommunityPendingMediaWhereInput | CommunityPendingMediaWhereInput[]
+    OR?: CommunityPendingMediaWhereInput[]
+    NOT?: CommunityPendingMediaWhereInput | CommunityPendingMediaWhereInput[]
+    id?: StringFilter<"CommunityPendingMedia"> | string
+    user_id?: StringFilter<"CommunityPendingMedia"> | string
+    storage_key?: StringFilter<"CommunityPendingMedia"> | string
+    file_name?: StringFilter<"CommunityPendingMedia"> | string
+    mime_type?: StringFilter<"CommunityPendingMedia"> | string
+    file_size?: IntFilter<"CommunityPendingMedia"> | number
+    alt_text?: StringNullableFilter<"CommunityPendingMedia"> | string | null
+    status?: StringFilter<"CommunityPendingMedia"> | string
+    created_at?: DateTimeFilter<"CommunityPendingMedia"> | Date | string
+    expires_at?: DateTimeFilter<"CommunityPendingMedia"> | Date | string
+  }
+
+  export type CommunityPendingMediaOrderByWithRelationInput = {
+    id?: SortOrder
+    user_id?: SortOrder
+    storage_key?: SortOrder
+    file_name?: SortOrder
+    mime_type?: SortOrder
+    file_size?: SortOrder
+    alt_text?: SortOrderInput | SortOrder
+    status?: SortOrder
+    created_at?: SortOrder
+    expires_at?: SortOrder
+  }
+
+  export type CommunityPendingMediaWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: CommunityPendingMediaWhereInput | CommunityPendingMediaWhereInput[]
+    OR?: CommunityPendingMediaWhereInput[]
+    NOT?: CommunityPendingMediaWhereInput | CommunityPendingMediaWhereInput[]
+    user_id?: StringFilter<"CommunityPendingMedia"> | string
+    storage_key?: StringFilter<"CommunityPendingMedia"> | string
+    file_name?: StringFilter<"CommunityPendingMedia"> | string
+    mime_type?: StringFilter<"CommunityPendingMedia"> | string
+    file_size?: IntFilter<"CommunityPendingMedia"> | number
+    alt_text?: StringNullableFilter<"CommunityPendingMedia"> | string | null
+    status?: StringFilter<"CommunityPendingMedia"> | string
+    created_at?: DateTimeFilter<"CommunityPendingMedia"> | Date | string
+    expires_at?: DateTimeFilter<"CommunityPendingMedia"> | Date | string
+  }, "id">
+
+  export type CommunityPendingMediaOrderByWithAggregationInput = {
+    id?: SortOrder
+    user_id?: SortOrder
+    storage_key?: SortOrder
+    file_name?: SortOrder
+    mime_type?: SortOrder
+    file_size?: SortOrder
+    alt_text?: SortOrderInput | SortOrder
+    status?: SortOrder
+    created_at?: SortOrder
+    expires_at?: SortOrder
+    _count?: CommunityPendingMediaCountOrderByAggregateInput
+    _avg?: CommunityPendingMediaAvgOrderByAggregateInput
+    _max?: CommunityPendingMediaMaxOrderByAggregateInput
+    _min?: CommunityPendingMediaMinOrderByAggregateInput
+    _sum?: CommunityPendingMediaSumOrderByAggregateInput
+  }
+
+  export type CommunityPendingMediaScalarWhereWithAggregatesInput = {
+    AND?: CommunityPendingMediaScalarWhereWithAggregatesInput | CommunityPendingMediaScalarWhereWithAggregatesInput[]
+    OR?: CommunityPendingMediaScalarWhereWithAggregatesInput[]
+    NOT?: CommunityPendingMediaScalarWhereWithAggregatesInput | CommunityPendingMediaScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CommunityPendingMedia"> | string
+    user_id?: StringWithAggregatesFilter<"CommunityPendingMedia"> | string
+    storage_key?: StringWithAggregatesFilter<"CommunityPendingMedia"> | string
+    file_name?: StringWithAggregatesFilter<"CommunityPendingMedia"> | string
+    mime_type?: StringWithAggregatesFilter<"CommunityPendingMedia"> | string
+    file_size?: IntWithAggregatesFilter<"CommunityPendingMedia"> | number
+    alt_text?: StringNullableWithAggregatesFilter<"CommunityPendingMedia"> | string | null
+    status?: StringWithAggregatesFilter<"CommunityPendingMedia"> | string
+    created_at?: DateTimeWithAggregatesFilter<"CommunityPendingMedia"> | Date | string
+    expires_at?: DateTimeWithAggregatesFilter<"CommunityPendingMedia"> | Date | string
   }
 
   export type CommunityPostCommentWhereInput = {
@@ -55126,6 +59010,7 @@ export namespace Prisma {
     user_id?: StringFilter<"CommunityPostComment"> | string
     content?: StringFilter<"CommunityPostComment"> | string
     status?: StringFilter<"CommunityPostComment"> | string
+    edited_at?: DateTimeNullableFilter<"CommunityPostComment"> | Date | string | null
     created_at?: DateTimeFilter<"CommunityPostComment"> | Date | string
     updated_at?: DateTimeFilter<"CommunityPostComment"> | Date | string
     post?: XOR<CommunityPostScalarRelationFilter, CommunityPostWhereInput>
@@ -55138,6 +59023,7 @@ export namespace Prisma {
     user_id?: SortOrder
     content?: SortOrder
     status?: SortOrder
+    edited_at?: SortOrderInput | SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
     post?: CommunityPostOrderByWithRelationInput
@@ -55153,6 +59039,7 @@ export namespace Prisma {
     user_id?: StringFilter<"CommunityPostComment"> | string
     content?: StringFilter<"CommunityPostComment"> | string
     status?: StringFilter<"CommunityPostComment"> | string
+    edited_at?: DateTimeNullableFilter<"CommunityPostComment"> | Date | string | null
     created_at?: DateTimeFilter<"CommunityPostComment"> | Date | string
     updated_at?: DateTimeFilter<"CommunityPostComment"> | Date | string
     post?: XOR<CommunityPostScalarRelationFilter, CommunityPostWhereInput>
@@ -55165,6 +59052,7 @@ export namespace Prisma {
     user_id?: SortOrder
     content?: SortOrder
     status?: SortOrder
+    edited_at?: SortOrderInput | SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
     _count?: CommunityPostCommentCountOrderByAggregateInput
@@ -55181,6 +59069,7 @@ export namespace Prisma {
     user_id?: StringWithAggregatesFilter<"CommunityPostComment"> | string
     content?: StringWithAggregatesFilter<"CommunityPostComment"> | string
     status?: StringWithAggregatesFilter<"CommunityPostComment"> | string
+    edited_at?: DateTimeNullableWithAggregatesFilter<"CommunityPostComment"> | Date | string | null
     created_at?: DateTimeWithAggregatesFilter<"CommunityPostComment"> | Date | string
     updated_at?: DateTimeWithAggregatesFilter<"CommunityPostComment"> | Date | string
   }
@@ -56738,6 +60627,73 @@ export namespace Prisma {
     details_json?: JsonNullableWithAggregatesFilter<"AdminAuditLog">
     ip_address?: StringNullableWithAggregatesFilter<"AdminAuditLog"> | string | null
     created_at?: DateTimeWithAggregatesFilter<"AdminAuditLog"> | Date | string
+  }
+
+  export type SupportInquiryWhereInput = {
+    AND?: SupportInquiryWhereInput | SupportInquiryWhereInput[]
+    OR?: SupportInquiryWhereInput[]
+    NOT?: SupportInquiryWhereInput | SupportInquiryWhereInput[]
+    id?: StringFilter<"SupportInquiry"> | string
+    name?: StringFilter<"SupportInquiry"> | string
+    email?: StringFilter<"SupportInquiry"> | string
+    subject?: StringFilter<"SupportInquiry"> | string
+    message?: StringFilter<"SupportInquiry"> | string
+    status?: StringFilter<"SupportInquiry"> | string
+    ip_address?: StringNullableFilter<"SupportInquiry"> | string | null
+    created_at?: DateTimeFilter<"SupportInquiry"> | Date | string
+  }
+
+  export type SupportInquiryOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    subject?: SortOrder
+    message?: SortOrder
+    status?: SortOrder
+    ip_address?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+  }
+
+  export type SupportInquiryWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SupportInquiryWhereInput | SupportInquiryWhereInput[]
+    OR?: SupportInquiryWhereInput[]
+    NOT?: SupportInquiryWhereInput | SupportInquiryWhereInput[]
+    name?: StringFilter<"SupportInquiry"> | string
+    email?: StringFilter<"SupportInquiry"> | string
+    subject?: StringFilter<"SupportInquiry"> | string
+    message?: StringFilter<"SupportInquiry"> | string
+    status?: StringFilter<"SupportInquiry"> | string
+    ip_address?: StringNullableFilter<"SupportInquiry"> | string | null
+    created_at?: DateTimeFilter<"SupportInquiry"> | Date | string
+  }, "id">
+
+  export type SupportInquiryOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    subject?: SortOrder
+    message?: SortOrder
+    status?: SortOrder
+    ip_address?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    _count?: SupportInquiryCountOrderByAggregateInput
+    _max?: SupportInquiryMaxOrderByAggregateInput
+    _min?: SupportInquiryMinOrderByAggregateInput
+  }
+
+  export type SupportInquiryScalarWhereWithAggregatesInput = {
+    AND?: SupportInquiryScalarWhereWithAggregatesInput | SupportInquiryScalarWhereWithAggregatesInput[]
+    OR?: SupportInquiryScalarWhereWithAggregatesInput[]
+    NOT?: SupportInquiryScalarWhereWithAggregatesInput | SupportInquiryScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SupportInquiry"> | string
+    name?: StringWithAggregatesFilter<"SupportInquiry"> | string
+    email?: StringWithAggregatesFilter<"SupportInquiry"> | string
+    subject?: StringWithAggregatesFilter<"SupportInquiry"> | string
+    message?: StringWithAggregatesFilter<"SupportInquiry"> | string
+    status?: StringWithAggregatesFilter<"SupportInquiry"> | string
+    ip_address?: StringNullableWithAggregatesFilter<"SupportInquiry"> | string | null
+    created_at?: DateTimeWithAggregatesFilter<"SupportInquiry"> | Date | string
   }
 
   export type UserCreateInput = {
@@ -58764,6 +62720,8 @@ export namespace Prisma {
     pinned_by_id?: string | null
     support_count?: number
     comment_count?: number
+    audience?: string
+    edited_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
     user: UserCreateNestedOneWithoutCommunity_postsInput
@@ -58771,6 +62729,7 @@ export namespace Prisma {
     comments?: CommunityPostCommentCreateNestedManyWithoutPostInput
     reactions?: CommunityPostReactionCreateNestedManyWithoutPostInput
     bookmarks?: CommunityPostBookmarkCreateNestedManyWithoutPostInput
+    attachments?: CommunityPostAttachmentCreateNestedManyWithoutPostInput
   }
 
   export type CommunityPostUncheckedCreateInput = {
@@ -58797,11 +62756,14 @@ export namespace Prisma {
     pinned_by_id?: string | null
     support_count?: number
     comment_count?: number
+    audience?: string
+    edited_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
     comments?: CommunityPostCommentUncheckedCreateNestedManyWithoutPostInput
     reactions?: CommunityPostReactionUncheckedCreateNestedManyWithoutPostInput
     bookmarks?: CommunityPostBookmarkUncheckedCreateNestedManyWithoutPostInput
+    attachments?: CommunityPostAttachmentUncheckedCreateNestedManyWithoutPostInput
   }
 
   export type CommunityPostUpdateInput = {
@@ -58826,6 +62788,8 @@ export namespace Prisma {
     pinned_by_id?: NullableStringFieldUpdateOperationsInput | string | null
     support_count?: IntFieldUpdateOperationsInput | number
     comment_count?: IntFieldUpdateOperationsInput | number
+    audience?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutCommunity_postsNestedInput
@@ -58833,6 +62797,7 @@ export namespace Prisma {
     comments?: CommunityPostCommentUpdateManyWithoutPostNestedInput
     reactions?: CommunityPostReactionUpdateManyWithoutPostNestedInput
     bookmarks?: CommunityPostBookmarkUpdateManyWithoutPostNestedInput
+    attachments?: CommunityPostAttachmentUpdateManyWithoutPostNestedInput
   }
 
   export type CommunityPostUncheckedUpdateInput = {
@@ -58859,11 +62824,14 @@ export namespace Prisma {
     pinned_by_id?: NullableStringFieldUpdateOperationsInput | string | null
     support_count?: IntFieldUpdateOperationsInput | number
     comment_count?: IntFieldUpdateOperationsInput | number
+    audience?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     comments?: CommunityPostCommentUncheckedUpdateManyWithoutPostNestedInput
     reactions?: CommunityPostReactionUncheckedUpdateManyWithoutPostNestedInput
     bookmarks?: CommunityPostBookmarkUncheckedUpdateManyWithoutPostNestedInput
+    attachments?: CommunityPostAttachmentUncheckedUpdateManyWithoutPostNestedInput
   }
 
   export type CommunityPostCreateManyInput = {
@@ -58890,6 +62858,8 @@ export namespace Prisma {
     pinned_by_id?: string | null
     support_count?: number
     comment_count?: number
+    audience?: string
+    edited_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
   }
@@ -58916,6 +62886,8 @@ export namespace Prisma {
     pinned_by_id?: NullableStringFieldUpdateOperationsInput | string | null
     support_count?: IntFieldUpdateOperationsInput | number
     comment_count?: IntFieldUpdateOperationsInput | number
+    audience?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -58944,14 +62916,205 @@ export namespace Prisma {
     pinned_by_id?: NullableStringFieldUpdateOperationsInput | string | null
     support_count?: IntFieldUpdateOperationsInput | number
     comment_count?: IntFieldUpdateOperationsInput | number
+    audience?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityPostAttachmentCreateInput = {
+    id?: string
+    storage_key: string
+    file_name: string
+    mime_type: string
+    file_size: number
+    width?: number | null
+    height?: number | null
+    alt_text?: string | null
+    thumbnail_key?: string | null
+    created_at?: Date | string
+    post: CommunityPostCreateNestedOneWithoutAttachmentsInput
+  }
+
+  export type CommunityPostAttachmentUncheckedCreateInput = {
+    id?: string
+    post_id: string
+    storage_key: string
+    file_name: string
+    mime_type: string
+    file_size: number
+    width?: number | null
+    height?: number | null
+    alt_text?: string | null
+    thumbnail_key?: string | null
+    created_at?: Date | string
+  }
+
+  export type CommunityPostAttachmentUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storage_key?: StringFieldUpdateOperationsInput | string
+    file_name?: StringFieldUpdateOperationsInput | string
+    mime_type?: StringFieldUpdateOperationsInput | string
+    file_size?: IntFieldUpdateOperationsInput | number
+    width?: NullableIntFieldUpdateOperationsInput | number | null
+    height?: NullableIntFieldUpdateOperationsInput | number | null
+    alt_text?: NullableStringFieldUpdateOperationsInput | string | null
+    thumbnail_key?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    post?: CommunityPostUpdateOneRequiredWithoutAttachmentsNestedInput
+  }
+
+  export type CommunityPostAttachmentUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    post_id?: StringFieldUpdateOperationsInput | string
+    storage_key?: StringFieldUpdateOperationsInput | string
+    file_name?: StringFieldUpdateOperationsInput | string
+    mime_type?: StringFieldUpdateOperationsInput | string
+    file_size?: IntFieldUpdateOperationsInput | number
+    width?: NullableIntFieldUpdateOperationsInput | number | null
+    height?: NullableIntFieldUpdateOperationsInput | number | null
+    alt_text?: NullableStringFieldUpdateOperationsInput | string | null
+    thumbnail_key?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityPostAttachmentCreateManyInput = {
+    id?: string
+    post_id: string
+    storage_key: string
+    file_name: string
+    mime_type: string
+    file_size: number
+    width?: number | null
+    height?: number | null
+    alt_text?: string | null
+    thumbnail_key?: string | null
+    created_at?: Date | string
+  }
+
+  export type CommunityPostAttachmentUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storage_key?: StringFieldUpdateOperationsInput | string
+    file_name?: StringFieldUpdateOperationsInput | string
+    mime_type?: StringFieldUpdateOperationsInput | string
+    file_size?: IntFieldUpdateOperationsInput | number
+    width?: NullableIntFieldUpdateOperationsInput | number | null
+    height?: NullableIntFieldUpdateOperationsInput | number | null
+    alt_text?: NullableStringFieldUpdateOperationsInput | string | null
+    thumbnail_key?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityPostAttachmentUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    post_id?: StringFieldUpdateOperationsInput | string
+    storage_key?: StringFieldUpdateOperationsInput | string
+    file_name?: StringFieldUpdateOperationsInput | string
+    mime_type?: StringFieldUpdateOperationsInput | string
+    file_size?: IntFieldUpdateOperationsInput | number
+    width?: NullableIntFieldUpdateOperationsInput | number | null
+    height?: NullableIntFieldUpdateOperationsInput | number | null
+    alt_text?: NullableStringFieldUpdateOperationsInput | string | null
+    thumbnail_key?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityPendingMediaCreateInput = {
+    id?: string
+    user_id: string
+    storage_key: string
+    file_name: string
+    mime_type: string
+    file_size: number
+    alt_text?: string | null
+    status?: string
+    created_at?: Date | string
+    expires_at: Date | string
+  }
+
+  export type CommunityPendingMediaUncheckedCreateInput = {
+    id?: string
+    user_id: string
+    storage_key: string
+    file_name: string
+    mime_type: string
+    file_size: number
+    alt_text?: string | null
+    status?: string
+    created_at?: Date | string
+    expires_at: Date | string
+  }
+
+  export type CommunityPendingMediaUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    storage_key?: StringFieldUpdateOperationsInput | string
+    file_name?: StringFieldUpdateOperationsInput | string
+    mime_type?: StringFieldUpdateOperationsInput | string
+    file_size?: IntFieldUpdateOperationsInput | number
+    alt_text?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    expires_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityPendingMediaUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    storage_key?: StringFieldUpdateOperationsInput | string
+    file_name?: StringFieldUpdateOperationsInput | string
+    mime_type?: StringFieldUpdateOperationsInput | string
+    file_size?: IntFieldUpdateOperationsInput | number
+    alt_text?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    expires_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityPendingMediaCreateManyInput = {
+    id?: string
+    user_id: string
+    storage_key: string
+    file_name: string
+    mime_type: string
+    file_size: number
+    alt_text?: string | null
+    status?: string
+    created_at?: Date | string
+    expires_at: Date | string
+  }
+
+  export type CommunityPendingMediaUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    storage_key?: StringFieldUpdateOperationsInput | string
+    file_name?: StringFieldUpdateOperationsInput | string
+    mime_type?: StringFieldUpdateOperationsInput | string
+    file_size?: IntFieldUpdateOperationsInput | number
+    alt_text?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    expires_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityPendingMediaUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    storage_key?: StringFieldUpdateOperationsInput | string
+    file_name?: StringFieldUpdateOperationsInput | string
+    mime_type?: StringFieldUpdateOperationsInput | string
+    file_size?: IntFieldUpdateOperationsInput | number
+    alt_text?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    expires_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type CommunityPostCommentCreateInput = {
     id?: string
     content: string
     status?: string
+    edited_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
     post: CommunityPostCreateNestedOneWithoutCommentsInput
@@ -58964,6 +63127,7 @@ export namespace Prisma {
     user_id: string
     content: string
     status?: string
+    edited_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
   }
@@ -58972,6 +63136,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     post?: CommunityPostUpdateOneRequiredWithoutCommentsNestedInput
@@ -58984,6 +63149,7 @@ export namespace Prisma {
     user_id?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -58994,6 +63160,7 @@ export namespace Prisma {
     user_id: string
     content: string
     status?: string
+    edited_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
   }
@@ -59002,6 +63169,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -59012,6 +63180,7 @@ export namespace Prisma {
     user_id?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -60749,6 +64918,83 @@ export namespace Prisma {
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type SupportInquiryCreateInput = {
+    id?: string
+    name: string
+    email: string
+    subject: string
+    message: string
+    status?: string
+    ip_address?: string | null
+    created_at?: Date | string
+  }
+
+  export type SupportInquiryUncheckedCreateInput = {
+    id?: string
+    name: string
+    email: string
+    subject: string
+    message: string
+    status?: string
+    ip_address?: string | null
+    created_at?: Date | string
+  }
+
+  export type SupportInquiryUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    ip_address?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SupportInquiryUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    ip_address?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SupportInquiryCreateManyInput = {
+    id?: string
+    name: string
+    email: string
+    subject: string
+    message: string
+    status?: string
+    ip_address?: string | null
+    created_at?: Date | string
+  }
+
+  export type SupportInquiryUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    ip_address?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SupportInquiryUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    ip_address?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -62318,6 +66564,16 @@ export namespace Prisma {
     isNot?: CommunityGroupWhereInput | null
   }
 
+  export type CommunityPostAttachmentListRelationFilter = {
+    every?: CommunityPostAttachmentWhereInput
+    some?: CommunityPostAttachmentWhereInput
+    none?: CommunityPostAttachmentWhereInput
+  }
+
+  export type CommunityPostAttachmentOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type CommunityPostCountOrderByAggregateInput = {
     id?: SortOrder
     user_id?: SortOrder
@@ -62342,6 +66598,8 @@ export namespace Prisma {
     pinned_by_id?: SortOrder
     support_count?: SortOrder
     comment_count?: SortOrder
+    audience?: SortOrder
+    edited_at?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
   }
@@ -62377,6 +66635,8 @@ export namespace Prisma {
     pinned_by_id?: SortOrder
     support_count?: SortOrder
     comment_count?: SortOrder
+    audience?: SortOrder
+    edited_at?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
   }
@@ -62405,6 +66665,8 @@ export namespace Prisma {
     pinned_by_id?: SortOrder
     support_count?: SortOrder
     comment_count?: SortOrder
+    audience?: SortOrder
+    edited_at?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
   }
@@ -62436,9 +66698,137 @@ export namespace Prisma {
     _max?: NestedEnumCommunityPostStatusFilter<$PrismaModel>
   }
 
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
   export type CommunityPostScalarRelationFilter = {
     is?: CommunityPostWhereInput
     isNot?: CommunityPostWhereInput
+  }
+
+  export type CommunityPostAttachmentCountOrderByAggregateInput = {
+    id?: SortOrder
+    post_id?: SortOrder
+    storage_key?: SortOrder
+    file_name?: SortOrder
+    mime_type?: SortOrder
+    file_size?: SortOrder
+    width?: SortOrder
+    height?: SortOrder
+    alt_text?: SortOrder
+    thumbnail_key?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type CommunityPostAttachmentAvgOrderByAggregateInput = {
+    file_size?: SortOrder
+    width?: SortOrder
+    height?: SortOrder
+  }
+
+  export type CommunityPostAttachmentMaxOrderByAggregateInput = {
+    id?: SortOrder
+    post_id?: SortOrder
+    storage_key?: SortOrder
+    file_name?: SortOrder
+    mime_type?: SortOrder
+    file_size?: SortOrder
+    width?: SortOrder
+    height?: SortOrder
+    alt_text?: SortOrder
+    thumbnail_key?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type CommunityPostAttachmentMinOrderByAggregateInput = {
+    id?: SortOrder
+    post_id?: SortOrder
+    storage_key?: SortOrder
+    file_name?: SortOrder
+    mime_type?: SortOrder
+    file_size?: SortOrder
+    width?: SortOrder
+    height?: SortOrder
+    alt_text?: SortOrder
+    thumbnail_key?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type CommunityPostAttachmentSumOrderByAggregateInput = {
+    file_size?: SortOrder
+    width?: SortOrder
+    height?: SortOrder
+  }
+
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type CommunityPendingMediaCountOrderByAggregateInput = {
+    id?: SortOrder
+    user_id?: SortOrder
+    storage_key?: SortOrder
+    file_name?: SortOrder
+    mime_type?: SortOrder
+    file_size?: SortOrder
+    alt_text?: SortOrder
+    status?: SortOrder
+    created_at?: SortOrder
+    expires_at?: SortOrder
+  }
+
+  export type CommunityPendingMediaAvgOrderByAggregateInput = {
+    file_size?: SortOrder
+  }
+
+  export type CommunityPendingMediaMaxOrderByAggregateInput = {
+    id?: SortOrder
+    user_id?: SortOrder
+    storage_key?: SortOrder
+    file_name?: SortOrder
+    mime_type?: SortOrder
+    file_size?: SortOrder
+    alt_text?: SortOrder
+    status?: SortOrder
+    created_at?: SortOrder
+    expires_at?: SortOrder
+  }
+
+  export type CommunityPendingMediaMinOrderByAggregateInput = {
+    id?: SortOrder
+    user_id?: SortOrder
+    storage_key?: SortOrder
+    file_name?: SortOrder
+    mime_type?: SortOrder
+    file_size?: SortOrder
+    alt_text?: SortOrder
+    status?: SortOrder
+    created_at?: SortOrder
+    expires_at?: SortOrder
+  }
+
+  export type CommunityPendingMediaSumOrderByAggregateInput = {
+    file_size?: SortOrder
   }
 
   export type CommunityPostCommentCountOrderByAggregateInput = {
@@ -62447,6 +66837,7 @@ export namespace Prisma {
     user_id?: SortOrder
     content?: SortOrder
     status?: SortOrder
+    edited_at?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
   }
@@ -62457,6 +66848,7 @@ export namespace Prisma {
     user_id?: SortOrder
     content?: SortOrder
     status?: SortOrder
+    edited_at?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
   }
@@ -62467,6 +66859,7 @@ export namespace Prisma {
     user_id?: SortOrder
     content?: SortOrder
     status?: SortOrder
+    edited_at?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
   }
@@ -63545,6 +67938,39 @@ export namespace Prisma {
     action?: SortOrder
     target_type?: SortOrder
     target_id?: SortOrder
+    ip_address?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type SupportInquiryCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    subject?: SortOrder
+    message?: SortOrder
+    status?: SortOrder
+    ip_address?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type SupportInquiryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    subject?: SortOrder
+    message?: SortOrder
+    status?: SortOrder
+    ip_address?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type SupportInquiryMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    subject?: SortOrder
+    message?: SortOrder
+    status?: SortOrder
     ip_address?: SortOrder
     created_at?: SortOrder
   }
@@ -65582,6 +70008,13 @@ export namespace Prisma {
     connect?: CommunityPostBookmarkWhereUniqueInput | CommunityPostBookmarkWhereUniqueInput[]
   }
 
+  export type CommunityPostAttachmentCreateNestedManyWithoutPostInput = {
+    create?: XOR<CommunityPostAttachmentCreateWithoutPostInput, CommunityPostAttachmentUncheckedCreateWithoutPostInput> | CommunityPostAttachmentCreateWithoutPostInput[] | CommunityPostAttachmentUncheckedCreateWithoutPostInput[]
+    connectOrCreate?: CommunityPostAttachmentCreateOrConnectWithoutPostInput | CommunityPostAttachmentCreateOrConnectWithoutPostInput[]
+    createMany?: CommunityPostAttachmentCreateManyPostInputEnvelope
+    connect?: CommunityPostAttachmentWhereUniqueInput | CommunityPostAttachmentWhereUniqueInput[]
+  }
+
   export type CommunityPostCommentUncheckedCreateNestedManyWithoutPostInput = {
     create?: XOR<CommunityPostCommentCreateWithoutPostInput, CommunityPostCommentUncheckedCreateWithoutPostInput> | CommunityPostCommentCreateWithoutPostInput[] | CommunityPostCommentUncheckedCreateWithoutPostInput[]
     connectOrCreate?: CommunityPostCommentCreateOrConnectWithoutPostInput | CommunityPostCommentCreateOrConnectWithoutPostInput[]
@@ -65601,6 +70034,13 @@ export namespace Prisma {
     connectOrCreate?: CommunityPostBookmarkCreateOrConnectWithoutPostInput | CommunityPostBookmarkCreateOrConnectWithoutPostInput[]
     createMany?: CommunityPostBookmarkCreateManyPostInputEnvelope
     connect?: CommunityPostBookmarkWhereUniqueInput | CommunityPostBookmarkWhereUniqueInput[]
+  }
+
+  export type CommunityPostAttachmentUncheckedCreateNestedManyWithoutPostInput = {
+    create?: XOR<CommunityPostAttachmentCreateWithoutPostInput, CommunityPostAttachmentUncheckedCreateWithoutPostInput> | CommunityPostAttachmentCreateWithoutPostInput[] | CommunityPostAttachmentUncheckedCreateWithoutPostInput[]
+    connectOrCreate?: CommunityPostAttachmentCreateOrConnectWithoutPostInput | CommunityPostAttachmentCreateOrConnectWithoutPostInput[]
+    createMany?: CommunityPostAttachmentCreateManyPostInputEnvelope
+    connect?: CommunityPostAttachmentWhereUniqueInput | CommunityPostAttachmentWhereUniqueInput[]
   }
 
   export type EnumCommunityPostTypeFieldUpdateOperationsInput = {
@@ -65671,6 +70111,20 @@ export namespace Prisma {
     deleteMany?: CommunityPostBookmarkScalarWhereInput | CommunityPostBookmarkScalarWhereInput[]
   }
 
+  export type CommunityPostAttachmentUpdateManyWithoutPostNestedInput = {
+    create?: XOR<CommunityPostAttachmentCreateWithoutPostInput, CommunityPostAttachmentUncheckedCreateWithoutPostInput> | CommunityPostAttachmentCreateWithoutPostInput[] | CommunityPostAttachmentUncheckedCreateWithoutPostInput[]
+    connectOrCreate?: CommunityPostAttachmentCreateOrConnectWithoutPostInput | CommunityPostAttachmentCreateOrConnectWithoutPostInput[]
+    upsert?: CommunityPostAttachmentUpsertWithWhereUniqueWithoutPostInput | CommunityPostAttachmentUpsertWithWhereUniqueWithoutPostInput[]
+    createMany?: CommunityPostAttachmentCreateManyPostInputEnvelope
+    set?: CommunityPostAttachmentWhereUniqueInput | CommunityPostAttachmentWhereUniqueInput[]
+    disconnect?: CommunityPostAttachmentWhereUniqueInput | CommunityPostAttachmentWhereUniqueInput[]
+    delete?: CommunityPostAttachmentWhereUniqueInput | CommunityPostAttachmentWhereUniqueInput[]
+    connect?: CommunityPostAttachmentWhereUniqueInput | CommunityPostAttachmentWhereUniqueInput[]
+    update?: CommunityPostAttachmentUpdateWithWhereUniqueWithoutPostInput | CommunityPostAttachmentUpdateWithWhereUniqueWithoutPostInput[]
+    updateMany?: CommunityPostAttachmentUpdateManyWithWhereWithoutPostInput | CommunityPostAttachmentUpdateManyWithWhereWithoutPostInput[]
+    deleteMany?: CommunityPostAttachmentScalarWhereInput | CommunityPostAttachmentScalarWhereInput[]
+  }
+
   export type CommunityPostCommentUncheckedUpdateManyWithoutPostNestedInput = {
     create?: XOR<CommunityPostCommentCreateWithoutPostInput, CommunityPostCommentUncheckedCreateWithoutPostInput> | CommunityPostCommentCreateWithoutPostInput[] | CommunityPostCommentUncheckedCreateWithoutPostInput[]
     connectOrCreate?: CommunityPostCommentCreateOrConnectWithoutPostInput | CommunityPostCommentCreateOrConnectWithoutPostInput[]
@@ -65711,6 +70165,42 @@ export namespace Prisma {
     update?: CommunityPostBookmarkUpdateWithWhereUniqueWithoutPostInput | CommunityPostBookmarkUpdateWithWhereUniqueWithoutPostInput[]
     updateMany?: CommunityPostBookmarkUpdateManyWithWhereWithoutPostInput | CommunityPostBookmarkUpdateManyWithWhereWithoutPostInput[]
     deleteMany?: CommunityPostBookmarkScalarWhereInput | CommunityPostBookmarkScalarWhereInput[]
+  }
+
+  export type CommunityPostAttachmentUncheckedUpdateManyWithoutPostNestedInput = {
+    create?: XOR<CommunityPostAttachmentCreateWithoutPostInput, CommunityPostAttachmentUncheckedCreateWithoutPostInput> | CommunityPostAttachmentCreateWithoutPostInput[] | CommunityPostAttachmentUncheckedCreateWithoutPostInput[]
+    connectOrCreate?: CommunityPostAttachmentCreateOrConnectWithoutPostInput | CommunityPostAttachmentCreateOrConnectWithoutPostInput[]
+    upsert?: CommunityPostAttachmentUpsertWithWhereUniqueWithoutPostInput | CommunityPostAttachmentUpsertWithWhereUniqueWithoutPostInput[]
+    createMany?: CommunityPostAttachmentCreateManyPostInputEnvelope
+    set?: CommunityPostAttachmentWhereUniqueInput | CommunityPostAttachmentWhereUniqueInput[]
+    disconnect?: CommunityPostAttachmentWhereUniqueInput | CommunityPostAttachmentWhereUniqueInput[]
+    delete?: CommunityPostAttachmentWhereUniqueInput | CommunityPostAttachmentWhereUniqueInput[]
+    connect?: CommunityPostAttachmentWhereUniqueInput | CommunityPostAttachmentWhereUniqueInput[]
+    update?: CommunityPostAttachmentUpdateWithWhereUniqueWithoutPostInput | CommunityPostAttachmentUpdateWithWhereUniqueWithoutPostInput[]
+    updateMany?: CommunityPostAttachmentUpdateManyWithWhereWithoutPostInput | CommunityPostAttachmentUpdateManyWithWhereWithoutPostInput[]
+    deleteMany?: CommunityPostAttachmentScalarWhereInput | CommunityPostAttachmentScalarWhereInput[]
+  }
+
+  export type CommunityPostCreateNestedOneWithoutAttachmentsInput = {
+    create?: XOR<CommunityPostCreateWithoutAttachmentsInput, CommunityPostUncheckedCreateWithoutAttachmentsInput>
+    connectOrCreate?: CommunityPostCreateOrConnectWithoutAttachmentsInput
+    connect?: CommunityPostWhereUniqueInput
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type CommunityPostUpdateOneRequiredWithoutAttachmentsNestedInput = {
+    create?: XOR<CommunityPostCreateWithoutAttachmentsInput, CommunityPostUncheckedCreateWithoutAttachmentsInput>
+    connectOrCreate?: CommunityPostCreateOrConnectWithoutAttachmentsInput
+    upsert?: CommunityPostUpsertWithoutAttachmentsInput
+    connect?: CommunityPostWhereUniqueInput
+    update?: XOR<XOR<CommunityPostUpdateToOneWithWhereWithoutAttachmentsInput, CommunityPostUpdateWithoutAttachmentsInput>, CommunityPostUncheckedUpdateWithoutAttachmentsInput>
   }
 
   export type CommunityPostCreateNestedOneWithoutCommentsInput = {
@@ -66587,6 +71077,22 @@ export namespace Prisma {
     _max?: NestedEnumCommunityPostStatusFilter<$PrismaModel>
   }
 
+  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
   export type NestedEnumCommunityReportTargetTypeFilter<$PrismaModel = never> = {
     equals?: $Enums.CommunityReportTargetType | EnumCommunityReportTargetTypeFieldRefInput<$PrismaModel>
     in?: $Enums.CommunityReportTargetType[] | ListEnumCommunityReportTargetTypeFieldRefInput<$PrismaModel>
@@ -67326,12 +71832,15 @@ export namespace Prisma {
     pinned_by_id?: string | null
     support_count?: number
     comment_count?: number
+    audience?: string
+    edited_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
     group?: CommunityGroupCreateNestedOneWithoutPostsInput
     comments?: CommunityPostCommentCreateNestedManyWithoutPostInput
     reactions?: CommunityPostReactionCreateNestedManyWithoutPostInput
     bookmarks?: CommunityPostBookmarkCreateNestedManyWithoutPostInput
+    attachments?: CommunityPostAttachmentCreateNestedManyWithoutPostInput
   }
 
   export type CommunityPostUncheckedCreateWithoutUserInput = {
@@ -67357,11 +71866,14 @@ export namespace Prisma {
     pinned_by_id?: string | null
     support_count?: number
     comment_count?: number
+    audience?: string
+    edited_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
     comments?: CommunityPostCommentUncheckedCreateNestedManyWithoutPostInput
     reactions?: CommunityPostReactionUncheckedCreateNestedManyWithoutPostInput
     bookmarks?: CommunityPostBookmarkUncheckedCreateNestedManyWithoutPostInput
+    attachments?: CommunityPostAttachmentUncheckedCreateNestedManyWithoutPostInput
   }
 
   export type CommunityPostCreateOrConnectWithoutUserInput = {
@@ -67378,6 +71890,7 @@ export namespace Prisma {
     id?: string
     content: string
     status?: string
+    edited_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
     post: CommunityPostCreateNestedOneWithoutCommentsInput
@@ -67388,6 +71901,7 @@ export namespace Prisma {
     post_id: string
     content: string
     status?: string
+    edited_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
   }
@@ -68486,6 +73000,8 @@ export namespace Prisma {
     pinned_by_id?: StringNullableFilter<"CommunityPost"> | string | null
     support_count?: IntFilter<"CommunityPost"> | number
     comment_count?: IntFilter<"CommunityPost"> | number
+    audience?: StringFilter<"CommunityPost"> | string
+    edited_at?: DateTimeNullableFilter<"CommunityPost"> | Date | string | null
     created_at?: DateTimeFilter<"CommunityPost"> | Date | string
     updated_at?: DateTimeFilter<"CommunityPost"> | Date | string
   }
@@ -68515,6 +73031,7 @@ export namespace Prisma {
     user_id?: StringFilter<"CommunityPostComment"> | string
     content?: StringFilter<"CommunityPostComment"> | string
     status?: StringFilter<"CommunityPostComment"> | string
+    edited_at?: DateTimeNullableFilter<"CommunityPostComment"> | Date | string | null
     created_at?: DateTimeFilter<"CommunityPostComment"> | Date | string
     updated_at?: DateTimeFilter<"CommunityPostComment"> | Date | string
   }
@@ -73743,12 +78260,15 @@ export namespace Prisma {
     pinned_by_id?: string | null
     support_count?: number
     comment_count?: number
+    audience?: string
+    edited_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
     user: UserCreateNestedOneWithoutCommunity_postsInput
     comments?: CommunityPostCommentCreateNestedManyWithoutPostInput
     reactions?: CommunityPostReactionCreateNestedManyWithoutPostInput
     bookmarks?: CommunityPostBookmarkCreateNestedManyWithoutPostInput
+    attachments?: CommunityPostAttachmentCreateNestedManyWithoutPostInput
   }
 
   export type CommunityPostUncheckedCreateWithoutGroupInput = {
@@ -73774,11 +78294,14 @@ export namespace Prisma {
     pinned_by_id?: string | null
     support_count?: number
     comment_count?: number
+    audience?: string
+    edited_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
     comments?: CommunityPostCommentUncheckedCreateNestedManyWithoutPostInput
     reactions?: CommunityPostReactionUncheckedCreateNestedManyWithoutPostInput
     bookmarks?: CommunityPostBookmarkUncheckedCreateNestedManyWithoutPostInput
+    attachments?: CommunityPostAttachmentUncheckedCreateNestedManyWithoutPostInput
   }
 
   export type CommunityPostCreateOrConnectWithoutGroupInput = {
@@ -74644,6 +79167,7 @@ export namespace Prisma {
     id?: string
     content: string
     status?: string
+    edited_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
     user: UserCreateNestedOneWithoutPost_commentsInput
@@ -74654,6 +79178,7 @@ export namespace Prisma {
     user_id: string
     content: string
     status?: string
+    edited_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
   }
@@ -74711,6 +79236,42 @@ export namespace Prisma {
 
   export type CommunityPostBookmarkCreateManyPostInputEnvelope = {
     data: CommunityPostBookmarkCreateManyPostInput | CommunityPostBookmarkCreateManyPostInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CommunityPostAttachmentCreateWithoutPostInput = {
+    id?: string
+    storage_key: string
+    file_name: string
+    mime_type: string
+    file_size: number
+    width?: number | null
+    height?: number | null
+    alt_text?: string | null
+    thumbnail_key?: string | null
+    created_at?: Date | string
+  }
+
+  export type CommunityPostAttachmentUncheckedCreateWithoutPostInput = {
+    id?: string
+    storage_key: string
+    file_name: string
+    mime_type: string
+    file_size: number
+    width?: number | null
+    height?: number | null
+    alt_text?: string | null
+    thumbnail_key?: string | null
+    created_at?: Date | string
+  }
+
+  export type CommunityPostAttachmentCreateOrConnectWithoutPostInput = {
+    where: CommunityPostAttachmentWhereUniqueInput
+    create: XOR<CommunityPostAttachmentCreateWithoutPostInput, CommunityPostAttachmentUncheckedCreateWithoutPostInput>
+  }
+
+  export type CommunityPostAttachmentCreateManyPostInputEnvelope = {
+    data: CommunityPostAttachmentCreateManyPostInput | CommunityPostAttachmentCreateManyPostInput[]
     skipDuplicates?: boolean
   }
 
@@ -74962,6 +79523,187 @@ export namespace Prisma {
     data: XOR<CommunityPostBookmarkUpdateManyMutationInput, CommunityPostBookmarkUncheckedUpdateManyWithoutPostInput>
   }
 
+  export type CommunityPostAttachmentUpsertWithWhereUniqueWithoutPostInput = {
+    where: CommunityPostAttachmentWhereUniqueInput
+    update: XOR<CommunityPostAttachmentUpdateWithoutPostInput, CommunityPostAttachmentUncheckedUpdateWithoutPostInput>
+    create: XOR<CommunityPostAttachmentCreateWithoutPostInput, CommunityPostAttachmentUncheckedCreateWithoutPostInput>
+  }
+
+  export type CommunityPostAttachmentUpdateWithWhereUniqueWithoutPostInput = {
+    where: CommunityPostAttachmentWhereUniqueInput
+    data: XOR<CommunityPostAttachmentUpdateWithoutPostInput, CommunityPostAttachmentUncheckedUpdateWithoutPostInput>
+  }
+
+  export type CommunityPostAttachmentUpdateManyWithWhereWithoutPostInput = {
+    where: CommunityPostAttachmentScalarWhereInput
+    data: XOR<CommunityPostAttachmentUpdateManyMutationInput, CommunityPostAttachmentUncheckedUpdateManyWithoutPostInput>
+  }
+
+  export type CommunityPostAttachmentScalarWhereInput = {
+    AND?: CommunityPostAttachmentScalarWhereInput | CommunityPostAttachmentScalarWhereInput[]
+    OR?: CommunityPostAttachmentScalarWhereInput[]
+    NOT?: CommunityPostAttachmentScalarWhereInput | CommunityPostAttachmentScalarWhereInput[]
+    id?: StringFilter<"CommunityPostAttachment"> | string
+    post_id?: StringFilter<"CommunityPostAttachment"> | string
+    storage_key?: StringFilter<"CommunityPostAttachment"> | string
+    file_name?: StringFilter<"CommunityPostAttachment"> | string
+    mime_type?: StringFilter<"CommunityPostAttachment"> | string
+    file_size?: IntFilter<"CommunityPostAttachment"> | number
+    width?: IntNullableFilter<"CommunityPostAttachment"> | number | null
+    height?: IntNullableFilter<"CommunityPostAttachment"> | number | null
+    alt_text?: StringNullableFilter<"CommunityPostAttachment"> | string | null
+    thumbnail_key?: StringNullableFilter<"CommunityPostAttachment"> | string | null
+    created_at?: DateTimeFilter<"CommunityPostAttachment"> | Date | string
+  }
+
+  export type CommunityPostCreateWithoutAttachmentsInput = {
+    id?: string
+    community_report_id?: string | null
+    post_type?: $Enums.CommunityPostType
+    title?: string | null
+    content: string
+    category?: string
+    location_name?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    incident_time?: Date | string | null
+    evidence_url?: string | null
+    news_url?: string | null
+    news_title?: string | null
+    news_source?: string | null
+    status?: $Enums.CommunityPostStatus
+    verification_status?: string
+    is_pinned?: boolean
+    pinned_at?: Date | string | null
+    pinned_by_id?: string | null
+    support_count?: number
+    comment_count?: number
+    audience?: string
+    edited_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    user: UserCreateNestedOneWithoutCommunity_postsInput
+    group?: CommunityGroupCreateNestedOneWithoutPostsInput
+    comments?: CommunityPostCommentCreateNestedManyWithoutPostInput
+    reactions?: CommunityPostReactionCreateNestedManyWithoutPostInput
+    bookmarks?: CommunityPostBookmarkCreateNestedManyWithoutPostInput
+  }
+
+  export type CommunityPostUncheckedCreateWithoutAttachmentsInput = {
+    id?: string
+    user_id: string
+    group_id?: string | null
+    community_report_id?: string | null
+    post_type?: $Enums.CommunityPostType
+    title?: string | null
+    content: string
+    category?: string
+    location_name?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    incident_time?: Date | string | null
+    evidence_url?: string | null
+    news_url?: string | null
+    news_title?: string | null
+    news_source?: string | null
+    status?: $Enums.CommunityPostStatus
+    verification_status?: string
+    is_pinned?: boolean
+    pinned_at?: Date | string | null
+    pinned_by_id?: string | null
+    support_count?: number
+    comment_count?: number
+    audience?: string
+    edited_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    comments?: CommunityPostCommentUncheckedCreateNestedManyWithoutPostInput
+    reactions?: CommunityPostReactionUncheckedCreateNestedManyWithoutPostInput
+    bookmarks?: CommunityPostBookmarkUncheckedCreateNestedManyWithoutPostInput
+  }
+
+  export type CommunityPostCreateOrConnectWithoutAttachmentsInput = {
+    where: CommunityPostWhereUniqueInput
+    create: XOR<CommunityPostCreateWithoutAttachmentsInput, CommunityPostUncheckedCreateWithoutAttachmentsInput>
+  }
+
+  export type CommunityPostUpsertWithoutAttachmentsInput = {
+    update: XOR<CommunityPostUpdateWithoutAttachmentsInput, CommunityPostUncheckedUpdateWithoutAttachmentsInput>
+    create: XOR<CommunityPostCreateWithoutAttachmentsInput, CommunityPostUncheckedCreateWithoutAttachmentsInput>
+    where?: CommunityPostWhereInput
+  }
+
+  export type CommunityPostUpdateToOneWithWhereWithoutAttachmentsInput = {
+    where?: CommunityPostWhereInput
+    data: XOR<CommunityPostUpdateWithoutAttachmentsInput, CommunityPostUncheckedUpdateWithoutAttachmentsInput>
+  }
+
+  export type CommunityPostUpdateWithoutAttachmentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    community_report_id?: NullableStringFieldUpdateOperationsInput | string | null
+    post_type?: EnumCommunityPostTypeFieldUpdateOperationsInput | $Enums.CommunityPostType
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    location_name?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    incident_time?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    news_url?: NullableStringFieldUpdateOperationsInput | string | null
+    news_title?: NullableStringFieldUpdateOperationsInput | string | null
+    news_source?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumCommunityPostStatusFieldUpdateOperationsInput | $Enums.CommunityPostStatus
+    verification_status?: StringFieldUpdateOperationsInput | string
+    is_pinned?: BoolFieldUpdateOperationsInput | boolean
+    pinned_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pinned_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    support_count?: IntFieldUpdateOperationsInput | number
+    comment_count?: IntFieldUpdateOperationsInput | number
+    audience?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutCommunity_postsNestedInput
+    group?: CommunityGroupUpdateOneWithoutPostsNestedInput
+    comments?: CommunityPostCommentUpdateManyWithoutPostNestedInput
+    reactions?: CommunityPostReactionUpdateManyWithoutPostNestedInput
+    bookmarks?: CommunityPostBookmarkUpdateManyWithoutPostNestedInput
+  }
+
+  export type CommunityPostUncheckedUpdateWithoutAttachmentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    group_id?: NullableStringFieldUpdateOperationsInput | string | null
+    community_report_id?: NullableStringFieldUpdateOperationsInput | string | null
+    post_type?: EnumCommunityPostTypeFieldUpdateOperationsInput | $Enums.CommunityPostType
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    location_name?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    incident_time?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    news_url?: NullableStringFieldUpdateOperationsInput | string | null
+    news_title?: NullableStringFieldUpdateOperationsInput | string | null
+    news_source?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumCommunityPostStatusFieldUpdateOperationsInput | $Enums.CommunityPostStatus
+    verification_status?: StringFieldUpdateOperationsInput | string
+    is_pinned?: BoolFieldUpdateOperationsInput | boolean
+    pinned_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pinned_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    support_count?: IntFieldUpdateOperationsInput | number
+    comment_count?: IntFieldUpdateOperationsInput | number
+    audience?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    comments?: CommunityPostCommentUncheckedUpdateManyWithoutPostNestedInput
+    reactions?: CommunityPostReactionUncheckedUpdateManyWithoutPostNestedInput
+    bookmarks?: CommunityPostBookmarkUncheckedUpdateManyWithoutPostNestedInput
+  }
+
   export type CommunityPostCreateWithoutCommentsInput = {
     id?: string
     community_report_id?: string | null
@@ -74984,12 +79726,15 @@ export namespace Prisma {
     pinned_by_id?: string | null
     support_count?: number
     comment_count?: number
+    audience?: string
+    edited_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
     user: UserCreateNestedOneWithoutCommunity_postsInput
     group?: CommunityGroupCreateNestedOneWithoutPostsInput
     reactions?: CommunityPostReactionCreateNestedManyWithoutPostInput
     bookmarks?: CommunityPostBookmarkCreateNestedManyWithoutPostInput
+    attachments?: CommunityPostAttachmentCreateNestedManyWithoutPostInput
   }
 
   export type CommunityPostUncheckedCreateWithoutCommentsInput = {
@@ -75016,10 +79761,13 @@ export namespace Prisma {
     pinned_by_id?: string | null
     support_count?: number
     comment_count?: number
+    audience?: string
+    edited_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
     reactions?: CommunityPostReactionUncheckedCreateNestedManyWithoutPostInput
     bookmarks?: CommunityPostBookmarkUncheckedCreateNestedManyWithoutPostInput
+    attachments?: CommunityPostAttachmentUncheckedCreateNestedManyWithoutPostInput
   }
 
   export type CommunityPostCreateOrConnectWithoutCommentsInput = {
@@ -75213,12 +79961,15 @@ export namespace Prisma {
     pinned_by_id?: NullableStringFieldUpdateOperationsInput | string | null
     support_count?: IntFieldUpdateOperationsInput | number
     comment_count?: IntFieldUpdateOperationsInput | number
+    audience?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutCommunity_postsNestedInput
     group?: CommunityGroupUpdateOneWithoutPostsNestedInput
     reactions?: CommunityPostReactionUpdateManyWithoutPostNestedInput
     bookmarks?: CommunityPostBookmarkUpdateManyWithoutPostNestedInput
+    attachments?: CommunityPostAttachmentUpdateManyWithoutPostNestedInput
   }
 
   export type CommunityPostUncheckedUpdateWithoutCommentsInput = {
@@ -75245,10 +79996,13 @@ export namespace Prisma {
     pinned_by_id?: NullableStringFieldUpdateOperationsInput | string | null
     support_count?: IntFieldUpdateOperationsInput | number
     comment_count?: IntFieldUpdateOperationsInput | number
+    audience?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     reactions?: CommunityPostReactionUncheckedUpdateManyWithoutPostNestedInput
     bookmarks?: CommunityPostBookmarkUncheckedUpdateManyWithoutPostNestedInput
+    attachments?: CommunityPostAttachmentUncheckedUpdateManyWithoutPostNestedInput
   }
 
   export type UserUpsertWithoutPost_commentsInput = {
@@ -75432,12 +80186,15 @@ export namespace Prisma {
     pinned_by_id?: string | null
     support_count?: number
     comment_count?: number
+    audience?: string
+    edited_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
     user: UserCreateNestedOneWithoutCommunity_postsInput
     group?: CommunityGroupCreateNestedOneWithoutPostsInput
     comments?: CommunityPostCommentCreateNestedManyWithoutPostInput
     bookmarks?: CommunityPostBookmarkCreateNestedManyWithoutPostInput
+    attachments?: CommunityPostAttachmentCreateNestedManyWithoutPostInput
   }
 
   export type CommunityPostUncheckedCreateWithoutReactionsInput = {
@@ -75464,10 +80221,13 @@ export namespace Prisma {
     pinned_by_id?: string | null
     support_count?: number
     comment_count?: number
+    audience?: string
+    edited_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
     comments?: CommunityPostCommentUncheckedCreateNestedManyWithoutPostInput
     bookmarks?: CommunityPostBookmarkUncheckedCreateNestedManyWithoutPostInput
+    attachments?: CommunityPostAttachmentUncheckedCreateNestedManyWithoutPostInput
   }
 
   export type CommunityPostCreateOrConnectWithoutReactionsInput = {
@@ -75661,12 +80421,15 @@ export namespace Prisma {
     pinned_by_id?: NullableStringFieldUpdateOperationsInput | string | null
     support_count?: IntFieldUpdateOperationsInput | number
     comment_count?: IntFieldUpdateOperationsInput | number
+    audience?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutCommunity_postsNestedInput
     group?: CommunityGroupUpdateOneWithoutPostsNestedInput
     comments?: CommunityPostCommentUpdateManyWithoutPostNestedInput
     bookmarks?: CommunityPostBookmarkUpdateManyWithoutPostNestedInput
+    attachments?: CommunityPostAttachmentUpdateManyWithoutPostNestedInput
   }
 
   export type CommunityPostUncheckedUpdateWithoutReactionsInput = {
@@ -75693,10 +80456,13 @@ export namespace Prisma {
     pinned_by_id?: NullableStringFieldUpdateOperationsInput | string | null
     support_count?: IntFieldUpdateOperationsInput | number
     comment_count?: IntFieldUpdateOperationsInput | number
+    audience?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     comments?: CommunityPostCommentUncheckedUpdateManyWithoutPostNestedInput
     bookmarks?: CommunityPostBookmarkUncheckedUpdateManyWithoutPostNestedInput
+    attachments?: CommunityPostAttachmentUncheckedUpdateManyWithoutPostNestedInput
   }
 
   export type UserUpsertWithoutPost_reactionsInput = {
@@ -75880,12 +80646,15 @@ export namespace Prisma {
     pinned_by_id?: string | null
     support_count?: number
     comment_count?: number
+    audience?: string
+    edited_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
     user: UserCreateNestedOneWithoutCommunity_postsInput
     group?: CommunityGroupCreateNestedOneWithoutPostsInput
     comments?: CommunityPostCommentCreateNestedManyWithoutPostInput
     reactions?: CommunityPostReactionCreateNestedManyWithoutPostInput
+    attachments?: CommunityPostAttachmentCreateNestedManyWithoutPostInput
   }
 
   export type CommunityPostUncheckedCreateWithoutBookmarksInput = {
@@ -75912,10 +80681,13 @@ export namespace Prisma {
     pinned_by_id?: string | null
     support_count?: number
     comment_count?: number
+    audience?: string
+    edited_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
     comments?: CommunityPostCommentUncheckedCreateNestedManyWithoutPostInput
     reactions?: CommunityPostReactionUncheckedCreateNestedManyWithoutPostInput
+    attachments?: CommunityPostAttachmentUncheckedCreateNestedManyWithoutPostInput
   }
 
   export type CommunityPostCreateOrConnectWithoutBookmarksInput = {
@@ -76109,12 +80881,15 @@ export namespace Prisma {
     pinned_by_id?: NullableStringFieldUpdateOperationsInput | string | null
     support_count?: IntFieldUpdateOperationsInput | number
     comment_count?: IntFieldUpdateOperationsInput | number
+    audience?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutCommunity_postsNestedInput
     group?: CommunityGroupUpdateOneWithoutPostsNestedInput
     comments?: CommunityPostCommentUpdateManyWithoutPostNestedInput
     reactions?: CommunityPostReactionUpdateManyWithoutPostNestedInput
+    attachments?: CommunityPostAttachmentUpdateManyWithoutPostNestedInput
   }
 
   export type CommunityPostUncheckedUpdateWithoutBookmarksInput = {
@@ -76141,10 +80916,13 @@ export namespace Prisma {
     pinned_by_id?: NullableStringFieldUpdateOperationsInput | string | null
     support_count?: IntFieldUpdateOperationsInput | number
     comment_count?: IntFieldUpdateOperationsInput | number
+    audience?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     comments?: CommunityPostCommentUncheckedUpdateManyWithoutPostNestedInput
     reactions?: CommunityPostReactionUncheckedUpdateManyWithoutPostNestedInput
+    attachments?: CommunityPostAttachmentUncheckedUpdateManyWithoutPostNestedInput
   }
 
   export type UserUpsertWithoutPost_bookmarksInput = {
@@ -81430,6 +86208,8 @@ export namespace Prisma {
     pinned_by_id?: string | null
     support_count?: number
     comment_count?: number
+    audience?: string
+    edited_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
   }
@@ -81439,6 +86219,7 @@ export namespace Prisma {
     post_id: string
     content: string
     status?: string
+    edited_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
   }
@@ -82151,12 +86932,15 @@ export namespace Prisma {
     pinned_by_id?: NullableStringFieldUpdateOperationsInput | string | null
     support_count?: IntFieldUpdateOperationsInput | number
     comment_count?: IntFieldUpdateOperationsInput | number
+    audience?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     group?: CommunityGroupUpdateOneWithoutPostsNestedInput
     comments?: CommunityPostCommentUpdateManyWithoutPostNestedInput
     reactions?: CommunityPostReactionUpdateManyWithoutPostNestedInput
     bookmarks?: CommunityPostBookmarkUpdateManyWithoutPostNestedInput
+    attachments?: CommunityPostAttachmentUpdateManyWithoutPostNestedInput
   }
 
   export type CommunityPostUncheckedUpdateWithoutUserInput = {
@@ -82182,11 +86966,14 @@ export namespace Prisma {
     pinned_by_id?: NullableStringFieldUpdateOperationsInput | string | null
     support_count?: IntFieldUpdateOperationsInput | number
     comment_count?: IntFieldUpdateOperationsInput | number
+    audience?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     comments?: CommunityPostCommentUncheckedUpdateManyWithoutPostNestedInput
     reactions?: CommunityPostReactionUncheckedUpdateManyWithoutPostNestedInput
     bookmarks?: CommunityPostBookmarkUncheckedUpdateManyWithoutPostNestedInput
+    attachments?: CommunityPostAttachmentUncheckedUpdateManyWithoutPostNestedInput
   }
 
   export type CommunityPostUncheckedUpdateManyWithoutUserInput = {
@@ -82212,6 +86999,8 @@ export namespace Prisma {
     pinned_by_id?: NullableStringFieldUpdateOperationsInput | string | null
     support_count?: IntFieldUpdateOperationsInput | number
     comment_count?: IntFieldUpdateOperationsInput | number
+    audience?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -82220,6 +87009,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     post?: CommunityPostUpdateOneRequiredWithoutCommentsNestedInput
@@ -82230,6 +87020,7 @@ export namespace Prisma {
     post_id?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -82239,6 +87030,7 @@ export namespace Prisma {
     post_id?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -82980,6 +87772,8 @@ export namespace Prisma {
     pinned_by_id?: string | null
     support_count?: number
     comment_count?: number
+    audience?: string
+    edited_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
   }
@@ -83042,12 +87836,15 @@ export namespace Prisma {
     pinned_by_id?: NullableStringFieldUpdateOperationsInput | string | null
     support_count?: IntFieldUpdateOperationsInput | number
     comment_count?: IntFieldUpdateOperationsInput | number
+    audience?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutCommunity_postsNestedInput
     comments?: CommunityPostCommentUpdateManyWithoutPostNestedInput
     reactions?: CommunityPostReactionUpdateManyWithoutPostNestedInput
     bookmarks?: CommunityPostBookmarkUpdateManyWithoutPostNestedInput
+    attachments?: CommunityPostAttachmentUpdateManyWithoutPostNestedInput
   }
 
   export type CommunityPostUncheckedUpdateWithoutGroupInput = {
@@ -83073,11 +87870,14 @@ export namespace Prisma {
     pinned_by_id?: NullableStringFieldUpdateOperationsInput | string | null
     support_count?: IntFieldUpdateOperationsInput | number
     comment_count?: IntFieldUpdateOperationsInput | number
+    audience?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     comments?: CommunityPostCommentUncheckedUpdateManyWithoutPostNestedInput
     reactions?: CommunityPostReactionUncheckedUpdateManyWithoutPostNestedInput
     bookmarks?: CommunityPostBookmarkUncheckedUpdateManyWithoutPostNestedInput
+    attachments?: CommunityPostAttachmentUncheckedUpdateManyWithoutPostNestedInput
   }
 
   export type CommunityPostUncheckedUpdateManyWithoutGroupInput = {
@@ -83103,6 +87903,8 @@ export namespace Prisma {
     pinned_by_id?: NullableStringFieldUpdateOperationsInput | string | null
     support_count?: IntFieldUpdateOperationsInput | number
     comment_count?: IntFieldUpdateOperationsInput | number
+    audience?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -83157,6 +87959,7 @@ export namespace Prisma {
     user_id: string
     content: string
     status?: string
+    edited_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
   }
@@ -83174,10 +87977,24 @@ export namespace Prisma {
     created_at?: Date | string
   }
 
+  export type CommunityPostAttachmentCreateManyPostInput = {
+    id?: string
+    storage_key: string
+    file_name: string
+    mime_type: string
+    file_size: number
+    width?: number | null
+    height?: number | null
+    alt_text?: string | null
+    thumbnail_key?: string | null
+    created_at?: Date | string
+  }
+
   export type CommunityPostCommentUpdateWithoutPostInput = {
     id?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutPost_commentsNestedInput
@@ -83188,6 +88005,7 @@ export namespace Prisma {
     user_id?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -83197,6 +88015,7 @@ export namespace Prisma {
     user_id?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    edited_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -83237,6 +88056,45 @@ export namespace Prisma {
   export type CommunityPostBookmarkUncheckedUpdateManyWithoutPostInput = {
     id?: StringFieldUpdateOperationsInput | string
     user_id?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityPostAttachmentUpdateWithoutPostInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storage_key?: StringFieldUpdateOperationsInput | string
+    file_name?: StringFieldUpdateOperationsInput | string
+    mime_type?: StringFieldUpdateOperationsInput | string
+    file_size?: IntFieldUpdateOperationsInput | number
+    width?: NullableIntFieldUpdateOperationsInput | number | null
+    height?: NullableIntFieldUpdateOperationsInput | number | null
+    alt_text?: NullableStringFieldUpdateOperationsInput | string | null
+    thumbnail_key?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityPostAttachmentUncheckedUpdateWithoutPostInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storage_key?: StringFieldUpdateOperationsInput | string
+    file_name?: StringFieldUpdateOperationsInput | string
+    mime_type?: StringFieldUpdateOperationsInput | string
+    file_size?: IntFieldUpdateOperationsInput | number
+    width?: NullableIntFieldUpdateOperationsInput | number | null
+    height?: NullableIntFieldUpdateOperationsInput | number | null
+    alt_text?: NullableStringFieldUpdateOperationsInput | string | null
+    thumbnail_key?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunityPostAttachmentUncheckedUpdateManyWithoutPostInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storage_key?: StringFieldUpdateOperationsInput | string
+    file_name?: StringFieldUpdateOperationsInput | string
+    mime_type?: StringFieldUpdateOperationsInput | string
+    file_size?: IntFieldUpdateOperationsInput | number
+    width?: NullableIntFieldUpdateOperationsInput | number | null
+    height?: NullableIntFieldUpdateOperationsInput | number | null
+    alt_text?: NullableStringFieldUpdateOperationsInput | string | null
+    thumbnail_key?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

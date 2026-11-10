@@ -16,7 +16,11 @@ export const AreaSafetyAssessmentCard: React.FC<AreaSafetyAssessmentCardProps> =
   isStale = false,
   isRefreshing = false,
 }) => {
-  const isDataInsufficient = data.score === null || data.status === "Data Insufficient";
+  const isDataInsufficient =
+    data.score === null ||
+    data.status === "Data Insufficient" ||
+    data.status === "Limited Evidence" ||
+    data.status === "Assessment Unavailable";
 
   return (
     <div className="bg-[#FFFEFD] rounded-[22px] border border-[#F0E4E9] p-5 shadow-[0_4px_20px_-4px_rgba(110,45,98,0.05)] flex flex-col justify-between transition-all hover:shadow-[0_8px_25px_-4px_rgba(110,45,98,0.08)] relative">
@@ -60,7 +64,7 @@ export const AreaSafetyAssessmentCard: React.FC<AreaSafetyAssessmentCardProps> =
 
         {/* Info Column */}
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 flex-wrap">
             <span
               className={`text-[17px] font-bold leading-tight ${
                 isDataInsufficient
@@ -84,11 +88,23 @@ export const AreaSafetyAssessmentCard: React.FC<AreaSafetyAssessmentCardProps> =
           </div>
           <p className="text-xs font-semibold text-[#302139] mt-1 truncate">{data.locationName}</p>
           <p className="text-[11px] text-[#817180] mt-1 leading-snug">{data.supportingText}</p>
-          {data.geographicLevel && (
-            <span className="inline-block mt-1 text-[9px] uppercase tracking-wider font-bold text-[#817180] bg-[#FAF5F2] px-1.5 py-0.2 rounded border border-[#F0E4E9]">
-              {data.geographicLevel} Resolution
-            </span>
-          )}
+          <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
+            {data.assessmentMethod === "RULE_BASED_EVIDENCE_INDEX" && (
+              <span className="text-[9px] font-semibold text-[#6E2D62] bg-[#F8EBF0] px-2 py-0.5 rounded-full border border-[#E8D4E0]">
+                Rule-Based Evidence Index
+              </span>
+            )}
+            {typeof data.coveragePercentage === "number" && (
+              <span className="text-[9px] font-medium text-[#817180] bg-[#FAF5F2] px-1.5 py-0.5 rounded border border-[#F0E4E9]">
+                {data.coveragePercentage}% factor coverage
+              </span>
+            )}
+            {data.geographicLevel && (
+              <span className="text-[9px] uppercase tracking-wider font-bold text-[#817180] bg-[#FAF5F2] px-1.5 py-0.5 rounded border border-[#F0E4E9]">
+                {data.geographicLevel} Resolution
+              </span>
+            )}
+          </div>
         </div>
       </div>
     </div>

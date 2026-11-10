@@ -1297,32 +1297,60 @@ export function Footer() {
 
         <FooterCol
           title="Product"
-          items={["Features", "AI Safe Route", "Silent SOS", "Safe Zones", "Pricing"]}
+          items={[
+            { label: "Features", to: "/features" },
+            { label: "Safety Intelligence", to: "/safety-intelligence" },
+            { label: "Safe Route", to: "/dashboard?tab=Safe Route" },
+            { label: "Silent SOS", to: "/dashboard?tab=SOS Emergency" },
+            { label: "Safe Zones", to: "/dashboard?tab=Safe Zones" },
+          ]}
         />
-        <FooterCol title="Company" items={["About Us", "Careers", "Press", "Partners", "Blog"]} />
+        <FooterCol
+          title="Company"
+          items={[
+            { label: "About Us", to: "/about" },
+            { label: "How It Works", to: "/how-it-works" },
+            { label: "Contact Us", to: "/contact" },
+            { label: "Community", to: "/dashboard?tab=Community" },
+          ]}
+        />
         <FooterCol
           title="Resources"
-          items={["Help Center", "Safety Tips", "Guides", "Community", "API"]}
+          items={[
+            { label: "Safety News", to: "/safety-news" },
+            { label: "My Reports", to: "/dashboard?tab=My Reports" },
+            { label: "Ride Verification", to: "/dashboard?tab=Ride Verification" },
+            { label: "Journey Guardian", to: "/dashboard?tab=Journey Guardian" },
+          ]}
         />
         <FooterCol
           title="Emergency"
           items={[
-            "India · 112",
-            "USA · 911",
-            "UK · 999",
-            "Women Helpline · 1091",
-            "Report Incident",
+            { label: "India · 112", href: "tel:112" },
+            { label: "Women Helpline · 1091", href: "tel:1091" },
+            { label: "Police Emergency · 100", href: "tel:100" },
+            { label: "Report Incident", to: "/dashboard?tab=My Reports" },
           ]}
         />
       </div>
 
       <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-primary/10 pt-6 text-xs text-muted-foreground sm:flex-row">
         <div className="flex flex-wrap gap-x-6 gap-y-2">
-          {["Privacy", "Terms", "Cookies", "Accessibility", "Security", "Status"].map((l) => (
-            <a key={l} href="#" className="hover:text-primary">
-              {l}
-            </a>
-          ))}
+          <Link to="/about" className="hover:text-primary">
+            About Project
+          </Link>
+          <Link to="/features" className="hover:text-primary">
+            Platform Features
+          </Link>
+          <Link to="/how-it-works" className="hover:text-primary">
+            How It Works
+          </Link>
+          <Link to="/safety-intelligence" className="hover:text-primary">
+            Safety Intelligence
+          </Link>
+          <Link to="/contact" className="hover:text-primary">
+            Contact & Support
+          </Link>
         </div>
         <div className="flex items-center gap-1.5">
           © 2026 SHEield AI · Made with
@@ -1334,18 +1362,45 @@ export function Footer() {
   );
 }
 
-function FooterCol({ title, items }: { title: string; items: string[] }) {
+function FooterCol({
+  title,
+  items,
+}: {
+  title: string;
+  items: Array<{ label: string; to?: string; href?: string } | string>;
+}) {
   return (
     <div>
       <div className="font-serif text-sm font-semibold text-primary-deep">{title}</div>
       <ul className="mt-4 space-y-2.5">
-        {items.map((i) => (
-          <li key={i}>
-            <a href="#" className="text-sm text-muted-foreground transition hover:text-primary">
-              {i}
-            </a>
-          </li>
-        ))}
+        {items.map((item, idx) => {
+          const isObj = typeof item === "object";
+          const label = isObj ? item.label : item;
+          const to = isObj ? item.to : undefined;
+          const href = isObj ? item.href : undefined;
+
+          return (
+            <li key={idx}>
+              {to ? (
+                <Link
+                  to={to}
+                  className="text-sm text-muted-foreground transition hover:text-primary"
+                >
+                  {label}
+                </Link>
+              ) : href ? (
+                <a
+                  href={href}
+                  className="text-sm text-muted-foreground transition hover:text-primary"
+                >
+                  {label}
+                </a>
+              ) : (
+                <span className="text-sm text-muted-foreground">{label}</span>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

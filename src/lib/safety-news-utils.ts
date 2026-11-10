@@ -387,12 +387,36 @@ export const INDIAN_STATES_AND_UTS = [
       "siliguri",
       "salt lake",
       "new town",
+      "barasat",
+      "belgharia",
+      "barrackpore",
+      "kalyani",
+      "krishnanagar",
+      "ranaghat",
+      "shantipur",
+      "serampore",
+      "chandannagar",
+      "chinsurah",
       "bardhaman",
       "darjeeling",
+      "kalimpong",
+      "jalpaiguri",
+      "alipurduar",
+      "cooch behar",
+      "raiganj",
+      "balurghat",
       "malda",
+      "maldah",
+      "baharampur",
+      "purulia",
+      "bankura",
       "kharagpur",
+      "medinipur",
+      "midnapore",
+      "jhargram",
       "haldia",
-      "shantipur",
+      "tamluk",
+      "diamond harbour",
     ],
     hindiNames: ["पश्चिम बंगाल", "कोलकाता", "हावड़ा"],
   },
@@ -941,4 +965,22 @@ export function areTitlesDuplicate(titleA: string, titleB: string): boolean {
   const jaccard = union > 0 ? intersection / union : 0;
 
   return jaccard >= 0.55 || (intersection >= 4 && Math.min(setA.size, setB.size) <= 6);
+}
+
+/**
+ * Detects known synthetic, test, or mock URLs.
+ */
+export function isKnownSyntheticOrTestUrl(url: string): boolean {
+  if (!url) return false;
+  const lower = url.toLowerCase();
+  return (
+    lower.includes("manual-test") ||
+    lower.includes("-test-") ||
+    lower.endsWith("-test") ||
+    lower.includes("test-incident") ||
+    lower.includes(".local") ||
+    lower.includes("salt-lake-incident-coverage-") ||
+    lower.includes("admin-preservation-test") ||
+    lower.includes("example.com")
+  );
 }

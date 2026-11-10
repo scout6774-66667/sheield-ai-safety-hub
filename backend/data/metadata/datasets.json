@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-05T20:49:12.566067",
+  "updated_at": "2026-11-10T21:21:13.971926",
   "total_datasets": 2,
   "datasets": [
     {
@@ -19,14 +19,14 @@
         "baseline_safety_index"
       ],
       "is_training_eligible": false,
-      "last_scanned": "2026-11-05T20:49:12.561194"
+      "last_scanned": "2026-11-10T21:21:13.967684"
     },
     {
       "name": "contextual_commute_incidents.csv",
       "category": "historical_safety",
       "file_path": "historical_safety/contextual_commute_incidents.csv",
       "format": "CSV",
-      "size_bytes": 80768,
+      "size_bytes": 79567,
       "row_count": 1200,
       "columns": [
         "crime_rate_benchmark",
@@ -47,7 +47,7 @@
         "risk_category"
       ],
       "is_training_eligible": true,
-      "last_scanned": "2026-11-05T20:49:12.566067"
+      "last_scanned": "2026-11-10T21:21:13.969972"
     }
   ]
 }

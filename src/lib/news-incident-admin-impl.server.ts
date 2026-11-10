@@ -22,6 +22,10 @@ import {
   INDIA_BOUNDS,
 } from "./incident-geocoder.service.ts";
 import { invalidateRouteCache } from "./safety-routing.ts";
+import {
+  isKnownSyntheticOrTestUrl,
+  validateArticleEvidenceUrl,
+} from "./evidence-validator.server.ts";
 
 // 1. Get News Incidents List with Filters & Summary Counts
 export async function executeGetAdminNewsIncidents(
@@ -695,51 +699,53 @@ export async function executeGetReportedIncidentsForMap(params?: {
   });
 
   // Map to minimal, privacy-compliant public payload
-  return rawIncidents.map((inc: any) => {
-    const displayLocation =
-      [inc.locality, inc.city, inc.state].filter(Boolean).join(", ") ||
-      inc.location_wording ||
-      "Location in India";
+  return rawIncidents
+    .filter((inc: any) => !isKnownSyntheticOrTestUrl(inc.primary_source_url))
+    .map((inc: any) => {
+      const displayLocation =
+        [inc.locality, inc.city, inc.state].filter(Boolean).join(", ") ||
+        inc.location_wording ||
+        "Location in India";
 
-    let bbox: [number, number, number, number] | undefined = undefined;
-    if (Array.isArray(inc.geocoding_bbox) && inc.geocoding_bbox.length === 4) {
-      bbox = inc.geocoding_bbox as [number, number, number, number];
-    }
+      let bbox: [number, number, number, number] | undefined = undefined;
+      if (Array.isArray(inc.geocoding_bbox) && inc.geocoding_bbox.length === 4) {
+        bbox = inc.geocoding_bbox as [number, number, number, number];
+      }
 
-    const precisionLabel =
-      inc.location_precision === "LOCALITY"
-        ? "Reported incident — approximate locality."
-        : inc.location_precision === "CITY"
-          ? "Reported incident — city-wide advisory (approximate centroid)."
-          : "Reported incident — regional notification.";
+      const precisionLabel =
+        inc.location_precision === "LOCALITY"
+          ? "Reported incident — approximate locality."
+          : inc.location_precision === "CITY"
+            ? "Reported incident — city-wide advisory (approximate centroid)."
+            : "Reported incident — regional notification.";
 
-    return {
-      id: inc.id,
-      category: inc.category,
-      categoryLabel: formatCategoryLabel(inc.category),
-      summary: inc.summary,
-      displayLocation,
-      locality: inc.locality,
-      city: inc.city,
-      district: inc.district,
-      state: inc.state,
-      precision: inc.location_precision,
-      lat: inc.latitude,
-      lng: inc.longitude,
-      bbox,
-      incidentDateStart: inc.incident_date_start ? inc.incident_date_start.toISOString() : null,
-      incidentDateEnd: inc.incident_date_end ? inc.incident_date_end.toISOString() : null,
-      incidentDateInferred: inc.incident_date_inferred,
-      articlePublishedAt: inc.article_published_at
-        ? inc.article_published_at.toISOString()
-        : new Date().toISOString(),
-      primarySourceName: inc.primary_source_name,
-      primarySourceUrl: inc.primary_source_url,
-      reviewStatus: "APPROVED",
-      geocodingStatus: "CONFIRMED",
-      verificationNotice: `${precisionLabel} Reviewed for publication; location confirmed to ${inc.location_precision.toLowerCase()} level. Does not constitute a judicial conviction.`,
-    };
-  });
+      return {
+        id: inc.id,
+        category: inc.category,
+        categoryLabel: formatCategoryLabel(inc.category),
+        summary: inc.summary,
+        displayLocation,
+        locality: inc.locality,
+        city: inc.city,
+        district: inc.district,
+        state: inc.state,
+        precision: inc.location_precision,
+        lat: inc.latitude,
+        lng: inc.longitude,
+        bbox,
+        incidentDateStart: inc.incident_date_start ? inc.incident_date_start.toISOString() : null,
+        incidentDateEnd: inc.incident_date_end ? inc.incident_date_end.toISOString() : null,
+        incidentDateInferred: inc.incident_date_inferred,
+        articlePublishedAt: inc.article_published_at
+          ? inc.article_published_at.toISOString()
+          : new Date().toISOString(),
+        primarySourceName: inc.primary_source_name,
+        primarySourceUrl: inc.primary_source_url,
+        reviewStatus: "APPROVED",
+        geocodingStatus: "CONFIRMED",
+        verificationNotice: `${precisionLabel} Reviewed for publication; location confirmed to ${inc.location_precision.toLowerCase()} level. Does not constitute a judicial conviction.`,
+      };
+    });
 }
 
 function formatCategoryLabel(category: string): string {
@@ -885,5 +891,73 @@ export async function executeTriggerNewsClassifierRetrain(adminId: string) {
     manifest,
     metrics,
     stdout,
+  };
+}
+
+/**
+ * Validates the primary source URL of an incident against publisher availability,
+ * anti-bot / soft-404 patterns, SSRF policies, and claim corroboration.
+ * Automatically quarantines confirmed broken or synthetic fixtures.
+ */
+export async function executeVerifyIncidentEvidence(adminId: string, incidentId: string) {
+  const admin = await verifyAdminOrGov(adminId);
+
+  const existing = await db.newsIncident.findUnique({
+    where: { id: incidentId },
+    include: { linked_sources: true },
+  });
+  if (!existing) {
+    throw new Error(`Incident #${incidentId} not found.`);
+  }
+
+  // Validate primary source URL
+  const validationResult = await validateArticleEvidenceUrl(existing.primary_source_url, {
+    title: existing.summary,
+    summary: existing.summary,
+    locality: existing.locality,
+    city: existing.city,
+    category: existing.category,
+  });
+
+  let autoQuarantined = false;
+  let updatedRecord = existing;
+
+  // Auto-quarantine if broken link, soft 404, or invalid URL
+  if (
+    validationResult.status === "BROKEN_LINK_404" ||
+    validationResult.status === "SOFT_404" ||
+    validationResult.status === "INVALID_URL"
+  ) {
+    const rejectionReason = `QUARANTINED_${validationResult.status}`;
+    const notes = `Evidence validation failed (${validationResult.status}): ${validationResult.reason}. Preserved in audit trail; removed from public news and maps.`;
+
+    updatedRecord = await db.newsIncident.update({
+      where: { id: incidentId },
+      data: {
+        review_status: "REJECTED",
+        rejection_reason: rejectionReason,
+        review_notes: notes,
+        is_manually_edited: true,
+        reviewed_by_id: admin.id,
+        reviewed_at: new Date(),
+      },
+      include: { linked_sources: true },
+    });
+
+    await logAdminAction(admin.id, "AUTO_QUARANTINE_BROKEN_EVIDENCE", "NEWS_INCIDENT", incidentId, {
+      url: existing.primary_source_url,
+      validationStatus: validationResult.status,
+      reason: validationResult.reason,
+    });
+
+    invalidateRouteCache();
+    autoQuarantined = true;
+  }
+
+  return {
+    success: true,
+    autoQuarantined,
+    validation: validationResult,
+    incident: updatedRecord,
   };
 }

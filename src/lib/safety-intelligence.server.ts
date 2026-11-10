@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getCookie } from "@tanstack/react-start/server";
-import { verifyJWT } from "./auth.server";
+import { verifyJWT } from "./auth.server.ts";
 import { z } from "zod";
 import {
   type SafetyIntelligencePayload,
@@ -11,14 +11,16 @@ import {
   type CurrentConditionData,
   type KeyInsightItem,
   type DataQualitySummary,
+  type AnalysisContext,
+  type TimeFilterOption,
   safetyQueryInputSchema,
   routeQueryInputSchema,
-} from "./safety-intelligence-types";
-import { getHistoricalCrimeContext } from "./safety-historical-crime";
-import { getCommunitySafetyContext } from "./safety-community-context";
-import { getLiveEnvironmentalConditions } from "./safety-weather";
-import { calculateContextualSafetyScore } from "./safety-scoring-engine";
-import { planSaferRouteWithContext } from "./safety-routing";
+} from "./safety-intelligence-types.ts";
+import { getHistoricalCrimeContext } from "./safety-historical-crime.ts";
+import { getCommunitySafetyContext } from "./safety-community-context.ts";
+import { getLiveEnvironmentalConditions } from "./safety-weather.ts";
+import { calculateContextualSafetyScore } from "./safety-scoring-engine.ts";
+import { planSaferRouteWithContext } from "./safety-routing.ts";
 import { computeSafetyRiskML } from "./ml-service.server.ts";
 
 const COOKIE_NAME = "sheield_session";
@@ -37,61 +39,62 @@ export type {
 
 /**
  * Standard baseline factor weights (documented in methodology)
+ * Initial state is null/unavailable until evaluated by the pure scoring engine.
  */
 export const DEFAULT_SAFETY_FACTOR_WEIGHTS: SafetyFactorWeight[] = [
   {
     id: "historical_crime",
     label: "Historical Crime Context",
     percentage: 30,
-    value: 78,
-    contribution: 23,
-    availability: "available",
+    value: null,
+    contribution: null,
+    availability: "unavailable",
     color: "#F35B63",
-    explanation: "Evaluated from jurisdictional records and verified safety incident archives.",
+    explanation: "Official NCRB historical crime database at district/metropolitan resolution.",
     sourceTimestamp: null,
   },
   {
     id: "community_reports",
     label: "Community Reports",
     percentage: 25,
-    value: 82,
-    contribution: 21,
-    availability: "available",
+    value: null,
+    contribution: null,
+    availability: "unavailable",
     color: "#F5B83D",
-    explanation: "Active community reports submitted and verified within your sector.",
+    explanation: "Reviewed community reports and safety hazard submissions within query corridor.",
     sourceTimestamp: null,
   },
   {
     id: "lighting_infra",
     label: "Lighting & Infrastructure",
     percentage: 20,
-    value: 80,
-    contribution: 16,
-    availability: "available",
+    value: null,
+    contribution: null,
+    availability: "unavailable",
     color: "#26B875",
-    explanation: "Density of municipal streetlamps, CCTV coverage, and safe pedestrian walkways.",
+    explanation: "Municipal street illumination telemetry and verified lighting outages.",
     sourceTimestamp: null,
   },
   {
     id: "transport_access",
     label: "Transport Availability",
     percentage: 15,
-    value: 85,
-    contribution: 13,
-    availability: "available",
+    value: null,
+    contribution: null,
+    availability: "unavailable",
     color: "#8C4BB1",
-    explanation: "Proximity to active bus terminals, metro stations, and registered transit hubs.",
+    explanation: "Verified 24/7 safe havens and operational transit accessibility.",
     sourceTimestamp: null,
   },
   {
     id: "current_conditions",
     label: "Current Conditions (Weather/Traffic)",
     percentage: 10,
-    value: 90,
-    contribution: 9,
-    availability: "available",
+    value: null,
+    contribution: null,
+    availability: "unavailable",
     color: "#26B875",
-    explanation: "Real-time weather visibility, rain precipitation risk, and traffic congestion.",
+    explanation: "Real-time meteorological observations and verified sensor feeds.",
     sourceTimestamp: null,
   },
 ];
@@ -146,25 +149,99 @@ export const getSafetyIntelligenceData = createServerFn({ method: "GET" })
     const lng = data.lng ?? defaultLng;
     const locationName = data.areaName || "Salt Lake, Sector V, Kolkata";
 
-    // Step 1: Query historical crime records for the area
-    const historicalCrime = await getHistoricalCrimeContext({
-      locationName,
-      lat,
-      lng,
-    });
+    // Step 1: Query historical crime records for the area with error isolation
+    let historicalCrime;
+    try {
+      historicalCrime = await getHistoricalCrimeContext({
+        locationName,
+        lat,
+        lng,
+        district: data.district,
+        city: data.city,
+        state: data.state,
+      });
+    } catch (hcErr) {
+      console.warn("Notice: Historical crime context retrieval fallback:", hcErr);
+      historicalCrime = {
+        availability: "unavailable" as const,
+        geographicLevel: null,
+        matchedEntity: null,
+        stateUt: null,
+        reportingYear: null,
+        baselineScore: null,
+        violentCrimeCount: null,
+        crimesAgainstWomenCount: null,
+        ratePerLakh: null,
+        sourceAttribution: null,
+        explanation: "Historical crime telemetry currently unreachable.",
+        limitations: ["Historical records temporarily unavailable due to upstream connectivity."],
+      };
+    }
 
-    // Step 2: Query active community & intelligence context within geographic radius
-    const communityContext = await getCommunitySafetyContext({
-      lat,
-      lng,
-      radiusKm: data.radiusKm ?? 1,
-    });
+    // Step 2: Query active community & intelligence context within geographic radius with error isolation
+    let communityContext;
+    try {
+      communityContext = await getCommunitySafetyContext({
+        lat,
+        lng,
+        radiusKm: data.radiusKm ?? 1,
+      });
+    } catch (ccErr) {
+      console.warn("Notice: Community context retrieval fallback:", ccErr);
+      communityContext = {
+        availability: "unavailable" as const,
+        totalReportsInArea: 0,
+        activeHazardsCount: 0,
+        verifiedHazardsCount: 0,
+        unverifiedHazardsCount: 0,
+        resolvedCount: 0,
+        safeHavensCount: 0,
+        lightingIssuesCount: 0,
+        transitIssuesCount: 0,
+        communitySafetyIndex: 70,
+        evaluatedReports: [],
+        nearbyInsights: [],
+        mapMarkers: [],
+        explanation: "Community reporting feeds currently unreachable.",
+        limitations: ["Community telemetry temporarily unavailable due to upstream connectivity."],
+        sourceHealth: {
+          community: "unavailable" as const,
+          news: "unavailable" as const,
+          safeZones: "unavailable" as const,
+          transit: "unavailable" as const,
+        },
+        searchRadiusMeters: (data.radiusKm ?? 1) * 1000,
+      };
+    }
 
-    // Step 3: Query real-time weather & traffic conditions
-    const environmentalConditions = await getLiveEnvironmentalConditions({
-      lat,
-      lng,
-    });
+    // Step 3: Query real-time weather & traffic conditions with error isolation
+    let environmentalConditions;
+    try {
+      environmentalConditions = await getLiveEnvironmentalConditions({
+        lat,
+        lng,
+      });
+    } catch (ecErr) {
+      console.warn("Notice: Environmental conditions retrieval fallback:", ecErr);
+      environmentalConditions = {
+        temperature: null,
+        conditionText: "Sensor telemetry unavailable",
+        weatherCode: null,
+        iconName: "offline" as const,
+        rainChance: "Unavailable",
+        rainProbability: null,
+        visibility: "Unavailable",
+        visibilityMeters: null,
+        traffic: "Sensor telemetry unavailable",
+        trafficStatus: "unavailable" as const,
+        trafficProvider: "None",
+        updatedAgo: "Unavailable",
+        fetchedAt: null,
+        observedAt: null,
+        availability: "unavailable" as const,
+        provider: "None",
+      };
+    }
 
     // Step 4: Run pure scoring engine
     const scoringResult = calculateContextualSafetyScore({
@@ -180,6 +257,22 @@ export const getSafetyIntelligenceData = createServerFn({ method: "GET" })
     // Step 5: Routes are dynamically requested by the user rather than pre-fabricated
     const routes: RouteOption[] = [];
 
+    const analysisContext: AnalysisContext = {
+      coordinates: { lat, lng },
+      displayName: locationName,
+      administrativeJurisdiction: {
+        district: data.district || historicalCrime.matchedEntity || undefined,
+        city: data.city || undefined,
+        state: data.state || historicalCrime.stateUt || undefined,
+      },
+      radiusKm: data.radiusKm ?? 1,
+      timeWindow: (data.timeFilter as TimeFilterOption) ?? "Current Location",
+      selectedRouteId: null,
+      selectedRouteGeometry: null,
+      requestVersion: Date.now(),
+      assessedAt: new Date().toISOString(),
+    };
+
     return {
       areaAssessment: scoringResult.areaAssessment,
       keyInsights: scoringResult.keyInsights,
@@ -188,6 +281,9 @@ export const getSafetyIntelligenceData = createServerFn({ method: "GET" })
       routes,
       factorWeights: scoringResult.factorWeights,
       dataQuality: scoringResult.dataQuality,
+      analysisContext,
+      sourceHealth: communityContext.sourceHealth,
+      searchRadiusKm: data.radiusKm ?? 1,
       userLocation: {
         name: locationName,
         coordinates: { lat, lng },

@@ -24,7 +24,7 @@ test("ML Service - Predicts safety risk with genuine model inference", async () 
   assert.ok(["Low", "Moderate", "High", "Critical"].includes(result.predicted_risk_level));
   assert.ok(result.numerical_risk_score >= 0 && result.numerical_risk_score <= 100);
   assert.ok(result.safety_score >= 0 && result.safety_score <= 100);
-  assert.ok(result.confidence >= 0.0 && result.confidence <= 1.0);
+  assert.ok(result.confidence !== null && result.confidence >= 0.0 && result.confidence <= 1.0);
   assert.ok(Array.isArray(result.contributing_factors));
   assert.ok(typeof result.explainable_summary === "string");
   assert.equal(result.is_genuine_ml, true);

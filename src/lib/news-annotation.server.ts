@@ -18,6 +18,7 @@ import type { NewsRelevanceLabel, TextLanguage } from "./ml-news-types.ts";
 import type { ExtractedIncidentCategory } from "./incident-extraction-types.ts";
 import { detectLanguage } from "./ml-news-classifier.service.ts";
 import { defaultIncidentExtractor } from "./incident-extractor.service.ts";
+import { isKnownSyntheticOrTestUrl } from "./evidence-validator.server.ts";
 
 export interface HumanNewsAnnotation {
   articleId: string;
@@ -66,6 +67,12 @@ export function loadAllHumanAnnotations(): Map<string, HumanNewsAnnotation> {
     const raw = fs.readFileSync(ANNOTATIONS_FILE, "utf-8");
     const list: HumanNewsAnnotation[] = JSON.parse(raw);
     for (const item of list) {
+      if (item.articleUrl && isKnownSyntheticOrTestUrl(item.articleUrl)) {
+        continue;
+      }
+      if (item.articleId?.startsWith("test-")) {
+        continue;
+      }
       if (item.articleId) map.set(item.articleId, item);
       if (item.articleUrl) map.set(item.articleUrl, item);
     }

@@ -36,7 +36,14 @@ export interface PlaceCandidate {
 export interface AreaSafetyData {
   score: number | null;
   maxScore: number;
-  status: "Very Safe" | "Moderate Safe" | "Caution Required" | "High Risk" | "Data Insufficient";
+  status:
+    | "Very Safe"
+    | "Moderate Safe"
+    | "Caution Required"
+    | "High Risk"
+    | "Data Insufficient"
+    | "Limited Evidence"
+    | "Assessment Unavailable";
   statusColor: string;
   locationName: string;
   latitude: number | null;
@@ -47,6 +54,10 @@ export interface AreaSafetyData {
   calculatedAt: string | null;
   methodologyVersion: string;
   isDemonstration: boolean;
+  assessmentMethod?: "RULE_BASED_EVIDENCE_INDEX" | "UNAVAILABLE" | "ML_INFERENCE";
+  coveragePercentage?: number | null;
+  formulaDescription?: string;
+  limitations?: string[];
 }
 
 export interface KeyInsightItem {
@@ -63,6 +74,10 @@ export interface KeyInsightItem {
   limitations?: string[];
   supportingFactors?: string[];
   confidence?: "HIGH" | "MODERATE" | "LOW";
+  calculationMethod?: string;
+  geographicCoverage?: string;
+  dateRange?: string;
+  matchedCount?: number;
 }
 
 export interface CurrentConditionData {
@@ -73,16 +88,21 @@ export interface CurrentConditionData {
     "sun" | "cloud-sun" | "cloud" | "cloud-rain" | "cloud-lightning" | "cloud-fog" | "offline";
   rainChance: string;
   rainProbability: number | null;
+  forecastPeriod?: string;
   visibility: string;
   visibilityMeters: number | null;
+  humidity?: number | null;
+  windSpeedKmH?: number | null;
   traffic: string;
   trafficStatus: "available" | "unavailable";
   trafficProvider: string;
   updatedAgo: string;
   fetchedAt: string | null;
   observedAt: string | null;
+  cacheStatus?: "LIVE" | "CACHED";
   availability: DataAvailability;
   provider: string;
+  limitations?: string[];
 }
 
 export interface NearbyInsight {
@@ -116,14 +136,22 @@ export interface NearbyInsight {
   operatingHours?: string | null;
   contactPhone?: string | null;
   canRoute?: boolean;
+  bbox?: [number, number, number, number] | null;
 }
 
 export interface RouteOption {
   id: string;
   title: string;
-  badgeLabel: "Safest" | "Moderate" | "Higher Risk";
-  badgeVariant: "green" | "amber" | "red";
-  score: number;
+  badgeLabel:
+    | "Safest"
+    | "Moderate"
+    | "Higher Risk"
+    | "Fastest"
+    | "Fewer reported incidents"
+    | "Incident info unavailable"
+    | "Alternative";
+  badgeVariant: "green" | "amber" | "red" | "neutral" | "gray";
+  score?: number | null;
   distance: string;
   distanceMeters: number;
   duration: string;
@@ -142,11 +170,30 @@ export interface RouteOption {
   distanceDeltaMeters?: number;
   distanceDeltaFormatted?: string;
   matchedIncidentsCount?: number;
+  historicalIncidentsCount?: number;
   matchedAdvisories?: MatchedRouteIncident[];
-  recommendationBadge?: "Fastest Baseline" | "Fewer Incidents" | "Recommended" | "Alternative";
+  recommendationBadge?:
+    "Fastest Baseline" | "Fewer Incidents" | "Recommended" | "Alternative" | "Navigation Only";
   recommendationReason?: string;
   advisorySummary?: string;
 }
+
+export interface AssessmentLocation {
+  name: string;
+  lat: number;
+  lng: number;
+  district?: string;
+  city?: string;
+  state?: string;
+}
+
+export const DEFAULT_ASSESSMENT_LOCATION: AssessmentLocation = {
+  name: "Salt Lake, Sector V, Kolkata",
+  lat: 22.5735,
+  lng: 88.4331,
+  district: "North 24 Parganas",
+  state: "West Bengal",
+};
 
 /**
  * Authoritative active journey result model connecting planner inputs,
@@ -209,6 +256,24 @@ export interface SafetyMapMarker {
   timeAgo: string;
 }
 
+export interface AnalysisContext {
+  coordinates: { lat: number; lng: number };
+  displayName: string;
+  administrativeJurisdiction: {
+    locality?: string;
+    subdivision?: string;
+    district?: string;
+    city?: string;
+    state?: string;
+  };
+  radiusKm: number;
+  timeWindow: TimeFilterOption;
+  selectedRouteId?: string | null;
+  selectedRouteGeometry?: [number, number][] | null;
+  requestVersion: number;
+  assessedAt: string;
+}
+
 export interface SafetyIntelligencePayload {
   areaAssessment: AreaSafetyData;
   keyInsights: KeyInsightItem[];
@@ -217,6 +282,7 @@ export interface SafetyIntelligencePayload {
   routes: RouteOption[];
   factorWeights: SafetyFactorWeight[];
   dataQuality: DataQualitySummary;
+  analysisContext?: AnalysisContext;
   userLocation: {
     name: string;
     coordinates: { lat: number; lng: number };
@@ -229,6 +295,13 @@ export interface SafetyIntelligencePayload {
     lightingIssueCount: number;
     transitStopCount: number;
   };
+  sourceHealth?: {
+    community: "available" | "unavailable" | "partial";
+    news: "available" | "unavailable" | "partial";
+    safeZones: "available" | "unavailable" | "partial";
+    transit: "available" | "unavailable" | "partial";
+  };
+  searchRadiusKm?: number;
   mlPrediction?: {
     predicted_risk_level: "Low" | "Moderate" | "High" | "Critical";
     numerical_risk_score: number;
@@ -254,13 +327,16 @@ export interface SafetyIntelligencePayload {
 
 export const safetyQueryInputSchema = z.object({
   areaName: z.string().trim().max(120).optional(),
-  lat: z.number().min(-90).max(90).optional(),
-  lng: z.number().min(-180).max(180).optional(),
+  lat: z.coerce.number().min(-90).max(90).optional(),
+  lng: z.coerce.number().min(-180).max(180).optional(),
   timeFilter: z
     .enum(["Current Location", "Day", "Night", "Week", "Custom"])
     .optional()
     .default("Current Location"),
-  radiusKm: z.number().min(0.5).max(50).optional().default(5),
+  radiusKm: z.coerce.number().min(0.5).max(50).optional().default(1),
+  district: z.string().trim().optional(),
+  city: z.string().trim().optional(),
+  state: z.string().trim().optional(),
 });
 
 export type SafetyQueryInput = z.infer<typeof safetyQueryInputSchema>;

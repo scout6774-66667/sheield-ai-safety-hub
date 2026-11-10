@@ -18,6 +18,13 @@ import type { NearbyInsight } from "@/lib/safety-intelligence-types";
 
 export type InsightCategoryFilter = "all" | "incident" | "safe_zone" | "transport" | "lighting";
 
+export interface NearbySourceHealth {
+  community: "available" | "unavailable" | "partial";
+  news: "available" | "unavailable" | "partial";
+  safeZones: "available" | "unavailable" | "partial";
+  transit: "available" | "unavailable" | "partial";
+}
+
 interface NearbyInsightsPanelProps {
   insights: NearbyInsight[];
   locationName?: string;
@@ -25,12 +32,31 @@ interface NearbyInsightsPanelProps {
   radiusKm?: 1 | 3 | 5;
   onRadiusChange?: (radius: 1 | 3 | 5) => void;
   onSelectInsight?: (insight: NearbyInsight) => void;
-  onViewAll?: () => void;
+  onViewAll?: (category?: InsightCategoryFilter) => void;
   onDetectLocation?: () => void;
   onRefresh?: () => void;
   isRefreshing?: boolean;
+  isLoading?: boolean;
+  error?: string | null;
+  onRetry?: () => void;
+  isStale?: boolean;
+  staleMetadata?: {
+    locationName: string;
+    radiusKm: number;
+    timestamp: number;
+  } | null;
+  sourceHealth?: NearbySourceHealth;
   onGetDirections?: (destination: string, coords?: { lat: number; lng: number }) => void;
   locationError?: string | null;
+}
+
+function formatTimeAgo(date: Date): string {
+  const diffMs = Date.now() - date.getTime();
+  const diffMins = Math.max(1, Math.floor(diffMs / (1000 * 60)));
+  if (diffMins < 60) return `${diffMins}m ago`;
+  const diffHours = Math.floor(diffMins / 60);
+  if (diffHours < 24) return `${diffHours}h ago`;
+  return `${Math.floor(diffHours / 24)}d ago`;
 }
 
 export const NearbyInsightsPanel: React.FC<NearbyInsightsPanelProps> = ({
@@ -44,20 +70,47 @@ export const NearbyInsightsPanel: React.FC<NearbyInsightsPanelProps> = ({
   onDetectLocation,
   onRefresh,
   isRefreshing = false,
+  isLoading = false,
+  error = null,
+  onRetry,
+  isStale = false,
+  staleMetadata = null,
+  sourceHealth,
   onGetDirections,
   locationError,
 }) => {
   const [selectedFilter, setSelectedFilter] = useState<InsightCategoryFilter>("all");
 
+  const isIncidentsUnavailable =
+    sourceHealth?.community === "unavailable" && sourceHealth?.news === "unavailable";
+  const isSafeZonesUnavailable = sourceHealth?.safeZones === "unavailable";
+  const isTransportUnavailable = sourceHealth?.transit === "unavailable";
+  const isLightingUnavailable = sourceHealth?.community === "unavailable";
+
   const counts = useMemo(() => {
     return {
-      all: insights.length,
-      incident: insights.filter((i) => i.category === "incident").length,
-      safe_zone: insights.filter((i) => i.category === "safe_zone").length,
-      transport: insights.filter((i) => i.category === "transport").length,
-      lighting: insights.filter((i) => i.category === "lighting").length,
+      all: error && insights.length === 0 ? "—" : insights.length,
+      incident: isIncidentsUnavailable
+        ? "—"
+        : insights.filter((i) => i.category === "incident").length,
+      safe_zone: isSafeZonesUnavailable
+        ? "—"
+        : insights.filter((i) => i.category === "safe_zone").length,
+      transport: isTransportUnavailable
+        ? "—"
+        : insights.filter((i) => i.category === "transport").length,
+      lighting: isLightingUnavailable
+        ? "—"
+        : insights.filter((i) => i.category === "lighting").length,
     };
-  }, [insights]);
+  }, [
+    insights,
+    isIncidentsUnavailable,
+    isSafeZonesUnavailable,
+    isTransportUnavailable,
+    isLightingUnavailable,
+    error,
+  ]);
 
   const filteredInsights = useMemo(() => {
     return insights.filter((item) => {
@@ -116,14 +169,43 @@ export const NearbyInsightsPanel: React.FC<NearbyInsightsPanelProps> = ({
   };
 
   const filterTabs = [
-    { id: "all", label: "All", count: counts.all },
-    { id: "incident", label: "Incidents", count: counts.incident },
-    { id: "safe_zone", label: "Safe Zones", count: counts.safe_zone },
-    { id: "transport", label: "Transport", count: counts.transport },
-    { id: "lighting", label: "Lighting", count: counts.lighting },
+    {
+      id: "all",
+      label: "All",
+      count: counts.all,
+      isUnavailable: Boolean(error && insights.length === 0),
+    },
+    {
+      id: "incident",
+      label: "Incidents",
+      count: counts.incident,
+      isUnavailable: isIncidentsUnavailable,
+    },
+    {
+      id: "safe_zone",
+      label: "Safe Zones",
+      count: counts.safe_zone,
+      isUnavailable: isSafeZonesUnavailable,
+    },
+    {
+      id: "transport",
+      label: "Transport",
+      count: counts.transport,
+      isUnavailable: isTransportUnavailable,
+    },
+    {
+      id: "lighting",
+      label: "Lighting",
+      count: counts.lighting,
+      isUnavailable: isLightingUnavailable,
+    },
   ];
 
   const getEmptyMessage = () => {
+    const currentTab = filterTabs.find((t) => t.id === selectedFilter);
+    if (currentTab?.isUnavailable) {
+      return `Telemetry feed for ${currentTab.label} is currently offline or unreachable.`;
+    }
     switch (selectedFilter) {
       case "incident":
         return `No eligible reported incidents found within ${radiusKm} km.`;
@@ -233,17 +315,19 @@ export const NearbyInsightsPanel: React.FC<NearbyInsightsPanelProps> = ({
               <button
                 onClick={onRefresh}
                 title="Refresh nearby intelligence"
-                disabled={isRefreshing}
+                disabled={isRefreshing || isLoading}
                 className="p-1 rounded-full text-[#817180] hover:text-[#6E2D62] hover:bg-[#FDF4F7] transition cursor-pointer"
               >
-                <RefreshCw className={`h-3 w-3 ${isRefreshing ? "animate-spin" : ""}`} />
+                <RefreshCw
+                  className={`h-3 w-3 ${isRefreshing || isLoading ? "animate-spin" : ""}`}
+                />
               </button>
             )}
 
             {/* View All Button */}
             <button
               onClick={() => {
-                if (onViewAll) onViewAll();
+                if (onViewAll) onViewAll(selectedFilter);
                 else toast.info("Opening full archive of nearby community insights");
               }}
               className="text-xs font-semibold text-[#8C4BB1] hover:text-[#6E2D62] transition-colors cursor-pointer whitespace-nowrap"
@@ -252,6 +336,52 @@ export const NearbyInsightsPanel: React.FC<NearbyInsightsPanelProps> = ({
             </button>
           </div>
         </div>
+
+        {/* Stale Results Notice (When query failed or background refresh failed, retaining previous verified radius) */}
+        {staleMetadata && (
+          <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-[#FEF7EA] border border-[#FDE68A] text-[11px] text-[#92400E] mt-2.5">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <Clock className="h-3.5 w-3.5 shrink-0 text-[#D97706]" />
+              <span className="truncate">
+                Showing previous {staleMetadata.radiusKm} km results (
+                {formatTimeAgo(new Date(staleMetadata.timestamp))}).
+                {error ? " Update failed." : " Refresh pending."}
+              </span>
+            </div>
+            {onRetry && (
+              <button
+                onClick={onRetry}
+                className="font-bold underline hover:text-[#B45309] shrink-0 cursor-pointer"
+              >
+                Retry
+              </button>
+            )}
+          </div>
+        )}
+
+        {/* Partial Provider Telemetry Notice */}
+        {!staleMetadata &&
+          (sourceHealth?.community === "unavailable" ||
+            sourceHealth?.news === "unavailable" ||
+            sourceHealth?.safeZones === "unavailable" ||
+            sourceHealth?.transit === "unavailable") &&
+          insights.length > 0 && (
+            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F5ECF9] border border-[#E9D5FF] text-[10px] text-[#6E2D62] mt-2">
+              <AlertCircle className="h-3 w-3 shrink-0 text-[#8C4BB1]" />
+              <span className="truncate">
+                Some data feeds unreachable (
+                {[
+                  sourceHealth?.community === "unavailable" && "Community",
+                  sourceHealth?.news === "unavailable" && "News",
+                  sourceHealth?.safeZones === "unavailable" && "Safe Zones",
+                  sourceHealth?.transit === "unavailable" && "Transit",
+                ]
+                  .filter(Boolean)
+                  .join(", ")}
+                ). Showing available verified points.
+              </span>
+            </div>
+          )}
 
         {/* Filter Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 mt-3 scrollbar-none">
@@ -281,9 +411,38 @@ export const NearbyInsightsPanel: React.FC<NearbyInsightsPanelProps> = ({
         </div>
       </div>
 
-      {/* Insights List (Shows top 4) */}
+      {/* Insights List / Error / Loading States */}
       <div className="space-y-2.5 mt-3 flex-1 overflow-hidden">
-        {filteredInsights.length === 0 ? (
+        {error && insights.length === 0 ? (
+          <div className="py-7 px-3 text-center my-auto flex flex-col items-center justify-center">
+            <div className="h-10 w-10 mx-auto rounded-full bg-[#FEF2F2] text-[#991B1B] flex items-center justify-center mb-2.5 border border-[#FAD4D8]">
+              <AlertCircle className="h-5 w-5" />
+            </div>
+            <h4 className="font-serif font-bold text-sm text-[#991B1B] mb-1">
+              Could not fetch real-time intelligence data
+            </h4>
+            <p className="text-xs text-[#817180] max-w-xs mb-3.5 leading-relaxed">{error}</p>
+            {onRetry && (
+              <button
+                onClick={onRetry}
+                className="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#6E2D62] text-white hover:bg-[#54204E] transition cursor-pointer flex items-center gap-1.5 shadow-xs"
+              >
+                <RefreshCw className="h-3 w-3" />
+                <span>Retry</span>
+              </button>
+            )}
+          </div>
+        ) : isLoading && insights.length === 0 ? (
+          <div className="py-8 px-4 text-center my-auto flex flex-col items-center justify-center">
+            <RefreshCw className="h-6 w-6 text-[#8C4BB1] animate-spin mx-auto mb-2.5" />
+            <p className="text-xs font-semibold text-[#54204E]">
+              Scanning {radiusKm} km radius around {locationName}...
+            </p>
+            <p className="text-[11px] text-[#817180] mt-1">
+              Retrieving verified facilities, community hazard reports, and transit points
+            </p>
+          </div>
+        ) : filteredInsights.length === 0 ? (
           <div className="py-7 text-center">
             <div className="h-9 w-9 mx-auto rounded-full bg-[#F5ECF9] text-[#6E2D62] flex items-center justify-center mb-2">
               <Layers className="h-4.5 w-4.5" />
@@ -369,17 +528,27 @@ export const NearbyInsightsPanel: React.FC<NearbyInsightsPanelProps> = ({
 
               {/* Action Buttons on Hover */}
               <div className="flex items-center gap-2 mt-1.5 pt-1.5 border-t border-[#F0E4E9]/50 text-[10px] text-[#8C4BB1]">
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onSelectInsight?.(item);
-                  }}
-                  className="font-semibold hover:underline flex items-center gap-1 cursor-pointer"
-                >
-                  <MapPin className="h-2.5 w-2.5" />
-                  <span>Show on map</span>
-                </button>
+                {item.coordinates || (item.bbox && item.bbox.length === 4) ? (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSelectInsight?.(item);
+                    }}
+                    className="font-semibold hover:underline flex items-center gap-1 cursor-pointer text-[#8C4BB1]"
+                  >
+                    <MapPin className="h-2.5 w-2.5" />
+                    <span>Show on map</span>
+                  </button>
+                ) : (
+                  <span
+                    className="flex items-center gap-1 text-[10px] text-gray-400 cursor-not-allowed"
+                    title="Specific map coordinates unavailable for this broad report"
+                  >
+                    <MapPin className="h-2.5 w-2.5" />
+                    <span>Location approximate</span>
+                  </span>
+                )}
 
                 {item.sourceUrl && (
                   <a
@@ -420,7 +589,7 @@ export const NearbyInsightsPanel: React.FC<NearbyInsightsPanelProps> = ({
         </span>
         <button
           onClick={() => {
-            if (onViewAll) onViewAll();
+            if (onViewAll) onViewAll(selectedFilter);
           }}
           className="font-semibold text-[#6E2D62] hover:underline cursor-pointer"
         >

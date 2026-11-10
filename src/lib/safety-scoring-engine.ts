@@ -48,6 +48,7 @@ export function calculateContextualSafetyScore(inputs: ScoringEngineInputs): Sco
   let historicalScore: number | null = null;
   let historicalAvail: DataAvailability = "unavailable";
   let historicalExplanation = "";
+  let historicalTimestamp: string | null = null;
 
   if (
     inputs.historicalCrime.availability === "available" &&
@@ -56,17 +57,22 @@ export function calculateContextualSafetyScore(inputs: ScoringEngineInputs): Sco
     historicalScore = inputs.historicalCrime.baselineScore;
     historicalAvail = "available";
     historicalExplanation = `Evaluated from ${inputs.historicalCrime.geographicLevel?.toLowerCase()} records for ${inputs.historicalCrime.matchedEntity} (${inputs.historicalCrime.reportingYear}).`;
+    historicalTimestamp = inputs.historicalCrime.reportingYear
+      ? `${inputs.historicalCrime.reportingYear}-12-31T23:59:59.000Z`
+      : null;
     limitations.push(...inputs.historicalCrime.limitations);
   } else {
     missingSources.push("Official NCRB historical crime database (Specific locality unindexed)");
     historicalExplanation =
       "No regional crime registry records available; factor excluded from weighted score.";
+    limitations.push("Historical crime context unavailable for this specific locality.");
   }
 
   // 2. Evaluate Community Reports Factor (25%)
   let communityScore: number | null = null;
-  let communityAvail: DataAvailability = "partial";
+  let communityAvail: DataAvailability = "unavailable";
   let communityExplanation = "";
+  let communityTimestamp: string | null = null;
 
   if (inputs.communityContext.availability === "unavailable") {
     communityScore = null;
@@ -77,81 +83,90 @@ export function calculateContextualSafetyScore(inputs: ScoringEngineInputs): Sco
     communityScore = inputs.communityContext.communitySafetyIndex;
     communityAvail = inputs.communityContext.availability;
     communityExplanation = inputs.communityContext.explanation;
+    communityTimestamp = inputs.communityContext.evaluatedReports[0]?.createdAt || null;
   } else {
-    // If no reports filed, neutral baseline (85) with explicit note
-    communityScore = 85;
-    communityAvail = "partial";
+    // If no reports filed: do NOT invent a positive default score (lack of reports is not proof of safety)
+    communityScore = null;
+    communityAvail = "unavailable";
     communityExplanation =
-      "No active hazards reported in immediate vicinity. Note: Lack of reports is not proof of safety.";
-    limitations.push("Community reporting depends on active local commuter submissions.");
+      "No community incident reports filed in immediate vicinity. Note: Lack of reports is not proof of safety.";
+    missingSources.push("Community submissions (zero filings in radius)");
+    limitations.push(
+      "Community reporting depends on active local commuter submissions; lack of reports does not verify safety.",
+    );
   }
 
   // 3. Evaluate Lighting & Infrastructure Factor (20%)
-  let lightingScore: number | null = 80;
-  let lightingAvail: DataAvailability = "available";
-  let lightingExplanation =
-    "Municipal street illumination and arterial corridor lighting verified.";
+  // Default to null/unavailable until its own qualifying evidence exists.
+  // Historical crime or general community presence does NOT verify street illumination.
+  let lightingScore: number | null = null;
+  let lightingAvail: DataAvailability = "unavailable";
+  let lightingExplanation = "";
+  let lightingTimestamp: string | null = null;
 
-  if (
-    inputs.communityContext.availability === "unavailable" &&
-    inputs.historicalCrime.availability === "unavailable"
-  ) {
+  if (inputs.communityContext.lightingIssuesCount > 0) {
+    lightingScore = Math.max(30, 80 - inputs.communityContext.lightingIssuesCount * 12);
+    lightingAvail = "partial";
+    lightingExplanation = `${inputs.communityContext.lightingIssuesCount} active street lighting outage report(s) logged in this corridor.`;
+    const lightingReport = inputs.communityContext.evaluatedReports.find(
+      (r) => r.category === "LIGHTING" || r.category === "HAZARD",
+    );
+    lightingTimestamp = lightingReport?.createdAt || null;
+    limitations.push(
+      "Lighting assessments reflect reported outages; absence of complaints does not prove illumination.",
+    );
+  } else {
     lightingScore = null;
     lightingAvail = "unavailable";
-    lightingExplanation = "Infrastructure lighting data unavailable for this sector.";
-    missingSources.push("Municipal lighting survey");
-  } else if (inputs.communityContext.lightingIssuesCount > 0) {
-    // Penalize if community reports indicate lighting outages
-    lightingScore = Math.max(40, 80 - inputs.communityContext.lightingIssuesCount * 12);
-    lightingExplanation = `${inputs.communityContext.lightingIssuesCount} active street lighting outage(s) reported in this corridor.`;
-  }
-
-  // Night time filter modifier
-  const hour = new Date().getHours();
-  const isNight = inputs.timeFilter === "Night" || hour >= 22 || hour < 5;
-  if (isNight && inputs.communityContext.lightingIssuesCount === 0 && lightingScore !== null) {
-    lightingScore = Math.max(65, lightingScore - 10);
-    lightingExplanation = "Late night hours: secondary unlit alleys should be avoided.";
+    lightingExplanation =
+      "Municipal street illumination telemetry and lighting surveys unmeasured for this locality.";
+    missingSources.push("Municipal street illumination telemetry");
+    limitations.push(
+      "Street lighting status unmeasured; lack of outage complaints does not prove operational illumination.",
+    );
   }
 
   // 4. Evaluate Transport Availability Factor (15%)
-  let transportScore: number | null = 85;
-  let transportAvail: DataAvailability = "available";
-  let transportExplanation =
-    "Proximity to active bus stops, registered transit stations, and police help points.";
+  // Default to null/unavailable until operational evidence exists.
+  // Mapped stops or facility listings do NOT verify live operations or 24/7 staffing.
+  let transportScore: number | null = null;
+  let transportAvail: DataAvailability = "unavailable";
+  let transportExplanation = "";
+  let transportTimestamp: string | null = null;
 
-  if (
-    inputs.communityContext.availability === "unavailable" &&
-    inputs.historicalCrime.availability === "unavailable"
-  ) {
+  if (inputs.communityContext.transitIssuesCount > 0) {
+    transportScore = Math.max(30, 75 - inputs.communityContext.transitIssuesCount * 15);
+    transportAvail = "partial";
+    transportExplanation = `${inputs.communityContext.transitIssuesCount} transit disruption report(s) logged in this corridor.`;
+    const transitReport = inputs.communityContext.evaluatedReports.find(
+      (r) => r.category === "TRANSIT",
+    );
+    transportTimestamp = transitReport?.createdAt || null;
+    limitations.push(
+      "Transit status reflects reported disruptions; real-time operational schedules are unverified.",
+    );
+  } else {
     transportScore = null;
     transportAvail = "unavailable";
-    transportExplanation = "Transit accessibility network unmapped for this sector.";
-    missingSources.push("Transit network GIS mapping");
-  } else {
-    if (inputs.communityContext.safeHavensCount > 0) {
-      transportScore = Math.min(95, transportScore + 5);
-      transportExplanation += ` (${inputs.communityContext.safeHavensCount} active 24/7 safe havens nearby).`;
-    }
-    if (inputs.communityContext.transitIssuesCount > 0) {
-      transportScore = Math.max(
-        45,
-        transportScore - inputs.communityContext.transitIssuesCount * 12,
-      );
-      transportExplanation = `${inputs.communityContext.transitIssuesCount} transit disruption report(s) logged.`;
-    }
+    transportExplanation =
+      "Live public transit scheduling and facility staffing telemetry unverified in real time.";
+    missingSources.push("Live public transit operational telemetry");
+    limitations.push("Transit schedules and facility staffing not verified in real time.");
   }
 
   // 5. Evaluate Current Conditions Factor (10%)
   let conditionsScore: number | null = null;
   let conditionsAvail: DataAvailability = "unavailable";
   let conditionsExplanation = "";
+  let conditionsTimestamp: string | null = null;
 
   if (
     inputs.environmentalConditions.availability === "available" &&
     inputs.environmentalConditions.temperature !== null
   ) {
     conditionsAvail = "available";
+    conditionsTimestamp =
+      inputs.environmentalConditions.observedAt || inputs.environmentalConditions.fetchedAt || null;
     const cond = inputs.environmentalConditions.conditionText.toLowerCase();
 
     if (cond.includes("thunderstorm") || cond.includes("heavy rain")) {
@@ -162,7 +177,7 @@ export function calculateContextualSafetyScore(inputs: ScoringEngineInputs): Sco
       conditionsScore = 70;
       conditionsExplanation = "Precipitation or fog noted; exercise additional commuting caution.";
     } else {
-      conditionsScore = 90;
+      conditionsScore = 85;
       conditionsExplanation = `Favorable weather conditions (${inputs.environmentalConditions.temperature}°C, ${inputs.environmentalConditions.conditionText}).`;
     }
   } else {
@@ -182,6 +197,7 @@ export function calculateContextualSafetyScore(inputs: ScoringEngineInputs): Sco
       avail: DataAvailability;
       color: string;
       explanation: string;
+      sourceTimestamp: string | null;
     }
   > = {
     historical_crime: {
@@ -192,6 +208,7 @@ export function calculateContextualSafetyScore(inputs: ScoringEngineInputs): Sco
       avail: historicalAvail,
       color: "#F35B63",
       explanation: historicalExplanation,
+      sourceTimestamp: historicalTimestamp,
     },
     community_reports: {
       id: "community_reports",
@@ -201,6 +218,7 @@ export function calculateContextualSafetyScore(inputs: ScoringEngineInputs): Sco
       avail: communityAvail,
       color: "#F5B83D",
       explanation: communityExplanation,
+      sourceTimestamp: communityTimestamp,
     },
     lighting_infra: {
       id: "lighting_infra",
@@ -210,6 +228,7 @@ export function calculateContextualSafetyScore(inputs: ScoringEngineInputs): Sco
       avail: lightingAvail,
       color: "#26B875",
       explanation: lightingExplanation,
+      sourceTimestamp: lightingTimestamp,
     },
     transport_access: {
       id: "transport_access",
@@ -219,6 +238,7 @@ export function calculateContextualSafetyScore(inputs: ScoringEngineInputs): Sco
       avail: transportAvail,
       color: "#8C4BB1",
       explanation: transportExplanation,
+      sourceTimestamp: transportTimestamp,
     },
     current_conditions: {
       id: "current_conditions",
@@ -228,12 +248,12 @@ export function calculateContextualSafetyScore(inputs: ScoringEngineInputs): Sco
       avail: conditionsAvail,
       color: "#26B875",
       explanation: conditionsExplanation,
+      sourceTimestamp: conditionsTimestamp,
     },
   };
 
   // ---------------------------------------------------------------------------
-  // Dynamic Weight Renormalization
-  // If any source is unavailable, renormalize remaining weights so they sum to 100%
+  // Dynamic Weight Renormalization & Evidence Sufficiency Guard
   // ---------------------------------------------------------------------------
   let totalAvailableBaseWeight = 0;
   for (const key of Object.keys(factorMap)) {
@@ -242,8 +262,30 @@ export function calculateContextualSafetyScore(inputs: ScoringEngineInputs): Sco
     }
   }
 
-  // If insufficient sources are available (< 40% weight present), avoid guessing
-  if (totalAvailableBaseWeight < 40) {
+  // Evidence sufficiency rule:
+  // Must have substantive primary safety data (historical crime or community reports with verified reports).
+  // Weather alone (10%) or absent evidence MUST NEVER produce a safety score.
+  const hasPrimarySafetyEvidence =
+    historicalScore !== null ||
+    (communityScore !== null && inputs.communityContext.totalReportsInArea > 0);
+
+  if (!hasPrimarySafetyEvidence || totalAvailableBaseWeight < 40) {
+    // Generate all factors with honest unavailable representation
+    const fallbackFactors: SafetyFactorWeight[] = Object.keys(factorMap).map((key) => {
+      const f = factorMap[key];
+      return {
+        id: f.id,
+        label: f.label,
+        percentage: 0,
+        value: f.rawScore,
+        contribution: null,
+        availability: f.avail,
+        color: "#817180",
+        explanation: f.explanation,
+        sourceTimestamp: f.sourceTimestamp,
+      };
+    });
+
     return {
       areaAssessment: {
         score: null,
@@ -253,22 +295,27 @@ export function calculateContextualSafetyScore(inputs: ScoringEngineInputs): Sco
         locationName: inputs.locationName,
         latitude: inputs.latitude,
         longitude: inputs.longitude,
-        geographicLevel: null,
+        geographicLevel: inputs.historicalCrime.geographicLevel || null,
         supportingText:
-          "Insufficient data available to compute a reliable safety assessment for this area.",
+          "Insufficient verified data available to compute a reliable safety assessment for this area.",
         updatedAgo: "Assessment unavailable",
         calculatedAt: new Date().toISOString(),
         methodologyVersion: METHODOLOGY_VERSION,
         isDemonstration: false,
+        assessmentMethod: "UNAVAILABLE",
+        coveragePercentage: totalAvailableBaseWeight,
+        formulaDescription:
+          "Rule-based evidence index requires >= 40% verified factor coverage and primary crime/incident data.",
+        limitations: ["Insufficient verified contextual indicators.", ...limitations],
       },
-      factorWeights: [],
+      factorWeights: fallbackFactors,
       keyInsights: [
         {
           id: "ki-insufficient",
           title: "Assessment Telemetry Insufficient",
           text: "Critical data sources are offline or unindexed for this sector.",
           description:
-            "Total verified contextual evidence is below the required 40% threshold. A definitive safety score cannot be computed without risking misinformation.",
+            "Total verified contextual evidence is below the required 40% threshold or lacks substantive safety data. A definitive safety score cannot be computed without risking misinformation.",
           type: "caution",
           iconType: "alert-triangle",
           category: "data_quality",
@@ -276,40 +323,45 @@ export function calculateContextualSafetyScore(inputs: ScoringEngineInputs): Sco
           source: "SHEield Contextual Governance Engine",
           observedAt: new Date().toISOString(),
           confidence: "LOW",
-          supportingFactors: ["Evidence weight < 40%"],
+          supportingFactors: ["Evidence weight < 40% or missing primary crime/community data"],
           limitations: ["Insufficient verified contextual indicators."],
+          calculationMethod: "Weight sufficiency threshold verification (<40%)",
+          geographicCoverage: inputs.locationName,
+          dateRange: "Current query window",
+          matchedCount: 0,
         },
       ],
       dataQuality: {
         availability: "unavailable",
         missingSources,
-        limitations: ["Insufficient verified contextual indicators."],
+        limitations: ["Insufficient verified contextual indicators.", ...limitations],
         lastAssessedAt: new Date().toISOString(),
       },
     };
   }
 
-  let compositeScore = 0;
+  // Calculate using full precision and round only for presentation
+  let unroundedComposite = 0;
   const evaluatedFactors: SafetyFactorWeight[] = [];
 
   for (const key of Object.keys(factorMap)) {
     const f = factorMap[key];
     if (f.rawScore !== null) {
-      // Renormalize percentage
-      const normalizedPercentage = Math.round((f.baseWeight / totalAvailableBaseWeight) * 100);
-      const contribution = Math.round((f.rawScore * normalizedPercentage) / 100);
-      compositeScore += contribution;
+      const weightFraction = f.baseWeight / totalAvailableBaseWeight;
+      const normalizedPercentage = Math.round(weightFraction * 100);
+      const contribution = f.rawScore * weightFraction;
+      unroundedComposite += contribution;
 
       evaluatedFactors.push({
         id: f.id,
         label: f.label,
         percentage: normalizedPercentage,
-        value: f.rawScore,
-        contribution,
+        value: Math.round(f.rawScore),
+        contribution: Math.round(contribution),
         availability: f.avail,
         color: f.color,
         explanation: f.explanation,
-        sourceTimestamp: new Date().toISOString(),
+        sourceTimestamp: f.sourceTimestamp,
       });
     } else {
       evaluatedFactors.push({
@@ -326,8 +378,15 @@ export function calculateContextualSafetyScore(inputs: ScoringEngineInputs): Sco
     }
   }
 
+  // Ensure rounded percentages sum to 100% across available factors
+  const availableFactors = evaluatedFactors.filter((f) => f.value !== null);
+  const currentSum = availableFactors.reduce((acc, f) => acc + f.percentage, 0);
+  if (availableFactors.length > 0 && currentSum !== 100) {
+    availableFactors[0].percentage += 100 - currentSum;
+  }
+
   // Clamp composite score between 15 and 96
-  const finalScore = Math.max(15, Math.min(96, Math.round(compositeScore)));
+  const finalScore = Math.max(15, Math.min(96, Math.round(unroundedComposite)));
 
   // Determine qualitative status
   let status: AreaSafetyData["status"] = "Moderate Safe";
@@ -385,6 +444,12 @@ export function calculateContextualSafetyScore(inputs: ScoringEngineInputs): Sco
       limitations: [
         "Historical NCRB records reflect municipal/district aggregate resolution, not street-level danger.",
       ],
+      calculationMethod: "NCRB registered crime density per lakh vs 440/lakh benchmark",
+      geographicCoverage: `${inputs.historicalCrime.geographicLevel || "District"}: ${inputs.historicalCrime.matchedEntity || inputs.locationName}`,
+      dateRange: inputs.historicalCrime.reportingYear
+        ? `Year ${inputs.historicalCrime.reportingYear}`
+        : "Latest NCRB",
+      matchedCount: inputs.historicalCrime.violentCrimeCount ?? 0,
     });
   } else {
     rawInsights.push({
@@ -402,6 +467,10 @@ export function calculateContextualSafetyScore(inputs: ScoringEngineInputs): Sco
       confidence: "LOW",
       supportingFactors: [],
       limitations: ["Missing localized crime registry for this coordinate corridor."],
+      calculationMethod: "Jurisdictional database lookup",
+      geographicCoverage: inputs.locationName,
+      dateRange: "Unindexed",
+      matchedCount: 0,
     });
   }
 
@@ -424,6 +493,11 @@ export function calculateContextualSafetyScore(inputs: ScoringEngineInputs): Sco
         `${inputs.communityContext.resolvedCount} recently resolved hazards`,
       ],
       limitations: ["Community reports rely on voluntary commuter reporting."],
+      calculationMethod:
+        "Spatial radius search (5km corridor) over 7-day verified incident reports",
+      geographicCoverage: `5km radius around ${inputs.locationName}`,
+      dateRange: "Past 7 days",
+      matchedCount: inputs.communityContext.activeHazardsCount,
     });
   } else if (inputs.communityContext.availability === "available") {
     rawInsights.push({
@@ -431,7 +505,7 @@ export function calculateContextualSafetyScore(inputs: ScoringEngineInputs): Sco
       title: "Community Safety Network",
       text: "Zero active hazards reported in 5km corridor (7d)",
       description:
-        "No active incidents, harassment alerts, or road hazards reported by commuters in this 5km radius over the past 7 days.",
+        "No active incidents, harassment alerts, or road hazards reported by commuters in this 5km radius over the past 7 days. Note: Absence of reports reflects commuter submissions, not verified ground safety.",
       type: "positive",
       iconType: "users",
       category: "community_hazard",
@@ -441,6 +515,10 @@ export function calculateContextualSafetyScore(inputs: ScoringEngineInputs): Sco
       confidence: "MODERATE",
       supportingFactors: ["Monitored radius: 5.0 km", "Rolling window: 7 days"],
       limitations: ["An absence of voluntary reports does not prove total safety."],
+      calculationMethod: "Spatial radius search over community incident submissions",
+      geographicCoverage: `5km radius around ${inputs.locationName}`,
+      dateRange: "Past 7 days",
+      matchedCount: 0,
     });
   }
 
@@ -462,6 +540,10 @@ export function calculateContextualSafetyScore(inputs: ScoringEngineInputs): Sco
         `${inputs.communityContext.safeHavensCount} active 24/7 security/police booth(s)`,
       ],
       limitations: ["Safe haven operations subject to local staffing and readiness."],
+      calculationMethod: "Directory lookup within 2km radius",
+      geographicCoverage: inputs.locationName,
+      dateRange: "Active operational registry",
+      matchedCount: inputs.communityContext.safeHavensCount,
     });
   } else if (inputs.communityContext.lightingIssuesCount > 0) {
     rawInsights.push({
@@ -480,27 +562,37 @@ export function calculateContextualSafetyScore(inputs: ScoringEngineInputs): Sco
         `${inputs.communityContext.lightingIssuesCount} dim or unlit road segments reported`,
       ],
       limitations: ["Municipal maintenance may resolve reported outages dynamically."],
+      calculationMethod: "Spatial filter on open municipal infrastructure outage reports",
+      geographicCoverage: inputs.locationName,
+      dateRange: "Active unresolved reports",
+      matchedCount: inputs.communityContext.lightingIssuesCount,
     });
   } else {
     rawInsights.push({
       id: "ki-transit-corridor",
-      title: "Transit Accessibility",
-      text: "Good transport accessibility along main corridor",
+      title: "Transit & Infrastructure Telemetry",
+      text: "Live transit scheduling & lighting telemetry unmeasured",
       description:
-        "Primary arterial roads in this sector provide regular public transit connectivity and pedestrian traffic flow.",
-      type: "transport",
+        "Real-time municipal street illumination telemetry and live public transit schedules are unverified for this coordinate. Absence of outage reports does not prove operational illumination.",
+      type: "neutral",
       iconType: "bus",
       category: "infrastructure",
       severity: "INFO",
-      source: "Transit Grid Telemetry",
+      source: "Municipal Open Data Gateway",
       observedAt: new Date().toISOString(),
-      confidence: "MODERATE",
-      supportingFactors: ["Close proximity to primary arterial roadways"],
-      limitations: ["Transit frequency drops significantly after 22:30."],
+      confidence: "LOW",
+      supportingFactors: ["Municipal sensor integration unconfigured"],
+      limitations: ["Street-level lux measurements and transit live departures unmeasured."],
+      calculationMethod: "Telemetry sensor availability check",
+      geographicCoverage: inputs.locationName,
+      dateRange: "Real-time",
+      matchedCount: 0,
     });
   }
 
   // 4. Environmental & Temporal Context
+  const hour = new Date().getHours();
+  const isNight = inputs.timeFilter === "Night" || hour >= 22 || hour < 5;
   const isInclement =
     inputs.environmentalConditions.conditionText.toLowerCase().includes("rain") ||
     inputs.environmentalConditions.conditionText.toLowerCase().includes("thunderstorm") ||
@@ -525,14 +617,18 @@ export function calculateContextualSafetyScore(inputs: ScoringEngineInputs): Sco
         `Visibility: ${inputs.environmentalConditions.visibility}`,
       ],
       limitations: ["Meteorological telemetry updated on 15-minute intervals."],
+      calculationMethod: "Open-Meteo weather code and atmospheric visibility assessment",
+      geographicCoverage: `Coordinates: ${inputs.latitude ?? "--"}, ${inputs.longitude ?? "--"}`,
+      dateRange: "Current forecast window",
+      matchedCount: 1,
     });
   } else if (isNight) {
     rawInsights.push({
       id: "ki-night-advisory",
       title: "Temporal Travel Advisory",
-      text: "Night-time travel advisory: Avoid isolated roads after 9 PM",
+      text: "Night-time travel advisory: Exercise elevated caution after 21:00",
       description:
-        "Reduced pedestrian traffic and closed commercial establishments increase isolation risk on secondary streets after 21:00.",
+        "Reduced pedestrian movement and closed commercial establishments increase isolation risk on secondary streets after 21:00.",
       type: "caution",
       iconType: "alert-triangle",
       category: "temporal",
@@ -545,23 +641,33 @@ export function calculateContextualSafetyScore(inputs: ScoringEngineInputs): Sco
         "Higher recommended corridor alertness between 21:00 - 05:00",
       ],
       limitations: ["Statistical baseline heuristic based on urban crime occurrence patterns."],
+      calculationMethod: "Circadian night-hour evaluation (21:00 - 05:00)",
+      geographicCoverage: inputs.locationName,
+      dateRange: "Night-time window",
+      matchedCount: 1,
     });
   } else {
     rawInsights.push({
       id: "ki-daylight-activity",
-      title: "Daylight Commercial Activity",
-      text: "High daylight visibility & active commercial activity",
+      title: "Natural Daylight Window",
+      text: "Daylight illumination window active (06:00 - 18:00)",
       description:
-        "Current daytime hours offer optimal natural visibility, active retail storefronts, and high pedestrian presence along main thoroughfares.",
+        "Current daytime hours offer natural solar visibility. Note: Street-level commercial footfall and physical surveillance are unmeasured for this specific coordinate.",
       type: "positive",
       iconType: "users",
       category: "temporal",
       severity: "SAFE",
-      source: "Environmental Baseline",
+      source: "Solar Astronomical Time",
       observedAt: new Date().toISOString(),
       confidence: "HIGH",
-      supportingFactors: ["Daytime commercial operating hours active"],
-      limitations: ["Foot traffic varies on weekends and public holidays."],
+      supportingFactors: ["Solar daylight window active"],
+      limitations: [
+        "Foot traffic and physical surveillance vary significantly across secondary streets.",
+      ],
+      calculationMethod: "Local solar diurnal window calculation",
+      geographicCoverage: inputs.locationName,
+      dateRange: "06:00 - 18:00",
+      matchedCount: 1,
     });
   }
 
@@ -584,6 +690,13 @@ export function calculateContextualSafetyScore(inputs: ScoringEngineInputs): Sco
         ? "partial"
         : "unavailable";
 
+  const geographicDetail =
+    inputs.historicalCrime.geographicLevel === "DISTRICT"
+      ? `NCRB 2022 district records (${inputs.historicalCrime.matchedEntity || "District"})`
+      : inputs.historicalCrime.geographicLevel === "METROPOLITAN"
+        ? `NCRB 2022 metropolitan records (${inputs.historicalCrime.matchedEntity || "City"})`
+        : "regional records";
+
   return {
     areaAssessment: {
       score: finalScore,
@@ -594,11 +707,16 @@ export function calculateContextualSafetyScore(inputs: ScoringEngineInputs): Sco
       latitude: inputs.latitude,
       longitude: inputs.longitude,
       geographicLevel: inputs.historicalCrime.geographicLevel,
-      supportingText: `Based on ${inputs.historicalCrime.matchedEntity ? "NCRB city crime records" : "regional records"}, community reports and live conditions`,
+      supportingText: `Based on ${geographicDetail}, community reports, and Open-Meteo weather`,
       updatedAgo: "Updated just now",
       calculatedAt: new Date().toISOString(),
       methodologyVersion: METHODOLOGY_VERSION,
       isDemonstration: false,
+      assessmentMethod: "RULE_BASED_EVIDENCE_INDEX",
+      coveragePercentage: Math.round((totalAvailableBaseWeight / 100) * 100),
+      formulaDescription:
+        "Renormalized weighted sum of verified available factors: sum(w_i * s_i) / sum(w_i) across available dimensions.",
+      limitations,
     },
     factorWeights: evaluatedFactors,
     keyInsights,

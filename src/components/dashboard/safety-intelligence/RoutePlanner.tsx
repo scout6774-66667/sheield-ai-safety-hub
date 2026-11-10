@@ -24,6 +24,8 @@ interface RoutePlannerProps {
   initialFrom?: string;
   initialTo?: string;
   initialMode?: TravelMode;
+  externalDestination?: { name: string; lat?: number; lng?: number } | null;
+  defaultOrigin?: { name: string; lat: number; lng: number };
   onPlanRoute?: (params: {
     from: string;
     to: string;
@@ -46,6 +48,8 @@ export const RoutePlanner: React.FC<RoutePlannerProps> = ({
   initialFrom = "",
   initialTo = "",
   initialMode = "walking",
+  externalDestination = null,
+  defaultOrigin,
   onPlanRoute,
   isLoading = false,
   onStartMapPick,
@@ -126,6 +130,46 @@ export const RoutePlanner: React.FC<RoutePlannerProps> = ({
       }
     }
   }, [mapPickedLocation, onInvalidateRoute]);
+
+  // Update when destination is selected externally from Nearby Insights
+  useEffect(() => {
+    if (externalDestination) {
+      setToValue(externalDestination.name);
+      if (
+        typeof externalDestination.lat === "number" &&
+        typeof externalDestination.lng === "number" &&
+        !isNaN(externalDestination.lat) &&
+        !isNaN(externalDestination.lng)
+      ) {
+        setToCoords({ lat: externalDestination.lat, lng: externalDestination.lng });
+        setToCandidate({
+          name: externalDestination.name,
+          displayName: externalDestination.name,
+          lat: externalDestination.lat,
+          lng: externalDestination.lng,
+          type: "facility",
+        });
+      } else {
+        setToCoords(undefined);
+        setToCandidate(null);
+      }
+
+      // If origin is empty, auto-fill with current valid default origin / assessment location
+      if (!fromValue.trim() && defaultOrigin) {
+        setFromValue(defaultOrigin.name);
+        setFromCoords({ lat: defaultOrigin.lat, lng: defaultOrigin.lng });
+        setFromCandidate({
+          name: defaultOrigin.name,
+          displayName: defaultOrigin.name,
+          lat: defaultOrigin.lat,
+          lng: defaultOrigin.lng,
+          type: "locality",
+        });
+      }
+
+      onInvalidateRoute?.();
+    }
+  }, [externalDestination, defaultOrigin, fromValue, onInvalidateRoute]);
 
   // Debounced place suggestions for "From" (400ms to respect rate limits)
   useEffect(() => {

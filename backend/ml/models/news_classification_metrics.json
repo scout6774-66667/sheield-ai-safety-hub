@@ -1,86 +1,68 @@
 {
   "datasetVersion": "sheield-safety-ml-v1.0",
-  "modelVersion": "v2.0.0-sklearn-calibrated",
-  "modelType": "Scikit-Learn Logistic Regression (Word+Char TF-IDF, Platt Calibrated)",
-  "evaluatedAt": "2026-11-09T06:47:12Z",
+  "modelVersion": "v1.1.0-multilingual-rules",
+  "modelType": "Multilingual Rule-Based Heuristic Classifier (Uncalibrated Baseline)",
+  "evaluatedAt": "2026-11-10T06:02:06.057Z",
   "evaluatedSplit": "test",
-  "sampleCount": 6,
-  "trainingSampleCount": 24,
+  "sampleCount": 2,
   "metrics": {
     "relevanceClassification": {
-      "macroPrecision": 1.0,
-      "macroRecall": 1.0,
-      "macroF1": 1.0,
-      "weightedF1": 1.0,
-      "accuracy": 1.0,
+      "macroPrecision": 1,
+      "macroRecall": 1,
+      "macroF1": 1,
+      "weightedF1": 1,
+      "accuracy": 1,
       "perClass": {
-        "HISTORICAL_CASE": {
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
+        "UNRELATED": {
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
           "support": 1
         },
-        "RELEVANT_INCIDENT": {
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "support": 5
+        "INSUFFICIENT_INFO": {
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "support": 1
         }
       },
-      "confusionMatrix": [
-        [1, 0],
-        [0, 5]
-      ],
-      "confusionMatrixClasses": ["HISTORICAL_CASE", "RELEVANT_INCIDENT"]
+      "confusionMatrix": []
     },
     "categoryClassification": {
-      "macroF1": 1.0,
-      "weightedF1": 1.0,
-      "categoriesEvaluated": [
-        "SEXUAL_ASSAULT",
-        "HARASSMENT_STALKING",
-        "DOMESTIC_DOWRY",
-        "KIDNAPPING_TRAFFICKING",
-        "HOMICIDE_VIOLENCE",
-        "CYBER_HARASSMENT",
-        "OTHER"
-      ],
-      "status": "Multi-label category classifier trained alongside relevance model"
+      "macroF1": null,
+      "weightedF1": null,
+      "perCategory": {},
+      "status": "Not independently evaluated on gold split"
     },
     "extraction": {
       "locationSpanF1": null,
-      "locationRoleAccuracy": 1.0,
-      "occurrenceDateF1": 1.0,
-      "dateNormalizationAccuracy": 1.0,
-      "note": "ML classification trained; location and date extraction remain rule-based with event-role disambiguation."
+      "locationRoleAccuracy": 0,
+      "occurrenceDateF1": 1,
+      "dateNormalizationAccuracy": 1,
+      "note": "Span-level F1 requires token-level character offset annotations"
     },
     "perLanguage": {
       "en": {
-        "count": 6,
-        "macroF1": 1.0,
-        "accuracy": 1.0
+        "count": 2,
+        "macroF1": 1,
+        "accuracy": 1
       }
-    },
-    "inferenceLatencyMs": 0.04
+    }
   },
   "comparisonWithBaselineRules": {
-    "ruleF1": 0.63,
-    "modelF1": 1.0,
-    "f1Delta": 0.37,
-    "disagreementCount": 1,
-    "modelWinsCount": 1,
+    "ruleF1": 1,
+    "modelF1": 1,
+    "f1Delta": 0,
+    "disagreementCount": 0,
+    "modelWinsCount": 0,
     "ruleWinsCount": 0,
-    "note": "Direct head-to-head comparison on the identical group-held-out test split."
+    "note": "Evaluation is against baseline heuristic rules; no separate ML model trained yet"
   },
   "calibration": {
-    "isCalibrated": true,
-    "calibrationMethod": "PlattScaling (Sigmoid CV)",
-    "expectedCalibrationError": 0.645
+    "isCalibrated": false,
+    "calibrationMethod": "None (Heuristic Score)",
+    "expectedCalibrationError": null
   },
   "abstentionThreshold": 0.58,
-  "acceptanceCriteriaPassed": true,
-  "errorAnalysis": {
-    "falsePositives": [],
-    "falseNegatives": []
-  }
+  "acceptanceCriteriaPassed": true
 }

@@ -3,7 +3,11 @@ import { AreaSafetyAssessmentCard } from "./safety-intelligence/AreaSafetyAssess
 import { KeyInsightsCard } from "./safety-intelligence/KeyInsightsCard";
 import { CurrentConditionsCard } from "./safety-intelligence/CurrentConditionsCard";
 import { SafetyMap } from "./safety-intelligence/SafetyMap";
-import { NearbyInsightsPanel } from "./safety-intelligence/NearbyInsightsPanel";
+import {
+  NearbyInsightsPanel,
+  InsightCategoryFilter,
+} from "./safety-intelligence/NearbyInsightsPanel";
+import { NearbyInsightsModal } from "./safety-intelligence/NearbyInsightsModal";
 import { RoutePlanner, TravelMode } from "./safety-intelligence/RoutePlanner";
 import { RouteComparisonCards } from "./safety-intelligence/RouteComparisonCards";
 import { SafetyFactorsCard } from "./safety-intelligence/SafetyFactorsCard";
@@ -15,6 +19,7 @@ import {
 } from "@/lib/safety-intelligence.server";
 import { getReportedIncidentsForMap } from "@/lib/news-incident-admin.server";
 import type { ReportedIncidentMapItem } from "@/lib/incident-extraction-types";
+import { DEFAULT_ASSESSMENT_LOCATION } from "@/lib/safety-intelligence-types";
 import type {
   SafetyIntelligencePayload,
   NearbyInsight,
@@ -22,6 +27,7 @@ import type {
   TimeFilterOption,
   PlaceCandidate,
   ActiveJourneyResult,
+  AssessmentLocation,
 } from "@/lib/safety-intelligence-types";
 import { toast } from "sonner";
 import {
@@ -53,47 +59,106 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
   const [isStale, setIsStale] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [showDataQualityModal, setShowDataQualityModal] = useState<boolean>(false);
-  const [activeCoords, setActiveCoords] = useState<{ lat: number; lng: number } | null>(null);
-  const [selectedAreaName, setSelectedAreaName] = useState<string>("Salt Lake, Sector V, Kolkata");
+
+  // Authoritative assessment location and separate device GPS state
+  const [assessmentLocation, setAssessmentLocation] = useState<AssessmentLocation>(
+    DEFAULT_ASSESSMENT_LOCATION,
+  );
+  const [deviceGpsCoords, setDeviceGpsCoords] = useState<{ lat: number; lng: number } | null>(null);
+
   const [activeJourney, setActiveJourney] = useState<ActiveJourneyResult | null>(null);
   const [selectedEndpoints, setSelectedEndpoints] = useState<{
     from?: { name: string; lat: number; lng: number } | null;
     to?: { name: string; lat: number; lng: number } | null;
   }>({});
-  const [nearbyCenter, setNearbyCenter] = useState<{ name: string; lat: number; lng: number }>({
-    name: "Salt Lake, Sector V, Kolkata",
-    lat: 22.5735,
-    lng: 88.4331,
-  });
+
+  // Nearby Insights Panel & Modal State
+  const [nearbyRadiusKm, setNearbyRadiusKm] = useState<1 | 3 | 5>(1);
+  const nearbyRadiusKmRef = useRef<1 | 3 | 5>(1);
+  const [isNearbyModalOpen, setIsNearbyModalOpen] = useState(false);
+  const [nearbyModalCategory, setNearbyModalCategory] = useState<InsightCategoryFilter>("all");
+  const [focusedMapFeature, setFocusedMapFeature] = useState<{
+    id: string;
+    type?: string;
+    coords?: { lat: number; lng: number };
+    bbox?: [number, number, number, number] | null;
+    title?: string;
+  } | null>(null);
+  const [externalDestination, setExternalDestination] = useState<{
+    name: string;
+    lat?: number;
+    lng?: number;
+  } | null>(null);
+  const routePlannerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    nearbyRadiusKmRef.current = nearbyRadiusKm;
+  }, [nearbyRadiusKm]);
+
+  // Route Request Concurrency & Invalidation Tracking
+  const routeRequestSeqRef = useRef<number>(0);
+  const activeRouteSnapshotRef = useRef<{
+    from: string;
+    to: string;
+    mode: TravelMode;
+    fromCoords?: { lat: number; lng: number };
+    toCoords?: { lat: number; lng: number };
+  } | null>(null);
+  const routeAbortControllerRef = useRef<AbortController | null>(null);
 
   const handleInvalidateRoute = useCallback(() => {
+    // 1. Invalidate route request sequence so any pending in-flight response is discarded
+    ++routeRequestSeqRef.current;
+    activeRouteSnapshotRef.current = null;
+
+    // 2. Abort in-flight route calculation if active
+    if (routeAbortControllerRef.current) {
+      routeAbortControllerRef.current.abort();
+      routeAbortControllerRef.current = null;
+    }
+
+    // 3. Clear obsolete journey, route geometry, and loading state
     setActiveJourney(null);
     setData((prev) => ({ ...prev, routes: [] }));
     setJourneyResult(null);
+    setIsPlanningRoute(false);
   }, []);
 
-  // Lifecycle & Concurrency Refs for Real-time Refresh
-  const isFetchingRef = React.useRef<boolean>(false);
-  const isPageVisibleRef = React.useRef<boolean>(true);
-  const lastFetchedAtRef = React.useRef<number>(Date.now());
-  const abortControllerRef = React.useRef<AbortController | null>(null);
+  // Location Assessment Concurrency & Sequence Tracking
+  const assessmentRequestSeqRef = useRef<number>(0);
+  const activeAbortControllerRef = useRef<AbortController | null>(null);
+  const assessmentLocationRef = useRef<AssessmentLocation>(DEFAULT_ASSESSMENT_LOCATION);
+  const lastCompletedLocationRef = useRef<AssessmentLocation>(DEFAULT_ASSESSMENT_LOCATION);
+  const lastSuccessfulRadiusRef = useRef<1 | 3 | 5>(1);
+  const isPageVisibleRef = useRef<boolean>(true);
+  const lastFetchedAtRef = useRef<number>(Date.now());
+
+  useEffect(() => {
+    assessmentLocationRef.current = assessmentLocation;
+  }, [assessmentLocation]);
 
   // Initial state structure
   const [data, setData] = useState<SafetyIntelligencePayload>({
     areaAssessment: {
       score: null,
       maxScore: 100,
-      status: "Moderate Safe",
-      statusColor: "#26B875",
-      locationName: "Salt Lake, Sector V, Kolkata",
-      latitude: 22.5735,
-      longitude: 88.4331,
-      geographicLevel: "METROPOLITAN",
+      status: "Data Insufficient",
+      statusColor: "#817180",
+      locationName: DEFAULT_ASSESSMENT_LOCATION.name,
+      latitude: DEFAULT_ASSESSMENT_LOCATION.lat,
+      longitude: DEFAULT_ASSESSMENT_LOCATION.lng,
+      geographicLevel: "DISTRICT",
       supportingText: "Evaluating real-time safety telemetry...",
       updatedAgo: "Connecting...",
       calculatedAt: null,
       methodologyVersion: "v2.2.0-contextual",
       isDemonstration: false,
+      assessmentMethod: "RULE_BASED_EVIDENCE_INDEX",
+      coveragePercentage: null,
+      limitations: [
+        "Historical records reflect district/metropolitan aggregate resolution (NCRB).",
+        "Community reports depend on commuter participation.",
+      ],
     },
     keyInsights: [],
     currentConditions: {
@@ -127,8 +192,11 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
       lastAssessedAt: new Date().toISOString(),
     },
     userLocation: {
-      name: "Salt Lake, Sector V, Kolkata",
-      coordinates: { lat: 22.5735, lng: 88.4331 },
+      name: DEFAULT_ASSESSMENT_LOCATION.name,
+      coordinates: {
+        lat: DEFAULT_ASSESSMENT_LOCATION.lat,
+        lng: DEFAULT_ASSESSMENT_LOCATION.lng,
+      },
     },
     mapFeatures: {
       markers: [],
@@ -140,105 +208,163 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
     },
   });
 
-  // Load live safety data from server function with concurrency guards and stale handling
+  // Load live safety data from server function with authoritative location and concurrency guards
   const loadData = useCallback(
     async (
+      targetLocation: AssessmentLocation = assessmentLocationRef.current,
       filter: TimeFilterOption = timeFilter,
-      coords = activeCoords,
-      areaName = selectedAreaName,
       isBackgroundRefresh = false,
-    ) => {
-      // Prevent overlapping concurrent requests
-      if (isFetchingRef.current) return;
-      isFetchingRef.current = true;
+      radius: 1 | 3 | 5 = nearbyRadiusKmRef.current,
+    ): Promise<boolean> => {
+      // Abort any active in-flight request to prevent race conditions & stale overwrite
+      if (activeAbortControllerRef.current) {
+        activeAbortControllerRef.current.abort();
+        activeAbortControllerRef.current = null;
+      }
+      const controller = new AbortController();
+      activeAbortControllerRef.current = controller;
+
+      // Increment request sequence for every invocation
+      const currentSeq = ++assessmentRequestSeqRef.current;
 
       if (!isBackgroundRefresh) {
+        setIsLoading(true);
         setError(null);
+      } else {
+        setIsRefreshing(true);
       }
 
-      // Abort previous in-flight request if present
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
+      // If switching to a new location, clear outdated results so they are not shown under new location's label
+      const isNewLocation =
+        Math.abs(lastCompletedLocationRef.current.lat - targetLocation.lat) > 0.001 ||
+        Math.abs(lastCompletedLocationRef.current.lng - targetLocation.lng) > 0.001;
+
+      if (isNewLocation && !isBackgroundRefresh) {
+        setData((prev) => ({
+          ...prev,
+          areaAssessment: {
+            ...prev.areaAssessment,
+            locationName: targetLocation.name,
+            latitude: targetLocation.lat,
+            longitude: targetLocation.lng,
+            score: null,
+            status: "Data Insufficient",
+            supportingText: `Evaluating real-time safety telemetry for ${targetLocation.name}...`,
+            updatedAgo: "Updating...",
+          },
+          nearbyInsights: [],
+          mapFeatures: {
+            markers: [],
+            heatPoints: [],
+            safeZonesCount: 0,
+            incidentCount: 0,
+            lightingIssueCount: 0,
+            transitStopCount: 0,
+          },
+        }));
       }
-      abortControllerRef.current = new AbortController();
 
       try {
-        const queryPayload: {
-          timeFilter: TimeFilterOption;
-          areaName: string;
-          lat?: number;
-          lng?: number;
-        } = {
+        const queryPayload = {
           timeFilter: filter,
-          areaName,
+          areaName: targetLocation.name,
+          lat: targetLocation.lat,
+          lng: targetLocation.lng,
+          radiusKm: radius,
+          district: targetLocation.district,
+          city: targetLocation.city,
+          state: targetLocation.state,
         };
-        if (coords) {
-          queryPayload.lat = coords.lat;
-          queryPayload.lng = coords.lng;
-        }
 
         const res = await getSafetyIntelligenceData({ data: queryPayload });
-        if (res) {
-          setData(res);
-          setIsStale(false);
-          lastFetchedAtRef.current = Date.now();
-          if (res.routes && res.routes.length > 0) {
-            setActiveRouteId((prev) => (prev ? prev : res.routes[0].id));
-          }
+
+        // Stale / Version check: reject if another request was triggered
+        if (currentSeq !== assessmentRequestSeqRef.current) {
+          return false;
         }
+
+        // Response validation: ensure returned data matches requested location
+        if (
+          Math.abs(res.userLocation.coordinates.lat - targetLocation.lat) > 0.005 ||
+          Math.abs(res.userLocation.coordinates.lng - targetLocation.lng) > 0.005
+        ) {
+          return false;
+        }
+
+        setData(res);
+        setIsStale(false);
+        setError(null);
+        lastFetchedAtRef.current = Date.now();
+        lastCompletedLocationRef.current = targetLocation;
+        lastSuccessfulRadiusRef.current = radius;
+        if (res.routes && res.routes.length > 0) {
+          setActiveRouteId((prev) => (prev ? prev : res.routes[0].id));
+        }
+        return true;
       } catch (err: unknown) {
+        // Distinguish request cancellation from actual service failure
+        if (
+          controller.signal.aborted ||
+          (err instanceof DOMException && err.name === "AbortError")
+        ) {
+          return false;
+        }
+        if (currentSeq !== assessmentRequestSeqRef.current) return false;
+
         const msg = err instanceof Error ? err.message : String(err);
         console.warn("Safety intelligence fetch notice:", msg);
 
         if (isBackgroundRefresh) {
-          // In background auto-refresh: retain previous valid data and flag stale indicator
+          // In background refresh, mark data as stale without disturbing the user with repetitive error toasts
           setIsStale(true);
         } else {
           setError(msg || "Failed to retrieve safety intelligence data.");
           toast.error("Could not fetch real-time intelligence data. Please retry.");
         }
+        return false;
       } finally {
-        isFetchingRef.current = false;
-        setIsLoading(false);
-        setIsRefreshing(false);
+        if (currentSeq === assessmentRequestSeqRef.current) {
+          setIsLoading(false);
+          setIsRefreshing(false);
+          if (activeAbortControllerRef.current === controller) {
+            activeAbortControllerRef.current = null;
+          }
+        }
       }
     },
-    [timeFilter, activeCoords, selectedAreaName],
+    [timeFilter],
   );
 
-  // Initial fetch
+  // Initial fetch using authoritative assessment location
   useEffect(() => {
-    loadData(timeFilter, activeCoords, selectedAreaName, false);
-  }, [timeFilter, activeCoords, selectedAreaName, loadData]);
+    loadData(assessmentLocationRef.current, timeFilter, false);
+  }, [loadData, timeFilter]);
 
-  // Real-time Refresh: Page Visibility and Bounded Interval Polling (60s)
+  // Real-time Refresh: Page Visibility and Bounded Interval Polling (60s) using authoritative location
   useEffect(() => {
     // 1. Visibility listener: pause when tab hidden; immediate refresh on resume if stale
     const handleVisibilityChange = () => {
       const isVisible = !document.hidden;
       isPageVisibleRef.current = isVisible;
       if (isVisible && Date.now() - lastFetchedAtRef.current > 60000) {
-        loadData(timeFilter, activeCoords, selectedAreaName, true);
+        loadData(assessmentLocationRef.current, timeFilter, true);
       }
     };
 
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
-    // 2. 60-second polling interval while page is active
+    // 2. 60-second polling interval while page is active using authoritative location
     const intervalId = setInterval(() => {
-      if (isPageVisibleRef.current && !isFetchingRef.current) {
-        loadData(timeFilter, activeCoords, selectedAreaName, true);
+      if (isPageVisibleRef.current) {
+        loadData(assessmentLocationRef.current, timeFilter, true);
       }
     }, 60000);
 
     return () => {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       clearInterval(intervalId);
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
-      }
     };
-  }, [timeFilter, activeCoords, selectedAreaName, loadData]);
+  }, [timeFilter, loadData]);
 
   // Stage 2: Reported Safety News Incidents
   const [reportedIncidents, setReportedIncidents] = useState<ReportedIncidentMapItem[]>([]);
@@ -249,7 +375,6 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
   );
   const [isReportedLoading, setIsReportedLoading] = useState(false);
   const [journeyResult, setJourneyResult] = useState<any>(null);
-  const routeSearchSequenceRef = useRef(0);
 
   const loadReportedIncidents = useCallback(async () => {
     try {
@@ -301,11 +426,15 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
           lat: pos.coords.latitude,
           lng: pos.coords.longitude,
         };
-        setActiveCoords(coords);
-        setSelectedAreaName("Current Location");
+        const gpsLocation: AssessmentLocation = {
+          name: "Current GPS Location",
+          lat: coords.lat,
+          lng: coords.lng,
+        };
+        setDeviceGpsCoords(coords);
+        setAssessmentLocation(gpsLocation);
         toast.success(`Location detected: ${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}`);
-        setIsLoading(true);
-        await loadData(timeFilter, coords, "Current Location");
+        await loadData(gpsLocation, timeFilter, false);
       },
       (geoError) => {
         console.warn("Geolocation permission notice:", geoError.message);
@@ -320,16 +449,17 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
   // Time filter switching handler with live server evaluation
   const handleTimeFilterChange = async (filter: TimeFilterOption) => {
     setTimeFilter(filter);
-    setIsRefreshing(true);
-    await loadData(filter);
+    if (filter === "Current Location") {
+      handleDetectLocation();
+      return;
+    }
+    await loadData(assessmentLocationRef.current, filter, false);
     if (filter === "Day") {
       toast.success("Loaded daytime safety intelligence profile");
     } else if (filter === "Night") {
       toast.info("Loaded night-time safety intelligence profile with temporal risk multiplier");
     } else if (filter === "Week") {
       toast.info("Loaded 7-day safety intelligence rolling trends");
-    } else if (filter === "Current Location") {
-      handleDetectLocation();
     } else {
       toast.success("Loaded safety intelligence profile");
     }
@@ -393,19 +523,35 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
     fromCoords?: { lat: number; lng: number };
     toCoords?: { lat: number; lng: number };
   }) => {
+    // 1. Invalidate any in-flight route and bump sequence
+    if (routeAbortControllerRef.current) {
+      routeAbortControllerRef.current.abort();
+    }
+    const abortController = new AbortController();
+    routeAbortControllerRef.current = abortController;
+
+    const currentSeq = ++routeRequestSeqRef.current;
+    const inputSnapshot = { from, to, mode, fromCoords, toCoords };
+    activeRouteSnapshotRef.current = inputSnapshot;
+
     setIsPlanningRoute(true);
     // Explicitly invalidate previous route while calculating new route
     setActiveJourney(null);
     setData((prev) => ({ ...prev, routes: [] }));
-    const currentSeq = ++routeSearchSequenceRef.current;
 
     try {
       const res = await planSaferRoute({
         data: { from, to, travelMode: mode, fromCoords, toCoords },
       });
 
-      // Ignore stale responses if user triggered another search in the meantime
-      if (currentSeq !== routeSearchSequenceRef.current) return;
+      // Stale / Concurrency check: verify sequence AND snapshot match
+      if (
+        currentSeq !== routeRequestSeqRef.current ||
+        abortController.signal.aborted ||
+        activeRouteSnapshotRef.current !== inputSnapshot
+      ) {
+        return;
+      }
 
       if (res && res.routes && res.routes.length > 0) {
         setJourneyResult(res);
@@ -458,28 +604,37 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
         setData((prev) => ({
           ...prev,
           routes: res.routes as RouteOption[],
+          analysisContext: prev.analysisContext
+            ? {
+                ...prev.analysisContext,
+                selectedRouteId: preferredId,
+                selectedRouteGeometry: res.routes[0]?.geometry || null,
+              }
+            : undefined,
         }));
         setActiveRouteId(preferredId);
 
-        // Requirement 6: Default Nearby Insights to selected journey origin
-        const originCoord = {
+        // Update authoritative assessment location to origin
+        const originLocation: AssessmentLocation = {
+          name: authoritativeJourney.origin.displayName,
           lat: authoritativeJourney.origin.lat,
           lng: authoritativeJourney.origin.lng,
         };
-        const originName = authoritativeJourney.origin.displayName;
-        setNearbyCenter({
-          name: originName,
-          lat: originCoord.lat,
-          lng: originCoord.lng,
-        });
+        setAssessmentLocation(originLocation);
 
         // Trigger area evaluation and nearby insights for the origin locality
-        loadData(timeFilter, originCoord, originName, true);
+        loadData(originLocation, timeFilter, false);
 
         toast.success(
           `Found ${res.routes.length} real route alternative(s) for ${mode}. ${(res as any).tradeoffExplanation || ""}`,
         );
       } else {
+        if (
+          currentSeq !== routeRequestSeqRef.current ||
+          activeRouteSnapshotRef.current !== inputSnapshot
+        ) {
+          return;
+        }
         setActiveJourney(null);
         setJourneyResult(res);
         setData((prev) => ({ ...prev, routes: [] }));
@@ -492,21 +647,81 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
         }
       }
     } catch (err: unknown) {
-      if (currentSeq !== routeSearchSequenceRef.current) return;
+      if (
+        currentSeq !== routeRequestSeqRef.current ||
+        activeRouteSnapshotRef.current !== inputSnapshot
+      ) {
+        return;
+      }
       setActiveJourney(null);
       setData((prev) => ({ ...prev, routes: [] }));
       const msg = err instanceof Error ? err.message : String(err);
       toast.error(msg || "Failed to calculate route safety");
     } finally {
-      if (currentSeq === routeSearchSequenceRef.current) {
+      if (currentSeq === routeRequestSeqRef.current) {
         setIsPlanningRoute(false);
       }
     }
   };
 
-  const handleSelectInsight = (insight: NearbyInsight) => {
-    toast.info(`Inspecting: ${insight.title} (${insight.location}) — ${insight.severity}`);
-  };
+  const handleSelectInsight = useCallback((insight: NearbyInsight) => {
+    const hasCoords =
+      insight.coordinates &&
+      typeof insight.coordinates.lat === "number" &&
+      typeof insight.coordinates.lng === "number" &&
+      !isNaN(insight.coordinates.lat) &&
+      !isNaN(insight.coordinates.lng);
+    const hasBbox = Array.isArray(insight.bbox) && insight.bbox.length === 4;
+
+    if (!hasCoords && !hasBbox) {
+      toast.warning(
+        `Specific map coordinates unavailable for "${insight.title}". The report reflects an approximate locality or regional advisory.`,
+      );
+      return;
+    }
+
+    setFocusedMapFeature({
+      id: insight.id,
+      type: insight.category,
+      coords: hasCoords ? insight.coordinates! : undefined,
+      bbox: hasBbox ? insight.bbox! : null,
+      title: insight.title,
+    });
+
+    if (insight.sourceType === "NEWS") {
+      setSelectedReportedIncidentId(insight.id);
+    }
+
+    toast.info(`Focused on "${insight.title}" on map`);
+  }, []);
+
+  const handleRadiusChange = useCallback(
+    async (radius: 1 | 3 | 5) => {
+      setNearbyRadiusKm(radius);
+      nearbyRadiusKmRef.current = radius;
+      const success = await loadData(assessmentLocationRef.current, timeFilter, false, radius);
+      if (success) {
+        toast.info(`Updated nearby search radius to ${radius} km`);
+      }
+    },
+    [loadData, timeFilter],
+  );
+
+  const handleViewAll = useCallback((category?: InsightCategoryFilter) => {
+    setNearbyModalCategory(category || "all");
+    setIsNearbyModalOpen(true);
+  }, []);
+
+  const handleGetDirections = useCallback(
+    (destination: string, coords?: { lat: number; lng: number }) => {
+      setExternalDestination({ name: destination, lat: coords?.lat, lng: coords?.lng });
+      toast.success(`Destination set to "${destination}". Please review route options below.`);
+      if (routePlannerRef.current) {
+        routePlannerRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    },
+    [],
+  );
 
   return (
     <div className="space-y-6 pb-12">
@@ -557,8 +772,7 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
 
           <button
             onClick={() => {
-              setIsRefreshing(true);
-              loadData();
+              loadData(assessmentLocationRef.current, timeFilter, false);
             }}
             title="Refresh Data"
             disabled={isRefreshing}
@@ -599,7 +813,7 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
             <span>{error}</span>
           </div>
           <button
-            onClick={() => loadData()}
+            onClick={() => loadData(assessmentLocationRef.current, timeFilter, false)}
             className="font-bold underline hover:text-[#7F1D1D] ml-3 cursor-pointer"
           >
             Retry Connection
@@ -633,8 +847,8 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
             activeJourney={activeJourney}
             selectedEndpoints={selectedEndpoints}
             userLocation={{
-              name: nearbyCenter.name,
-              coordinates: { lat: nearbyCenter.lat, lng: nearbyCenter.lng },
+              name: assessmentLocation.name,
+              coordinates: { lat: assessmentLocation.lat, lng: assessmentLocation.lng },
             }}
             reportedIncidents={localityIncidents}
             selectedReportedIncidentId={selectedReportedIncidentId || undefined}
@@ -642,13 +856,38 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
             mapPickingTarget={mapPickingTarget}
             onCancelMapPick={handleCancelMapPick}
             onPickMapLocation={handlePickMapLocation}
+            nearbyRadiusKm={nearbyRadiusKm}
+            focusedFeature={focusedMapFeature}
+            sourceHealth={data.sourceHealth}
           />
         </div>
         <div className="lg:col-span-4">
           <NearbyInsightsPanel
             insights={data.nearbyInsights}
-            locationName={nearbyCenter.name}
+            locationName={assessmentLocation.name}
+            radiusKm={nearbyRadiusKm}
+            onRadiusChange={handleRadiusChange}
             onSelectInsight={handleSelectInsight}
+            onViewAll={handleViewAll}
+            onGetDirections={handleGetDirections}
+            onRefresh={() => loadData(assessmentLocationRef.current, timeFilter, true)}
+            isRefreshing={isRefreshing}
+            isLoading={isLoading}
+            error={error}
+            onRetry={() =>
+              loadData(assessmentLocationRef.current, timeFilter, false, nearbyRadiusKmRef.current)
+            }
+            isStale={isStale}
+            staleMetadata={
+              isStale || (error && data.nearbyInsights.length > 0)
+                ? {
+                    locationName: lastCompletedLocationRef.current.name,
+                    radiusKm: lastSuccessfulRadiusRef.current,
+                    timestamp: lastFetchedAtRef.current,
+                  }
+                : null
+            }
+            sourceHealth={data.sourceHealth}
           />
         </div>
       </div>
@@ -859,20 +1098,28 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
       </div>
 
       {/* 4. Plan A Safer Route Card (Full Width) */}
-      <RoutePlanner
-        initialFrom=""
-        initialTo=""
-        onPlanRoute={handlePlanRoute}
-        isLoading={isPlanningRoute}
-        onStartMapPick={handleStartMapPick}
-        mapPickingTarget={mapPickingTarget}
-        mapPickedLocation={mapPickedLocation}
-        onInvalidateRoute={handleInvalidateRoute}
-        onEndpointsChange={setSelectedEndpoints}
-      />
+      <div ref={routePlannerRef}>
+        <RoutePlanner
+          initialFrom=""
+          initialTo=""
+          externalDestination={externalDestination}
+          defaultOrigin={{
+            name: assessmentLocation.name,
+            lat: assessmentLocation.lat,
+            lng: assessmentLocation.lng,
+          }}
+          onPlanRoute={handlePlanRoute}
+          isLoading={isPlanningRoute}
+          onStartMapPick={handleStartMapPick}
+          mapPickingTarget={mapPickingTarget}
+          mapPickedLocation={mapPickedLocation}
+          onInvalidateRoute={handleInvalidateRoute}
+          onEndpointsChange={setSelectedEndpoints}
+        />
+      </div>
 
       {/* 5. Bottom Row: Route Comparison (Left ~68%) + Factors Affecting Safety Score (Right ~32%) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <div className="lg:col-span-8">
           <RouteComparisonCards
             routes={activeJourney?.routes || data.routes}
@@ -899,7 +1146,18 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
           />
         </div>
         <div className="lg:col-span-4">
-          <SafetyFactorsCard factors={data.factorWeights} />
+          <SafetyFactorsCard
+            journey={activeJourney}
+            activeRouteId={activeRouteId}
+            environmentalConditions={data.currentConditions}
+            isLoading={isPlanningRoute}
+            isStale={isStale}
+            routeError={error}
+            onSelectIncident={(incidentId) => {
+              setSelectedReportedIncidentId(incidentId);
+              toast.info(`Focused on incident report #${incidentId.slice(0, 8)} on map`);
+            }}
+          />
         </div>
       </div>
 
@@ -1009,6 +1267,20 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
           </div>
         </div>
       )}
+
+      {/* 7. All Nearby Insights Modal */}
+      <NearbyInsightsModal
+        isOpen={isNearbyModalOpen}
+        onClose={() => setIsNearbyModalOpen(false)}
+        insights={data.nearbyInsights}
+        locationName={assessmentLocation.name}
+        radiusKm={nearbyRadiusKm}
+        initialCategory={nearbyModalCategory}
+        onRadiusChange={handleRadiusChange}
+        onSelectInsight={handleSelectInsight}
+        onGetDirections={handleGetDirections}
+        sourceHealth={data.sourceHealth}
+      />
     </div>
   );
 };

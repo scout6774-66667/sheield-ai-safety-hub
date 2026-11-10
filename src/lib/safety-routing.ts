@@ -15,6 +15,7 @@ import {
   type IncidentRecordForMatching,
   type MatchedRouteIncident,
 } from "./route-incident-matcher.service.ts";
+import { isKnownSyntheticOrTestUrl } from "./evidence-validator.server.ts";
 
 export interface GeocodeResult {
   lat: number;
@@ -1021,6 +1022,7 @@ export async function planSaferRouteWithContext(params: {
   toCoords?: { lat: number; lng: number };
   proximityThresholdMeters?: number;
   maxAgeDays?: number;
+  incidentFetcher?: () => Promise<IncidentRecordForMatching[]>;
 }): Promise<JourneyPlanningResult> {
   const {
     from,
@@ -1030,6 +1032,7 @@ export async function planSaferRouteWithContext(params: {
     toCoords,
     proximityThresholdMeters = DEFAULT_PROXIMITY_THRESHOLD_METERS,
     maxAgeDays = MAX_INCIDENT_AGE_DAYS_DEFAULT,
+    incidentFetcher,
   } = params;
 
   const requestId = `req_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
@@ -1200,74 +1203,82 @@ export async function planSaferRouteWithContext(params: {
     );
   }
 
-  // 6. Query eligible verified NewsIncident records from database
+  // 6. Query eligible verified NewsIncident records from database (or caller fetcher)
   let dbIncidents: IncidentRecordForMatching[] = [];
   let incidentServiceStatus: "ok" | "empty" | "error" = "ok";
   let incidentServiceNotice: string | undefined = undefined;
 
   try {
-    const { db } = await import("./db.ts");
-    const rawIncidents = await db.newsIncident.findMany({
-      where: {
-        review_status: "APPROVED",
-        geocoding_status: "CONFIRMED",
-        latitude: { not: null },
-        longitude: { not: null },
-      },
-      select: {
-        id: true,
-        category: true,
-        summary: true,
-        locality: true,
-        city: true,
-        district: true,
-        state: true,
-        location_precision: true,
-        latitude: true,
-        longitude: true,
-        geocoding_status: true,
-        geocoding_bbox: true,
-        geocoding_label: true,
-        review_status: true,
-        incident_date_start: true,
-        incident_date_end: true,
-        incident_date_inferred: true,
-        date_wording: true,
-        article_published_at: true,
-        primary_source_name: true,
-        primary_source_url: true,
-        confidence_score: true,
-      },
-    });
+    if (incidentFetcher) {
+      dbIncidents = await incidentFetcher();
+    } else {
+      const { db } = await import("./db.ts");
+      const rawIncidents = await db.newsIncident.findMany({
+        where: {
+          review_status: "APPROVED",
+          geocoding_status: "CONFIRMED",
+          latitude: { not: null },
+          longitude: { not: null },
+        },
+        select: {
+          id: true,
+          category: true,
+          summary: true,
+          locality: true,
+          city: true,
+          district: true,
+          state: true,
+          location_precision: true,
+          latitude: true,
+          longitude: true,
+          geocoding_status: true,
+          geocoding_bbox: true,
+          geocoding_label: true,
+          review_status: true,
+          incident_date_start: true,
+          incident_date_end: true,
+          incident_date_inferred: true,
+          date_wording: true,
+          article_published_at: true,
+          primary_source_name: true,
+          primary_source_url: true,
+          confidence_score: true,
+        },
+      });
 
-    dbIncidents = rawIncidents.map((i) => ({
-      id: i.id,
-      category: i.category,
-      categoryLabel: i.category.replace(/_/g, " "),
-      summary: i.summary,
-      locality: i.locality,
-      city: i.city,
-      district: i.district,
-      state: i.state,
-      locationPrecision: i.location_precision as any,
-      latitude: i.latitude,
-      longitude: i.longitude,
-      geocodingStatus: i.geocoding_status,
-      geocodingBbox: i.geocoding_bbox,
-      geocodingLabel: i.geocoding_label,
-      reviewStatus: i.review_status,
-      incidentDateStart: i.incident_date_start,
-      incidentDateEnd: i.incident_date_end,
-      incidentDateInferred: i.incident_date_inferred,
-      dateWording: i.date_wording,
-      articlePublishedAt: i.article_published_at || new Date(),
-      primarySourceName: i.primary_source_name,
-      primarySourceUrl: i.primary_source_url,
-      confidenceScore: i.confidence_score,
-    }));
+      dbIncidents = rawIncidents
+        .filter((i) => !isKnownSyntheticOrTestUrl(i.primary_source_url))
+        .map((i) => ({
+          id: i.id,
+          category: i.category,
+          categoryLabel: i.category.replace(/_/g, " "),
+          summary: i.summary,
+          locality: i.locality,
+          city: i.city,
+          district: i.district,
+          state: i.state,
+          locationPrecision: i.location_precision as any,
+          latitude: i.latitude,
+          longitude: i.longitude,
+          geocodingStatus: i.geocoding_status,
+          geocodingBbox: i.geocoding_bbox,
+          geocodingLabel: i.geocoding_label,
+          reviewStatus: i.review_status,
+          incidentDateStart: i.incident_date_start,
+          incidentDateEnd: i.incident_date_end,
+          incidentDateInferred: i.incident_date_inferred,
+          dateWording: i.date_wording,
+          articlePublishedAt: i.article_published_at || new Date(),
+          primarySourceName: i.primary_source_name,
+          primarySourceUrl: i.primary_source_url,
+          confidenceScore: i.confidence_score,
+        }));
+    }
 
     if (dbIncidents.length === 0) {
       incidentServiceStatus = "empty";
+      incidentServiceNotice =
+        "No matching verified incident reports found along this route corridor.";
     }
   } catch (dbErr) {
     console.warn("Notice: News incident database lookup failed:", dbErr);
@@ -1349,38 +1360,80 @@ export async function planSaferRouteWithContext(params: {
     }
     factors.push(`Distance: ${distKm} km`);
 
+    let badgeLabel: RouteOption["badgeLabel"] = comp.isFastest ? "Fastest" : "Alternative";
+    let badgeVariant: RouteOption["badgeVariant"] = "neutral";
+    let routeScore: number | null = null;
+    let recBadge = comp.recommendationBadge;
+    let recReason = comp.recommendationReason;
+    let advSummary = comp.advisorySummary;
+
     if (incidentServiceStatus === "error") {
-      factors.push("Incident advisory data unavailable");
+      factors.push("Incident information unavailable: route advisories could not be assessed");
+      badgeLabel = comp.isFastest ? "Fastest" : "Alternative";
+      badgeVariant = "neutral";
+      routeScore = null;
+      recBadge = comp.isFastest ? "Fastest Baseline" : "Alternative";
+      recReason = comp.isFastest
+        ? "Navigation baseline: selected by fastest travel time. Incident information unavailable."
+        : `Alternative route (${comp.timeDeltaFormatted}). Incident information unavailable.`;
+      advSummary = "Incident information unavailable. Route advisories could not be assessed.";
     } else if (comp.matchedIncidentsCount === 0) {
-      factors.push("0 nearby reported incidents identified");
+      factors.push("No matching reports found");
+      if (comp.historicalIncidentsCount > 0) {
+        factors.push(
+          `${comp.historicalIncidentsCount} historical context report${
+            comp.historicalIncidentsCount === 1 ? "" : "s"
+          } noted`,
+        );
+      }
+      badgeLabel = comp.isFastest ? "Fastest" : "Alternative";
+      badgeVariant = "neutral";
+      routeScore = null; // Absence of reports does NOT equal 95/100 or Safest
+      recBadge = comp.isFastest ? "Fastest Baseline" : "Alternative";
+      recReason = comp.isFastest
+        ? comp.historicalIncidentsCount > 0
+          ? `Fastest route. No recent matching reports found along corridor (${comp.historicalIncidentsCount} historical context report${
+              comp.historicalIncidentsCount === 1 ? "" : "s"
+            } noted).`
+          : "Fastest route. No matching reports found along corridor (absence of reports is not proof of safety)."
+        : `Alternative route (${comp.timeDeltaFormatted}). No matching reports found.`;
+      advSummary =
+        comp.historicalIncidentsCount > 0
+          ? `No recently reported incidents matched this route corridor (${comp.historicalIncidentsCount} reviewed historical report${
+              comp.historicalIncidentsCount === 1 ? "" : "s"
+            } noted as context).`
+          : "No matching reports found along this route corridor.";
     } else {
       factors.push(
         `${comp.matchedIncidentsCount} recently reported incident${
           comp.matchedIncidentsCount === 1 ? "" : "s"
         } near corridor`,
       );
-    }
-
-    // Badge styling
-    let badgeLabel: "Safest" | "Moderate" | "Higher Risk" = "Safest";
-    let badgeVariant: "green" | "amber" | "red" = "green";
-
-    if (comp.matchedIncidentsCount === 0) {
-      badgeLabel = "Safest";
-      badgeVariant = "green";
-    } else if (comp.matchedIncidentsCount <= 2) {
-      badgeLabel = "Moderate";
-      badgeVariant = "amber";
-    } else {
-      badgeLabel = "Higher Risk";
-      badgeVariant = "red";
+      if (comp.historicalIncidentsCount > 0) {
+        factors.push(
+          `${comp.historicalIncidentsCount} historical context report${
+            comp.historicalIncidentsCount === 1 ? "" : "s"
+          } noted`,
+        );
+      }
+      if (comp.recommendationBadge === "Fewer Incidents") {
+        badgeLabel = "Fewer reported incidents";
+        badgeVariant = "green";
+      } else if (comp.isFastest) {
+        badgeLabel = "Fastest";
+        badgeVariant = "neutral";
+      } else {
+        badgeLabel = "Alternative";
+        badgeVariant = "neutral";
+      }
+      routeScore = null;
     }
 
     const routeTitle = comp.isFastest
       ? "Fastest Route"
       : `Alternative Route ${i} (${comp.timeDeltaFormatted})`;
 
-    if (comp.recommendationBadge === "Recommended") {
+    if (recBadge === "Recommended" || (incidentServiceStatus === "error" && comp.isFastest)) {
       recommendedRouteId = raw.id;
     }
 
@@ -1389,7 +1442,7 @@ export async function planSaferRouteWithContext(params: {
       title: routeTitle,
       badgeLabel,
       badgeVariant,
-      score: Math.max(30, 95 - comp.matchedIncidentsCount * 12),
+      score: routeScore,
       distance: `${distKm} km`,
       distanceMeters: raw.distanceMeters,
       duration: `${durationMins} mins`,
@@ -1398,7 +1451,12 @@ export async function planSaferRouteWithContext(params: {
       strokeColor: strokeColors[i % strokeColors.length],
       strokeDash: i > 0,
       geometry: raw.geometry,
-      dataAvailability: incidentServiceStatus === "ok" ? "available" : "partial",
+      dataAvailability:
+        incidentServiceStatus === "ok"
+          ? "available"
+          : incidentServiceStatus === "empty"
+            ? "partial"
+            : "unavailable",
       limitations,
 
       // Stage 3 Explainable Fields
@@ -1408,23 +1466,37 @@ export async function planSaferRouteWithContext(params: {
       distanceDeltaMeters: comp.distanceDeltaMeters,
       distanceDeltaFormatted: comp.distanceDeltaFormatted,
       matchedIncidentsCount: comp.matchedIncidentsCount,
+      historicalIncidentsCount: comp.historicalIncidentsCount,
       matchedAdvisories: comp.matchedIncidents,
-      recommendationBadge: comp.recommendationBadge,
-      recommendationReason: comp.recommendationReason,
-      advisorySummary: comp.advisorySummary,
+      recommendationBadge: recBadge,
+      recommendationReason: recReason,
+      advisorySummary: advSummary,
     });
   }
 
   // Generate overall trade-off summary
   let tradeoffExplanation = "";
-  if (formattedRoutes.length === 1) {
+  if (incidentServiceStatus === "error") {
     tradeoffExplanation =
-      "Single route returned by routing engine. Review nearby reported advisories.";
+      "Fastest navigation route selected by travel time. Incident information is currently unavailable; route safety advisories could not be assessed.";
+  } else if (formattedRoutes.length === 1) {
+    const singleRoute = formattedRoutes[0];
+    tradeoffExplanation =
+      (singleRoute.matchedIncidentsCount ?? 0) === 0
+        ? "Single route returned by routing engine. No matching reports found along this corridor (absence of reports is not proof of safety)."
+        : "Single route returned by routing engine. Review nearby reported advisories.";
   } else {
-    const recRoute = formattedRoutes.find((r) => r.id === recommendedRouteId) || formattedRoutes[0];
-    tradeoffExplanation =
-      recRoute.recommendationReason ||
-      "Compare alternatives by travel time, distance, and reported advisories.";
+    const allZero = formattedRoutes.every((r) => (r.matchedIncidentsCount ?? 0) === 0);
+    if (allZero) {
+      tradeoffExplanation =
+        "Compare alternatives by travel time and distance. No matching reports found along these corridors (absence of reports is not proof of safety).";
+    } else {
+      const recRoute =
+        formattedRoutes.find((r) => r.id === recommendedRouteId) || formattedRoutes[0];
+      tradeoffExplanation =
+        recRoute.recommendationReason ||
+        "Compare alternatives by travel time, distance, and reported advisories.";
+    }
   }
 
   const result: JourneyPlanningResult = {

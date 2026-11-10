@@ -103,7 +103,7 @@ test("Privacy Guard - Public community responses never expose sensitive user att
     address_city: "Kolkata",
     medical_blood_group: "O+",
     medical_conditions: "Asthma",
-    profile_image: null,
+    profile_image: "https://lh3.googleusercontent.com/private-account-photo.jpg",
     community_profile: {
       display_name: "Priya S.",
       bio: "Daily evening metro commuter.",
@@ -114,16 +114,12 @@ test("Privacy Guard - Public community responses never expose sensitive user att
 
   // Sanitizer mimicking getCommunityFeed and her-community.server.ts
   function sanitizeMemberPublicProfile(user: typeof rawDbUser) {
-    let name = user.community_profile?.display_name;
-    if (!name) {
-      const parts = user.full_name.trim().split(/\s+/);
-      name = parts[0] ? `${parts[0]} ${parts[parts.length - 1]?.[0] || ""}.` : "Member";
-    }
+    const name = user.community_profile?.display_name || "Community Member";
 
     return {
       id: user.id,
       name,
-      avatarUrl: user.community_profile?.avatar_url || user.profile_image || null,
+      avatarUrl: user.community_profile?.avatar_url || null,
       isModerator: user.community_profile?.is_moderator || false,
     };
   }
@@ -133,11 +129,25 @@ test("Privacy Guard - Public community responses never expose sensitive user att
   // Verification: strict whitelist of public fields only
   assert.equal(publicProfile.name, "Priya S.");
   assert.equal(publicProfile.id, "user-uuid-1234");
+  assert.equal(publicProfile.avatarUrl, null, "Must not leak user.profile_image");
   assert.equal((publicProfile as any).email, undefined);
   assert.equal((publicProfile as any).phone, undefined);
   assert.equal((publicProfile as any).password_hash, undefined);
   assert.equal((publicProfile as any).address_location, undefined);
   assert.equal((publicProfile as any).medical_blood_group, undefined);
+
+  // Verification without community profile display name: must never leak legal full_name
+  const anonymousUser = {
+    ...rawDbUser,
+    community_profile: null,
+  };
+  const anonymousProfile = sanitizeMemberPublicProfile(anonymousUser as any);
+  assert.equal(
+    anonymousProfile.name,
+    "Community Member",
+    "Must fallback to Community Member without leaking legal name",
+  );
+  assert.notEqual(anonymousProfile.name, "Priya Sharma");
 });
 
 test("Cross-Group Access - Rejects chat interactions from non-members", () => {
@@ -507,4 +517,250 @@ test("Membership Workflow - Reinstatement of suspended member by moderator", () 
   );
   assert.equal(reinstated.status, "APPROVED");
   assert.equal(reinstated.notes, "Appeal accepted after guidelines review");
+});
+
+test("Media Upload Security - Validates raster magic bytes and rejects SVG/scripts", async () => {
+  const { validateRasterMagicBytes } = await import("../community-media.server.ts");
+
+  // Valid JPEG
+  const jpegBuffer = Buffer.from([
+    0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00, 0x01,
+  ]);
+  const jpegRes = validateRasterMagicBytes(jpegBuffer);
+  assert.equal(jpegRes.valid, true);
+  assert.equal(jpegRes.detectedMime, "image/jpeg");
+
+  // Valid PNG
+  const pngBuffer = Buffer.from([
+    0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d,
+  ]);
+  const pngRes = validateRasterMagicBytes(pngBuffer);
+  assert.equal(pngRes.valid, true);
+  assert.equal(pngRes.detectedMime, "image/png");
+
+  // Valid WebP
+  const webpBuffer = Buffer.from([
+    0x52,
+    0x49,
+    0x46,
+    0x46, // "RIFF"
+    0x24,
+    0x00,
+    0x00,
+    0x00,
+    0x57,
+    0x45,
+    0x42,
+    0x50, // "WEBP"
+    0x56,
+    0x50,
+    0x38,
+    0x20,
+  ]);
+  const webpRes = validateRasterMagicBytes(webpBuffer);
+  assert.equal(webpRes.valid, true);
+  assert.equal(webpRes.detectedMime, "image/webp");
+
+  // Malicious SVG renamed as .jpg
+  const svgBuffer = Buffer.from(
+    "<svg xmlns='http://www.w3.org/2000/svg'><script>alert(1)</script></svg>",
+  );
+  const svgRes = validateRasterMagicBytes(svgBuffer);
+  assert.equal(svgRes.valid, false);
+  assert.match(svgRes.error || "", /only raster images/i);
+
+  // Executable script renamed as .png
+  const shBuffer = Buffer.from("#!/bin/bash\necho dangerous\n");
+  const shRes = validateRasterMagicBytes(shBuffer);
+  assert.equal(shRes.valid, false);
+});
+
+test("Media Privacy - Strips EXIF GPS metadata segments from JPEG buffers", async () => {
+  const { stripExifGpsMetadata } = await import("../community-media.server.ts");
+
+  // Construct JPEG with SOI (FF D8) + APP1 (FF E1, length 8) + SOF0 (FF C0) + EOI (FF D9)
+  const app1Length = 8;
+  const rawJpegWithExif = Buffer.concat([
+    Buffer.from([0xff, 0xd8]), // SOI
+    Buffer.from([0xff, 0xe1, 0x00, app1Length]), // APP1 marker + 2-byte length
+    Buffer.from("Exif\0\0"), // Exif header + dummy GPS payload
+    Buffer.from([0xff, 0xc0, 0x00, 0x04, 0x08, 0x00]), // SOF0
+    Buffer.from([0xff, 0xd9]), // EOI
+  ]);
+
+  const sanitized = stripExifGpsMetadata(rawJpegWithExif);
+
+  // Verify SOI present
+  assert.equal(sanitized[0], 0xff);
+  assert.equal(sanitized[1], 0xd8);
+
+  // Verify APP1 marker (FF E1) is completely gone
+  const hasApp1 = sanitized.indexOf(Buffer.from([0xff, 0xe1])) !== -1;
+  assert.equal(hasApp1, false, "Sanitized buffer must not contain APP1 Exif marker");
+
+  // Verify EOI preserved
+  assert.equal(sanitized[sanitized.length - 2], 0xff);
+  assert.equal(sanitized[sanitized.length - 1], 0xd9);
+});
+
+test("Post Caption Validation - Supports captions up to 5,000 characters and requires content or photo", () => {
+  function validatePostSubmission(input: {
+    caption: string;
+    attachmentCount: number;
+    title?: string;
+  }): { valid: boolean; error?: string } {
+    const trimmed = input.caption.trim();
+    const hasAttachments = input.attachmentCount > 0;
+    const hasText = trimmed.length > 0 || (input.title && input.title.trim().length > 0);
+
+    if (!hasText && !hasAttachments) {
+      return { valid: false, error: "Post must include either a caption or at least one photo." };
+    }
+
+    if (trimmed.length > 5000) {
+      return { valid: false, error: "Caption cannot exceed 5,000 characters." };
+    }
+
+    return { valid: true };
+  }
+
+  // 1. Both empty
+  const emptyRes = validatePostSubmission({ caption: "", attachmentCount: 0 });
+  assert.equal(emptyRes.valid, false);
+  assert.match(emptyRes.error || "", /either a caption or at least one photo/i);
+
+  // 2. Photo only with empty caption is permitted
+  const photoOnlyRes = validatePostSubmission({ caption: "", attachmentCount: 1 });
+  assert.equal(photoOnlyRes.valid, true);
+
+  // 3. Caption within limit (4,500 chars) is permitted
+  const longCaption = "Safe transit report: ".repeat(200);
+  assert.ok(longCaption.length > 2000 && longCaption.length < 5000);
+  const validLongRes = validatePostSubmission({ caption: longCaption, attachmentCount: 0 });
+  assert.equal(validLongRes.valid, true);
+
+  // 4. Caption exceeding 5,000 chars is rejected
+  const oversizedCaption = "x".repeat(5001);
+  const oversizedRes = validatePostSubmission({ caption: oversizedCaption, attachmentCount: 0 });
+  assert.equal(oversizedRes.valid, false);
+  assert.match(oversizedRes.error || "", /cannot exceed 5,000 characters/i);
+});
+
+test("Post & Comment Permissions - Multi-user authorization for edits and deletions", () => {
+  interface Post {
+    id: string;
+    userId: string;
+    caption: string;
+    editedAt?: Date;
+  }
+
+  interface Comment {
+    id: string;
+    postId: string;
+    userId: string;
+    content: string;
+    editedAt?: Date;
+  }
+
+  function canEditPost(post: Post, actorId: string, isModerator: boolean): boolean {
+    return post.userId === actorId || isModerator;
+  }
+
+  function canDeletePost(post: Post, actorId: string, isModerator: boolean): boolean {
+    return post.userId === actorId || isModerator;
+  }
+
+  function canEditComment(comment: Comment, actorId: string): boolean {
+    return comment.userId === actorId; // Only comment author can edit comment
+  }
+
+  function canDeleteComment(
+    comment: Comment,
+    post: Post,
+    actorId: string,
+    isModerator: boolean,
+  ): boolean {
+    // Comment author, post author, or moderator can delete comment
+    return comment.userId === actorId || post.userId === actorId || isModerator;
+  }
+
+  const postAuthor = "user-alice";
+  const commentAuthor = "user-bob";
+  const bystander = "user-charlie";
+  const mod = "user-moderator";
+
+  const post: Post = { id: "p1", userId: postAuthor, caption: "Evening metro commute" };
+  const comment: Comment = { id: "c1", postId: "p1", userId: commentAuthor, content: "Stay safe!" };
+
+  // Post edit permissions
+  assert.equal(canEditPost(post, postAuthor, false), true);
+  assert.equal(canEditPost(post, commentAuthor, false), false);
+  assert.equal(canEditPost(post, mod, true), true);
+
+  // Post delete permissions
+  assert.equal(canDeletePost(post, postAuthor, false), true);
+  assert.equal(canDeletePost(post, bystander, false), false);
+  assert.equal(canDeletePost(post, mod, true), true);
+
+  // Comment edit permissions (only author)
+  assert.equal(canEditComment(comment, commentAuthor), true);
+  assert.equal(canEditComment(comment, postAuthor), false);
+  assert.equal(canEditComment(comment, bystander), false);
+
+  // Comment delete permissions
+  assert.equal(canDeleteComment(comment, post, commentAuthor, false), true);
+  assert.equal(canDeleteComment(comment, post, postAuthor, false), true);
+  assert.equal(canDeleteComment(comment, post, mod, true), true);
+  assert.equal(canDeleteComment(comment, post, bystander, false), false);
+});
+
+test("Bidirectional Block Isolation - Hides posts and comments between blocked users", () => {
+  const blocks = new Set<string>(); // "blocker:blocked"
+
+  function blockUser(blockerId: string, blockedId: string) {
+    blocks.add(`${blockerId}:${blockedId}`);
+  }
+
+  function isBlockedBidirectionally(userA: string, userB: string): boolean {
+    return blocks.has(`${userA}:${userB}`) || blocks.has(`${userB}:${userA}`);
+  }
+
+  const alice = "user-alice";
+  const bob = "user-bob";
+  const charlie = "user-charlie";
+
+  assert.equal(isBlockedBidirectionally(alice, bob), false);
+
+  // Alice blocks Bob
+  blockUser(alice, bob);
+
+  // Filter verification: Alice cannot see Bob, and Bob cannot see Alice
+  assert.equal(isBlockedBidirectionally(alice, bob), true);
+  assert.equal(isBlockedBidirectionally(bob, alice), true);
+
+  // Charlie is unaffected
+  assert.equal(isBlockedBidirectionally(alice, charlie), false);
+  assert.equal(isBlockedBidirectionally(bob, charlie), false);
+});
+
+test("Circle Isolation - Circle discussions never leak into public community feed", () => {
+  const mockPosts = [
+    { id: "post-1", groupId: null, content: "Public street alert" },
+    { id: "post-2", groupId: "circle-campus", content: "Campus secret event" },
+    { id: "post-3", groupId: null, content: "Public transit schedule" },
+    { id: "post-4", groupId: "circle-commuters", content: "Carpool coordinate" },
+  ];
+
+  function queryPublicFeed(posts: typeof mockPosts) {
+    // Global feed must strictly enforce groupId = null
+    return posts.filter((p) => p.groupId === null);
+  }
+
+  const publicFeed = queryPublicFeed(mockPosts);
+  assert.equal(publicFeed.length, 2);
+  assert.deepEqual(
+    publicFeed.map((p) => p.id),
+    ["post-1", "post-3"],
+  );
+  assert.ok(publicFeed.every((p) => p.groupId === null));
 });

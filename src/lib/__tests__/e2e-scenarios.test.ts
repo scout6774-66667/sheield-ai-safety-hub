@@ -226,7 +226,9 @@ test("Scenario G: AI Prediction Engine & Genuine Machine Learning Pipeline", asy
   assert.equal(prediction.is_genuine_ml, true, "Inference must be produced by genuine ML model");
   assert.ok(["Low", "Moderate", "High", "Critical"].includes(prediction.predicted_risk_level));
   assert.ok(prediction.safety_score >= 0 && prediction.safety_score <= 100);
-  assert.ok(prediction.confidence > 0 && prediction.confidence <= 1.0);
+  assert.ok(
+    prediction.confidence !== null && prediction.confidence > 0 && prediction.confidence <= 1.0,
+  );
   assert.ok(Array.isArray(prediction.contributing_factors));
   assert.ok(prediction.contributing_factors.length > 0);
 });

@@ -403,15 +403,15 @@ export class RuleBasedIncidentExtractor implements IncidentExtractorService {
 
     // 2. Detect police stations, courthouses, or hospitals mentioned
     const policeStationRegex =
-      /\b(?:at|under|in|with)\s+([A-Za-z\s]+?)\s+(?:police station|\bps\b|thana)\b/i;
+      /\b(?:at|under|in|with|complaint lodged at|complaint filed at|fir registered at|case registered at)\s+([A-Za-z\s]+?)\s+(?:police station|\bps\b|thana)\b/i;
     const policeMatch = fullText.match(policeStationRegex);
 
     const hospitalRegex =
-      /\b(?:admitted to|rushed to|treated at|undergoing treatment at)\s+([A-Za-z\s]+?(?:hospital|medical college))\b/i;
+      /\b(?:admitted to|rushed to|treated at|undergoing treatment at|brought to|shifted to|taken to)\s+([A-Za-z\s]+?(?:hospital|medical college|clinic|nursing home))\b/i;
     const hospitalMatch = fullText.match(hospitalRegex);
 
     const courtRegex =
-      /\b(?:produced before|heard by|remanded by|verdict by)\s+([A-Za-z\s]+?(?:court|magistrate|bench))\b/i;
+      /\b(?:produced before|heard by|remanded by|verdict by|sentenced by|appealed in)\s+([A-Za-z\s]+?(?:court|magistrate|bench|tribunal))\b/i;
     const courtMatch = fullText.match(courtRegex);
 
     // 3. Search for explicit crime location prepositional phrases:
@@ -664,32 +664,48 @@ export class RuleBasedIncidentExtractor implements IncidentExtractorService {
       }
     }
 
-    // 4. Explicit calendar date: "on 14 November", "on October 23", "on 5th May 2026"
-    const calendarDateRegex =
-      /\b(?:on\s+)?(\d{1,2})(?:st|nd|rd|th)?\s+(january|february|march|april|may|june|july|august|september|october|november|december)(?:\s*,?\s*(\d{4}))?\b/i;
+    // 4. Explicit calendar date: "on 14 November", "on October 23", "on 5th May 2026", "on August 9, 2024"
+    const months = [
+      "january",
+      "february",
+      "march",
+      "april",
+      "may",
+      "june",
+      "july",
+      "august",
+      "september",
+      "october",
+      "november",
+      "december",
+    ];
+    const monthRegexStr = months.join("|");
+    const calendarDateRegex = new RegExp(
+      `\\b(?:on\\s+)?(?:(\\d{1,2})(?:st|nd|rd|th)?\\s+(${monthRegexStr})|(${monthRegexStr})\\s+(\\d{1,2})(?:st|nd|rd|th)?)(?:\\s*,?\\s*(\\d{4}))?\\b`,
+      "i",
+    );
     const calMatch = textLower.match(calendarDateRegex);
     if (calMatch) {
-      const day = parseInt(calMatch[1], 10);
-      const months = [
-        "january",
-        "february",
-        "march",
-        "april",
-        "may",
-        "june",
-        "july",
-        "august",
-        "september",
-        "october",
-        "november",
-        "december",
-      ];
-      const month = months.indexOf(calMatch[2].toLowerCase());
-      const year = calMatch[3] ? parseInt(calMatch[3], 10) : articlePublishedAt.getFullYear();
+      let day: number;
+      let monthName: string;
+      if (calMatch[1] && calMatch[2]) {
+        // "14 November" or "5th May"
+        day = parseInt(calMatch[1], 10);
+        monthName = calMatch[2].toLowerCase();
+      } else {
+        // "August 9" or "October 23"
+        day = parseInt(calMatch[4], 10);
+        monthName = calMatch[3].toLowerCase();
+      }
+
+      const month = months.indexOf(monthName);
+      const year = calMatch[5] ? parseInt(calMatch[5], 10) : articlePublishedAt.getFullYear();
 
       if (month !== -1 && day >= 1 && day <= 31) {
         const explicitDate = new Date(year, month, day);
-        const isHistorical = year < articlePublishedAt.getFullYear() - 1;
+        const ageMs = articlePublishedAt.getTime() - explicitDate.getTime();
+        const isHistorical =
+          ageMs > 90 * 24 * 60 * 60 * 1000 || year < articlePublishedAt.getFullYear();
 
         return {
           incidentDateStart: explicitDate,

@@ -38,20 +38,73 @@ export function isTransientDbError(err: unknown): boolean {
   );
 }
 
-// Bounded retry helper for idempotent read operations
+// Ensure environment variables are loaded in server runtime (e.g. Vite dev server or standalone node)
+function ensureEnvironmentLoaded(): void {
+  if (process.env.DATABASE_URL) return;
+
+  try {
+    if (typeof (process as any).loadEnvFile === "function") {
+      (process as any).loadEnvFile();
+    }
+  } catch {
+    // If .env is missing or already loaded, continue to fallback
+  }
+
+  if (!process.env.DATABASE_URL && typeof process !== "undefined") {
+    try {
+      const fs = (globalThis as any).require ? (globalThis as any).require("node:fs") : null;
+      const path = (globalThis as any).require ? (globalThis as any).require("node:path") : null;
+      if (fs && path) {
+        const envPath = path.resolve(process.cwd(), ".env");
+        if (fs.existsSync(envPath)) {
+          const content = fs.readFileSync(envPath, "utf-8");
+          for (const line of content.split("\n")) {
+            const trimmed = line.trim();
+            if (!trimmed || trimmed.startsWith("#")) continue;
+            const eqIdx = trimmed.indexOf("=");
+            if (eqIdx !== -1) {
+              const key = trimmed.slice(0, eqIdx).trim();
+              let val = trimmed.slice(eqIdx + 1).trim();
+              if (
+                (val.startsWith('"') && val.endsWith('"')) ||
+                (val.startsWith("'") && val.endsWith("'"))
+              ) {
+                val = val.slice(1, -1);
+              }
+              if (!process.env[key]) {
+                process.env[key] = val;
+              }
+            }
+          }
+        }
+      }
+    } catch {
+      // ignore
+    }
+  }
+}
+
+// Bounded retry helper for idempotent operations and connection recovery
 export async function withTransientRetry<T>(
   fn: () => Promise<T>,
   operationName = "Database read",
+  onTransientError?: () => Promise<void> | void,
 ): Promise<T> {
   try {
     return await fn();
   } catch (err: unknown) {
     if (isTransientDbError(err)) {
+      const errCode = (err as any)?.code || (err instanceof Error ? err.name : "TRANSIENT");
       console.warn(
-        `[DB Notice] ${operationName} encountered transient connection state (${
-          (err as any)?.code || (err instanceof Error ? err.message : err)
-        }). Retrying once after 600ms...`,
+        `[DB Notice] ${operationName} encountered transient connection state (${errCode}). Reconnecting after backoff...`,
       );
+      if (onTransientError) {
+        try {
+          await onTransientError();
+        } catch {
+          // ignore disconnect failure
+        }
+      }
       await new Promise((resolve) => setTimeout(resolve, 600));
       // Single bounded retry
       return await fn();
@@ -72,15 +125,35 @@ function getTestStore(modelName: string): Map<string, any> {
 }
 
 function getEffectiveDatabaseUrl(): string {
-  let url = process.env.DATABASE_URL || "";
+  ensureEnvironmentLoaded();
+  const url = process.env.DATABASE_URL || "";
   if (!url) return url;
 
-  // Ensure connection timeout settings are present for Neon serverless Postgres
-  if (!url.includes("connect_timeout")) {
-    const separator = url.includes("?") ? "&" : "?";
-    url = `${url}${separator}connect_timeout=15&pool_timeout=15`;
+  try {
+    const parsed = new URL(url);
+    // Enforce SSL requirement for Neon serverless PostgreSQL without disabling validation
+    if (!parsed.searchParams.has("sslmode")) {
+      parsed.searchParams.set("sslmode", "require");
+    }
+    // Set appropriate connection and pool timeouts for Neon serverless wake-up
+    if (!parsed.searchParams.has("connect_timeout")) {
+      parsed.searchParams.set("connect_timeout", "15");
+    }
+    if (!parsed.searchParams.has("pool_timeout")) {
+      parsed.searchParams.set("pool_timeout", "15");
+    }
+    // Set connection limit to prevent exhausting serverless connection quotas
+    if (!parsed.searchParams.has("connection_limit")) {
+      parsed.searchParams.set("connection_limit", "10");
+    }
+    // If using a pooled hostname (-pooler), ensure pgbouncer mode is enabled
+    if (parsed.hostname.includes("-pooler") && !parsed.searchParams.has("pgbouncer")) {
+      parsed.searchParams.set("pgbouncer", "true");
+    }
+    return parsed.toString();
+  } catch {
+    return url;
   }
-  return url;
 }
 
 function createPrismaClient(): PrismaClient {
@@ -143,9 +216,219 @@ function createPrismaClient(): PrismaClient {
   return wrapPrismaWithResilience(rawClient);
 }
 
+function executeTestStoreOperation(mName: string, fnName: string, args: any[]) {
+  const store = getTestStore(mName);
+
+  if (fnName.includes("delete")) {
+    const where = args[0]?.where;
+    if (!where || Object.keys(where).length === 0) {
+      const count = store.size;
+      store.clear();
+      return { count };
+    }
+    let count = 0;
+    for (const [id, item] of store.entries()) {
+      let match = true;
+      for (const [k, v] of Object.entries(where)) {
+        if (item[k] !== v) {
+          match = false;
+          break;
+        }
+      }
+      if (match) {
+        store.delete(id);
+        count++;
+      }
+    }
+    return { count };
+  }
+
+  if (fnName === "create" || fnName === "upsert") {
+    const data = args[0]?.data || args[0]?.create || {};
+    const id = data.id || "test-id-" + Date.now();
+    const record = { ...data, id };
+    store.set(id, record);
+    if (record.primary_source_url) store.set("url:" + record.primary_source_url, record);
+    if (record.source_url) store.set("url:" + record.source_url, record);
+    if (record.email) store.set("email:" + record.email, record);
+    return record;
+  }
+
+  if (fnName === "update") {
+    const where = args[0]?.where || {};
+    const data = args[0]?.data || {};
+    const existing =
+      (where.id ? store.get(where.id) : null) ||
+      (where.primary_source_url ? store.get("url:" + where.primary_source_url) : null) ||
+      (where.source_url ? store.get("url:" + where.source_url) : null) ||
+      {};
+    const updated = {
+      ...existing,
+      ...data,
+      id: existing.id || where.id || "test-id-" + Date.now(),
+    };
+    store.set(updated.id, updated);
+    if (updated.primary_source_url) store.set("url:" + updated.primary_source_url, updated);
+    if (updated.source_url) store.set("url:" + updated.source_url, updated);
+    if (updated.email) store.set("email:" + updated.email, updated);
+    return updated;
+  }
+
+  if (fnName === "findUnique" || fnName === "findFirst") {
+    const where = args[0]?.where || {};
+    if (where.id && store.has(where.id)) return store.get(where.id);
+    if (where.primary_source_url && store.has("url:" + where.primary_source_url)) {
+      return store.get("url:" + where.primary_source_url);
+    }
+    if (where.source_url && store.has("url:" + where.source_url)) {
+      return store.get("url:" + where.source_url);
+    }
+    if (where.email && store.has("email:" + where.email)) {
+      return store.get("email:" + where.email);
+    }
+    for (const item of store.values()) {
+      let match = true;
+      for (const [k, v] of Object.entries(where)) {
+        if (v && typeof v === "object" && "equals" in (v as any)) {
+          const eqVal = (v as any).equals;
+          const isInsensitive = (v as any).mode === "insensitive";
+          if (isInsensitive && typeof item[k] === "string" && typeof eqVal === "string") {
+            if (item[k].toLowerCase() !== eqVal.toLowerCase()) {
+              match = false;
+              break;
+            }
+          } else if (item[k] !== eqVal) {
+            match = false;
+            break;
+          }
+        } else if (typeof v !== "object" && item[k] !== v) {
+          match = false;
+          break;
+        }
+      }
+      if (match) return item;
+    }
+    return null;
+  }
+
+  if (fnName.includes("findMany")) {
+    let items = Array.from(new Set(Array.from(store.values())));
+    const where = args[0]?.where;
+    if (where && Object.keys(where).length > 0) {
+      items = items.filter((item: any) => {
+        for (const [k, v] of Object.entries(where)) {
+          if (v === undefined) continue;
+          if (v === null) {
+            if (item[k] !== null && item[k] !== undefined) return false;
+            continue;
+          }
+          if (typeof v === "object" && !(v instanceof Date)) {
+            if ("not" in (v as any)) {
+              const notVal = (v as any).not;
+              if (notVal === null) {
+                if (item[k] === null || item[k] === undefined) return false;
+              } else if (item[k] === notVal) {
+                return false;
+              }
+            }
+            if ("gte" in (v as any)) {
+              const gteVal =
+                (v as any).gte instanceof Date ? (v as any).gte.getTime() : (v as any).gte;
+              const itemVal = item[k] instanceof Date ? item[k].getTime() : item[k];
+              if (itemVal === null || itemVal === undefined || itemVal < gteVal) return false;
+            }
+            if ("lte" in (v as any)) {
+              const lteVal =
+                (v as any).lte instanceof Date ? (v as any).lte.getTime() : (v as any).lte;
+              const itemVal = item[k] instanceof Date ? item[k].getTime() : item[k];
+              if (itemVal === null || itemVal === undefined || itemVal > lteVal) return false;
+            }
+            if ("gt" in (v as any)) {
+              const gtVal = (v as any).gt instanceof Date ? (v as any).gt.getTime() : (v as any).gt;
+              const itemVal = item[k] instanceof Date ? item[k].getTime() : item[k];
+              if (itemVal === null || itemVal === undefined || itemVal <= gtVal) return false;
+            }
+            if ("lt" in (v as any)) {
+              const ltVal = (v as any).lt instanceof Date ? (v as any).lt.getTime() : (v as any).lt;
+              const itemVal = item[k] instanceof Date ? item[k].getTime() : item[k];
+              if (itemVal === null || itemVal === undefined || itemVal >= ltVal) return false;
+            }
+            if ("equals" in (v as any)) {
+              if (
+                (v as any).mode === "insensitive" &&
+                typeof item[k] === "string" &&
+                typeof (v as any).equals === "string"
+              ) {
+                if (item[k].toLowerCase() !== (v as any).equals.toLowerCase()) return false;
+              } else if (item[k] !== (v as any).equals) {
+                return false;
+              }
+            }
+          } else if (item[k] !== v) {
+            return false;
+          }
+        }
+        return true;
+      });
+    }
+    if (args[0]?.orderBy) {
+      const [sortField, sortDir] = Object.entries(args[0].orderBy)[0] as [string, string];
+      items.sort((a, b) => {
+        const aVal = a[sortField] instanceof Date ? a[sortField].getTime() : a[sortField];
+        const bVal = b[sortField] instanceof Date ? b[sortField].getTime() : b[sortField];
+        if (aVal === bVal) return 0;
+        if (sortDir === "desc") return aVal > bVal ? -1 : 1;
+        return aVal < bVal ? -1 : 1;
+      });
+    }
+    if (typeof args[0]?.take === "number") {
+      items = items.slice(0, args[0].take);
+    }
+    return items;
+  }
+
+  if (fnName.includes("count")) {
+    return Array.from(new Set(Array.from(store.values()))).length;
+  }
+
+  return null;
+}
+
 function wrapPrismaWithResilience(actualClient: any): PrismaClient {
   return new Proxy(actualClient, {
     get(target, modelName) {
+      if (modelName === "$transaction") {
+        return async (...args: any[]) => {
+          if (isTestEnvironment && !process.env.TEST_USE_REAL_DB) {
+            const firstArg = args[0];
+            if (typeof firstArg === "function") {
+              return await firstArg(target);
+            }
+            if (Array.isArray(firstArg)) {
+              return await Promise.all(firstArg);
+            }
+            return null;
+          }
+
+          // Live runtime: Wrap $transaction with bounded transient reconnect retry
+          return await withTransientRetry(
+            () => target.$transaction(...args),
+            "Database.$transaction",
+            async () => {
+              try {
+                await target.$disconnect();
+              } catch {
+                // ignore
+              }
+            },
+          );
+        };
+      }
+
+      if (modelName === "$connect" || modelName === "$disconnect") {
+        return target[modelName].bind(target);
+      }
+
       const originalModel = target[modelName];
 
       if (typeof originalModel === "object" && originalModel !== null) {
@@ -160,7 +443,11 @@ function wrapPrismaWithResilience(actualClient: any): PrismaClient {
             const fnName = String(methodName);
 
             return async (...args: any[]) => {
-              // Read operations: Apply bounded transient retry
+              if (isTestEnvironment && !process.env.TEST_USE_REAL_DB) {
+                return executeTestStoreOperation(mName, fnName, args);
+              }
+
+              // Read operations: Apply bounded transient retry with connection drop
               const isReadOp =
                 fnName === "findUnique" ||
                 fnName === "findFirst" ||
@@ -169,103 +456,21 @@ function wrapPrismaWithResilience(actualClient: any): PrismaClient {
                 fnName === "aggregate" ||
                 fnName === "groupBy";
 
-              try {
-                if (isReadOp) {
-                  return await withTransientRetry(
-                    () => originalMethod.apply(mTarget, args),
-                    `${mName}.${fnName}`,
-                  );
-                }
-                // Write operations: Execute directly without blind retries to prevent duplicate mutations
-                return await originalMethod.apply(mTarget, args);
-              } catch (err: unknown) {
-                // In normal application operation (NODE_ENV !== "test"), ALWAYS throw real errors!
-                // Never swallow errors into fake in-memory stores or empty arrays!
-                if (!isTestEnvironment) {
-                  throw err;
-                }
-
-                // TEST MODE ONLY: Isolated in-memory fallback for offline test runners
-                const store = getTestStore(mName);
-
-                if (fnName === "create" || fnName === "upsert") {
-                  const data = args[0]?.data || args[0]?.create || {};
-                  const id = data.id || "test-id-" + Date.now();
-                  const record = { ...data, id };
-                  store.set(id, record);
-                  if (record.primary_source_url)
-                    store.set("url:" + record.primary_source_url, record);
-                  if (record.source_url) store.set("url:" + record.source_url, record);
-                  if (record.email) store.set("email:" + record.email, record);
-                  return record;
-                }
-
-                if (fnName === "update") {
-                  const where = args[0]?.where || {};
-                  const data = args[0]?.data || {};
-                  const existing =
-                    (where.id ? store.get(where.id) : null) ||
-                    (where.primary_source_url
-                      ? store.get("url:" + where.primary_source_url)
-                      : null) ||
-                    (where.source_url ? store.get("url:" + where.source_url) : null) ||
-                    {};
-                  const updated = {
-                    ...existing,
-                    ...data,
-                    id: existing.id || where.id || "test-id-" + Date.now(),
-                  };
-                  store.set(updated.id, updated);
-                  if (updated.primary_source_url)
-                    store.set("url:" + updated.primary_source_url, updated);
-                  if (updated.source_url) store.set("url:" + updated.source_url, updated);
-                  if (updated.email) store.set("email:" + updated.email, updated);
-                  return updated;
-                }
-
-                if (fnName === "findUnique" || fnName === "findFirst") {
-                  const where = args[0]?.where || {};
-                  if (where.id && store.has(where.id)) return store.get(where.id);
-                  if (where.primary_source_url && store.has("url:" + where.primary_source_url)) {
-                    return store.get("url:" + where.primary_source_url);
-                  }
-                  if (where.source_url && store.has("url:" + where.source_url)) {
-                    return store.get("url:" + where.source_url);
-                  }
-                  if (where.email && store.has("email:" + where.email)) {
-                    return store.get("email:" + where.email);
-                  }
-                  for (const item of store.values()) {
-                    let match = true;
-                    for (const [k, v] of Object.entries(where)) {
-                      if (typeof v !== "object" && item[k] !== v) {
-                        match = false;
-                        break;
-                      }
+              if (isReadOp) {
+                return await withTransientRetry(
+                  () => originalMethod.apply(mTarget, args),
+                  `${mName}.${fnName}`,
+                  async () => {
+                    try {
+                      await target.$disconnect();
+                    } catch {
+                      // ignore
                     }
-                    if (match) return item;
-                  }
-                  return null;
-                }
-
-                if (fnName.includes("findMany")) {
-                  const items = Array.from(new Set(Array.from(store.values())));
-                  const where = args[0]?.where;
-                  if (!where || Object.keys(where).length === 0) return items;
-                  return items.filter((item: any) => {
-                    for (const [k, v] of Object.entries(where)) {
-                      if (typeof v !== "object" && item[k] !== v) return false;
-                    }
-                    return true;
-                  });
-                }
-
-                if (fnName.includes("count")) {
-                  return Array.from(new Set(Array.from(store.values()))).length;
-                }
-
-                throw err;
+                  },
+                );
               }
+              // Write operations: Execute directly without blind retries to prevent duplicate mutations
+              return await originalMethod.apply(mTarget, args);
             };
           },
         });
