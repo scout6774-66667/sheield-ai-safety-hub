@@ -251,26 +251,52 @@ function executeTestStoreOperation(mName: string, fnName: string, args: any[]) {
     if (record.primary_source_url) store.set("url:" + record.primary_source_url, record);
     if (record.source_url) store.set("url:" + record.source_url, record);
     if (record.email) store.set("email:" + record.email, record);
+    if (record.key) store.set("key:" + record.key, record);
     return record;
   }
 
   if (fnName === "update") {
     const where = args[0]?.where || {};
     const data = args[0]?.data || {};
-    const existing =
+    let existing =
       (where.id ? store.get(where.id) : null) ||
       (where.primary_source_url ? store.get("url:" + where.primary_source_url) : null) ||
       (where.source_url ? store.get("url:" + where.source_url) : null) ||
-      {};
+      (where.email ? store.get("email:" + where.email) : null) ||
+      (where.key ? store.get("key:" + where.key) : null);
+    if (!existing) {
+      for (const item of store.values()) {
+        let match = true;
+        for (const [k, v] of Object.entries(where)) {
+          if (item[k] !== v) {
+            match = false;
+            break;
+          }
+        }
+        if (match) {
+          existing = item;
+          break;
+        }
+      }
+    }
+    existing = existing || {};
+    const countValue =
+      data.count && typeof data.count === "object" && "increment" in data.count
+        ? (existing.count || 0) + (data.count.increment || 1)
+        : data.count !== undefined
+          ? data.count
+          : existing.count;
     const updated = {
       ...existing,
       ...data,
+      count: countValue,
       id: existing.id || where.id || "test-id-" + Date.now(),
     };
     store.set(updated.id, updated);
     if (updated.primary_source_url) store.set("url:" + updated.primary_source_url, updated);
     if (updated.source_url) store.set("url:" + updated.source_url, updated);
     if (updated.email) store.set("email:" + updated.email, updated);
+    if (updated.key) store.set("key:" + updated.key, updated);
     return updated;
   }
 
@@ -285,6 +311,9 @@ function executeTestStoreOperation(mName: string, fnName: string, args: any[]) {
     }
     if (where.email && store.has("email:" + where.email)) {
       return store.get("email:" + where.email);
+    }
+    if (where.key && store.has("key:" + where.key)) {
+      return store.get("key:" + where.key);
     }
     for (const item of store.values()) {
       let match = true;

@@ -715,6 +715,32 @@ exports.Prisma.SupportInquiryScalarFieldEnum = {
   created_at: 'created_at'
 };
 
+exports.Prisma.NewsletterSubscriberScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  status: 'status',
+  source: 'source',
+  consent_timestamp: 'consent_timestamp',
+  created_at: 'created_at',
+  updated_at: 'updated_at',
+  confirmed_at: 'confirmed_at',
+  unsubscribed_at: 'unsubscribed_at',
+  confirmation_token: 'confirmation_token',
+  confirmation_token_hash: 'confirmation_token_hash',
+  confirmation_sent_at: 'confirmation_sent_at',
+  unsubscribe_token: 'unsubscribe_token',
+  unsubscribe_token_hash: 'unsubscribe_token_hash',
+  ip_address: 'ip_address',
+  user_agent: 'user_agent'
+};
+
+exports.Prisma.NewsletterRateLimitScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  count: 'count',
+  expires_at: 'expires_at'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -922,7 +948,9 @@ exports.Prisma.ModelName = {
   MLTrainingRun: 'MLTrainingRun',
   MLPredictionLog: 'MLPredictionLog',
   AdminAuditLog: 'AdminAuditLog',
-  SupportInquiry: 'SupportInquiry'
+  SupportInquiry: 'SupportInquiry',
+  NewsletterSubscriber: 'NewsletterSubscriber',
+  NewsletterRateLimit: 'NewsletterRateLimit'
 };
 
 /**

@@ -37,6 +37,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useCounter } from "@/hooks/use-counter";
+import { subscribeNewsletterFn } from "@/lib/newsletter.server";
 import phoneImg from "@/assets/phone-mockup.png";
 import logoImg from "@/assets/logo.png";
 import aboutImg from "@/assets/about-illustration.png";
@@ -1215,19 +1216,87 @@ export function Testimonials() {
 
 /* ---------------- Newsletter ---------------- */
 export function Newsletter() {
+  const [email, setEmail] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [validationError, setValidationError] = useState<string | null>(null);
+  const [submissionSuccess, setSubmissionSuccess] = useState<{
+    message: string;
+    status: "pending" | "subscribed";
+    emailSent: boolean;
+    devConfirmationUrl?: string;
+  } | null>(null);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setValidationError(null);
+
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail) {
+      setValidationError("Please enter your email address.");
+      return;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(trimmedEmail)) {
+      setValidationError("Please provide a valid email address (e.g. name@example.com).");
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const res = await subscribeNewsletterFn({
+        data: {
+          email: trimmedEmail,
+          source: "homepage",
+          honeypot,
+        },
+      });
+
+      if (res && res.success) {
+        setSubmissionSuccess({
+          message: res.message,
+          status: res.status,
+          emailSent: res.emailSent,
+          devConfirmationUrl: res.devConfirmationUrl,
+        });
+        toast.success(res.message);
+        setEmail("");
+      } else {
+        throw new Error(res?.message || "Could not complete your subscription request.");
+      }
+    } catch (err: any) {
+      const errorMsg =
+        err?.message ||
+        "Could not save your subscription right now due to a network or server error. Please try again.";
+      setValidationError(errorMsg);
+      toast.error(errorMsg);
+      // NOTE: We do NOT clear `email` on failure so the user's input is preserved.
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
-    <section className="mx-auto max-w-[1300px] px-6 py-16 lg:px-10">
+    <section
+      className="mx-auto max-w-[1300px] px-6 py-16 lg:px-10"
+      aria-labelledby="newsletter-heading"
+    >
       <div
         className="relative overflow-hidden rounded-[32px] p-10 sm:p-14"
         style={{ background: "linear-gradient(135deg, #5C214A 0%, #6F2C5A 50%, #7B3763 100%)" }}
       >
-        <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#D9A4C8] opacity-25 blur-3xl" />
+        <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#D9A4C8] opacity-25 blur-3xl pointer-events-none" />
         <div className="relative grid items-center gap-8 lg:grid-cols-2">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-medium text-white ring-1 ring-white/20">
               <Mail className="h-3.5 w-3.5" /> Newsletter
             </div>
-            <h3 className="mt-4 font-display text-[36px] leading-tight text-white lg:text-[46px]">
+            <h3
+              id="newsletter-heading"
+              className="mt-4 font-display text-[36px] leading-tight text-white lg:text-[46px]"
+            >
               Stay Updated,
               <br />
               Stay Safe.
@@ -1236,27 +1305,108 @@ export function Newsletter() {
               Monthly safety tips, product updates, and stories from the SHEield community.
             </p>
           </div>
-          <form
-            className="flex flex-col gap-3 sm:flex-row"
-            onSubmit={(e) => {
-              e.preventDefault();
-              toast.success("Thank you for subscribing to SHEield AI safety advisories!");
-              (e.currentTarget as HTMLFormElement).reset();
-            }}
-          >
-            <input
-              type="email"
-              required
-              placeholder="your@email.com"
-              className="flex-1 rounded-full border border-white/20 bg-white/10 px-6 py-4 text-white placeholder:text-white/50 backdrop-blur focus:border-white/40 focus:outline-none"
-            />
-            <button
-              type="submit"
-              className="rounded-full bg-white px-7 py-4 font-medium text-primary-deep transition hover:bg-accent cursor-pointer"
-            >
-              Subscribe
-            </button>
-          </form>
+
+          <div>
+            {submissionSuccess ? (
+              <div
+                role="status"
+                aria-live="polite"
+                className="rounded-2xl border border-white/20 bg-white/10 p-6 text-white backdrop-blur"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="h-6 w-6 text-emerald-300 shrink-0 mt-0.5" />
+                  <div>
+                    <h4 className="font-semibold text-white text-lg">Subscription Requested</h4>
+                    <p className="mt-1 text-sm text-white/85 leading-relaxed">
+                      {submissionSuccess.message}
+                    </p>
+                    {submissionSuccess.devConfirmationUrl && (
+                      <p className="mt-3 text-xs text-white/75 bg-white/10 p-2.5 rounded-lg border border-white/10">
+                        <span className="font-semibold text-white">Dev verification link:</span>{" "}
+                        <a
+                          href={submissionSuccess.devConfirmationUrl}
+                          className="underline hover:text-white"
+                        >
+                          Confirm email now
+                        </a>
+                      </p>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setSubmissionSuccess(null)}
+                      className="mt-4 text-xs font-medium text-white/80 underline underline-offset-4 hover:text-white cursor-pointer"
+                    >
+                      Subscribe another email address
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div>
+                <form
+                  onSubmit={handleSubmit}
+                  noValidate
+                  className="flex flex-col gap-3 sm:flex-row"
+                  aria-label="Newsletter Subscription Form"
+                >
+                  <input
+                    type="text"
+                    name="hp_newsletter"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    className="hidden pointer-events-none absolute -left-[9999px]"
+                    aria-hidden="true"
+                  />
+                  <div className="flex-1">
+                    <input
+                      type="email"
+                      required
+                      autoComplete="email"
+                      disabled={isSubmitting}
+                      value={email}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        if (validationError) setValidationError(null);
+                      }}
+                      placeholder="your@email.com"
+                      aria-label="Email address for safety newsletter"
+                      aria-invalid={Boolean(validationError)}
+                      aria-describedby={validationError ? "newsletter-email-error" : undefined}
+                      className="w-full rounded-full border border-white/20 bg-white/10 px-6 py-4 text-white placeholder:text-white/50 backdrop-blur focus:border-white/40 focus:outline-none disabled:opacity-60"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="rounded-full bg-white px-7 py-4 font-medium text-primary-deep transition hover:bg-accent cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed shrink-0"
+                  >
+                    {isSubmitting ? "Subscribing…" : "Subscribe"}
+                  </button>
+                </form>
+
+                {validationError && (
+                  <p
+                    id="newsletter-email-error"
+                    role="alert"
+                    className="mt-2 text-xs font-medium text-rose-200"
+                  >
+                    {validationError}
+                  </p>
+                )}
+
+                <p className="mt-3 text-xs text-white/70">
+                  By subscribing, you agree to receive SHEield AI emails. Unsubscribe anytime. View
+                  our{" "}
+                  <Link to="/privacy" className="underline underline-offset-2 hover:text-white">
+                    Privacy Policy
+                  </Link>
+                  .
+                </p>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </section>

@@ -178,6 +178,25 @@
     scroll-behavior: smooth;
   }
 
+  /* Zero-flash bypass rules for returning visitors */
+  html.sheield-intro-bypassed #sheield-intro-stage {
+    display: none !important;
+  }
+
+  html.sheield-intro-bypassed #homepage-content {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  /* Prevent background page scroll while one-time cinematic intro is playing */
+  html.sheield-intro-active,
+  html.sheield-intro-active body,
+  html.sheield-intro-pending,
+  html.sheield-intro-pending body {
+    overflow: hidden !important;
+  }
+
   body {
     background: var(--gradient-warm);
     color: var(--color-foreground);

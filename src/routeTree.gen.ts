@@ -19,12 +19,15 @@ import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MobileRouteImport } from './routes/mobile'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as SafetyIntelligenceRouteImport } from './routes/safety-intelligence'
 import { Route as SafetyNewsRouteImport } from './routes/safety-news'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
+import { Route as NewsletterConfirmRouteImport } from './routes/newsletter/confirm'
+import { Route as NewsletterUnsubscribeRouteImport } from './routes/newsletter/unsubscribe'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -76,6 +79,11 @@ const MobileRoute = MobileRouteImport.update({
   path: '/mobile',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProfileRoute = ProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -106,6 +114,16 @@ const AdminLoginRoute = AdminLoginRouteImport.update({
   path: '/login',
   getParentRoute: () => AdminRoute,
 } as any)
+const NewsletterConfirmRoute = NewsletterConfirmRouteImport.update({
+  id: '/newsletter/confirm',
+  path: '/newsletter/confirm',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsletterUnsubscribeRoute = NewsletterUnsubscribeRouteImport.update({
+  id: '/newsletter/unsubscribe',
+  path: '/newsletter/unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -118,11 +136,14 @@ export interface FileRoutesByFullPath {
   '/how-it-works': typeof HowItWorksRoute
   '/login': typeof LoginRoute
   '/mobile': typeof MobileRoute
+  '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/safety-intelligence': typeof SafetyIntelligenceRoute
   '/safety-news': typeof SafetyNewsRoute
   '/signup': typeof SignupRoute
   '/admin/login': typeof AdminLoginRoute
+  '/newsletter/confirm': typeof NewsletterConfirmRoute
+  '/newsletter/unsubscribe': typeof NewsletterUnsubscribeRoute
   '/admin/': typeof AdminIndexRoute
 }
 export interface FileRoutesByTo {
@@ -135,11 +156,14 @@ export interface FileRoutesByTo {
   '/how-it-works': typeof HowItWorksRoute
   '/login': typeof LoginRoute
   '/mobile': typeof MobileRoute
+  '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/safety-intelligence': typeof SafetyIntelligenceRoute
   '/safety-news': typeof SafetyNewsRoute
   '/signup': typeof SignupRoute
   '/admin/login': typeof AdminLoginRoute
+  '/newsletter/confirm': typeof NewsletterConfirmRoute
+  '/newsletter/unsubscribe': typeof NewsletterUnsubscribeRoute
   '/admin': typeof AdminIndexRoute
 }
 export interface FileRoutesById {
@@ -154,11 +178,14 @@ export interface FileRoutesById {
   '/how-it-works': typeof HowItWorksRoute
   '/login': typeof LoginRoute
   '/mobile': typeof MobileRoute
+  '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/safety-intelligence': typeof SafetyIntelligenceRoute
   '/safety-news': typeof SafetyNewsRoute
   '/signup': typeof SignupRoute
   '/admin/login': typeof AdminLoginRoute
+  '/newsletter/confirm': typeof NewsletterConfirmRoute
+  '/newsletter/unsubscribe': typeof NewsletterUnsubscribeRoute
   '/admin/': typeof AdminIndexRoute
 }
 export interface FileRouteTypes {
@@ -174,11 +201,14 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/login'
     | '/mobile'
+    | '/privacy'
     | '/profile'
     | '/safety-intelligence'
     | '/safety-news'
     | '/signup'
     | '/admin/login'
+    | '/newsletter/confirm'
+    | '/newsletter/unsubscribe'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -191,11 +221,14 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/login'
     | '/mobile'
+    | '/privacy'
     | '/profile'
     | '/safety-intelligence'
     | '/safety-news'
     | '/signup'
     | '/admin/login'
+    | '/newsletter/confirm'
+    | '/newsletter/unsubscribe'
     | '/admin'
   id:
     | '__root__'
@@ -209,11 +242,14 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/login'
     | '/mobile'
+    | '/privacy'
     | '/profile'
     | '/safety-intelligence'
     | '/safety-news'
     | '/signup'
     | '/admin/login'
+    | '/newsletter/confirm'
+    | '/newsletter/unsubscribe'
     | '/admin/'
   fileRoutesById: FileRoutesById
 }
@@ -228,10 +264,13 @@ export interface RootRouteChildren {
   HowItWorksRoute: typeof HowItWorksRoute
   LoginRoute: typeof LoginRoute
   MobileRoute: typeof MobileRoute
+  PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRoute
   SafetyIntelligenceRoute: typeof SafetyIntelligenceRoute
   SafetyNewsRoute: typeof SafetyNewsRoute
   SignupRoute: typeof SignupRoute
+  NewsletterConfirmRoute: typeof NewsletterConfirmRoute
+  NewsletterUnsubscribeRoute: typeof NewsletterUnsubscribeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -306,6 +345,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MobileRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/profile': {
       id: '/profile'
       path: '/profile'
@@ -348,6 +394,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLoginRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/newsletter/confirm': {
+      id: '/newsletter/confirm'
+      path: '/newsletter/confirm'
+      fullPath: '/newsletter/confirm'
+      preLoaderRoute: typeof NewsletterConfirmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/newsletter/unsubscribe': {
+      id: '/newsletter/unsubscribe'
+      path: '/newsletter/unsubscribe'
+      fullPath: '/newsletter/unsubscribe'
+      preLoaderRoute: typeof NewsletterUnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -374,10 +434,13 @@ const rootRouteChildren: RootRouteChildren = {
   HowItWorksRoute: HowItWorksRoute,
   LoginRoute: LoginRoute,
   MobileRoute: MobileRoute,
+  PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRoute,
   SafetyIntelligenceRoute: SafetyIntelligenceRoute,
   SafetyNewsRoute: SafetyNewsRoute,
   SignupRoute: SignupRoute,
+  NewsletterConfirmRoute: NewsletterConfirmRoute,
+  NewsletterUnsubscribeRoute: NewsletterUnsubscribeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -20,10 +20,7 @@
           "Mumbai",
           "Pune"
         ],
-        "temporal_coverage_years": [
-          2021,
-          2022
-        ],
+        "temporal_coverage_years": [2021, 2022],
         "provenance": "National Crime Records Bureau (NCRB) Crime in India (CII) 2021-2022 Official Reports",
         "is_synthetic": false,
         "missingness": {
@@ -82,13 +79,7 @@
     ],
     "empirical_sample_audit": {
       "total_paired_longitudinal_districts": 5,
-      "paired_cities": [
-        "Kolkata",
-        "Delhi",
-        "Mumbai",
-        "Bengaluru",
-        "Chennai"
-      ],
+      "paired_cities": ["Kolkata", "Delhi", "Mumbai", "Bengaluru", "Chennai"],
       "minimum_required_threshold": 100,
       "threshold_met": false
     },

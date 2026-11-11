@@ -228,6 +228,16 @@ export type AdminAuditLog = $Result.DefaultSelection<Prisma.$AdminAuditLogPayloa
  * 
  */
 export type SupportInquiry = $Result.DefaultSelection<Prisma.$SupportInquiryPayload>
+/**
+ * Model NewsletterSubscriber
+ * 
+ */
+export type NewsletterSubscriber = $Result.DefaultSelection<Prisma.$NewsletterSubscriberPayload>
+/**
+ * Model NewsletterRateLimit
+ * 
+ */
+export type NewsletterRateLimit = $Result.DefaultSelection<Prisma.$NewsletterRateLimitPayload>
 
 /**
  * Enums
@@ -1039,6 +1049,26 @@ export class PrismaClient<
     * ```
     */
   get supportInquiry(): Prisma.SupportInquiryDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.newsletterSubscriber`: Exposes CRUD operations for the **NewsletterSubscriber** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more NewsletterSubscribers
+    * const newsletterSubscribers = await prisma.newsletterSubscriber.findMany()
+    * ```
+    */
+  get newsletterSubscriber(): Prisma.NewsletterSubscriberDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.newsletterRateLimit`: Exposes CRUD operations for the **NewsletterRateLimit** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more NewsletterRateLimits
+    * const newsletterRateLimits = await prisma.newsletterRateLimit.findMany()
+    * ```
+    */
+  get newsletterRateLimit(): Prisma.NewsletterRateLimitDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1522,7 +1552,9 @@ export namespace Prisma {
     MLTrainingRun: 'MLTrainingRun',
     MLPredictionLog: 'MLPredictionLog',
     AdminAuditLog: 'AdminAuditLog',
-    SupportInquiry: 'SupportInquiry'
+    SupportInquiry: 'SupportInquiry',
+    NewsletterSubscriber: 'NewsletterSubscriber',
+    NewsletterRateLimit: 'NewsletterRateLimit'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1541,7 +1573,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "communityReport" | "communityVerification" | "communityMembershipAuditLog" | "communityDispute" | "communityFlag" | "session" | "loginHistory" | "passwordReset" | "journey" | "journeyEvent" | "report" | "notification" | "userPreference" | "rideVerification" | "historicalCrimeRecord" | "safetyAssessmentSnapshot" | "communityMemberProfile" | "communityGroup" | "communityGroupMember" | "communityPost" | "communityPostAttachment" | "communityPendingMedia" | "communityPostComment" | "communityPostReaction" | "communityPostBookmark" | "communityFollow" | "communityChatMessage" | "communityChatReadState" | "communityBlock" | "communityContentReport" | "safetyNewsArticle" | "safetyNewsSyncState" | "safetyNewsBookmark" | "newsIncident" | "newsIncidentArticle" | "sosAlert" | "safetyFacility" | "datasetMetadata" | "mLTrainingRun" | "mLPredictionLog" | "adminAuditLog" | "supportInquiry"
+      modelProps: "user" | "communityReport" | "communityVerification" | "communityMembershipAuditLog" | "communityDispute" | "communityFlag" | "session" | "loginHistory" | "passwordReset" | "journey" | "journeyEvent" | "report" | "notification" | "userPreference" | "rideVerification" | "historicalCrimeRecord" | "safetyAssessmentSnapshot" | "communityMemberProfile" | "communityGroup" | "communityGroupMember" | "communityPost" | "communityPostAttachment" | "communityPendingMedia" | "communityPostComment" | "communityPostReaction" | "communityPostBookmark" | "communityFollow" | "communityChatMessage" | "communityChatReadState" | "communityBlock" | "communityContentReport" | "safetyNewsArticle" | "safetyNewsSyncState" | "safetyNewsBookmark" | "newsIncident" | "newsIncidentArticle" | "sosAlert" | "safetyFacility" | "datasetMetadata" | "mLTrainingRun" | "mLPredictionLog" | "adminAuditLog" | "supportInquiry" | "newsletterSubscriber" | "newsletterRateLimit"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4727,6 +4759,154 @@ export namespace Prisma {
           }
         }
       }
+      NewsletterSubscriber: {
+        payload: Prisma.$NewsletterSubscriberPayload<ExtArgs>
+        fields: Prisma.NewsletterSubscriberFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.NewsletterSubscriberFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsletterSubscriberPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.NewsletterSubscriberFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsletterSubscriberPayload>
+          }
+          findFirst: {
+            args: Prisma.NewsletterSubscriberFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsletterSubscriberPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.NewsletterSubscriberFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsletterSubscriberPayload>
+          }
+          findMany: {
+            args: Prisma.NewsletterSubscriberFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsletterSubscriberPayload>[]
+          }
+          create: {
+            args: Prisma.NewsletterSubscriberCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsletterSubscriberPayload>
+          }
+          createMany: {
+            args: Prisma.NewsletterSubscriberCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.NewsletterSubscriberCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsletterSubscriberPayload>[]
+          }
+          delete: {
+            args: Prisma.NewsletterSubscriberDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsletterSubscriberPayload>
+          }
+          update: {
+            args: Prisma.NewsletterSubscriberUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsletterSubscriberPayload>
+          }
+          deleteMany: {
+            args: Prisma.NewsletterSubscriberDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.NewsletterSubscriberUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.NewsletterSubscriberUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsletterSubscriberPayload>[]
+          }
+          upsert: {
+            args: Prisma.NewsletterSubscriberUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsletterSubscriberPayload>
+          }
+          aggregate: {
+            args: Prisma.NewsletterSubscriberAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateNewsletterSubscriber>
+          }
+          groupBy: {
+            args: Prisma.NewsletterSubscriberGroupByArgs<ExtArgs>
+            result: $Utils.Optional<NewsletterSubscriberGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.NewsletterSubscriberCountArgs<ExtArgs>
+            result: $Utils.Optional<NewsletterSubscriberCountAggregateOutputType> | number
+          }
+        }
+      }
+      NewsletterRateLimit: {
+        payload: Prisma.$NewsletterRateLimitPayload<ExtArgs>
+        fields: Prisma.NewsletterRateLimitFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.NewsletterRateLimitFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsletterRateLimitPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.NewsletterRateLimitFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsletterRateLimitPayload>
+          }
+          findFirst: {
+            args: Prisma.NewsletterRateLimitFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsletterRateLimitPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.NewsletterRateLimitFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsletterRateLimitPayload>
+          }
+          findMany: {
+            args: Prisma.NewsletterRateLimitFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsletterRateLimitPayload>[]
+          }
+          create: {
+            args: Prisma.NewsletterRateLimitCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsletterRateLimitPayload>
+          }
+          createMany: {
+            args: Prisma.NewsletterRateLimitCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.NewsletterRateLimitCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsletterRateLimitPayload>[]
+          }
+          delete: {
+            args: Prisma.NewsletterRateLimitDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsletterRateLimitPayload>
+          }
+          update: {
+            args: Prisma.NewsletterRateLimitUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsletterRateLimitPayload>
+          }
+          deleteMany: {
+            args: Prisma.NewsletterRateLimitDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.NewsletterRateLimitUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.NewsletterRateLimitUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsletterRateLimitPayload>[]
+          }
+          upsert: {
+            args: Prisma.NewsletterRateLimitUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsletterRateLimitPayload>
+          }
+          aggregate: {
+            args: Prisma.NewsletterRateLimitAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateNewsletterRateLimit>
+          }
+          groupBy: {
+            args: Prisma.NewsletterRateLimitGroupByArgs<ExtArgs>
+            result: $Utils.Optional<NewsletterRateLimitGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.NewsletterRateLimitCountArgs<ExtArgs>
+            result: $Utils.Optional<NewsletterRateLimitCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -4866,6 +5046,8 @@ export namespace Prisma {
     mLPredictionLog?: MLPredictionLogOmit
     adminAuditLog?: AdminAuditLogOmit
     supportInquiry?: SupportInquiryOmit
+    newsletterSubscriber?: NewsletterSubscriberOmit
+    newsletterRateLimit?: NewsletterRateLimitOmit
   }
 
   /* Types for Logging */
@@ -55784,6 +55966,2160 @@ export namespace Prisma {
 
 
   /**
+   * Model NewsletterSubscriber
+   */
+
+  export type AggregateNewsletterSubscriber = {
+    _count: NewsletterSubscriberCountAggregateOutputType | null
+    _min: NewsletterSubscriberMinAggregateOutputType | null
+    _max: NewsletterSubscriberMaxAggregateOutputType | null
+  }
+
+  export type NewsletterSubscriberMinAggregateOutputType = {
+    id: string | null
+    email: string | null
+    status: string | null
+    source: string | null
+    consent_timestamp: Date | null
+    created_at: Date | null
+    updated_at: Date | null
+    confirmed_at: Date | null
+    unsubscribed_at: Date | null
+    confirmation_token: string | null
+    confirmation_token_hash: string | null
+    confirmation_sent_at: Date | null
+    unsubscribe_token: string | null
+    unsubscribe_token_hash: string | null
+    ip_address: string | null
+    user_agent: string | null
+  }
+
+  export type NewsletterSubscriberMaxAggregateOutputType = {
+    id: string | null
+    email: string | null
+    status: string | null
+    source: string | null
+    consent_timestamp: Date | null
+    created_at: Date | null
+    updated_at: Date | null
+    confirmed_at: Date | null
+    unsubscribed_at: Date | null
+    confirmation_token: string | null
+    confirmation_token_hash: string | null
+    confirmation_sent_at: Date | null
+    unsubscribe_token: string | null
+    unsubscribe_token_hash: string | null
+    ip_address: string | null
+    user_agent: string | null
+  }
+
+  export type NewsletterSubscriberCountAggregateOutputType = {
+    id: number
+    email: number
+    status: number
+    source: number
+    consent_timestamp: number
+    created_at: number
+    updated_at: number
+    confirmed_at: number
+    unsubscribed_at: number
+    confirmation_token: number
+    confirmation_token_hash: number
+    confirmation_sent_at: number
+    unsubscribe_token: number
+    unsubscribe_token_hash: number
+    ip_address: number
+    user_agent: number
+    _all: number
+  }
+
+
+  export type NewsletterSubscriberMinAggregateInputType = {
+    id?: true
+    email?: true
+    status?: true
+    source?: true
+    consent_timestamp?: true
+    created_at?: true
+    updated_at?: true
+    confirmed_at?: true
+    unsubscribed_at?: true
+    confirmation_token?: true
+    confirmation_token_hash?: true
+    confirmation_sent_at?: true
+    unsubscribe_token?: true
+    unsubscribe_token_hash?: true
+    ip_address?: true
+    user_agent?: true
+  }
+
+  export type NewsletterSubscriberMaxAggregateInputType = {
+    id?: true
+    email?: true
+    status?: true
+    source?: true
+    consent_timestamp?: true
+    created_at?: true
+    updated_at?: true
+    confirmed_at?: true
+    unsubscribed_at?: true
+    confirmation_token?: true
+    confirmation_token_hash?: true
+    confirmation_sent_at?: true
+    unsubscribe_token?: true
+    unsubscribe_token_hash?: true
+    ip_address?: true
+    user_agent?: true
+  }
+
+  export type NewsletterSubscriberCountAggregateInputType = {
+    id?: true
+    email?: true
+    status?: true
+    source?: true
+    consent_timestamp?: true
+    created_at?: true
+    updated_at?: true
+    confirmed_at?: true
+    unsubscribed_at?: true
+    confirmation_token?: true
+    confirmation_token_hash?: true
+    confirmation_sent_at?: true
+    unsubscribe_token?: true
+    unsubscribe_token_hash?: true
+    ip_address?: true
+    user_agent?: true
+    _all?: true
+  }
+
+  export type NewsletterSubscriberAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which NewsletterSubscriber to aggregate.
+     */
+    where?: NewsletterSubscriberWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NewsletterSubscribers to fetch.
+     */
+    orderBy?: NewsletterSubscriberOrderByWithRelationInput | NewsletterSubscriberOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: NewsletterSubscriberWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NewsletterSubscribers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NewsletterSubscribers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned NewsletterSubscribers
+    **/
+    _count?: true | NewsletterSubscriberCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: NewsletterSubscriberMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: NewsletterSubscriberMaxAggregateInputType
+  }
+
+  export type GetNewsletterSubscriberAggregateType<T extends NewsletterSubscriberAggregateArgs> = {
+        [P in keyof T & keyof AggregateNewsletterSubscriber]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateNewsletterSubscriber[P]>
+      : GetScalarType<T[P], AggregateNewsletterSubscriber[P]>
+  }
+
+
+
+
+  export type NewsletterSubscriberGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NewsletterSubscriberWhereInput
+    orderBy?: NewsletterSubscriberOrderByWithAggregationInput | NewsletterSubscriberOrderByWithAggregationInput[]
+    by: NewsletterSubscriberScalarFieldEnum[] | NewsletterSubscriberScalarFieldEnum
+    having?: NewsletterSubscriberScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: NewsletterSubscriberCountAggregateInputType | true
+    _min?: NewsletterSubscriberMinAggregateInputType
+    _max?: NewsletterSubscriberMaxAggregateInputType
+  }
+
+  export type NewsletterSubscriberGroupByOutputType = {
+    id: string
+    email: string
+    status: string
+    source: string
+    consent_timestamp: Date
+    created_at: Date
+    updated_at: Date
+    confirmed_at: Date | null
+    unsubscribed_at: Date | null
+    confirmation_token: string | null
+    confirmation_token_hash: string | null
+    confirmation_sent_at: Date | null
+    unsubscribe_token: string | null
+    unsubscribe_token_hash: string | null
+    ip_address: string | null
+    user_agent: string | null
+    _count: NewsletterSubscriberCountAggregateOutputType | null
+    _min: NewsletterSubscriberMinAggregateOutputType | null
+    _max: NewsletterSubscriberMaxAggregateOutputType | null
+  }
+
+  type GetNewsletterSubscriberGroupByPayload<T extends NewsletterSubscriberGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<NewsletterSubscriberGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof NewsletterSubscriberGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], NewsletterSubscriberGroupByOutputType[P]>
+            : GetScalarType<T[P], NewsletterSubscriberGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type NewsletterSubscriberSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    email?: boolean
+    status?: boolean
+    source?: boolean
+    consent_timestamp?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    confirmed_at?: boolean
+    unsubscribed_at?: boolean
+    confirmation_token?: boolean
+    confirmation_token_hash?: boolean
+    confirmation_sent_at?: boolean
+    unsubscribe_token?: boolean
+    unsubscribe_token_hash?: boolean
+    ip_address?: boolean
+    user_agent?: boolean
+  }, ExtArgs["result"]["newsletterSubscriber"]>
+
+  export type NewsletterSubscriberSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    email?: boolean
+    status?: boolean
+    source?: boolean
+    consent_timestamp?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    confirmed_at?: boolean
+    unsubscribed_at?: boolean
+    confirmation_token?: boolean
+    confirmation_token_hash?: boolean
+    confirmation_sent_at?: boolean
+    unsubscribe_token?: boolean
+    unsubscribe_token_hash?: boolean
+    ip_address?: boolean
+    user_agent?: boolean
+  }, ExtArgs["result"]["newsletterSubscriber"]>
+
+  export type NewsletterSubscriberSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    email?: boolean
+    status?: boolean
+    source?: boolean
+    consent_timestamp?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    confirmed_at?: boolean
+    unsubscribed_at?: boolean
+    confirmation_token?: boolean
+    confirmation_token_hash?: boolean
+    confirmation_sent_at?: boolean
+    unsubscribe_token?: boolean
+    unsubscribe_token_hash?: boolean
+    ip_address?: boolean
+    user_agent?: boolean
+  }, ExtArgs["result"]["newsletterSubscriber"]>
+
+  export type NewsletterSubscriberSelectScalar = {
+    id?: boolean
+    email?: boolean
+    status?: boolean
+    source?: boolean
+    consent_timestamp?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    confirmed_at?: boolean
+    unsubscribed_at?: boolean
+    confirmation_token?: boolean
+    confirmation_token_hash?: boolean
+    confirmation_sent_at?: boolean
+    unsubscribe_token?: boolean
+    unsubscribe_token_hash?: boolean
+    ip_address?: boolean
+    user_agent?: boolean
+  }
+
+  export type NewsletterSubscriberOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "status" | "source" | "consent_timestamp" | "created_at" | "updated_at" | "confirmed_at" | "unsubscribed_at" | "confirmation_token" | "confirmation_token_hash" | "confirmation_sent_at" | "unsubscribe_token" | "unsubscribe_token_hash" | "ip_address" | "user_agent", ExtArgs["result"]["newsletterSubscriber"]>
+
+  export type $NewsletterSubscriberPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "NewsletterSubscriber"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      email: string
+      status: string
+      source: string
+      consent_timestamp: Date
+      created_at: Date
+      updated_at: Date
+      confirmed_at: Date | null
+      unsubscribed_at: Date | null
+      confirmation_token: string | null
+      confirmation_token_hash: string | null
+      confirmation_sent_at: Date | null
+      unsubscribe_token: string | null
+      unsubscribe_token_hash: string | null
+      ip_address: string | null
+      user_agent: string | null
+    }, ExtArgs["result"]["newsletterSubscriber"]>
+    composites: {}
+  }
+
+  type NewsletterSubscriberGetPayload<S extends boolean | null | undefined | NewsletterSubscriberDefaultArgs> = $Result.GetResult<Prisma.$NewsletterSubscriberPayload, S>
+
+  type NewsletterSubscriberCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<NewsletterSubscriberFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: NewsletterSubscriberCountAggregateInputType | true
+    }
+
+  export interface NewsletterSubscriberDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['NewsletterSubscriber'], meta: { name: 'NewsletterSubscriber' } }
+    /**
+     * Find zero or one NewsletterSubscriber that matches the filter.
+     * @param {NewsletterSubscriberFindUniqueArgs} args - Arguments to find a NewsletterSubscriber
+     * @example
+     * // Get one NewsletterSubscriber
+     * const newsletterSubscriber = await prisma.newsletterSubscriber.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends NewsletterSubscriberFindUniqueArgs>(args: SelectSubset<T, NewsletterSubscriberFindUniqueArgs<ExtArgs>>): Prisma__NewsletterSubscriberClient<$Result.GetResult<Prisma.$NewsletterSubscriberPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one NewsletterSubscriber that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {NewsletterSubscriberFindUniqueOrThrowArgs} args - Arguments to find a NewsletterSubscriber
+     * @example
+     * // Get one NewsletterSubscriber
+     * const newsletterSubscriber = await prisma.newsletterSubscriber.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends NewsletterSubscriberFindUniqueOrThrowArgs>(args: SelectSubset<T, NewsletterSubscriberFindUniqueOrThrowArgs<ExtArgs>>): Prisma__NewsletterSubscriberClient<$Result.GetResult<Prisma.$NewsletterSubscriberPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first NewsletterSubscriber that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsletterSubscriberFindFirstArgs} args - Arguments to find a NewsletterSubscriber
+     * @example
+     * // Get one NewsletterSubscriber
+     * const newsletterSubscriber = await prisma.newsletterSubscriber.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends NewsletterSubscriberFindFirstArgs>(args?: SelectSubset<T, NewsletterSubscriberFindFirstArgs<ExtArgs>>): Prisma__NewsletterSubscriberClient<$Result.GetResult<Prisma.$NewsletterSubscriberPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first NewsletterSubscriber that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsletterSubscriberFindFirstOrThrowArgs} args - Arguments to find a NewsletterSubscriber
+     * @example
+     * // Get one NewsletterSubscriber
+     * const newsletterSubscriber = await prisma.newsletterSubscriber.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends NewsletterSubscriberFindFirstOrThrowArgs>(args?: SelectSubset<T, NewsletterSubscriberFindFirstOrThrowArgs<ExtArgs>>): Prisma__NewsletterSubscriberClient<$Result.GetResult<Prisma.$NewsletterSubscriberPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more NewsletterSubscribers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsletterSubscriberFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all NewsletterSubscribers
+     * const newsletterSubscribers = await prisma.newsletterSubscriber.findMany()
+     * 
+     * // Get first 10 NewsletterSubscribers
+     * const newsletterSubscribers = await prisma.newsletterSubscriber.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const newsletterSubscriberWithIdOnly = await prisma.newsletterSubscriber.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends NewsletterSubscriberFindManyArgs>(args?: SelectSubset<T, NewsletterSubscriberFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NewsletterSubscriberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a NewsletterSubscriber.
+     * @param {NewsletterSubscriberCreateArgs} args - Arguments to create a NewsletterSubscriber.
+     * @example
+     * // Create one NewsletterSubscriber
+     * const NewsletterSubscriber = await prisma.newsletterSubscriber.create({
+     *   data: {
+     *     // ... data to create a NewsletterSubscriber
+     *   }
+     * })
+     * 
+     */
+    create<T extends NewsletterSubscriberCreateArgs>(args: SelectSubset<T, NewsletterSubscriberCreateArgs<ExtArgs>>): Prisma__NewsletterSubscriberClient<$Result.GetResult<Prisma.$NewsletterSubscriberPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many NewsletterSubscribers.
+     * @param {NewsletterSubscriberCreateManyArgs} args - Arguments to create many NewsletterSubscribers.
+     * @example
+     * // Create many NewsletterSubscribers
+     * const newsletterSubscriber = await prisma.newsletterSubscriber.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends NewsletterSubscriberCreateManyArgs>(args?: SelectSubset<T, NewsletterSubscriberCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many NewsletterSubscribers and returns the data saved in the database.
+     * @param {NewsletterSubscriberCreateManyAndReturnArgs} args - Arguments to create many NewsletterSubscribers.
+     * @example
+     * // Create many NewsletterSubscribers
+     * const newsletterSubscriber = await prisma.newsletterSubscriber.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many NewsletterSubscribers and only return the `id`
+     * const newsletterSubscriberWithIdOnly = await prisma.newsletterSubscriber.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends NewsletterSubscriberCreateManyAndReturnArgs>(args?: SelectSubset<T, NewsletterSubscriberCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NewsletterSubscriberPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a NewsletterSubscriber.
+     * @param {NewsletterSubscriberDeleteArgs} args - Arguments to delete one NewsletterSubscriber.
+     * @example
+     * // Delete one NewsletterSubscriber
+     * const NewsletterSubscriber = await prisma.newsletterSubscriber.delete({
+     *   where: {
+     *     // ... filter to delete one NewsletterSubscriber
+     *   }
+     * })
+     * 
+     */
+    delete<T extends NewsletterSubscriberDeleteArgs>(args: SelectSubset<T, NewsletterSubscriberDeleteArgs<ExtArgs>>): Prisma__NewsletterSubscriberClient<$Result.GetResult<Prisma.$NewsletterSubscriberPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one NewsletterSubscriber.
+     * @param {NewsletterSubscriberUpdateArgs} args - Arguments to update one NewsletterSubscriber.
+     * @example
+     * // Update one NewsletterSubscriber
+     * const newsletterSubscriber = await prisma.newsletterSubscriber.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends NewsletterSubscriberUpdateArgs>(args: SelectSubset<T, NewsletterSubscriberUpdateArgs<ExtArgs>>): Prisma__NewsletterSubscriberClient<$Result.GetResult<Prisma.$NewsletterSubscriberPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more NewsletterSubscribers.
+     * @param {NewsletterSubscriberDeleteManyArgs} args - Arguments to filter NewsletterSubscribers to delete.
+     * @example
+     * // Delete a few NewsletterSubscribers
+     * const { count } = await prisma.newsletterSubscriber.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends NewsletterSubscriberDeleteManyArgs>(args?: SelectSubset<T, NewsletterSubscriberDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more NewsletterSubscribers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsletterSubscriberUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many NewsletterSubscribers
+     * const newsletterSubscriber = await prisma.newsletterSubscriber.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends NewsletterSubscriberUpdateManyArgs>(args: SelectSubset<T, NewsletterSubscriberUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more NewsletterSubscribers and returns the data updated in the database.
+     * @param {NewsletterSubscriberUpdateManyAndReturnArgs} args - Arguments to update many NewsletterSubscribers.
+     * @example
+     * // Update many NewsletterSubscribers
+     * const newsletterSubscriber = await prisma.newsletterSubscriber.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more NewsletterSubscribers and only return the `id`
+     * const newsletterSubscriberWithIdOnly = await prisma.newsletterSubscriber.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends NewsletterSubscriberUpdateManyAndReturnArgs>(args: SelectSubset<T, NewsletterSubscriberUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NewsletterSubscriberPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one NewsletterSubscriber.
+     * @param {NewsletterSubscriberUpsertArgs} args - Arguments to update or create a NewsletterSubscriber.
+     * @example
+     * // Update or create a NewsletterSubscriber
+     * const newsletterSubscriber = await prisma.newsletterSubscriber.upsert({
+     *   create: {
+     *     // ... data to create a NewsletterSubscriber
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the NewsletterSubscriber we want to update
+     *   }
+     * })
+     */
+    upsert<T extends NewsletterSubscriberUpsertArgs>(args: SelectSubset<T, NewsletterSubscriberUpsertArgs<ExtArgs>>): Prisma__NewsletterSubscriberClient<$Result.GetResult<Prisma.$NewsletterSubscriberPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of NewsletterSubscribers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsletterSubscriberCountArgs} args - Arguments to filter NewsletterSubscribers to count.
+     * @example
+     * // Count the number of NewsletterSubscribers
+     * const count = await prisma.newsletterSubscriber.count({
+     *   where: {
+     *     // ... the filter for the NewsletterSubscribers we want to count
+     *   }
+     * })
+    **/
+    count<T extends NewsletterSubscriberCountArgs>(
+      args?: Subset<T, NewsletterSubscriberCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], NewsletterSubscriberCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a NewsletterSubscriber.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsletterSubscriberAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends NewsletterSubscriberAggregateArgs>(args: Subset<T, NewsletterSubscriberAggregateArgs>): Prisma.PrismaPromise<GetNewsletterSubscriberAggregateType<T>>
+
+    /**
+     * Group by NewsletterSubscriber.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsletterSubscriberGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends NewsletterSubscriberGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: NewsletterSubscriberGroupByArgs['orderBy'] }
+        : { orderBy?: NewsletterSubscriberGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, NewsletterSubscriberGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetNewsletterSubscriberGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the NewsletterSubscriber model
+   */
+  readonly fields: NewsletterSubscriberFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for NewsletterSubscriber.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__NewsletterSubscriberClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the NewsletterSubscriber model
+   */
+  interface NewsletterSubscriberFieldRefs {
+    readonly id: FieldRef<"NewsletterSubscriber", 'String'>
+    readonly email: FieldRef<"NewsletterSubscriber", 'String'>
+    readonly status: FieldRef<"NewsletterSubscriber", 'String'>
+    readonly source: FieldRef<"NewsletterSubscriber", 'String'>
+    readonly consent_timestamp: FieldRef<"NewsletterSubscriber", 'DateTime'>
+    readonly created_at: FieldRef<"NewsletterSubscriber", 'DateTime'>
+    readonly updated_at: FieldRef<"NewsletterSubscriber", 'DateTime'>
+    readonly confirmed_at: FieldRef<"NewsletterSubscriber", 'DateTime'>
+    readonly unsubscribed_at: FieldRef<"NewsletterSubscriber", 'DateTime'>
+    readonly confirmation_token: FieldRef<"NewsletterSubscriber", 'String'>
+    readonly confirmation_token_hash: FieldRef<"NewsletterSubscriber", 'String'>
+    readonly confirmation_sent_at: FieldRef<"NewsletterSubscriber", 'DateTime'>
+    readonly unsubscribe_token: FieldRef<"NewsletterSubscriber", 'String'>
+    readonly unsubscribe_token_hash: FieldRef<"NewsletterSubscriber", 'String'>
+    readonly ip_address: FieldRef<"NewsletterSubscriber", 'String'>
+    readonly user_agent: FieldRef<"NewsletterSubscriber", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * NewsletterSubscriber findUnique
+   */
+  export type NewsletterSubscriberFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsletterSubscriber
+     */
+    select?: NewsletterSubscriberSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsletterSubscriber
+     */
+    omit?: NewsletterSubscriberOmit<ExtArgs> | null
+    /**
+     * Filter, which NewsletterSubscriber to fetch.
+     */
+    where: NewsletterSubscriberWhereUniqueInput
+  }
+
+  /**
+   * NewsletterSubscriber findUniqueOrThrow
+   */
+  export type NewsletterSubscriberFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsletterSubscriber
+     */
+    select?: NewsletterSubscriberSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsletterSubscriber
+     */
+    omit?: NewsletterSubscriberOmit<ExtArgs> | null
+    /**
+     * Filter, which NewsletterSubscriber to fetch.
+     */
+    where: NewsletterSubscriberWhereUniqueInput
+  }
+
+  /**
+   * NewsletterSubscriber findFirst
+   */
+  export type NewsletterSubscriberFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsletterSubscriber
+     */
+    select?: NewsletterSubscriberSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsletterSubscriber
+     */
+    omit?: NewsletterSubscriberOmit<ExtArgs> | null
+    /**
+     * Filter, which NewsletterSubscriber to fetch.
+     */
+    where?: NewsletterSubscriberWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NewsletterSubscribers to fetch.
+     */
+    orderBy?: NewsletterSubscriberOrderByWithRelationInput | NewsletterSubscriberOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for NewsletterSubscribers.
+     */
+    cursor?: NewsletterSubscriberWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NewsletterSubscribers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NewsletterSubscribers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of NewsletterSubscribers.
+     */
+    distinct?: NewsletterSubscriberScalarFieldEnum | NewsletterSubscriberScalarFieldEnum[]
+  }
+
+  /**
+   * NewsletterSubscriber findFirstOrThrow
+   */
+  export type NewsletterSubscriberFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsletterSubscriber
+     */
+    select?: NewsletterSubscriberSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsletterSubscriber
+     */
+    omit?: NewsletterSubscriberOmit<ExtArgs> | null
+    /**
+     * Filter, which NewsletterSubscriber to fetch.
+     */
+    where?: NewsletterSubscriberWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NewsletterSubscribers to fetch.
+     */
+    orderBy?: NewsletterSubscriberOrderByWithRelationInput | NewsletterSubscriberOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for NewsletterSubscribers.
+     */
+    cursor?: NewsletterSubscriberWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NewsletterSubscribers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NewsletterSubscribers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of NewsletterSubscribers.
+     */
+    distinct?: NewsletterSubscriberScalarFieldEnum | NewsletterSubscriberScalarFieldEnum[]
+  }
+
+  /**
+   * NewsletterSubscriber findMany
+   */
+  export type NewsletterSubscriberFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsletterSubscriber
+     */
+    select?: NewsletterSubscriberSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsletterSubscriber
+     */
+    omit?: NewsletterSubscriberOmit<ExtArgs> | null
+    /**
+     * Filter, which NewsletterSubscribers to fetch.
+     */
+    where?: NewsletterSubscriberWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NewsletterSubscribers to fetch.
+     */
+    orderBy?: NewsletterSubscriberOrderByWithRelationInput | NewsletterSubscriberOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing NewsletterSubscribers.
+     */
+    cursor?: NewsletterSubscriberWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NewsletterSubscribers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NewsletterSubscribers.
+     */
+    skip?: number
+    distinct?: NewsletterSubscriberScalarFieldEnum | NewsletterSubscriberScalarFieldEnum[]
+  }
+
+  /**
+   * NewsletterSubscriber create
+   */
+  export type NewsletterSubscriberCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsletterSubscriber
+     */
+    select?: NewsletterSubscriberSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsletterSubscriber
+     */
+    omit?: NewsletterSubscriberOmit<ExtArgs> | null
+    /**
+     * The data needed to create a NewsletterSubscriber.
+     */
+    data: XOR<NewsletterSubscriberCreateInput, NewsletterSubscriberUncheckedCreateInput>
+  }
+
+  /**
+   * NewsletterSubscriber createMany
+   */
+  export type NewsletterSubscriberCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many NewsletterSubscribers.
+     */
+    data: NewsletterSubscriberCreateManyInput | NewsletterSubscriberCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * NewsletterSubscriber createManyAndReturn
+   */
+  export type NewsletterSubscriberCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsletterSubscriber
+     */
+    select?: NewsletterSubscriberSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsletterSubscriber
+     */
+    omit?: NewsletterSubscriberOmit<ExtArgs> | null
+    /**
+     * The data used to create many NewsletterSubscribers.
+     */
+    data: NewsletterSubscriberCreateManyInput | NewsletterSubscriberCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * NewsletterSubscriber update
+   */
+  export type NewsletterSubscriberUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsletterSubscriber
+     */
+    select?: NewsletterSubscriberSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsletterSubscriber
+     */
+    omit?: NewsletterSubscriberOmit<ExtArgs> | null
+    /**
+     * The data needed to update a NewsletterSubscriber.
+     */
+    data: XOR<NewsletterSubscriberUpdateInput, NewsletterSubscriberUncheckedUpdateInput>
+    /**
+     * Choose, which NewsletterSubscriber to update.
+     */
+    where: NewsletterSubscriberWhereUniqueInput
+  }
+
+  /**
+   * NewsletterSubscriber updateMany
+   */
+  export type NewsletterSubscriberUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update NewsletterSubscribers.
+     */
+    data: XOR<NewsletterSubscriberUpdateManyMutationInput, NewsletterSubscriberUncheckedUpdateManyInput>
+    /**
+     * Filter which NewsletterSubscribers to update
+     */
+    where?: NewsletterSubscriberWhereInput
+    /**
+     * Limit how many NewsletterSubscribers to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * NewsletterSubscriber updateManyAndReturn
+   */
+  export type NewsletterSubscriberUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsletterSubscriber
+     */
+    select?: NewsletterSubscriberSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsletterSubscriber
+     */
+    omit?: NewsletterSubscriberOmit<ExtArgs> | null
+    /**
+     * The data used to update NewsletterSubscribers.
+     */
+    data: XOR<NewsletterSubscriberUpdateManyMutationInput, NewsletterSubscriberUncheckedUpdateManyInput>
+    /**
+     * Filter which NewsletterSubscribers to update
+     */
+    where?: NewsletterSubscriberWhereInput
+    /**
+     * Limit how many NewsletterSubscribers to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * NewsletterSubscriber upsert
+   */
+  export type NewsletterSubscriberUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsletterSubscriber
+     */
+    select?: NewsletterSubscriberSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsletterSubscriber
+     */
+    omit?: NewsletterSubscriberOmit<ExtArgs> | null
+    /**
+     * The filter to search for the NewsletterSubscriber to update in case it exists.
+     */
+    where: NewsletterSubscriberWhereUniqueInput
+    /**
+     * In case the NewsletterSubscriber found by the `where` argument doesn't exist, create a new NewsletterSubscriber with this data.
+     */
+    create: XOR<NewsletterSubscriberCreateInput, NewsletterSubscriberUncheckedCreateInput>
+    /**
+     * In case the NewsletterSubscriber was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<NewsletterSubscriberUpdateInput, NewsletterSubscriberUncheckedUpdateInput>
+  }
+
+  /**
+   * NewsletterSubscriber delete
+   */
+  export type NewsletterSubscriberDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsletterSubscriber
+     */
+    select?: NewsletterSubscriberSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsletterSubscriber
+     */
+    omit?: NewsletterSubscriberOmit<ExtArgs> | null
+    /**
+     * Filter which NewsletterSubscriber to delete.
+     */
+    where: NewsletterSubscriberWhereUniqueInput
+  }
+
+  /**
+   * NewsletterSubscriber deleteMany
+   */
+  export type NewsletterSubscriberDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which NewsletterSubscribers to delete
+     */
+    where?: NewsletterSubscriberWhereInput
+    /**
+     * Limit how many NewsletterSubscribers to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * NewsletterSubscriber without action
+   */
+  export type NewsletterSubscriberDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsletterSubscriber
+     */
+    select?: NewsletterSubscriberSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsletterSubscriber
+     */
+    omit?: NewsletterSubscriberOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model NewsletterRateLimit
+   */
+
+  export type AggregateNewsletterRateLimit = {
+    _count: NewsletterRateLimitCountAggregateOutputType | null
+    _avg: NewsletterRateLimitAvgAggregateOutputType | null
+    _sum: NewsletterRateLimitSumAggregateOutputType | null
+    _min: NewsletterRateLimitMinAggregateOutputType | null
+    _max: NewsletterRateLimitMaxAggregateOutputType | null
+  }
+
+  export type NewsletterRateLimitAvgAggregateOutputType = {
+    count: number | null
+  }
+
+  export type NewsletterRateLimitSumAggregateOutputType = {
+    count: number | null
+  }
+
+  export type NewsletterRateLimitMinAggregateOutputType = {
+    id: string | null
+    key: string | null
+    count: number | null
+    expires_at: Date | null
+  }
+
+  export type NewsletterRateLimitMaxAggregateOutputType = {
+    id: string | null
+    key: string | null
+    count: number | null
+    expires_at: Date | null
+  }
+
+  export type NewsletterRateLimitCountAggregateOutputType = {
+    id: number
+    key: number
+    count: number
+    expires_at: number
+    _all: number
+  }
+
+
+  export type NewsletterRateLimitAvgAggregateInputType = {
+    count?: true
+  }
+
+  export type NewsletterRateLimitSumAggregateInputType = {
+    count?: true
+  }
+
+  export type NewsletterRateLimitMinAggregateInputType = {
+    id?: true
+    key?: true
+    count?: true
+    expires_at?: true
+  }
+
+  export type NewsletterRateLimitMaxAggregateInputType = {
+    id?: true
+    key?: true
+    count?: true
+    expires_at?: true
+  }
+
+  export type NewsletterRateLimitCountAggregateInputType = {
+    id?: true
+    key?: true
+    count?: true
+    expires_at?: true
+    _all?: true
+  }
+
+  export type NewsletterRateLimitAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which NewsletterRateLimit to aggregate.
+     */
+    where?: NewsletterRateLimitWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NewsletterRateLimits to fetch.
+     */
+    orderBy?: NewsletterRateLimitOrderByWithRelationInput | NewsletterRateLimitOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: NewsletterRateLimitWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NewsletterRateLimits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NewsletterRateLimits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned NewsletterRateLimits
+    **/
+    _count?: true | NewsletterRateLimitCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: NewsletterRateLimitAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: NewsletterRateLimitSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: NewsletterRateLimitMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: NewsletterRateLimitMaxAggregateInputType
+  }
+
+  export type GetNewsletterRateLimitAggregateType<T extends NewsletterRateLimitAggregateArgs> = {
+        [P in keyof T & keyof AggregateNewsletterRateLimit]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateNewsletterRateLimit[P]>
+      : GetScalarType<T[P], AggregateNewsletterRateLimit[P]>
+  }
+
+
+
+
+  export type NewsletterRateLimitGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NewsletterRateLimitWhereInput
+    orderBy?: NewsletterRateLimitOrderByWithAggregationInput | NewsletterRateLimitOrderByWithAggregationInput[]
+    by: NewsletterRateLimitScalarFieldEnum[] | NewsletterRateLimitScalarFieldEnum
+    having?: NewsletterRateLimitScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: NewsletterRateLimitCountAggregateInputType | true
+    _avg?: NewsletterRateLimitAvgAggregateInputType
+    _sum?: NewsletterRateLimitSumAggregateInputType
+    _min?: NewsletterRateLimitMinAggregateInputType
+    _max?: NewsletterRateLimitMaxAggregateInputType
+  }
+
+  export type NewsletterRateLimitGroupByOutputType = {
+    id: string
+    key: string
+    count: number
+    expires_at: Date
+    _count: NewsletterRateLimitCountAggregateOutputType | null
+    _avg: NewsletterRateLimitAvgAggregateOutputType | null
+    _sum: NewsletterRateLimitSumAggregateOutputType | null
+    _min: NewsletterRateLimitMinAggregateOutputType | null
+    _max: NewsletterRateLimitMaxAggregateOutputType | null
+  }
+
+  type GetNewsletterRateLimitGroupByPayload<T extends NewsletterRateLimitGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<NewsletterRateLimitGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof NewsletterRateLimitGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], NewsletterRateLimitGroupByOutputType[P]>
+            : GetScalarType<T[P], NewsletterRateLimitGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type NewsletterRateLimitSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    key?: boolean
+    count?: boolean
+    expires_at?: boolean
+  }, ExtArgs["result"]["newsletterRateLimit"]>
+
+  export type NewsletterRateLimitSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    key?: boolean
+    count?: boolean
+    expires_at?: boolean
+  }, ExtArgs["result"]["newsletterRateLimit"]>
+
+  export type NewsletterRateLimitSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    key?: boolean
+    count?: boolean
+    expires_at?: boolean
+  }, ExtArgs["result"]["newsletterRateLimit"]>
+
+  export type NewsletterRateLimitSelectScalar = {
+    id?: boolean
+    key?: boolean
+    count?: boolean
+    expires_at?: boolean
+  }
+
+  export type NewsletterRateLimitOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "key" | "count" | "expires_at", ExtArgs["result"]["newsletterRateLimit"]>
+
+  export type $NewsletterRateLimitPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "NewsletterRateLimit"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      key: string
+      count: number
+      expires_at: Date
+    }, ExtArgs["result"]["newsletterRateLimit"]>
+    composites: {}
+  }
+
+  type NewsletterRateLimitGetPayload<S extends boolean | null | undefined | NewsletterRateLimitDefaultArgs> = $Result.GetResult<Prisma.$NewsletterRateLimitPayload, S>
+
+  type NewsletterRateLimitCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<NewsletterRateLimitFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: NewsletterRateLimitCountAggregateInputType | true
+    }
+
+  export interface NewsletterRateLimitDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['NewsletterRateLimit'], meta: { name: 'NewsletterRateLimit' } }
+    /**
+     * Find zero or one NewsletterRateLimit that matches the filter.
+     * @param {NewsletterRateLimitFindUniqueArgs} args - Arguments to find a NewsletterRateLimit
+     * @example
+     * // Get one NewsletterRateLimit
+     * const newsletterRateLimit = await prisma.newsletterRateLimit.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends NewsletterRateLimitFindUniqueArgs>(args: SelectSubset<T, NewsletterRateLimitFindUniqueArgs<ExtArgs>>): Prisma__NewsletterRateLimitClient<$Result.GetResult<Prisma.$NewsletterRateLimitPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one NewsletterRateLimit that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {NewsletterRateLimitFindUniqueOrThrowArgs} args - Arguments to find a NewsletterRateLimit
+     * @example
+     * // Get one NewsletterRateLimit
+     * const newsletterRateLimit = await prisma.newsletterRateLimit.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends NewsletterRateLimitFindUniqueOrThrowArgs>(args: SelectSubset<T, NewsletterRateLimitFindUniqueOrThrowArgs<ExtArgs>>): Prisma__NewsletterRateLimitClient<$Result.GetResult<Prisma.$NewsletterRateLimitPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first NewsletterRateLimit that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsletterRateLimitFindFirstArgs} args - Arguments to find a NewsletterRateLimit
+     * @example
+     * // Get one NewsletterRateLimit
+     * const newsletterRateLimit = await prisma.newsletterRateLimit.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends NewsletterRateLimitFindFirstArgs>(args?: SelectSubset<T, NewsletterRateLimitFindFirstArgs<ExtArgs>>): Prisma__NewsletterRateLimitClient<$Result.GetResult<Prisma.$NewsletterRateLimitPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first NewsletterRateLimit that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsletterRateLimitFindFirstOrThrowArgs} args - Arguments to find a NewsletterRateLimit
+     * @example
+     * // Get one NewsletterRateLimit
+     * const newsletterRateLimit = await prisma.newsletterRateLimit.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends NewsletterRateLimitFindFirstOrThrowArgs>(args?: SelectSubset<T, NewsletterRateLimitFindFirstOrThrowArgs<ExtArgs>>): Prisma__NewsletterRateLimitClient<$Result.GetResult<Prisma.$NewsletterRateLimitPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more NewsletterRateLimits that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsletterRateLimitFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all NewsletterRateLimits
+     * const newsletterRateLimits = await prisma.newsletterRateLimit.findMany()
+     * 
+     * // Get first 10 NewsletterRateLimits
+     * const newsletterRateLimits = await prisma.newsletterRateLimit.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const newsletterRateLimitWithIdOnly = await prisma.newsletterRateLimit.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends NewsletterRateLimitFindManyArgs>(args?: SelectSubset<T, NewsletterRateLimitFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NewsletterRateLimitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a NewsletterRateLimit.
+     * @param {NewsletterRateLimitCreateArgs} args - Arguments to create a NewsletterRateLimit.
+     * @example
+     * // Create one NewsletterRateLimit
+     * const NewsletterRateLimit = await prisma.newsletterRateLimit.create({
+     *   data: {
+     *     // ... data to create a NewsletterRateLimit
+     *   }
+     * })
+     * 
+     */
+    create<T extends NewsletterRateLimitCreateArgs>(args: SelectSubset<T, NewsletterRateLimitCreateArgs<ExtArgs>>): Prisma__NewsletterRateLimitClient<$Result.GetResult<Prisma.$NewsletterRateLimitPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many NewsletterRateLimits.
+     * @param {NewsletterRateLimitCreateManyArgs} args - Arguments to create many NewsletterRateLimits.
+     * @example
+     * // Create many NewsletterRateLimits
+     * const newsletterRateLimit = await prisma.newsletterRateLimit.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends NewsletterRateLimitCreateManyArgs>(args?: SelectSubset<T, NewsletterRateLimitCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many NewsletterRateLimits and returns the data saved in the database.
+     * @param {NewsletterRateLimitCreateManyAndReturnArgs} args - Arguments to create many NewsletterRateLimits.
+     * @example
+     * // Create many NewsletterRateLimits
+     * const newsletterRateLimit = await prisma.newsletterRateLimit.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many NewsletterRateLimits and only return the `id`
+     * const newsletterRateLimitWithIdOnly = await prisma.newsletterRateLimit.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends NewsletterRateLimitCreateManyAndReturnArgs>(args?: SelectSubset<T, NewsletterRateLimitCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NewsletterRateLimitPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a NewsletterRateLimit.
+     * @param {NewsletterRateLimitDeleteArgs} args - Arguments to delete one NewsletterRateLimit.
+     * @example
+     * // Delete one NewsletterRateLimit
+     * const NewsletterRateLimit = await prisma.newsletterRateLimit.delete({
+     *   where: {
+     *     // ... filter to delete one NewsletterRateLimit
+     *   }
+     * })
+     * 
+     */
+    delete<T extends NewsletterRateLimitDeleteArgs>(args: SelectSubset<T, NewsletterRateLimitDeleteArgs<ExtArgs>>): Prisma__NewsletterRateLimitClient<$Result.GetResult<Prisma.$NewsletterRateLimitPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one NewsletterRateLimit.
+     * @param {NewsletterRateLimitUpdateArgs} args - Arguments to update one NewsletterRateLimit.
+     * @example
+     * // Update one NewsletterRateLimit
+     * const newsletterRateLimit = await prisma.newsletterRateLimit.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends NewsletterRateLimitUpdateArgs>(args: SelectSubset<T, NewsletterRateLimitUpdateArgs<ExtArgs>>): Prisma__NewsletterRateLimitClient<$Result.GetResult<Prisma.$NewsletterRateLimitPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more NewsletterRateLimits.
+     * @param {NewsletterRateLimitDeleteManyArgs} args - Arguments to filter NewsletterRateLimits to delete.
+     * @example
+     * // Delete a few NewsletterRateLimits
+     * const { count } = await prisma.newsletterRateLimit.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends NewsletterRateLimitDeleteManyArgs>(args?: SelectSubset<T, NewsletterRateLimitDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more NewsletterRateLimits.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsletterRateLimitUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many NewsletterRateLimits
+     * const newsletterRateLimit = await prisma.newsletterRateLimit.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends NewsletterRateLimitUpdateManyArgs>(args: SelectSubset<T, NewsletterRateLimitUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more NewsletterRateLimits and returns the data updated in the database.
+     * @param {NewsletterRateLimitUpdateManyAndReturnArgs} args - Arguments to update many NewsletterRateLimits.
+     * @example
+     * // Update many NewsletterRateLimits
+     * const newsletterRateLimit = await prisma.newsletterRateLimit.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more NewsletterRateLimits and only return the `id`
+     * const newsletterRateLimitWithIdOnly = await prisma.newsletterRateLimit.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends NewsletterRateLimitUpdateManyAndReturnArgs>(args: SelectSubset<T, NewsletterRateLimitUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NewsletterRateLimitPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one NewsletterRateLimit.
+     * @param {NewsletterRateLimitUpsertArgs} args - Arguments to update or create a NewsletterRateLimit.
+     * @example
+     * // Update or create a NewsletterRateLimit
+     * const newsletterRateLimit = await prisma.newsletterRateLimit.upsert({
+     *   create: {
+     *     // ... data to create a NewsletterRateLimit
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the NewsletterRateLimit we want to update
+     *   }
+     * })
+     */
+    upsert<T extends NewsletterRateLimitUpsertArgs>(args: SelectSubset<T, NewsletterRateLimitUpsertArgs<ExtArgs>>): Prisma__NewsletterRateLimitClient<$Result.GetResult<Prisma.$NewsletterRateLimitPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of NewsletterRateLimits.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsletterRateLimitCountArgs} args - Arguments to filter NewsletterRateLimits to count.
+     * @example
+     * // Count the number of NewsletterRateLimits
+     * const count = await prisma.newsletterRateLimit.count({
+     *   where: {
+     *     // ... the filter for the NewsletterRateLimits we want to count
+     *   }
+     * })
+    **/
+    count<T extends NewsletterRateLimitCountArgs>(
+      args?: Subset<T, NewsletterRateLimitCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], NewsletterRateLimitCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a NewsletterRateLimit.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsletterRateLimitAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends NewsletterRateLimitAggregateArgs>(args: Subset<T, NewsletterRateLimitAggregateArgs>): Prisma.PrismaPromise<GetNewsletterRateLimitAggregateType<T>>
+
+    /**
+     * Group by NewsletterRateLimit.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsletterRateLimitGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends NewsletterRateLimitGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: NewsletterRateLimitGroupByArgs['orderBy'] }
+        : { orderBy?: NewsletterRateLimitGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, NewsletterRateLimitGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetNewsletterRateLimitGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the NewsletterRateLimit model
+   */
+  readonly fields: NewsletterRateLimitFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for NewsletterRateLimit.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__NewsletterRateLimitClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the NewsletterRateLimit model
+   */
+  interface NewsletterRateLimitFieldRefs {
+    readonly id: FieldRef<"NewsletterRateLimit", 'String'>
+    readonly key: FieldRef<"NewsletterRateLimit", 'String'>
+    readonly count: FieldRef<"NewsletterRateLimit", 'Int'>
+    readonly expires_at: FieldRef<"NewsletterRateLimit", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * NewsletterRateLimit findUnique
+   */
+  export type NewsletterRateLimitFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsletterRateLimit
+     */
+    select?: NewsletterRateLimitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsletterRateLimit
+     */
+    omit?: NewsletterRateLimitOmit<ExtArgs> | null
+    /**
+     * Filter, which NewsletterRateLimit to fetch.
+     */
+    where: NewsletterRateLimitWhereUniqueInput
+  }
+
+  /**
+   * NewsletterRateLimit findUniqueOrThrow
+   */
+  export type NewsletterRateLimitFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsletterRateLimit
+     */
+    select?: NewsletterRateLimitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsletterRateLimit
+     */
+    omit?: NewsletterRateLimitOmit<ExtArgs> | null
+    /**
+     * Filter, which NewsletterRateLimit to fetch.
+     */
+    where: NewsletterRateLimitWhereUniqueInput
+  }
+
+  /**
+   * NewsletterRateLimit findFirst
+   */
+  export type NewsletterRateLimitFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsletterRateLimit
+     */
+    select?: NewsletterRateLimitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsletterRateLimit
+     */
+    omit?: NewsletterRateLimitOmit<ExtArgs> | null
+    /**
+     * Filter, which NewsletterRateLimit to fetch.
+     */
+    where?: NewsletterRateLimitWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NewsletterRateLimits to fetch.
+     */
+    orderBy?: NewsletterRateLimitOrderByWithRelationInput | NewsletterRateLimitOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for NewsletterRateLimits.
+     */
+    cursor?: NewsletterRateLimitWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NewsletterRateLimits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NewsletterRateLimits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of NewsletterRateLimits.
+     */
+    distinct?: NewsletterRateLimitScalarFieldEnum | NewsletterRateLimitScalarFieldEnum[]
+  }
+
+  /**
+   * NewsletterRateLimit findFirstOrThrow
+   */
+  export type NewsletterRateLimitFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsletterRateLimit
+     */
+    select?: NewsletterRateLimitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsletterRateLimit
+     */
+    omit?: NewsletterRateLimitOmit<ExtArgs> | null
+    /**
+     * Filter, which NewsletterRateLimit to fetch.
+     */
+    where?: NewsletterRateLimitWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NewsletterRateLimits to fetch.
+     */
+    orderBy?: NewsletterRateLimitOrderByWithRelationInput | NewsletterRateLimitOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for NewsletterRateLimits.
+     */
+    cursor?: NewsletterRateLimitWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NewsletterRateLimits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NewsletterRateLimits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of NewsletterRateLimits.
+     */
+    distinct?: NewsletterRateLimitScalarFieldEnum | NewsletterRateLimitScalarFieldEnum[]
+  }
+
+  /**
+   * NewsletterRateLimit findMany
+   */
+  export type NewsletterRateLimitFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsletterRateLimit
+     */
+    select?: NewsletterRateLimitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsletterRateLimit
+     */
+    omit?: NewsletterRateLimitOmit<ExtArgs> | null
+    /**
+     * Filter, which NewsletterRateLimits to fetch.
+     */
+    where?: NewsletterRateLimitWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NewsletterRateLimits to fetch.
+     */
+    orderBy?: NewsletterRateLimitOrderByWithRelationInput | NewsletterRateLimitOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing NewsletterRateLimits.
+     */
+    cursor?: NewsletterRateLimitWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NewsletterRateLimits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NewsletterRateLimits.
+     */
+    skip?: number
+    distinct?: NewsletterRateLimitScalarFieldEnum | NewsletterRateLimitScalarFieldEnum[]
+  }
+
+  /**
+   * NewsletterRateLimit create
+   */
+  export type NewsletterRateLimitCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsletterRateLimit
+     */
+    select?: NewsletterRateLimitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsletterRateLimit
+     */
+    omit?: NewsletterRateLimitOmit<ExtArgs> | null
+    /**
+     * The data needed to create a NewsletterRateLimit.
+     */
+    data: XOR<NewsletterRateLimitCreateInput, NewsletterRateLimitUncheckedCreateInput>
+  }
+
+  /**
+   * NewsletterRateLimit createMany
+   */
+  export type NewsletterRateLimitCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many NewsletterRateLimits.
+     */
+    data: NewsletterRateLimitCreateManyInput | NewsletterRateLimitCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * NewsletterRateLimit createManyAndReturn
+   */
+  export type NewsletterRateLimitCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsletterRateLimit
+     */
+    select?: NewsletterRateLimitSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsletterRateLimit
+     */
+    omit?: NewsletterRateLimitOmit<ExtArgs> | null
+    /**
+     * The data used to create many NewsletterRateLimits.
+     */
+    data: NewsletterRateLimitCreateManyInput | NewsletterRateLimitCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * NewsletterRateLimit update
+   */
+  export type NewsletterRateLimitUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsletterRateLimit
+     */
+    select?: NewsletterRateLimitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsletterRateLimit
+     */
+    omit?: NewsletterRateLimitOmit<ExtArgs> | null
+    /**
+     * The data needed to update a NewsletterRateLimit.
+     */
+    data: XOR<NewsletterRateLimitUpdateInput, NewsletterRateLimitUncheckedUpdateInput>
+    /**
+     * Choose, which NewsletterRateLimit to update.
+     */
+    where: NewsletterRateLimitWhereUniqueInput
+  }
+
+  /**
+   * NewsletterRateLimit updateMany
+   */
+  export type NewsletterRateLimitUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update NewsletterRateLimits.
+     */
+    data: XOR<NewsletterRateLimitUpdateManyMutationInput, NewsletterRateLimitUncheckedUpdateManyInput>
+    /**
+     * Filter which NewsletterRateLimits to update
+     */
+    where?: NewsletterRateLimitWhereInput
+    /**
+     * Limit how many NewsletterRateLimits to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * NewsletterRateLimit updateManyAndReturn
+   */
+  export type NewsletterRateLimitUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsletterRateLimit
+     */
+    select?: NewsletterRateLimitSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsletterRateLimit
+     */
+    omit?: NewsletterRateLimitOmit<ExtArgs> | null
+    /**
+     * The data used to update NewsletterRateLimits.
+     */
+    data: XOR<NewsletterRateLimitUpdateManyMutationInput, NewsletterRateLimitUncheckedUpdateManyInput>
+    /**
+     * Filter which NewsletterRateLimits to update
+     */
+    where?: NewsletterRateLimitWhereInput
+    /**
+     * Limit how many NewsletterRateLimits to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * NewsletterRateLimit upsert
+   */
+  export type NewsletterRateLimitUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsletterRateLimit
+     */
+    select?: NewsletterRateLimitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsletterRateLimit
+     */
+    omit?: NewsletterRateLimitOmit<ExtArgs> | null
+    /**
+     * The filter to search for the NewsletterRateLimit to update in case it exists.
+     */
+    where: NewsletterRateLimitWhereUniqueInput
+    /**
+     * In case the NewsletterRateLimit found by the `where` argument doesn't exist, create a new NewsletterRateLimit with this data.
+     */
+    create: XOR<NewsletterRateLimitCreateInput, NewsletterRateLimitUncheckedCreateInput>
+    /**
+     * In case the NewsletterRateLimit was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<NewsletterRateLimitUpdateInput, NewsletterRateLimitUncheckedUpdateInput>
+  }
+
+  /**
+   * NewsletterRateLimit delete
+   */
+  export type NewsletterRateLimitDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsletterRateLimit
+     */
+    select?: NewsletterRateLimitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsletterRateLimit
+     */
+    omit?: NewsletterRateLimitOmit<ExtArgs> | null
+    /**
+     * Filter which NewsletterRateLimit to delete.
+     */
+    where: NewsletterRateLimitWhereUniqueInput
+  }
+
+  /**
+   * NewsletterRateLimit deleteMany
+   */
+  export type NewsletterRateLimitDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which NewsletterRateLimits to delete
+     */
+    where?: NewsletterRateLimitWhereInput
+    /**
+     * Limit how many NewsletterRateLimits to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * NewsletterRateLimit without action
+   */
+  export type NewsletterRateLimitDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsletterRateLimit
+     */
+    select?: NewsletterRateLimitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsletterRateLimit
+     */
+    omit?: NewsletterRateLimitOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -56518,6 +58854,38 @@ export namespace Prisma {
   };
 
   export type SupportInquiryScalarFieldEnum = (typeof SupportInquiryScalarFieldEnum)[keyof typeof SupportInquiryScalarFieldEnum]
+
+
+  export const NewsletterSubscriberScalarFieldEnum: {
+    id: 'id',
+    email: 'email',
+    status: 'status',
+    source: 'source',
+    consent_timestamp: 'consent_timestamp',
+    created_at: 'created_at',
+    updated_at: 'updated_at',
+    confirmed_at: 'confirmed_at',
+    unsubscribed_at: 'unsubscribed_at',
+    confirmation_token: 'confirmation_token',
+    confirmation_token_hash: 'confirmation_token_hash',
+    confirmation_sent_at: 'confirmation_sent_at',
+    unsubscribe_token: 'unsubscribe_token',
+    unsubscribe_token_hash: 'unsubscribe_token_hash',
+    ip_address: 'ip_address',
+    user_agent: 'user_agent'
+  };
+
+  export type NewsletterSubscriberScalarFieldEnum = (typeof NewsletterSubscriberScalarFieldEnum)[keyof typeof NewsletterSubscriberScalarFieldEnum]
+
+
+  export const NewsletterRateLimitScalarFieldEnum: {
+    id: 'id',
+    key: 'key',
+    count: 'count',
+    expires_at: 'expires_at'
+  };
+
+  export type NewsletterRateLimitScalarFieldEnum = (typeof NewsletterRateLimitScalarFieldEnum)[keyof typeof NewsletterRateLimitScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -60694,6 +63062,162 @@ export namespace Prisma {
     status?: StringWithAggregatesFilter<"SupportInquiry"> | string
     ip_address?: StringNullableWithAggregatesFilter<"SupportInquiry"> | string | null
     created_at?: DateTimeWithAggregatesFilter<"SupportInquiry"> | Date | string
+  }
+
+  export type NewsletterSubscriberWhereInput = {
+    AND?: NewsletterSubscriberWhereInput | NewsletterSubscriberWhereInput[]
+    OR?: NewsletterSubscriberWhereInput[]
+    NOT?: NewsletterSubscriberWhereInput | NewsletterSubscriberWhereInput[]
+    id?: StringFilter<"NewsletterSubscriber"> | string
+    email?: StringFilter<"NewsletterSubscriber"> | string
+    status?: StringFilter<"NewsletterSubscriber"> | string
+    source?: StringFilter<"NewsletterSubscriber"> | string
+    consent_timestamp?: DateTimeFilter<"NewsletterSubscriber"> | Date | string
+    created_at?: DateTimeFilter<"NewsletterSubscriber"> | Date | string
+    updated_at?: DateTimeFilter<"NewsletterSubscriber"> | Date | string
+    confirmed_at?: DateTimeNullableFilter<"NewsletterSubscriber"> | Date | string | null
+    unsubscribed_at?: DateTimeNullableFilter<"NewsletterSubscriber"> | Date | string | null
+    confirmation_token?: StringNullableFilter<"NewsletterSubscriber"> | string | null
+    confirmation_token_hash?: StringNullableFilter<"NewsletterSubscriber"> | string | null
+    confirmation_sent_at?: DateTimeNullableFilter<"NewsletterSubscriber"> | Date | string | null
+    unsubscribe_token?: StringNullableFilter<"NewsletterSubscriber"> | string | null
+    unsubscribe_token_hash?: StringNullableFilter<"NewsletterSubscriber"> | string | null
+    ip_address?: StringNullableFilter<"NewsletterSubscriber"> | string | null
+    user_agent?: StringNullableFilter<"NewsletterSubscriber"> | string | null
+  }
+
+  export type NewsletterSubscriberOrderByWithRelationInput = {
+    id?: SortOrder
+    email?: SortOrder
+    status?: SortOrder
+    source?: SortOrder
+    consent_timestamp?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    confirmed_at?: SortOrderInput | SortOrder
+    unsubscribed_at?: SortOrderInput | SortOrder
+    confirmation_token?: SortOrderInput | SortOrder
+    confirmation_token_hash?: SortOrderInput | SortOrder
+    confirmation_sent_at?: SortOrderInput | SortOrder
+    unsubscribe_token?: SortOrderInput | SortOrder
+    unsubscribe_token_hash?: SortOrderInput | SortOrder
+    ip_address?: SortOrderInput | SortOrder
+    user_agent?: SortOrderInput | SortOrder
+  }
+
+  export type NewsletterSubscriberWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    email?: string
+    confirmation_token?: string
+    confirmation_token_hash?: string
+    unsubscribe_token?: string
+    unsubscribe_token_hash?: string
+    AND?: NewsletterSubscriberWhereInput | NewsletterSubscriberWhereInput[]
+    OR?: NewsletterSubscriberWhereInput[]
+    NOT?: NewsletterSubscriberWhereInput | NewsletterSubscriberWhereInput[]
+    status?: StringFilter<"NewsletterSubscriber"> | string
+    source?: StringFilter<"NewsletterSubscriber"> | string
+    consent_timestamp?: DateTimeFilter<"NewsletterSubscriber"> | Date | string
+    created_at?: DateTimeFilter<"NewsletterSubscriber"> | Date | string
+    updated_at?: DateTimeFilter<"NewsletterSubscriber"> | Date | string
+    confirmed_at?: DateTimeNullableFilter<"NewsletterSubscriber"> | Date | string | null
+    unsubscribed_at?: DateTimeNullableFilter<"NewsletterSubscriber"> | Date | string | null
+    confirmation_sent_at?: DateTimeNullableFilter<"NewsletterSubscriber"> | Date | string | null
+    ip_address?: StringNullableFilter<"NewsletterSubscriber"> | string | null
+    user_agent?: StringNullableFilter<"NewsletterSubscriber"> | string | null
+  }, "id" | "email" | "confirmation_token" | "confirmation_token_hash" | "unsubscribe_token" | "unsubscribe_token_hash">
+
+  export type NewsletterSubscriberOrderByWithAggregationInput = {
+    id?: SortOrder
+    email?: SortOrder
+    status?: SortOrder
+    source?: SortOrder
+    consent_timestamp?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    confirmed_at?: SortOrderInput | SortOrder
+    unsubscribed_at?: SortOrderInput | SortOrder
+    confirmation_token?: SortOrderInput | SortOrder
+    confirmation_token_hash?: SortOrderInput | SortOrder
+    confirmation_sent_at?: SortOrderInput | SortOrder
+    unsubscribe_token?: SortOrderInput | SortOrder
+    unsubscribe_token_hash?: SortOrderInput | SortOrder
+    ip_address?: SortOrderInput | SortOrder
+    user_agent?: SortOrderInput | SortOrder
+    _count?: NewsletterSubscriberCountOrderByAggregateInput
+    _max?: NewsletterSubscriberMaxOrderByAggregateInput
+    _min?: NewsletterSubscriberMinOrderByAggregateInput
+  }
+
+  export type NewsletterSubscriberScalarWhereWithAggregatesInput = {
+    AND?: NewsletterSubscriberScalarWhereWithAggregatesInput | NewsletterSubscriberScalarWhereWithAggregatesInput[]
+    OR?: NewsletterSubscriberScalarWhereWithAggregatesInput[]
+    NOT?: NewsletterSubscriberScalarWhereWithAggregatesInput | NewsletterSubscriberScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"NewsletterSubscriber"> | string
+    email?: StringWithAggregatesFilter<"NewsletterSubscriber"> | string
+    status?: StringWithAggregatesFilter<"NewsletterSubscriber"> | string
+    source?: StringWithAggregatesFilter<"NewsletterSubscriber"> | string
+    consent_timestamp?: DateTimeWithAggregatesFilter<"NewsletterSubscriber"> | Date | string
+    created_at?: DateTimeWithAggregatesFilter<"NewsletterSubscriber"> | Date | string
+    updated_at?: DateTimeWithAggregatesFilter<"NewsletterSubscriber"> | Date | string
+    confirmed_at?: DateTimeNullableWithAggregatesFilter<"NewsletterSubscriber"> | Date | string | null
+    unsubscribed_at?: DateTimeNullableWithAggregatesFilter<"NewsletterSubscriber"> | Date | string | null
+    confirmation_token?: StringNullableWithAggregatesFilter<"NewsletterSubscriber"> | string | null
+    confirmation_token_hash?: StringNullableWithAggregatesFilter<"NewsletterSubscriber"> | string | null
+    confirmation_sent_at?: DateTimeNullableWithAggregatesFilter<"NewsletterSubscriber"> | Date | string | null
+    unsubscribe_token?: StringNullableWithAggregatesFilter<"NewsletterSubscriber"> | string | null
+    unsubscribe_token_hash?: StringNullableWithAggregatesFilter<"NewsletterSubscriber"> | string | null
+    ip_address?: StringNullableWithAggregatesFilter<"NewsletterSubscriber"> | string | null
+    user_agent?: StringNullableWithAggregatesFilter<"NewsletterSubscriber"> | string | null
+  }
+
+  export type NewsletterRateLimitWhereInput = {
+    AND?: NewsletterRateLimitWhereInput | NewsletterRateLimitWhereInput[]
+    OR?: NewsletterRateLimitWhereInput[]
+    NOT?: NewsletterRateLimitWhereInput | NewsletterRateLimitWhereInput[]
+    id?: StringFilter<"NewsletterRateLimit"> | string
+    key?: StringFilter<"NewsletterRateLimit"> | string
+    count?: IntFilter<"NewsletterRateLimit"> | number
+    expires_at?: DateTimeFilter<"NewsletterRateLimit"> | Date | string
+  }
+
+  export type NewsletterRateLimitOrderByWithRelationInput = {
+    id?: SortOrder
+    key?: SortOrder
+    count?: SortOrder
+    expires_at?: SortOrder
+  }
+
+  export type NewsletterRateLimitWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    key?: string
+    AND?: NewsletterRateLimitWhereInput | NewsletterRateLimitWhereInput[]
+    OR?: NewsletterRateLimitWhereInput[]
+    NOT?: NewsletterRateLimitWhereInput | NewsletterRateLimitWhereInput[]
+    count?: IntFilter<"NewsletterRateLimit"> | number
+    expires_at?: DateTimeFilter<"NewsletterRateLimit"> | Date | string
+  }, "id" | "key">
+
+  export type NewsletterRateLimitOrderByWithAggregationInput = {
+    id?: SortOrder
+    key?: SortOrder
+    count?: SortOrder
+    expires_at?: SortOrder
+    _count?: NewsletterRateLimitCountOrderByAggregateInput
+    _avg?: NewsletterRateLimitAvgOrderByAggregateInput
+    _max?: NewsletterRateLimitMaxOrderByAggregateInput
+    _min?: NewsletterRateLimitMinOrderByAggregateInput
+    _sum?: NewsletterRateLimitSumOrderByAggregateInput
+  }
+
+  export type NewsletterRateLimitScalarWhereWithAggregatesInput = {
+    AND?: NewsletterRateLimitScalarWhereWithAggregatesInput | NewsletterRateLimitScalarWhereWithAggregatesInput[]
+    OR?: NewsletterRateLimitScalarWhereWithAggregatesInput[]
+    NOT?: NewsletterRateLimitScalarWhereWithAggregatesInput | NewsletterRateLimitScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"NewsletterRateLimit"> | string
+    key?: StringWithAggregatesFilter<"NewsletterRateLimit"> | string
+    count?: IntWithAggregatesFilter<"NewsletterRateLimit"> | number
+    expires_at?: DateTimeWithAggregatesFilter<"NewsletterRateLimit"> | Date | string
   }
 
   export type UserCreateInput = {
@@ -64995,6 +67519,188 @@ export namespace Prisma {
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type NewsletterSubscriberCreateInput = {
+    id?: string
+    email: string
+    status?: string
+    source?: string
+    consent_timestamp?: Date | string
+    created_at?: Date | string
+    updated_at?: Date | string
+    confirmed_at?: Date | string | null
+    unsubscribed_at?: Date | string | null
+    confirmation_token?: string | null
+    confirmation_token_hash?: string | null
+    confirmation_sent_at?: Date | string | null
+    unsubscribe_token?: string | null
+    unsubscribe_token_hash?: string | null
+    ip_address?: string | null
+    user_agent?: string | null
+  }
+
+  export type NewsletterSubscriberUncheckedCreateInput = {
+    id?: string
+    email: string
+    status?: string
+    source?: string
+    consent_timestamp?: Date | string
+    created_at?: Date | string
+    updated_at?: Date | string
+    confirmed_at?: Date | string | null
+    unsubscribed_at?: Date | string | null
+    confirmation_token?: string | null
+    confirmation_token_hash?: string | null
+    confirmation_sent_at?: Date | string | null
+    unsubscribe_token?: string | null
+    unsubscribe_token_hash?: string | null
+    ip_address?: string | null
+    user_agent?: string | null
+  }
+
+  export type NewsletterSubscriberUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    consent_timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    confirmed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    unsubscribed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    confirmation_token?: NullableStringFieldUpdateOperationsInput | string | null
+    confirmation_token_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    confirmation_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    unsubscribe_token?: NullableStringFieldUpdateOperationsInput | string | null
+    unsubscribe_token_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    ip_address?: NullableStringFieldUpdateOperationsInput | string | null
+    user_agent?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type NewsletterSubscriberUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    consent_timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    confirmed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    unsubscribed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    confirmation_token?: NullableStringFieldUpdateOperationsInput | string | null
+    confirmation_token_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    confirmation_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    unsubscribe_token?: NullableStringFieldUpdateOperationsInput | string | null
+    unsubscribe_token_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    ip_address?: NullableStringFieldUpdateOperationsInput | string | null
+    user_agent?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type NewsletterSubscriberCreateManyInput = {
+    id?: string
+    email: string
+    status?: string
+    source?: string
+    consent_timestamp?: Date | string
+    created_at?: Date | string
+    updated_at?: Date | string
+    confirmed_at?: Date | string | null
+    unsubscribed_at?: Date | string | null
+    confirmation_token?: string | null
+    confirmation_token_hash?: string | null
+    confirmation_sent_at?: Date | string | null
+    unsubscribe_token?: string | null
+    unsubscribe_token_hash?: string | null
+    ip_address?: string | null
+    user_agent?: string | null
+  }
+
+  export type NewsletterSubscriberUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    consent_timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    confirmed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    unsubscribed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    confirmation_token?: NullableStringFieldUpdateOperationsInput | string | null
+    confirmation_token_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    confirmation_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    unsubscribe_token?: NullableStringFieldUpdateOperationsInput | string | null
+    unsubscribe_token_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    ip_address?: NullableStringFieldUpdateOperationsInput | string | null
+    user_agent?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type NewsletterSubscriberUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    consent_timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    confirmed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    unsubscribed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    confirmation_token?: NullableStringFieldUpdateOperationsInput | string | null
+    confirmation_token_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    confirmation_sent_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    unsubscribe_token?: NullableStringFieldUpdateOperationsInput | string | null
+    unsubscribe_token_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    ip_address?: NullableStringFieldUpdateOperationsInput | string | null
+    user_agent?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type NewsletterRateLimitCreateInput = {
+    id?: string
+    key: string
+    count?: number
+    expires_at: Date | string
+  }
+
+  export type NewsletterRateLimitUncheckedCreateInput = {
+    id?: string
+    key: string
+    count?: number
+    expires_at: Date | string
+  }
+
+  export type NewsletterRateLimitUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    count?: IntFieldUpdateOperationsInput | number
+    expires_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NewsletterRateLimitUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    count?: IntFieldUpdateOperationsInput | number
+    expires_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NewsletterRateLimitCreateManyInput = {
+    id?: string
+    key: string
+    count?: number
+    expires_at: Date | string
+  }
+
+  export type NewsletterRateLimitUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    count?: IntFieldUpdateOperationsInput | number
+    expires_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NewsletterRateLimitUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    count?: IntFieldUpdateOperationsInput | number
+    expires_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -67973,6 +70679,92 @@ export namespace Prisma {
     status?: SortOrder
     ip_address?: SortOrder
     created_at?: SortOrder
+  }
+
+  export type NewsletterSubscriberCountOrderByAggregateInput = {
+    id?: SortOrder
+    email?: SortOrder
+    status?: SortOrder
+    source?: SortOrder
+    consent_timestamp?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    confirmed_at?: SortOrder
+    unsubscribed_at?: SortOrder
+    confirmation_token?: SortOrder
+    confirmation_token_hash?: SortOrder
+    confirmation_sent_at?: SortOrder
+    unsubscribe_token?: SortOrder
+    unsubscribe_token_hash?: SortOrder
+    ip_address?: SortOrder
+    user_agent?: SortOrder
+  }
+
+  export type NewsletterSubscriberMaxOrderByAggregateInput = {
+    id?: SortOrder
+    email?: SortOrder
+    status?: SortOrder
+    source?: SortOrder
+    consent_timestamp?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    confirmed_at?: SortOrder
+    unsubscribed_at?: SortOrder
+    confirmation_token?: SortOrder
+    confirmation_token_hash?: SortOrder
+    confirmation_sent_at?: SortOrder
+    unsubscribe_token?: SortOrder
+    unsubscribe_token_hash?: SortOrder
+    ip_address?: SortOrder
+    user_agent?: SortOrder
+  }
+
+  export type NewsletterSubscriberMinOrderByAggregateInput = {
+    id?: SortOrder
+    email?: SortOrder
+    status?: SortOrder
+    source?: SortOrder
+    consent_timestamp?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    confirmed_at?: SortOrder
+    unsubscribed_at?: SortOrder
+    confirmation_token?: SortOrder
+    confirmation_token_hash?: SortOrder
+    confirmation_sent_at?: SortOrder
+    unsubscribe_token?: SortOrder
+    unsubscribe_token_hash?: SortOrder
+    ip_address?: SortOrder
+    user_agent?: SortOrder
+  }
+
+  export type NewsletterRateLimitCountOrderByAggregateInput = {
+    id?: SortOrder
+    key?: SortOrder
+    count?: SortOrder
+    expires_at?: SortOrder
+  }
+
+  export type NewsletterRateLimitAvgOrderByAggregateInput = {
+    count?: SortOrder
+  }
+
+  export type NewsletterRateLimitMaxOrderByAggregateInput = {
+    id?: SortOrder
+    key?: SortOrder
+    count?: SortOrder
+    expires_at?: SortOrder
+  }
+
+  export type NewsletterRateLimitMinOrderByAggregateInput = {
+    id?: SortOrder
+    key?: SortOrder
+    count?: SortOrder
+    expires_at?: SortOrder
+  }
+
+  export type NewsletterRateLimitSumOrderByAggregateInput = {
+    count?: SortOrder
   }
 
   export type LoginHistoryCreateNestedManyWithoutUserInput = {

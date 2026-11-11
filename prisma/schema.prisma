@@ -1030,3 +1030,36 @@ model SupportInquiry {
   @@index([status])
   @@index([created_at])
 }
+
+model NewsletterSubscriber {
+  id                      String    @id @default(uuid())
+  email                   String    @unique
+  status                  String    @default("pending") // pending, subscribed, unsubscribed
+  source                  String    @default("homepage")
+  consent_timestamp       DateTime  @default(now())
+  created_at              DateTime  @default(now())
+  updated_at              DateTime  @updatedAt
+  confirmed_at            DateTime?
+  unsubscribed_at         DateTime?
+  confirmation_token      String?   @unique
+  confirmation_token_hash String?   @unique
+  confirmation_sent_at    DateTime?
+  unsubscribe_token       String?   @unique
+  unsubscribe_token_hash  String?   @unique
+  ip_address              String?
+  user_agent              String?
+
+  @@index([status])
+  @@index([created_at])
+}
+
+model NewsletterRateLimit {
+  id         String   @id @default(uuid())
+  key        String   @unique
+  count      Int      @default(1)
+  expires_at DateTime
+
+  @@index([expires_at])
+}
+
+
