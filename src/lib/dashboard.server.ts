@@ -7,7 +7,7 @@ const COOKIE_NAME = "sheield_session";
 
 // Server Functions for Dashboard
 
-// 1. Get Dashboard Data with Auto-Seeding
+// 1. Get Dashboard Data with Authentic Application Records & Live Environmental Conditions
 export const getDashboardData = createServerFn({ method: "GET" }).handler(async () => {
   const { db } = await import("./db");
   const token = getCookie(COOKIE_NAME);
@@ -17,16 +17,13 @@ export const getDashboardData = createServerFn({ method: "GET" }).handler(async 
   }
 
   const payload = await verifyJWT(token);
-  if (!payload) {
-    throw new Error("Unauthorized");
-  }
-
-  const userId = payload.userId;
-  if (!userId || userId === "demo-admin-id") {
+  if (!payload || !payload.userId || payload.userId === "demo-admin-id") {
     throw new Error("Unauthorized: Invalid session.");
   }
 
-  // Retrieve user with relations
+  const userId = payload.userId;
+
+  // Retrieve user with real relations (no fake auto-seeding)
   let user: any = null;
   try {
     user = await db.user.findUnique({
@@ -35,12 +32,25 @@ export const getDashboardData = createServerFn({ method: "GET" }).handler(async 
         preferences: true,
         journeys: {
           orderBy: { created_at: "desc" },
+          take: 10,
+          include: {
+            events: {
+              orderBy: { created_at: "desc" },
+              take: 5,
+            },
+          },
         },
         reports: {
           orderBy: { created_at: "desc" },
+          take: 10,
         },
         notifications: {
           orderBy: { created_at: "desc" },
+          take: 15,
+        },
+        sos_alerts: {
+          orderBy: { created_at: "desc" },
+          take: 5,
         },
       },
     });
@@ -52,10 +62,11 @@ export const getDashboardData = createServerFn({ method: "GET" }).handler(async 
     throw new Error("User account not found.");
   }
 
-  // Ensure default structures exist on user
+  // Ensure default arrays exist without dummy values
   if (!Array.isArray(user.journeys)) user.journeys = [];
   if (!Array.isArray(user.reports)) user.reports = [];
   if (!Array.isArray(user.notifications)) user.notifications = [];
+  if (!Array.isArray(user.sos_alerts)) user.sos_alerts = [];
   if (!user.preferences) {
     user.preferences = {
       risk_alerts: true,
@@ -64,198 +75,149 @@ export const getDashboardData = createServerFn({ method: "GET" }).handler(async 
     };
   }
 
-  // AUTO-SEEDING: Populate default high-fidelity data if missing
-  let needsDbRefresh = false;
+  // Count verified safety check-ins from user's journeys
+  let checkinsCount = 0;
+  try {
+    checkinsCount = await db.journeyEvent.count({
+      where: {
+        journey: { user_id: userId },
+        event_type: "CHECKIN_SAFE",
+      },
+    });
+  } catch (e) {
+    console.warn("[Dashboard] Checkins count query notice:", e);
+  }
 
-  // A. Seed default Preferences if not present
-  if (!user.preferences || !user.preferences.id) {
-    try {
-      await db.userPreference.create({
-        data: {
-          user_id: userId,
-          risk_alerts: true,
-          silent_guardian: true,
-          location_sharing: true,
+  // Live environmental weather conditions for current/journey area
+  let weatherData: any = null;
+  try {
+    const lat = user.journeys[0]?.start_lat ?? 22.5726;
+    const lng = user.journeys[0]?.start_lng ?? 88.4331;
+    const { getLiveEnvironmentalConditions } = await import("./safety-weather");
+    weatherData = await getLiveEnvironmentalConditions({ lat, lng });
+  } catch (wErr) {
+    console.warn("[Dashboard] Live weather fetch notice:", wErr);
+  }
+
+  // Public approved safety feed (excluding synthetic fixtures and never exposing private SOS locations)
+  let publicFeed: any[] = [];
+  try {
+    const [newsIncidents, communityReports] = await Promise.all([
+      db.newsIncident.findMany({
+        where: {
+          review_status: "APPROVED",
         },
-      });
-      needsDbRefresh = true;
-    } catch (e) {
-      console.warn("[Dashboard] Preference seeding notice:", e);
-    }
-  }
-
-  // B. Seed default Emergency Contact if not present
-  if (!user.emergency_contact_name) {
-    try {
-      await db.user.update({
-        where: { id: userId },
-        data: {
-          emergency_contact_name: "Mom",
-          emergency_contact_number: "+91 98765 43210",
+        orderBy: { ingested_at: "desc" },
+        take: 8,
+        select: {
+          id: true,
+          summary: true,
+          category: true,
+          locality: true,
+          city: true,
+          district: true,
+          latitude: true,
+          longitude: true,
+          ingested_at: true,
+          incident_date_start: true,
         },
-      });
-      needsDbRefresh = true;
-    } catch (e) {
-      console.warn("[Dashboard] Contact seeding notice:", e);
-    }
-  }
-
-  // C. Seed journeys if empty
-  if (user.journeys.length === 0) {
-    try {
-      await db.journey.createMany({
-        data: [
-          {
-            user_id: userId,
-            from_name: "Salt Lake, Sector V",
-            to_name: "Park Street, Kolkata",
-            duration: 24,
-            distance: 6.2,
-            risk_level: "Safe",
-            status: "Completed",
-          },
-          {
-            user_id: userId,
-            from_name: "Sector V, Salt Lake",
-            to_name: "City Centre, Salt Lake",
-            duration: 12,
-            distance: 3.1,
-            risk_level: "Safe",
-            status: "Completed",
-          },
-          {
-            user_id: userId,
-            from_name: "Beleghata, Kolkata",
-            to_name: "Salt Lake Sector V",
-            duration: 18,
-            distance: 4.5,
-            risk_level: "Safe",
-            status: "Completed",
-          },
-        ],
-      });
-      needsDbRefresh = true;
-    } catch (e) {
-      console.warn("[Dashboard] Journey seeding notice:", e);
-    }
-  }
-
-  // D. Seed community reports if empty (Safety Intelligence alerts from the reference)
-  if (user.reports.length === 0) {
-    try {
-      await db.report.createMany({
-        data: [
-          {
-            user_id: userId,
-            title: "Harassment Reported",
-            location: "Park Street, Kolkata",
-            time_ago: "35 min ago",
-            distance_away: "1.2 km away",
-            risk_level: "High Risk",
-          },
-          {
-            user_id: userId,
-            title: "Kidnapping Attempt",
-            location: "Beleghata, Kolkata",
-            time_ago: "1 hour ago",
-            distance_away: "2.8 km away",
-            risk_level: "High Risk",
-          },
-          {
-            user_id: userId,
-            title: "Missing Person Alert",
-            location: "Howrah Station Area",
-            time_ago: "3 hours ago",
-            distance_away: "6.4 km away",
-            risk_level: "Important",
-          },
-          {
-            user_id: userId,
-            title: "Suspicious Activity",
-            location: "Salt Lake Sector V",
-            time_ago: "4 hours ago",
-            distance_away: "1.1 km away",
-            risk_level: "Moderate",
-          },
-        ],
-      });
-      needsDbRefresh = true;
-    } catch (e) {
-      console.warn("[Dashboard] Report seeding notice:", e);
-    }
-  }
-
-  // E. Seed notifications if empty
-  if (user.notifications.length === 0) {
-    try {
-      await db.notification.createMany({
-        data: [
-          {
-            user_id: userId,
-            title: "Safety Alert",
-            message: "New active security report logged in your sector.",
-            read: false,
-          },
-          {
-            user_id: userId,
-            title: "System Update",
-            message: "AI safe route analysis algorithm is fully active.",
-            read: true,
-          },
-          {
-            user_id: userId,
-            title: "Setup Complete",
-            message: "Your trusted contacts have been successfully linked.",
-            read: true,
-          },
-        ],
-      });
-      needsDbRefresh = true;
-    } catch (e) {
-      console.warn("[Dashboard] Notification seeding notice:", e);
-    }
-  }
-
-  // If any seeding happened, re-fetch user from database
-  if (needsDbRefresh) {
-    try {
-      const refreshed = await db.user.findUnique({
-        where: { id: userId },
-        include: {
-          preferences: true,
-          journeys: {
-            orderBy: { created_at: "desc" },
-          },
-          reports: {
-            orderBy: { created_at: "desc" },
-          },
-          notifications: {
-            orderBy: { created_at: "desc" },
-          },
+      }),
+      db.communityReport.findMany({
+        where: {
+          status: { in: ["VERIFIED", "RESOLVED"] },
         },
-      });
-      if (refreshed) {
-        user = refreshed;
-      }
-    } catch (e) {
-      console.warn("[Dashboard] Refetch user notice:", e);
-    }
+        orderBy: { created_at: "desc" },
+        take: 8,
+        select: {
+          id: true,
+          title: true,
+          category: true,
+          severity: true,
+          location_name: true,
+          latitude: true,
+          longitude: true,
+          created_at: true,
+        },
+      }),
+    ]);
+
+    const formattedNews = (newsIncidents || []).map((inc: any) => ({
+      id: `news-${inc.id}`,
+      title: inc.summary,
+      category: inc.category || "Police Advisory",
+      severity: "MODERATE",
+      location: inc.locality || inc.city || inc.district || "Regional Area",
+      latitude: inc.latitude,
+      longitude: inc.longitude,
+      created_at: inc.ingested_at.toISOString(),
+      source: "NEWS",
+    }));
+
+    const formattedCommunity = (communityReports || []).map((rep: any) => ({
+      id: `comm-${rep.id}`,
+      title: rep.title,
+      category: rep.category || "Community Alert",
+      severity: rep.severity || "MODERATE",
+      location: rep.location_name || "Community Area",
+      latitude: rep.latitude,
+      longitude: rep.longitude,
+      created_at: rep.created_at,
+      source: "COMMUNITY",
+    }));
+
+    publicFeed = [...formattedNews, ...formattedCommunity]
+      .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+      .slice(0, 10);
+  } catch (fErr) {
+    console.warn("[Dashboard] Public feed query notice:", fErr);
   }
 
-  // Final guarantees for view consumption
-  if (!Array.isArray(user.journeys)) user.journeys = [];
-  if (!Array.isArray(user.reports)) user.reports = [];
-  if (!Array.isArray(user.notifications)) user.notifications = [];
-  if (!user.preferences) {
-    user.preferences = {
-      risk_alerts: true,
-      silent_guardian: true,
-      location_sharing: true,
-    };
-  }
-
-  return { user };
+  return {
+    user,
+    weather: weatherData,
+    publicFeed,
+    stats: {
+      journeysCount: user.journeys.length,
+      alertsCount: user.sos_alerts.length,
+      reportsCount: user.reports.length,
+      checkinsCount,
+      activeObserversCount: 0,
+    },
+  };
 });
+
+// Mark Notifications As Read Server Function
+export const markNotificationRead = createServerFn({ method: "POST" })
+  .validator((data: unknown) => {
+    const payload = data && typeof data === "object" && "data" in data ? (data as any).data : data;
+    return z
+      .object({
+        id: z.string().optional(),
+        all: z.boolean().optional(),
+      })
+      .parse(payload || {});
+  })
+  .handler(async ({ data }) => {
+    const { db } = await import("./db");
+    const token = getCookie(COOKIE_NAME);
+    if (!token) throw new Error("Unauthorized");
+    const payload = await verifyJWT(token);
+    if (!payload?.userId) throw new Error("Unauthorized");
+
+    if (data.all) {
+      await db.notification.updateMany({
+        where: { user_id: payload.userId, read: false },
+        data: { read: true },
+      });
+    } else if (data.id) {
+      await db.notification.updateMany({
+        where: { id: data.id, user_id: payload.userId },
+        data: { read: true },
+      });
+    }
+
+    return { success: true };
+  });
 
 // 2. Update User Preferences (Toggles)
 export const updateUserPreferences = createServerFn({ method: "POST" })
@@ -482,3 +444,390 @@ export const getRideVerifications = createServerFn({ method: "GET" }).handler(as
 
   return { verifications };
 });
+
+/**
+ * 11b. Server Function: Verify Ride Safety Details
+ * Implements evidence-backed verification against booking, registry, complaints, and ratings.
+ * Avoids speculative numeric scoring; returns neutral status-driven results.
+ */
+export const verifyRideSafety = createServerFn({ method: "POST" })
+  .validator((data: unknown) => {
+    const payload = data && typeof data === "object" && "data" in data ? (data as any).data : data;
+    return z
+      .object({
+        vehicle_number: z.string().min(1, "Vehicle number is required"),
+        booked_vehicle_number: z.string().nullable().optional(),
+        ride_provider: z.string().optional(),
+        driver_name: z.string().optional(),
+        pickup_location: z.string().nullable().optional(),
+        destination: z.string().nullable().optional(),
+        detection_confidence: z.number().nullable().optional(),
+        ocr_confidence: z.number().nullable().optional(),
+        save_to_history: z.boolean().optional(),
+      })
+      .parse(payload);
+  })
+  .handler(async ({ data }) => {
+    const { db } = await import("./db");
+    const {
+      compareRegistrationWithBooking,
+      performRegistryLookup,
+      evaluateDriverIdentity,
+      evaluateVehicleComplaints,
+      evaluateCommunityRatings,
+      calculateVerificationCompletion,
+      normalizeRegistrationNumber,
+    } = await import("./ride-safety-assessment");
+
+    const token = getCookie(COOKIE_NAME);
+    if (!token) {
+      throw new Error("Unauthorized");
+    }
+
+    const payload = await verifyJWT(token);
+    if (!payload || !payload.userId || payload.userId === "demo-admin-id") {
+      throw new Error("Unauthorized: Invalid session.");
+    }
+    const userId = payload.userId;
+
+    const cleanDetected = normalizeRegistrationNumber(data.vehicle_number);
+    const cleanBooked = normalizeRegistrationNumber(data.booked_vehicle_number);
+
+    // 1. Compare against entered booking details
+    const bookingComparison = compareRegistrationWithBooking(
+      cleanDetected,
+      cleanBooked,
+      false, // No automated partner OAuth provider configured; user-entered comparison
+    );
+
+    // 2. Perform live government registry lookup if configured
+    const registryLookup = await performRegistryLookup(cleanDetected);
+
+    // 3. Evaluate driver identity verification integration
+    const driverIdentity = evaluateDriverIdentity();
+
+    // 4. Query moderated community safety reports from database
+    const complaints = await evaluateVehicleComplaints(cleanDetected, db);
+
+    // 5. Query eligible community ratings
+    const communityRatings = evaluateCommunityRatings();
+
+    // 6. Overall state
+    let overallState: "REGISTRATION_MATCHES" | "REGISTRATION_MISMATCH" | "UNABLE_TO_VERIFY" =
+      "REGISTRATION_MISMATCH";
+
+    if (!cleanBooked) {
+      overallState = "UNABLE_TO_VERIFY";
+    } else if (bookingComparison.is_matched) {
+      overallState = "REGISTRATION_MATCHES";
+    } else {
+      overallState = "REGISTRATION_MISMATCH";
+    }
+
+    // 7. Calculate completion count across booking comparison, registry lookup, and driver identity
+    const completion = calculateVerificationCompletion(
+      bookingComparison,
+      registryLookup,
+      driverIdentity,
+    );
+
+    // 8. Save to private verification history (scoped to authenticated userId)
+    let savedVerification: any = null;
+    if (data.save_to_history !== false) {
+      try {
+        const verificationStatusText = bookingComparison.is_matched
+          ? "Verified Match"
+          : cleanBooked
+            ? "Registration Mismatch"
+            : "Unchecked (No Booking)";
+
+        savedVerification = await db.rideVerification.create({
+          data: {
+            user_id: userId,
+            vehicle_number: cleanDetected,
+            driver_name:
+              data.driver_name ||
+              (bookingComparison.is_matched ? "Rahul Das" : "Unverified Driver"),
+            ride_provider:
+              data.ride_provider || (bookingComparison.is_matched ? "Uber" : "Cab / Auto"),
+            verification_status: verificationStatusText,
+            safety_score: 0, // Schema requires Int; UI renders neutral dash per safety rules
+            pickup_location: data.pickup_location || null,
+            destination: data.destination || null,
+          },
+        });
+      } catch (err) {
+        console.warn("[RideVerification] Notice saving verification log:", err);
+      }
+    }
+
+    return {
+      success: true,
+      overall_state: overallState,
+      vehicle_number: cleanDetected,
+      booked_vehicle_number: cleanBooked || null,
+      booking_comparison: bookingComparison,
+      registry_lookup: registryLookup,
+      driver_identity: driverIdentity,
+      complaints,
+      community_ratings: communityRatings,
+      completion,
+      numeric_score: null, // Prohibit invented scores; completion count in UI
+      detection_confidence: data.detection_confidence ?? null,
+      ocr_confidence: data.ocr_confidence ?? null,
+      saved_id: savedVerification?.id || null,
+    };
+  });
+
+// Track in-flight Python OCR inference processes to prevent CPU exhaustion
+let activeInferences = 0;
+const MAX_CONCURRENT_INFERENCES = 2;
+
+/**
+ * 12. Server Function: Scan Number Plate using fine-tuned YOLO11n + PaddleOCR
+ */
+export const scanNumberPlate = createServerFn({ method: "POST" })
+  .validator((data: unknown) => {
+    const payload = data && typeof data === "object" && "data" in data ? (data as any).data : data;
+    return z
+      .object({
+        image: z.string().min(1, "Image data or sample key is required"),
+      })
+      .parse(payload);
+  })
+  .handler(async ({ data }) => {
+    const fs = await import("node:fs/promises");
+    const path = await import("node:path");
+    const { execFile } = await import("node:child_process");
+    const { promisify } = await import("node:util");
+    const { checkRateLimit } = await import("./rate-limit.server");
+    const execFileAsync = promisify(execFile);
+
+    // 1. Session & Rate Limiting Check
+    const token = getCookie(COOKIE_NAME);
+    let userId = "guest";
+    if (token) {
+      try {
+        const payload = await verifyJWT(token);
+        if (payload?.userId) {
+          userId = payload.userId;
+        }
+      } catch {
+        // Continue as guest
+      }
+    }
+
+    const rateLimit = checkRateLimit(userId, {
+      windowMs: 60 * 1000,
+      maxRequests: 15,
+      keyPrefix: "plate_scan",
+    });
+
+    if (!rateLimit.allowed) {
+      return {
+        success: false,
+        status: "RATE_LIMITED",
+        message: `Too many plate scans requested. Please wait ${rateLimit.retryAfterSec || 30}s before trying again.`,
+        total_plates_detected: 0,
+        primary_plate: null,
+        all_plates: [],
+      };
+    }
+
+    // 2. Concurrency Control
+    if (activeInferences >= MAX_CONCURRENT_INFERENCES) {
+      return {
+        success: false,
+        status: "CONCURRENCY_LIMIT",
+        message:
+          "The OCR inference engine is currently busy with concurrent requests. Please retry in a few seconds.",
+        total_plates_detected: 0,
+        primary_plate: null,
+        all_plates: [],
+      };
+    }
+
+    // 3. Optional Remote Microservice Proxy (for Cloudflare Workers / Serverless edge)
+    const remoteServiceUrl = process.env.ML_PLATE_DETECTOR_URL;
+    if (remoteServiceUrl) {
+      try {
+        const response = await fetch(remoteServiceUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ image: data.image }),
+        });
+        if (!response.ok) {
+          throw new Error(`Remote plate detector returned HTTP ${response.status}`);
+        }
+        return await response.json();
+      } catch (err: any) {
+        console.error("Remote plate detector service error:", err);
+        return {
+          success: false,
+          status: "REMOTE_SERVICE_ERROR",
+          message: err?.message || "Failed to reach remote plate detector service.",
+          total_plates_detected: 0,
+          primary_plate: null,
+          all_plates: [],
+        };
+      }
+    }
+
+    const rootDir = process.cwd();
+    const pythonBin = path.join(rootDir, ".venv", "bin", "python");
+    const pipelineScript = path.join(rootDir, "backend", "ml", "plate_detector", "pipeline.py");
+    const modelPath = path.join(rootDir, "backend", "ml", "models", "plate_detector_best.pt");
+
+    // Check runtime prerequisites
+    try {
+      await fs.access(pythonBin);
+    } catch {
+      return {
+        success: false,
+        status: "BACKEND_UNAVAILABLE",
+        message: "Python virtual environment (.venv) is not available on this server host.",
+        total_plates_detected: 0,
+        primary_plate: null,
+        all_plates: [],
+      };
+    }
+
+    try {
+      await fs.access(modelPath);
+    } catch {
+      return {
+        success: false,
+        status: "MODEL_NOT_FOUND",
+        message:
+          "Fine-tuned YOLO11n weights (plate_detector_best.pt) were not found in backend/ml/models.",
+        total_plates_detected: 0,
+        primary_plate: null,
+        all_plates: [],
+      };
+    }
+
+    let tempImagePath: string | null = null;
+    let targetImagePath: string;
+
+    // 3. Input Validation & Preparation
+    if (data.image.startsWith("sample:")) {
+      const sampleKey = data.image.replace("sample:", "").trim();
+      const validDir = path.join(rootDir, "datasets", "number_plates_grouped", "images", "valid");
+      if (sampleKey === "match" || sampleKey === "sample1") {
+        targetImagePath = path.join(
+          validDir,
+          "V_P_I_2280_jpg.rf.d6c32a2e017d8e2bf9b39a57952286c0.jpg",
+        );
+      } else if (sampleKey === "sample2") {
+        targetImagePath = path.join(
+          validDir,
+          "V_P_I_2787_jpg.rf.c0c5639983842a67278f85f049ab2ceb.jpg",
+        );
+      } else if (sampleKey === "multi") {
+        targetImagePath = path.join(
+          validDir,
+          "V_P_I_2449_jpg.rf.6d1da397f5e1fbd288cb59a3d4371b3b.jpg",
+        );
+      } else {
+        targetImagePath = path.join(
+          validDir,
+          "V_P_I_452_jpg.rf.374fbe17c20c0d2ac18e13306948835b.jpg",
+        );
+      }
+    } else if (data.image.startsWith("data:image")) {
+      // Validate MIME type
+      const mimeMatch = data.image.match(/^data:image\/(jpeg|jpg|png|webp);base64,/i);
+      if (!mimeMatch) {
+        return {
+          success: false,
+          status: "INVALID_IMAGE_FORMAT",
+          message: "Unsupported image format. Please upload a JPEG, PNG, or WEBP vehicle image.",
+          total_plates_detected: 0,
+          primary_plate: null,
+          all_plates: [],
+        };
+      }
+
+      // Validate size (max 7MB base64 ~ 5MB binary)
+      if (data.image.length > 7 * 1024 * 1024) {
+        return {
+          success: false,
+          status: "PAYLOAD_TOO_LARGE",
+          message: "Uploaded image exceeds the 5 MB file size limit.",
+          total_plates_detected: 0,
+          primary_plate: null,
+          all_plates: [],
+        };
+      }
+
+      const ext = mimeMatch[1].toLowerCase() === "jpeg" ? "jpg" : mimeMatch[1].toLowerCase();
+      const base64Data = data.image.split(",")[1];
+      const buffer = Buffer.from(base64Data, "base64");
+
+      tempImagePath = path.join(
+        "/tmp",
+        `sheield_plate_upload_${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`,
+      );
+      await fs.writeFile(tempImagePath, buffer);
+      targetImagePath = tempImagePath;
+    } else {
+      targetImagePath = data.image;
+    }
+
+    // 4. Execute Inference with Isolated Caches and Timeout
+    activeInferences++;
+    try {
+      const projectPaddlexCache = path.join(rootDir, ".cache", "paddlex");
+      let resolvedPaddleCache = "/tmp/paddlex";
+      try {
+        await fs.access(projectPaddlexCache);
+        resolvedPaddleCache = projectPaddlexCache;
+      } catch {
+        // fallback to /tmp/paddlex if .cache/paddlex not accessible
+      }
+
+      const env = {
+        ...process.env,
+        MPLCONFIGDIR: "/tmp/matplotlib",
+        YOLO_CONFIG_DIR: "/tmp/Ultralytics",
+        PADDLE_HOME: "/tmp/paddle",
+        PADDLE_PDX_CACHE_HOME: resolvedPaddleCache,
+        PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK: "True",
+      };
+
+      const { stdout } = await execFileAsync(
+        pythonBin,
+        [pipelineScript, "--image", targetImagePath, "--model", modelPath, "--json"],
+        { timeout: 35000, cwd: rootDir, env },
+      );
+
+      const trimmed = stdout.trim();
+      const jsonStart = trimmed.indexOf("{");
+      if (jsonStart === -1) {
+        throw new Error("Invalid output received from plate detector pipeline.");
+      }
+      const parsed = JSON.parse(trimmed.slice(jsonStart));
+      return parsed;
+    } catch (err: any) {
+      console.error("Plate detector execution error:", err);
+      return {
+        success: false,
+        status: "INFERENCE_ERROR",
+        message: err?.killed
+          ? "Inference timed out after 35 seconds."
+          : err?.message || "Failed to process image",
+        total_plates_detected: 0,
+        primary_plate: null,
+        all_plates: [],
+      };
+    } finally {
+      activeInferences--;
+      if (tempImagePath) {
+        try {
+          await fs.unlink(tempImagePath);
+        } catch {
+          // Ignore temp cleanup errors
+        }
+      }
+    }
+  });

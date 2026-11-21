@@ -1,7 +1,7 @@
 {
   "model_version": "v1.0.0-rf-ensemble",
   "algorithm": "VotingClassifier (RandomForest + GradientBoosting)",
-  "trained_at": "2026-11-05T15:19:15.906120",
+  "trained_at": "2026-11-18T06:02:58.601058+00:00",
   "dataset_statistics": {
     "total_samples": 1200,
     "train_samples": 960,
@@ -16,14 +16,14 @@
   },
   "evaluation_metrics": {
     "accuracy": 0.8375,
-    "precision_macro": 0.7639,
-    "precision_weighted": 0.8308,
-    "recall_macro": 0.6815,
+    "precision_macro": 0.7614,
+    "precision_weighted": 0.83,
+    "recall_macro": 0.6747,
     "recall_weighted": 0.8375,
-    "f1_macro": 0.7133,
-    "f1_weighted": 0.8312,
-    "cv_f1_mean": 0.8488,
-    "cv_f1_std": 0.0357
+    "f1_macro": 0.7076,
+    "f1_weighted": 0.8302,
+    "cv_f1_mean": 0.8479,
+    "cv_f1_std": 0.0343
   },
   "classification_report": {
     "Critical": {
@@ -33,15 +33,15 @@
       "support": 8.0
     },
     "High": {
-      "precision": 0.7727272727272727,
-      "recall": 0.6071428571428571,
-      "f1-score": 0.68,
+      "precision": 0.7619047619047619,
+      "recall": 0.5714285714285714,
+      "f1-score": 0.6530612244897959,
       "support": 28.0
     },
     "Low": {
-      "precision": 0.8778625954198473,
-      "recall": 0.9583333333333334,
-      "f1-score": 0.9163346613545816,
+      "precision": 0.8787878787878788,
+      "recall": 0.9666666666666667,
+      "f1-score": 0.9206349206349206,
       "support": 120.0
     },
     "Moderate": {
@@ -52,41 +52,41 @@
     },
     "accuracy": 0.8375,
     "macro avg": {
-      "precision": 0.7638669792319019,
-      "recall": 0.6815476190476191,
-      "f1-score": 0.7132634614461524,
+      "precision": 0.7613926723682822,
+      "recall": 0.6747023809523809,
+      "f1-score": 0.7076038323886861,
       "support": 240.0
     },
     "weighted avg": {
-      "precision": 0.8307901299346097,
+      "precision": 0.829990145355999,
       "recall": 0.8375,
-      "f1-score": 0.8311985324072879,
+      "f1-score": 0.8302058049046,
       "support": 240.0
     }
   },
   "confusion_matrix": {
     "classes": ["Low", "Moderate", "High", "Critical"],
     "matrix": [
-      [115, 5, 0, 0],
+      [116, 4, 0, 0],
       [16, 66, 1, 1],
-      [0, 10, 17, 1],
+      [0, 11, 16, 1],
       [0, 1, 4, 3]
     ]
   },
   "feature_importances": {
-    "nearby_critical_incidents": 0.1375774489455382,
-    "is_night": 0.1325127642640677,
-    "crimes_against_women_rate": 0.12708814335662066,
-    "crime_rate_benchmark": 0.11165855125454088,
-    "hour_of_day": 0.08976017372627892,
-    "crowd_density_score": 0.08493712603627168,
-    "lighting_score": 0.08322294221407127,
-    "safe_havens_proximity_km": 0.05127258050160463,
-    "nearby_active_hazards": 0.03915528969258847,
-    "transport_hubs_proximity_km": 0.036045898893589196,
-    "precipitation_prob": 0.03366260377169397,
-    "traffic_congestion_level": 0.032542611055417614,
-    "visibility_km": 0.03138161636691657,
-    "weather_severity": 0.009182249920800382
+    "crimes_against_women_rate": 0.14114313042023843,
+    "nearby_critical_incidents": 0.12283167694464962,
+    "is_night": 0.11880264477518852,
+    "crime_rate_benchmark": 0.1078514656167051,
+    "crowd_density_score": 0.08885703715350281,
+    "hour_of_day": 0.08581845981634673,
+    "lighting_score": 0.085119624668986,
+    "safe_havens_proximity_km": 0.05682152279770493,
+    "transport_hubs_proximity_km": 0.03945136296337753,
+    "visibility_km": 0.03887983924756651,
+    "nearby_active_hazards": 0.03677432014091387,
+    "traffic_congestion_level": 0.03479085720362978,
+    "precipitation_prob": 0.03450595421777691,
+    "weather_severity": 0.008352104033413384
   }
 }

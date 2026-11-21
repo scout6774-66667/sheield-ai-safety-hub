@@ -6,7 +6,6 @@ import { getSafetyIntelligenceData } from "@/lib/safety-intelligence.server";
 import { motion, AnimatePresence } from "motion/react";
 import { toast } from "sonner";
 import {
-  Shield,
   Home,
   House,
   BadgeCheck,
@@ -45,11 +44,12 @@ import {
   CloudFog,
   Newspaper,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import logoImg from "@/assets/logo.png";
 import sidebarImg from "@/assets/sidebar_image.jpg";
 import avatar1 from "@/assets/avatar-1.jpg";
 import avatar2 from "@/assets/avatar-2.jpg";
+import { HomeDashboardView } from "../components/dashboard/HomeDashboardView";
 import { RideVerificationView } from "../components/dashboard/RideVerificationView";
 import { JourneyGuardianView } from "../components/dashboard/JourneyGuardianView";
 import { EmergencySosView } from "../components/dashboard/EmergencySosView";
@@ -78,7 +78,12 @@ export const Route = createFileRoute("/dashboard")({
   loader: async () => {
     try {
       const res = await getDashboardData();
-      return { dashboardData: res?.user };
+      return {
+        dashboardData: res?.user,
+        weatherData: res?.weather,
+        publicFeed: res?.publicFeed,
+        stats: res?.stats,
+      };
     } catch (err) {
       console.warn("Dashboard loader fallback triggered:", err);
       return {
@@ -88,10 +93,11 @@ export const Route = createFileRoute("/dashboard")({
           email: "member@sheield.ai",
           phone: "+91 98765 43210",
           safety_score: 95,
-          emergency_contact_name: "Mom",
-          emergency_contact_number: "+91 98765 43210",
+          emergency_contact_name: null,
+          emergency_contact_number: null,
+          emergency_contacts: [],
           profile_image: null,
-          membership: "Premium User",
+          membership: "Standard Member",
           role: "USER",
           preferences: {
             risk_alerts: true,
@@ -101,6 +107,16 @@ export const Route = createFileRoute("/dashboard")({
           journeys: [],
           reports: [],
           notifications: [],
+          sos_alerts: [],
+        },
+        weatherData: null,
+        publicFeed: [],
+        stats: {
+          journeysCount: 0,
+          alertsCount: 0,
+          reportsCount: 0,
+          checkinsCount: 0,
+          activeObserversCount: 0,
         },
       };
     }
@@ -247,49 +263,46 @@ function formatFirstName(fullName: string): string {
 function DashboardPage() {
   const navigate = useNavigate();
   const loaderData = Route.useLoaderData() as {
-    dashboardData: {
-      id: string;
-      full_name: string;
-      email: string;
-      phone: string;
-      safety_score: number;
-      emergency_contact_name?: string | null;
-      emergency_contact_number?: string | null;
-      profile_image?: string | null;
-      membership?: string;
-      role?: string | null;
-      preferences?: {
-        risk_alerts: boolean;
-        silent_guardian: boolean;
-        location_sharing: boolean;
-      } | null;
-      journeys: Array<{
-        id: string;
-        from_name: string;
-        to_name: string;
-        duration: number;
-        distance: number;
-        risk_level: string;
-        status: string;
-      }>;
-      reports: Array<{
-        id: string;
-        title: string;
-        location: string;
-        time_ago: string;
-        distance_away: string;
-        risk_level: string;
-      }>;
-      notifications: Array<{
-        id: string;
-        title: string;
-        message: string;
-        read: boolean;
-      }>;
-    };
+    dashboardData: any;
+    weatherData?: any;
+    publicFeed?: any[];
+    stats?: any;
   };
 
   const dbUser = loaderData.dashboardData;
+
+  const unreadCount = useMemo(() => {
+    return (dbUser.notifications || []).filter((n: any) => !n.read).length;
+  }, [dbUser.notifications]);
+
+  const activeJourney = useMemo(() => {
+    return (dbUser.journeys || []).find((j: any) => j.status === "Active");
+  }, [dbUser.journeys]);
+
+  const headerLocation = useMemo(() => {
+    if (activeJourney?.from_name) {
+      return { text: activeJourney.from_name, label: "Journey Pickup" };
+    }
+    return { text: "Location Unavailable", label: "No Active Journey" };
+  }, [activeJourney]);
+
+  const headerWeather = useMemo(() => {
+    const w = loaderData.weatherData;
+    if (w && w.temperature !== null) {
+      return {
+        available: true,
+        temp: w.temperature,
+        condition: w.conditionText,
+        freshness: w.freshnessLabel || "Live",
+      };
+    }
+    return {
+      available: false,
+      temp: null,
+      condition: "Unavailable",
+      freshness: "No data",
+    };
+  }, [loaderData.weatherData]);
 
   const [activeTab, setActiveTab] = useState(() => {
     if (typeof window !== "undefined") {
@@ -297,7 +310,7 @@ function DashboardPage() {
       const tabParam = params.get("tab");
       if (tabParam) return tabParam;
     }
-    return "Safety Intelligence";
+    return "Home";
   });
 
   const handleTabChange = (newTab: string) => {
@@ -399,9 +412,9 @@ function DashboardPage() {
     location_sharing: dbUser.preferences?.location_sharing ?? true,
   });
 
-  const [reportsList, setReportsList] = useState(dbUser.reports);
-  const [notificationsList, setNotificationsList] = useState(dbUser.notifications);
-  const [journeysList, setJourneysList] = useState(dbUser.journeys);
+  const [reportsList, setReportsList] = useState<any[]>(dbUser.reports || []);
+  const [notificationsList, setNotificationsList] = useState<any[]>(dbUser.notifications || []);
+  const [journeysList, setJourneysList] = useState<any[]>(dbUser.journeys || []);
 
   // Counter Values with state animations
   const [journeysCount, setJourneysCount] = useState(0);
@@ -729,37 +742,62 @@ function DashboardPage() {
             </div>
 
             <div className="flex items-center gap-3">
-              {/* Location widget pill */}
-              <div className="hidden md:flex items-center gap-2 bg-white/80 border border-[#F0E4E9] px-3.5 py-1.5 rounded-full shadow-xs">
+              {/* Location widget pill (Real Sourcing) */}
+              <div
+                title={`Location Source: ${headerLocation.label}`}
+                className="hidden md:flex items-center gap-2 bg-white/80 border border-[#F0E4E9] px-3.5 py-1.5 rounded-full shadow-xs"
+              >
                 <MapPin className="h-3.5 w-3.5 text-[#8C4BB1] shrink-0" />
                 <span className="font-semibold text-xs text-[#302139] whitespace-nowrap">
-                  Kolkata, West Bengal
+                  {headerLocation.text}
+                </span>
+                <span className="text-[9px] uppercase px-1.5 py-0.5 rounded bg-purple-50 text-[#8C4BB1] font-bold">
+                  {headerLocation.label}
                 </span>
               </div>
 
-              {/* Weather widget pill */}
-              <div className="hidden sm:flex items-center gap-2 bg-white/80 border border-[#F0E4E9] px-3.5 py-1.5 rounded-full shadow-xs">
-                <Cloud className="h-4 w-4 text-sky-500 shrink-0" />
+              {/* Weather widget pill (Open-Meteo Real Data) */}
+              <div
+                title={headerWeather.freshness}
+                className="hidden sm:flex items-center gap-2 bg-white/80 border border-[#F0E4E9] px-3.5 py-1.5 rounded-full shadow-xs"
+              >
+                <Cloud
+                  className={`h-4 w-4 shrink-0 ${headerWeather.available ? "text-sky-500" : "text-gray-400"}`}
+                />
                 <div className="flex items-center gap-1.5 text-xs">
-                  <span className="font-bold text-[#302139]">{weather.temp || 28}°C</span>
-                  <span className="text-[#817180] font-normal text-[11px] whitespace-nowrap">
-                    Overcast clouds
-                  </span>
+                  {headerWeather.available ? (
+                    <>
+                      <span className="font-bold text-[#302139]">{headerWeather.temp}°C</span>
+                      <span className="text-[#817180] font-normal text-[11px] whitespace-nowrap">
+                        {headerWeather.condition}
+                      </span>
+                    </>
+                  ) : (
+                    <span className="text-[#817180] font-normal text-[11px] whitespace-nowrap">
+                      Weather Unavailable
+                    </span>
+                  )}
                 </div>
               </div>
 
-              {/* Notifications Alert Bell */}
+              {/* Notifications Alert Bell (Real Unread Count) */}
               <div className="relative">
                 <button
                   onClick={() =>
-                    toast.info(`You have ${unreadNotificationsCount} unread safety alerts.`)
+                    toast.info(
+                      unreadCount > 0
+                        ? `You have ${unreadCount} unread safety alert${unreadCount > 1 ? "s" : ""}.`
+                        : "No unread safety alerts.",
+                    )
                   }
                   className="relative h-9 w-9 bg-white/80 rounded-full border border-[#F0E4E9] shadow-xs flex items-center justify-center text-[#54204E] hover:bg-[#FDF4F7] transition cursor-pointer"
                 >
                   <Bell className="h-4 w-4" />
-                  <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[9px] font-extrabold h-4.5 w-4.5 rounded-full flex items-center justify-center border-2 border-white">
-                    1
-                  </span>
+                  {unreadCount > 0 && (
+                    <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[9px] font-extrabold h-4.5 w-4.5 rounded-full flex items-center justify-center border-2 border-white">
+                      {unreadCount > 9 ? "9+" : unreadCount}
+                    </span>
+                  )}
                 </button>
               </div>
 
@@ -780,12 +818,9 @@ function DashboardPage() {
                       {dbUser.full_name ? dbUser.full_name.charAt(0) : "S"}
                     </div>
                   )}
-                  <div className="hidden md:block text-left leading-tight">
+                  <div className="hidden md:block text-left">
                     <span className="font-bold text-[#302139] text-[11px] block uppercase tracking-wider">
-                      {dbUser.full_name || "SOHAM GHOSH"}
-                    </span>
-                    <span className="text-[9px] text-[#817180] font-medium block">
-                      {dbUser.membership || "Premium User"}
+                      {dbUser.full_name || "SHEield Member"}
                     </span>
                   </div>
                   <ChevronDown className="h-3 w-3 text-[#817180] ml-0.5" />
@@ -817,15 +852,6 @@ function DashboardPage() {
                         >
                           <User className="h-3.5 w-3.5" /> Profile Dashboard
                         </Link>
-                        {(dbUser.role === "ADMIN" || dbUser.role === "GOVERNMENT") && (
-                          <Link
-                            to="/admin"
-                            onClick={() => setProfileDropdownOpen(false)}
-                            className="w-full text-left px-4 py-2.5 text-xs text-[#6D2E5B] hover:bg-purple-50 flex items-center gap-2 font-bold border-t border-gray-100"
-                          >
-                            <Shield className="h-3.5 w-3.5" /> Admin Console
-                          </Link>
-                        )}
                         <button
                           onClick={handleLogout}
                           className="w-full text-left px-4 py-2.5 text-xs text-red-600 hover:bg-red-50 flex items-center gap-2 font-semibold border-t border-gray-100 cursor-pointer"
@@ -885,620 +911,15 @@ function DashboardPage() {
               <PremiumFeatures />
             </div>
           ) : (
-            <>
-              <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
-                {/* Left & Center Main Dashboard Area */}
-                <div className="xl:col-span-2 space-y-8">
-                  {/* Row 1 cards: safety score, live tracking, sos, contacts */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-                    {/* 1A. AI Safety Score Card */}
-                    <motion.div
-                      initial={{ opacity: 0, y: 15 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="bg-white rounded-[30px] p-5 border border-white/50 shadow-sm flex flex-col justify-between"
-                    >
-                      <span className="text-xs font-bold text-primary-deep uppercase tracking-wider block">
-                        AI Safety Score
-                      </span>
-                      <div className="my-3 flex items-center justify-center relative">
-                        {/* Ring score */}
-                        <div className="h-20 w-20 rounded-full border-4 border-green-500/20 flex items-center justify-center relative">
-                          <div className="text-center leading-none">
-                            <span className="text-2xl font-display font-extrabold text-[#6D2E5B]">
-                              {safetyScore}
-                            </span>
-                            <span className="text-[10px] text-muted-foreground block mt-0.5">
-                              /100
-                            </span>
-                          </div>
-                          <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-green-500 transform rotate-45" />
-                        </div>
-                      </div>
-                      <span className="text-xs font-bold text-green-600 text-center uppercase tracking-wide">
-                        Excellent
-                      </span>
-                    </motion.div>
-
-                    {/* 1B. Live Tracking Card */}
-                    <motion.div
-                      initial={{ opacity: 0, y: 15 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.05 }}
-                      className="bg-white rounded-[30px] p-5 border border-white/50 shadow-sm flex flex-col justify-between"
-                    >
-                      <span className="text-xs font-bold text-primary-deep uppercase tracking-wider block">
-                        Live Tracking
-                      </span>
-                      <div className="my-2 flex flex-col items-center">
-                        <span className="flex items-center gap-1.5 text-xs text-green-600 font-bold bg-green-50 px-2.5 py-1 rounded-full">
-                          <span className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
-                          Active
-                        </span>
-                        <span className="text-lg font-display font-extrabold text-primary-deep mt-2.5">
-                          01:25:36
-                        </span>
-                      </div>
-                      <span className="text-[10px] text-center text-muted-foreground uppercase tracking-wider font-semibold">
-                        Duration
-                      </span>
-                    </motion.div>
-
-                    {/* 1C. SOS Status Card */}
-                    <motion.button
-                      onClick={handleSosTrigger}
-                      initial={{ opacity: 0, y: 15 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.1 }}
-                      className="bg-white hover:bg-red-50/50 transition rounded-[30px] p-5 border border-white/50 shadow-sm flex flex-col items-center justify-between text-center"
-                    >
-                      <span className="text-xs font-bold text-primary-deep uppercase tracking-wider block">
-                        SOS Ready
-                      </span>
-                      <div className="h-12 w-12 rounded-full bg-red-100 flex items-center justify-center text-red-500 animate-pulse my-1">
-                        <Siren className="h-6 w-6" />
-                      </div>
-                      <span className="text-[11px] text-muted-foreground font-semibold">
-                        Press anytime for help
-                      </span>
-                    </motion.button>
-
-                    {/* 1D. Trusted Contacts Avatars Card */}
-                    <motion.div
-                      initial={{ opacity: 0, y: 15 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.15 }}
-                      className="bg-white rounded-[30px] p-5 border border-white/50 shadow-sm flex flex-col justify-between"
-                    >
-                      <span className="text-xs font-bold text-primary-deep uppercase tracking-wider block">
-                        Trusted Contacts
-                      </span>
-                      <div className="flex items-center justify-center my-3 relative">
-                        <div className="flex -space-x-2">
-                          <img
-                            src={avatar1}
-                            alt="Mom"
-                            className="h-9 w-9 rounded-full border-2 border-white object-cover"
-                          />
-                          <img
-                            src={avatar2}
-                            alt="Riya"
-                            className="h-9 w-9 rounded-full border-2 border-white object-cover"
-                          />
-                          <img
-                            src={avatar3}
-                            alt="Arjun"
-                            className="h-9 w-9 rounded-full border-2 border-white object-cover"
-                          />
-                          <div className="h-9 w-9 rounded-full border-2 border-white bg-gradient-to-r from-purple-100 to-pink-50 text-[10px] font-extrabold text-primary-deep flex items-center justify-center shadow-sm">
-                            +3
-                          </div>
-                        </div>
-                      </div>
-                      <span className="text-xs text-center text-muted-foreground font-semibold">
-                        3 Active Observers
-                      </span>
-                    </motion.div>
-                  </div>
-
-                  {/* Row 2: AI Safe Route Card */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2 }}
-                    className="bg-white rounded-[30px] border border-white/50 shadow-sm overflow-hidden flex flex-col"
-                  >
-                    <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1.9fr]">
-                      {/* Left info panel */}
-                      <div className="p-6 flex flex-col justify-between space-y-6">
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <h4 className="font-serif text-lg font-bold text-primary-deep">
-                              AI Safe Route
-                            </h4>
-                            <span className="text-[10px] font-bold text-primary-deep bg-[#E4CFF0] px-2 py-0.5 rounded-full tracking-wider uppercase">
-                              Suggested
-                            </span>
-                          </div>
-
-                          {/* Path entries list */}
-                          <div className="mt-5 space-y-4 relative pl-5 border-l-2 border-dashed border-[#6D2E5B]/20">
-                            {/* Dot 1 */}
-                            <div className="absolute -left-[5px] top-1.5 h-2 w-2 rounded-full bg-green-500" />
-                            <div>
-                              <span className="text-[10px] font-bold text-muted-foreground uppercase block">
-                                From
-                              </span>
-                              <span className="text-sm font-bold text-primary-deep">
-                                Salt Lake, Sector V
-                              </span>
-                            </div>
-
-                            {/* Dot 2 */}
-                            <div className="absolute -left-[5.5px] bottom-2 h-2.5 w-2.5 rounded-full bg-red-500" />
-                            <div>
-                              <span className="text-[10px] font-bold text-muted-foreground uppercase block mt-1">
-                                To
-                              </span>
-                              <span className="text-sm font-bold text-primary-deep">
-                                Park Street, Kolkata
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="space-y-4">
-                          {/* Estimate row */}
-                          <div className="flex items-center gap-3 p-3.5 bg-[#FFF9F6] rounded-2xl border border-[#6D2E5B]/5">
-                            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#6D2E5B]/10 text-primary-deep">
-                              <Compass className="h-5 w-5" />
-                            </div>
-                            <div>
-                              <span className="text-sm font-display font-extrabold text-[#6D2E5B] block">
-                                24 min{" "}
-                                <span className="font-semibold text-muted-foreground text-xs">
-                                  (6.2 km)
-                                </span>
-                              </span>
-                              <span className="text-[10px] text-muted-foreground font-semibold">
-                                Safest Route • Avoids risk zones
-                              </span>
-                            </div>
-                          </div>
-
-                          <button
-                            onClick={() => toast.info("Opening full screen detailed map routes.")}
-                            className="w-full flex items-center justify-center gap-2 rounded-full bg-[#6D2E5B] py-3 text-sm font-semibold text-white transition hover:bg-[#5C274D]"
-                          >
-                            <span>View Full Route</span>
-                            <ArrowRight className="h-4 w-4" />
-                          </button>
-                        </div>
-                      </div>
-
-                      {/* Right map panel (Crisp interactive mock vector map) */}
-                      <div className="relative min-h-[300px] bg-gray-50 border-t lg:border-t-0 lg:border-l border-gray-100 overflow-hidden">
-                        <svg
-                          className="absolute inset-0 h-full w-full select-none"
-                          viewBox="0 0 600 400"
-                          fill="none"
-                        >
-                          {/* Background styled grid lines */}
-                          <rect width="100%" height="100%" fill="#FAF7F5" />
-
-                          {/* Roads grid representation */}
-                          <path d="M 0 50 Q 300 80, 600 50" stroke="#E6E0DD" strokeWidth="6" />
-                          <path d="M 0 180 Q 200 150, 600 180" stroke="#E6E0DD" strokeWidth="8" />
-                          <path d="M 0 320 Q 400 350, 600 310" stroke="#E6E0DD" strokeWidth="6" />
-
-                          <path d="M 120 0 Q 150 200, 100 400" stroke="#E6E0DD" strokeWidth="8" />
-                          <path d="M 320 0 Q 300 200, 340 400" stroke="#E6E0DD" strokeWidth="6" />
-                          <path d="M 480 0 Q 520 200, 490 400" stroke="#E6E0DD" strokeWidth="8" />
-
-                          {/* Sector V Block */}
-                          <text
-                            x="320"
-                            y="140"
-                            fill="#9C9592"
-                            fontSize="12"
-                            fontWeight="bold"
-                            letterSpacing="1"
-                          >
-                            Sector V
-                          </text>
-                          <text x="240" y="220" fill="#9C9592" fontSize="13" fontWeight="bold">
-                            City Centre
-                          </text>
-                          <text x="360" y="270" fill="#9C9592" fontSize="12" fontWeight="bold">
-                            Salt Lake
-                          </text>
-                          <text x="500" y="360" fill="#9C9592" fontSize="11" fontWeight="bold">
-                            Entally
-                          </text>
-
-                          {/* Mock Purple Safety Route */}
-                          <path
-                            d="M 370 120 L 370 180 Q 350 240, 290 280 L 290 320"
-                            stroke="#6D2E5B"
-                            strokeWidth="5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="animate-pulse"
-                          />
-                          {/* Shadow for route line */}
-                          <path
-                            d="M 370 120 L 370 180 Q 350 240, 290 280 L 290 320"
-                            stroke="#6D2E5B"
-                            strokeWidth="10"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            opacity="0.12"
-                          />
-
-                          {/* Start Marker (Sector V) */}
-                          <circle
-                            cx="370"
-                            cy="120"
-                            r="10"
-                            fill="white"
-                            stroke="#22C55E"
-                            strokeWidth="3"
-                            shadow-sm="true"
-                          />
-                          <circle cx="370" cy="120" r="4" fill="#22C55E" />
-
-                          {/* End Marker (Park Street) */}
-                          <circle
-                            cx="290"
-                            cy="320"
-                            r="10"
-                            fill="white"
-                            stroke="#EF4444"
-                            strokeWidth="3"
-                          />
-                          <circle cx="290" cy="320" r="4" fill="#EF4444" />
-                          <text x="310" y="325" fill="#EF4444" fontSize="11" fontWeight="extrabold">
-                            Park Street
-                          </text>
-
-                          {/* Middle Location Guard Shield */}
-                          <circle cx="325" cy="235" r="14" fill="#6D2E5B" />
-                          <path
-                            d="M321 230 L325 228 L329 230 L329 235 C329 239 325 242 325 242 C325 242 321 239 321 235 Z"
-                            fill="white"
-                          />
-                        </svg>
-
-                        {/* Interactive Mock Map HUD Controls */}
-                        <div className="absolute right-4 bottom-4 flex flex-col gap-2">
-                          <button
-                            onClick={() => toast.success("Map zoom in.")}
-                            className="h-9 w-9 bg-white rounded-xl shadow border border-gray-100 flex items-center justify-center font-bold text-primary-deep text-lg hover:bg-gray-50"
-                          >
-                            +
-                          </button>
-                          <button
-                            onClick={() => toast.success("Map zoom out.")}
-                            className="h-9 w-9 bg-white rounded-xl shadow border border-gray-100 flex items-center justify-center font-bold text-primary-deep text-lg hover:bg-gray-50"
-                          >
-                            -
-                          </button>
-                          <button
-                            onClick={() =>
-                              toast.success("Centering to GPS location coordinates...")
-                            }
-                            className="h-9 w-9 bg-white rounded-xl shadow border border-gray-100 flex items-center justify-center text-primary-deep hover:bg-gray-50"
-                          >
-                            <Navigation className="h-4 w-4" />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Bottom map card banner info */}
-                    <div className="bg-[#6D2E5B]/5 border-t border-[#6D2E5B]/10 px-6 py-3.5 flex items-center justify-between text-xs">
-                      <span className="text-primary-deep font-semibold flex items-center gap-1.5">
-                        ✨ This route has 80% safer streets and well-lit roads.
-                      </span>
-                      <a href="#" className="font-extrabold text-[#6D2E5B] hover:underline">
-                        Learn more
-                      </a>
-                    </div>
-                  </motion.div>
-                </div>
-
-                {/* Right Panel: Safety Intelligence Column */}
-                <div className="space-y-8">
-                  {/* Card 1: Safety Intelligence */}
-                  <motion.div
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    className="bg-white rounded-[30px] p-6 border border-white/50 shadow-sm space-y-6"
-                  >
-                    <div className="flex items-center justify-between">
-                      <h4 className="font-serif text-lg font-bold text-primary-deep">
-                        Safety Intelligence
-                      </h4>
-                      <a href="#" className="text-xs font-bold text-[#6D2E5B] hover:underline">
-                        View All
-                      </a>
-                    </div>
-
-                    {/* Filter tags */}
-                    <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
-                      {["All", "Nearby", "High Risk", "Police Advisory"].map((tag) => (
-                        <button
-                          key={tag}
-                          onClick={() => setIntelFilter(tag)}
-                          className={`text-[11px] font-bold px-3 py-1.5 rounded-full border transition shrink-0 uppercase tracking-wide ${
-                            intelFilter === tag
-                              ? "bg-[#6D2E5B] text-white border-transparent"
-                              : "bg-transparent text-muted-foreground border-gray-200 hover:bg-gray-50"
-                          }`}
-                        >
-                          {tag}
-                        </button>
-                      ))}
-                    </div>
-
-                    {/* Live alerts list */}
-                    <div className="space-y-4">
-                      {reportsList
-                        .filter(
-                          (rep) =>
-                            intelFilter === "All" ||
-                            (intelFilter === "High Risk" && rep.risk_level === "High Risk"),
-                        )
-                        .slice(0, 4)
-                        .map((item, idx) => (
-                          <div key={item.id} className="flex gap-3.5 items-start py-2">
-                            <div className="h-9 w-9 rounded-xl bg-red-100 text-red-500 flex items-center justify-center shrink-0">
-                              <AlertTriangle className="h-4.5 w-4.5" />
-                            </div>
-                            <div className="flex-1 min-w-0 text-left">
-                              <div className="flex items-start justify-between gap-2">
-                                <span className="text-sm font-serif font-bold text-primary-deep truncate">
-                                  {item.title}
-                                </span>
-                                <span
-                                  className={`text-[9px] font-extrabold px-2 py-0.5 rounded uppercase tracking-wider shrink-0 ${
-                                    item.risk_level === "High Risk"
-                                      ? "bg-red-50 text-red-600 border border-red-100"
-                                      : item.risk_level === "Important"
-                                        ? "bg-blue-50 text-blue-600 border border-blue-100"
-                                        : "bg-amber-50 text-amber-600 border border-amber-100"
-                                  }`}
-                                >
-                                  {item.risk_level}
-                                </span>
-                              </div>
-                              <span className="text-xs text-muted-foreground block mt-0.5">
-                                {item.location}
-                              </span>
-                              <span className="text-[10px] text-muted-foreground font-semibold block mt-1">
-                                {item.time_ago} • {item.distance_away}
-                              </span>
-                            </div>
-                          </div>
-                        ))}
-                    </div>
-                  </motion.div>
-                </div>
-              </div>
-
-              {/* Row 3: Your Safety at a Glance & Right Panel Quick Actions */}
-              <div className="grid grid-cols-1 xl:grid-cols-3 gap-8 mt-8">
-                {/* Safety Glance counters (Left) */}
-                <div className="xl:col-span-2 space-y-6">
-                  <h4 className="font-serif text-lg font-bold text-primary-deep">
-                    Your Safety at a Glance
-                  </h4>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-                    {/* Counter 1 */}
-                    <div className="bg-white rounded-[26px] p-5 border border-white/50 shadow-sm flex items-center justify-between">
-                      <div className="space-y-1">
-                        <span className="text-[11px] font-bold text-muted-foreground uppercase block">
-                          Journeys
-                        </span>
-                        <span className="text-3xl font-display font-extrabold text-primary-deep leading-none">
-                          {journeysCount}
-                        </span>
-                        <span className="text-[10px] text-green-600 font-bold block mt-1">
-                          ↑ 20%
-                        </span>
-                      </div>
-                      <div className="h-10 w-10 bg-[#E4CFF0] text-primary-deep rounded-xl flex items-center justify-center">
-                        <Map className="h-5 w-5" />
-                      </div>
-                    </div>
-
-                    {/* Counter 2 */}
-                    <div className="bg-white rounded-[26px] p-5 border border-white/50 shadow-sm flex items-center justify-between">
-                      <div className="space-y-1">
-                        <span className="text-[11px] font-bold text-muted-foreground uppercase block">
-                          Alerts
-                        </span>
-                        <span className="text-3xl font-display font-extrabold text-primary-deep leading-none">
-                          {alertsCount}
-                        </span>
-                        <span className="text-[10px] text-green-600 font-bold block mt-1">
-                          ↑ 12%
-                        </span>
-                      </div>
-                      <div className="h-10 w-10 bg-red-100 text-red-500 rounded-xl flex items-center justify-center">
-                        <Bell className="h-5 w-5" />
-                      </div>
-                    </div>
-
-                    {/* Counter 3 */}
-                    <div className="bg-white rounded-[26px] p-5 border border-white/50 shadow-sm flex items-center justify-between">
-                      <div className="space-y-1">
-                        <span className="text-[11px] font-bold text-muted-foreground uppercase block">
-                          Reports
-                        </span>
-                        <span className="text-3xl font-display font-extrabold text-primary-deep leading-none">
-                          {reportsCount}
-                        </span>
-                        <span className="text-[10px] text-muted-foreground font-semibold block mt-1">
-                          —
-                        </span>
-                      </div>
-                      <div className="h-10 w-10 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center">
-                        <FileText className="h-5 w-5" />
-                      </div>
-                    </div>
-
-                    {/* Counter 4 */}
-                    <div className="bg-white rounded-[26px] p-5 border border-white/50 shadow-sm flex items-center justify-between">
-                      <div className="space-y-1">
-                        <span className="text-[11px] font-bold text-muted-foreground uppercase block">
-                          Check-ins
-                        </span>
-                        <span className="text-3xl font-display font-extrabold text-primary-deep leading-none">
-                          {checkinsCount}
-                        </span>
-                        <span className="text-[10px] text-green-600 font-bold block mt-1">
-                          ↑ 50%
-                        </span>
-                      </div>
-                      <div className="h-10 w-10 bg-green-100 text-green-600 rounded-xl flex items-center justify-center">
-                        <CheckCircle2 className="h-5 w-5" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Quick Actions (Right) */}
-                <div className="space-y-6">
-                  <h4 className="font-serif text-lg font-bold text-primary-deep">Quick Actions</h4>
-
-                  <div className="grid grid-cols-5 gap-3">
-                    {[
-                      {
-                        label: "Emergency SOS",
-                        icon: Siren,
-                        bg: "bg-red-50 text-red-500 border-red-100",
-                        action: handleSosTrigger,
-                      },
-                      {
-                        label: "Live Tracking",
-                        icon: Compass,
-                        bg: "bg-[#E4CFF0] text-primary-deep border-purple-100",
-                      },
-                      {
-                        label: "Safe Zones",
-                        icon: ShieldCheck,
-                        bg: "bg-green-50 text-green-600 border-green-100",
-                      },
-                      {
-                        label: "Report Incident",
-                        icon: FileText,
-                        bg: "bg-amber-50 text-amber-600 border-amber-100",
-                      },
-                      {
-                        label: "Voice Assistant",
-                        icon: Mic,
-                        bg: "bg-pink-50 text-pink-500 border-pink-100",
-                      },
-                    ].map((act) => (
-                      <button
-                        key={act.label}
-                        onClick={
-                          act.action
-                            ? act.action
-                            : () => toast.success(`${act.label} action active.`)
-                        }
-                        className="flex flex-col items-center gap-1.5 group cursor-pointer"
-                      >
-                        <div
-                          className={`h-11 w-11 rounded-2xl flex items-center justify-center border shadow-sm transition hover:scale-[1.04] ${act.bg}`}
-                        >
-                          <act.icon className="h-5 w-5" />
-                        </div>
-                        <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-wide text-center leading-tight max-w-[56px]">
-                          {act.label.split(" ").join("\n")}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Row 4: Stay Safe Aware Banner & Right Panel Trusted Contacts details */}
-              <div className="grid grid-cols-1 xl:grid-cols-3 gap-8 mt-8">
-                {/* Bottom Alert Banner (Left) */}
-                <div className="xl:col-span-2">
-                  <div className="relative overflow-hidden rounded-[30px] bg-gradient-to-r from-[#6D2E5B] to-[#C97A72] text-white p-8 flex flex-col sm:flex-row items-center justify-between gap-6 border border-white/20 shadow-md">
-                    <div className="space-y-1.5 text-left relative z-10">
-                      <h4 className="font-serif text-xl font-bold">Stay Safe, Stay Aware</h4>
-                      <p className="text-xs text-white/80 max-w-md">
-                        Enable notifications to get real-time alerts about safety and security
-                        around you.
-                      </p>
-                    </div>
-                    <button
-                      onClick={() => toast.success("Real-time safety alerts enabled successfully.")}
-                      className="bg-white text-primary-deep font-bold text-xs px-6 py-3.5 rounded-full relative z-10 transition hover:scale-[1.02]"
-                    >
-                      Enable Alerts
-                    </button>
-                  </div>
-                </div>
-
-                {/* Trusted Contacts Detail Row (Right) */}
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <h4 className="font-serif text-lg font-bold text-primary-deep">
-                      Trusted Contacts
-                    </h4>
-                    <a href="#" className="text-xs font-bold text-[#6D2E5B] hover:underline">
-                      Manage
-                    </a>
-                  </div>
-
-                  <div className="space-y-2">
-                    {[
-                      {
-                        name: dbUser.emergency_contact_name || "Mom",
-                        phone: dbUser.emergency_contact_number || "+91 98765 43210",
-                        avatar: avatar1,
-                      },
-                      { name: "Riya", phone: "+91 91234 56789", avatar: avatar2 },
-                      { name: "Arjun", phone: "+91 99887 66554", avatar: avatar3 },
-                    ].map((con) => (
-                      <div
-                        key={con.name}
-                        className="flex items-center justify-between p-3 bg-white rounded-2xl border border-white/50 shadow-sm"
-                      >
-                        <div className="flex items-center gap-3">
-                          <img
-                            src={con.avatar}
-                            alt={con.name}
-                            className="h-10 w-10 rounded-full object-cover border border-gray-100"
-                          />
-                          <div className="text-left">
-                            <span className="text-sm font-bold text-primary-deep block">
-                              {con.name}
-                            </span>
-                            <span className="text-xs text-muted-foreground font-semibold block mt-0.5">
-                              {con.phone}
-                            </span>
-                          </div>
-                        </div>
-                        <button
-                          onClick={() =>
-                            toast.success(`Calling trusted contact ${con.name} at ${con.phone}...`)
-                          }
-                          className="h-8 w-8 bg-[#6D2E5B]/5 hover:bg-[#6D2E5B]/10 rounded-full flex items-center justify-center text-primary-deep transition"
-                        >
-                          <Phone className="h-4 w-4" />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </>
+            <HomeDashboardView
+              dbUser={dbUser}
+              initialWeather={loaderData.weatherData}
+              initialFeed={loaderData.publicFeed}
+              initialStats={loaderData.stats}
+              onNavigateTab={handleTabChange}
+              onOpenMobileMenu={() => setMobileMenuOpen(true)}
+              onLogout={handleLogout}
+            />
           )}
         </div>
       </div>

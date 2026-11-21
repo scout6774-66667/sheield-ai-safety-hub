@@ -1,0 +1,11 @@
+# SHEield AI Plate Detector & OCR Service Dependencies
+# Pinned versions verified on macOS / Linux CUDA environments
+numpy==1.26.4
+torch==2.8.0
+torchvision==0.23.0
+ultralytics==8.4.215
+paddlepaddle==3.3.1
+paddleocr==3.7.0
+paddlex==3.7.2
+opencv-python-headless==4.11.0.86
+pillow==11.3.0

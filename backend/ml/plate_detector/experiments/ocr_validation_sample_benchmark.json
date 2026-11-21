@@ -1,0 +1,11 @@
+{
+  "total_sampled": 10,
+  "random_seed": 42,
+  "validation_dir": "datasets/number_plates_grouped/images/valid",
+  "ground_truth_reviewed": false,
+  "reviewed_readable_count": 0,
+  "reviewed_excluded_count": 0,
+  "exact_match_rate_percent": null,
+  "mean_character_error_rate": null,
+  "csv_path": "backend/ml/plate_detector/experiments/ocr_validation_sample_benchmark.csv"
+}
