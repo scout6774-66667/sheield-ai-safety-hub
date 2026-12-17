@@ -161,6 +161,12 @@ exports.Prisma.UserScalarFieldEnum = {
   priv_profile_visibility: 'priv_profile_visibility',
   membership: 'membership',
   role: 'role',
+  is_verified: 'is_verified',
+  is_suspended: 'is_suspended',
+  suspended_reason: 'suspended_reason',
+  suspended_at: 'suspended_at',
+  last_login_at: 'last_login_at',
+  admin_permissions: 'admin_permissions',
   last_password_change: 'last_password_change'
 };
 
@@ -178,6 +184,11 @@ exports.Prisma.CommunityReportScalarFieldEnum = {
   verification_count: 'verification_count',
   dispute_count: 'dispute_count',
   evidence_url: 'evidence_url',
+  assigned_reviewer_id: 'assigned_reviewer_id',
+  moderation_notes: 'moderation_notes',
+  moderation_history: 'moderation_history',
+  clarification_request: 'clarification_request',
+  is_flagged_spam: 'is_flagged_spam',
   created_at: 'created_at',
   updated_at: 'updated_at',
   resolved_at: 'resolved_at'
@@ -626,6 +637,13 @@ exports.Prisma.SosAlertScalarFieldEnum = {
   sms_dispatched_count: 'sms_dispatched_count',
   contacts_notified: 'contacts_notified',
   delivery_status: 'delivery_status',
+  response_status: 'response_status',
+  assigned_operator_id: 'assigned_operator_id',
+  operator_notes: 'operator_notes',
+  escalation_history: 'escalation_history',
+  acknowledged_at: 'acknowledged_at',
+  resolved_by_id: 'resolved_by_id',
+  resolution_notes: 'resolution_notes',
   cancellation_reason: 'cancellation_reason',
   escalation_tier: 'escalation_tier',
   resolved_at: 'resolved_at',
@@ -696,11 +714,38 @@ exports.Prisma.MLPredictionLogScalarFieldEnum = {
 exports.Prisma.AdminAuditLogScalarFieldEnum = {
   id: 'id',
   admin_user_id: 'admin_user_id',
+  actor_role: 'actor_role',
   action: 'action',
   target_type: 'target_type',
   target_id: 'target_id',
+  outcome: 'outcome',
   details_json: 'details_json',
   ip_address: 'ip_address',
+  created_at: 'created_at'
+};
+
+exports.Prisma.SystemConfigScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  category: 'category',
+  value_json: 'value_json',
+  is_sensitive: 'is_sensitive',
+  description: 'description',
+  updated_by_id: 'updated_by_id',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+};
+
+exports.Prisma.SecurityEventScalarFieldEnum = {
+  id: 'id',
+  event_type: 'event_type',
+  severity: 'severity',
+  user_id: 'user_id',
+  email: 'email',
+  ip_address: 'ip_address',
+  user_agent: 'user_agent',
+  details_json: 'details_json',
+  resolved: 'resolved',
   created_at: 'created_at'
 };
 
@@ -748,6 +793,10 @@ exports.Prisma.SortOrder = {
 
 exports.Prisma.NullableJsonNullValueInput = {
   DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull
+};
+
+exports.Prisma.JsonNullValueInput = {
   JsonNull: Prisma.JsonNull
 };
 
@@ -948,6 +997,8 @@ exports.Prisma.ModelName = {
   MLTrainingRun: 'MLTrainingRun',
   MLPredictionLog: 'MLPredictionLog',
   AdminAuditLog: 'AdminAuditLog',
+  SystemConfig: 'SystemConfig',
+  SecurityEvent: 'SecurityEvent',
   SupportInquiry: 'SupportInquiry',
   NewsletterSubscriber: 'NewsletterSubscriber',
   NewsletterRateLimit: 'NewsletterRateLimit'

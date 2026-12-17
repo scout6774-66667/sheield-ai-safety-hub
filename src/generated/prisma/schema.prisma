@@ -75,6 +75,12 @@ model User {
   // Membership & Security Details
   membership           String    @default("Premium User")
   role                 String    @default("USER")
+  is_verified          Boolean   @default(false)
+  is_suspended         Boolean   @default(false)
+  suspended_reason     String?
+  suspended_at         DateTime?
+  last_login_at        DateTime?
+  admin_permissions    Json?
   last_password_change DateTime? @default(now())
 
   // Community Safety Network Relations
@@ -134,22 +140,27 @@ enum CommunityReportSeverity {
 }
 
 model CommunityReport {
-  id                 String                  @id @default(uuid())
-  user_id            String
-  category           CommunityReportCategory @default(OTHER)
-  title              String
-  description        String
-  location_name      String?
-  latitude           Float?
-  longitude          Float?
-  status             CommunityReportStatus   @default(PENDING)
-  severity           CommunityReportSeverity @default(MODERATE)
-  verification_count Int                     @default(0)
-  dispute_count      Int                     @default(0)
-  evidence_url       String?
-  created_at         DateTime                @default(now())
-  updated_at         DateTime                @updatedAt
-  resolved_at        DateTime?
+  id                    String                  @id @default(uuid())
+  user_id               String
+  category              CommunityReportCategory @default(OTHER)
+  title                 String
+  description           String
+  location_name         String?
+  latitude              Float?
+  longitude             Float?
+  status                CommunityReportStatus   @default(PENDING)
+  severity              CommunityReportSeverity @default(MODERATE)
+  verification_count    Int                     @default(0)
+  dispute_count         Int                     @default(0)
+  evidence_url          String?
+  assigned_reviewer_id  String?
+  moderation_notes      String?
+  moderation_history    Json?
+  clarification_request String?
+  is_flagged_spam       Boolean                 @default(false)
+  created_at            DateTime                @default(now())
+  updated_at            DateTime                @updatedAt
+  resolved_at           DateTime?
 
   user          User                    @relation(fields: [user_id], references: [id], onDelete: Cascade)
   verifications CommunityVerification[]
@@ -901,6 +912,13 @@ model SosAlert {
   sms_dispatched_count Int            @default(0)
   contacts_notified    Json?
   delivery_status      String         @default("SENT") // PENDING, SENT, DELIVERED, FAILED
+  response_status      String         @default("CREATED") // CREATED, QUEUED, DISPATCHED, DELIVERED, FAILED, ACKNOWLEDGED, RESOLVED
+  assigned_operator_id String?
+  operator_notes       Json?
+  escalation_history   Json?
+  acknowledged_at      DateTime?
+  resolved_by_id       String?
+  resolution_notes     String?
   cancellation_reason  String?
   escalation_tier      Int            @default(1)
   resolved_at          DateTime?
@@ -1002,9 +1020,11 @@ model MLPredictionLog {
 model AdminAuditLog {
   id            String   @id @default(uuid())
   admin_user_id String
+  actor_role    String?
   action        String
   target_type   String
   target_id     String?
+  outcome       String   @default("SUCCESS") // SUCCESS, FAILURE, DENIED
   details_json  Json?
   ip_address    String?
   created_at    DateTime @default(now())
@@ -1013,6 +1033,38 @@ model AdminAuditLog {
 
   @@index([admin_user_id])
   @@index([action])
+  @@index([target_type])
+  @@index([created_at])
+}
+
+model SystemConfig {
+  id            String   @id @default(uuid())
+  key           String   @unique
+  category      String // platform, notifications, email, sms, firebase, maps, ingestion, moderation, thresholds, features
+  value_json    Json
+  is_sensitive  Boolean  @default(false)
+  description   String?
+  updated_by_id String?
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+
+  @@index([category])
+}
+
+model SecurityEvent {
+  id           String   @id @default(uuid())
+  event_type   String // LOGIN_FAILED, RATE_LIMIT, ROLE_CHANGE, SESSION_REVOKED, SUSPICIOUS_ACCESS, CONFIG_CHANGE, DATA_ACCESS
+  severity     String   @default("INFO") // INFO, LOW, MEDIUM, HIGH, CRITICAL
+  user_id      String?
+  email        String?
+  ip_address   String?
+  user_agent   String?
+  details_json Json?
+  resolved     Boolean  @default(false)
+  created_at   DateTime @default(now())
+
+  @@index([event_type])
+  @@index([severity])
   @@index([created_at])
 }
 

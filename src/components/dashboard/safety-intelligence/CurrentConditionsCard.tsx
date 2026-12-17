@@ -93,10 +93,17 @@ export const CurrentConditionsCard: React.FC<CurrentConditionsCardProps> = ({
     <>
       <div className="bg-[#FFFEFD] rounded-[22px] border border-[#F0E4E9] p-5 shadow-[0_4px_20px_-4px_rgba(110,45,98,0.05)] flex flex-col justify-between transition-all hover:shadow-[0_8px_25px_-4px_rgba(110,45,98,0.08)]">
         {/* Header */}
-        <div className="flex items-center justify-between">
-          <h3 className="font-serif font-bold text-[#54204E] text-[15px] tracking-tight">
-            Current Conditions
-          </h3>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <h3 className="font-serif font-bold text-[#54204E] text-[15px] tracking-tight">
+              Current Conditions
+            </h3>
+            {(data.isStale || data.cacheStatus === "STALE") && (
+              <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                Stale Cached
+              </span>
+            )}
+          </div>
           <button
             onClick={handleOpenDetails}
             className="text-xs font-semibold text-[#8C4BB1] hover:text-[#6E2D62] transition-colors flex items-center gap-1 cursor-pointer"

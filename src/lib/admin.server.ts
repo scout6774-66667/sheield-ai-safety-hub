@@ -23,30 +23,42 @@ export const getCurrentAdminUser = createServerFn({ method: "GET" }).handler(asy
   return getAdmin();
 });
 
-export const getAdminOverview = createServerFn({ method: "GET" }).handler(async () => {
-  const { getCurrentAdminUser: getAdmin, executeGetAdminOverview } =
-    await import("./admin-impl.server.ts");
-  const auth = await getAdmin();
-  if (!auth.user) throw new Error("Unauthorized: Valid administrator session required.");
-  return executeGetAdminOverview(auth.user.id);
-});
+export const getAdminOverview = createServerFn({ method: "POST" })
+  .validator(
+    (d?: { preset?: "24h" | "7d" | "30d" | "custom"; startDate?: string; endDate?: string }) =>
+      d || {},
+  )
+  .handler(async ({ data }) => {
+    const { getCurrentAdminUser: getAdmin, executeGetAdminOverview } =
+      await import("./admin-impl.server.ts");
+    const auth = await getAdmin();
+    if (!auth.user) throw new Error("Unauthorized: Valid administrator session required.");
+    return executeGetAdminOverview(auth.user.id, data);
+  });
 
-export const getAdminUsers = createServerFn({ method: "GET" }).handler(async () => {
-  const { getCurrentAdminUser: getAdmin, executeGetAdminUsers } =
-    await import("./admin-impl.server.ts");
-  const auth = await getAdmin();
-  if (!auth.user) throw new Error("Unauthorized: Valid administrator session required.");
-  return executeGetAdminUsers(auth.user.id);
-});
+export const getAdminUsers = createServerFn({ method: "POST" })
+  .validator((d?: { search?: string; role?: string; status?: string }) => d || {})
+  .handler(async ({ data }) => {
+    const { getCurrentAdminUser: getAdmin, executeGetAdminUsers } =
+      await import("./admin-impl.server.ts");
+    const auth = await getAdmin();
+    if (!auth.user) throw new Error("Unauthorized: Valid administrator session required.");
+    return executeGetAdminUsers(auth.user.id, data);
+  });
 
 export const updateUserRole = createServerFn({ method: "POST" })
-  .validator((d: { targetUserId: string; role: string }) => d)
+  .validator((d: { targetUserId: string; role: string; customPermissions?: string[] }) => d)
   .handler(async ({ data }) => {
     const { getCurrentAdminUser: getAdmin, executeUpdateUserRole } =
       await import("./admin-impl.server.ts");
     const auth = await getAdmin();
     if (!auth.user) throw new Error("Unauthorized: Valid administrator session required.");
-    return executeUpdateUserRole(auth.user.id, data.targetUserId, data.role);
+    return executeUpdateUserRole(
+      auth.user.id,
+      data.targetUserId,
+      data.role,
+      data.customPermissions,
+    );
   });
 
 export const getAdminIncidents = createServerFn({ method: "POST" })

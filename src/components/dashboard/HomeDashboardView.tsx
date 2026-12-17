@@ -44,10 +44,13 @@ import {
 import { formatTimeAgo, calculateHaversineDistance } from "@/lib/safety-community-context";
 import { planSaferRoute } from "@/lib/safety-intelligence.server";
 import { markNotificationRead, updateUserPreferences } from "@/lib/dashboard.server";
+import {
+  useLocationWeather,
+  formatLocationSourceLabel,
+} from "@/components/dashboard/LocationWeatherContext";
 
 export interface HomeDashboardViewProps {
   dbUser: any;
-  initialWeather?: any;
   initialFeed?: any[];
   initialStats?: {
     journeysCount: number;
@@ -63,7 +66,6 @@ export interface HomeDashboardViewProps {
 
 export function HomeDashboardView({
   dbUser,
-  initialWeather,
   initialFeed = [],
   initialStats,
   onNavigateTab,
@@ -107,142 +109,25 @@ export function HomeDashboardView({
     return null;
   });
 
-  // 2. Geolocation & Location Sourcing
-  const [deviceCoords, setDeviceCoords] = useState<{
-    lat: number;
-    lng: number;
-    accuracy?: number;
-  } | null>(null);
-  const [locationPermissionStatus, setLocationPermissionStatus] = useState<
-    "prompt" | "granted" | "denied"
-  >("prompt");
+  // 2. Centralized Location Sourcing (never auto-requests GPS on mount)
+  const { location: sharedLocation, gpsStatus, detectGpsLocation } = useLocationWeather();
+  const locationPermissionStatus: "prompt" | "granted" | "denied" =
+    gpsStatus === "granted"
+      ? "granted"
+      : gpsStatus === "denied" || gpsStatus === "unavailable"
+        ? "denied"
+        : "prompt";
 
-  useEffect(() => {
-    if (typeof window === "undefined" || !navigator.geolocation) {
-      setLocationPermissionStatus("denied");
-      return;
-    }
-
-    if (navigator.permissions && navigator.permissions.query) {
-      navigator.permissions
-        .query({ name: "geolocation" as PermissionName })
-        .then((res) => {
-          setLocationPermissionStatus(res.state as any);
-          res.onchange = () => setLocationPermissionStatus(res.state as any);
-        })
-        .catch(() => {});
-    }
-
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setDeviceCoords({
-          lat: pos.coords.latitude,
-          lng: pos.coords.longitude,
-          accuracy: Math.round(pos.coords.accuracy),
-        });
-        setLocationPermissionStatus("granted");
-      },
-      (err) => {
-        if (err.code === err.PERMISSION_DENIED) {
-          setLocationPermissionStatus("denied");
-        }
-      },
-      { timeout: 8000, maximumAge: 60000 },
-    );
-  }, []);
-
-  // Derived Location Label and Source
   const locationSourceInfo = useMemo(() => {
-    if (deviceCoords) {
-      return {
-        label: "Device GPS",
-        text: `Kolkata (${deviceCoords.lat.toFixed(4)}, ${deviceCoords.lng.toFixed(4)})`,
-        accuracy: `±${deviceCoords.accuracy ?? 15}m`,
-        isAvailable: true,
-      };
-    }
-    if (activeJourney?.from_name) {
-      return {
-        label: "Journey Pickup",
-        text: activeJourney.from_name,
-        accuracy: "Pickup Coords",
-        isAvailable: true,
-      };
-    }
-    if (dbUser?.address_city || dbUser?.address_location) {
-      return {
-        label: "Saved Profile",
-        text: dbUser.address_city || dbUser.address_location,
-        accuracy: "Profile Location",
-        isAvailable: true,
-      };
-    }
     return {
-      label: "Location Unavailable",
-      text: locationPermissionStatus === "denied" ? "GPS Permission Denied" : "GPS Inactive",
-      accuracy: null,
-      isAvailable: false,
+      label: formatLocationSourceLabel(sharedLocation.source),
+      text: sharedLocation.displayName,
+      accuracy: sharedLocation.accuracyMeters ? `±${sharedLocation.accuracyMeters}m` : null,
+      isAvailable: sharedLocation.source !== "default",
     };
-  }, [deviceCoords, activeJourney, dbUser, locationPermissionStatus]);
+  }, [sharedLocation]);
 
-  // 3. Greeting with User's Local Time
-  const [greeting, setGreeting] = useState(() => {
-    const hour = new Date().getHours();
-    if (hour >= 5 && hour < 12) {
-      return {
-        title: "🌅 Good Morning",
-        subtitle: "Stay alert, stay confident. SHEield AI is active.",
-      };
-    }
-    if (hour >= 12 && hour < 17) {
-      return {
-        title: "☀️ Good Afternoon",
-        subtitle: "Your personal safety companion is monitoring your routes.",
-      };
-    }
-    if (hour >= 17 && hour < 21) {
-      return {
-        title: "🌇 Good Evening",
-        subtitle: "As daylight fades, keep your journey guardian and contacts ready.",
-      };
-    }
-    return {
-      title: "🌙 Good Night",
-      subtitle: "Night-time travel requires elevated awareness. Stay safe.",
-    };
-  });
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      const hour = new Date().getHours();
-      let nextGreeting = greeting;
-      if (hour >= 5 && hour < 12) {
-        nextGreeting = {
-          title: "🌅 Good Morning",
-          subtitle: "Stay alert, stay confident. SHEield AI is active.",
-        };
-      } else if (hour >= 12 && hour < 17) {
-        nextGreeting = {
-          title: "☀️ Good Afternoon",
-          subtitle: "Your personal safety companion is monitoring your routes.",
-        };
-      } else if (hour >= 17 && hour < 21) {
-        nextGreeting = {
-          title: "🌇 Good Evening",
-          subtitle: "As daylight fades, keep your journey guardian and contacts ready.",
-        };
-      } else {
-        nextGreeting = {
-          title: "🌙 Good Night",
-          subtitle: "Night-time travel requires elevated awareness. Stay safe.",
-        };
-      }
-      setGreeting(nextGreeting);
-    }, 60000);
-    return () => clearInterval(timer);
-  }, []);
-
-  // 4. Real-time Live Tracking Timer
+  // 3. Real-time Live Tracking Timer
   const [elapsedDurationStr, setElapsedDurationStr] = useState<string>("00:00:00");
   const [isTrackingStale, setIsTrackingStale] = useState(false);
 
@@ -278,46 +163,7 @@ export function HomeDashboardView({
     return () => clearInterval(interval);
   }, [activeJourney]);
 
-  // 5. Weather Conditions (Open-Meteo Provider)
-  const weather = useMemo(() => {
-    if (
-      initialWeather &&
-      initialWeather.availability === "available" &&
-      initialWeather.temperature !== null
-    ) {
-      let icon = Sun;
-      const cond = (initialWeather.conditionText || "").toLowerCase();
-      if (cond.includes("cloud")) icon = Cloud;
-      else if (cond.includes("rain") || cond.includes("drizzle")) icon = CloudRain;
-      else if (cond.includes("storm") || cond.includes("thunder")) icon = CloudLightning;
-      else if (cond.includes("snow")) icon = CloudSnow;
-      else if (cond.includes("fog") || cond.includes("mist")) icon = CloudFog;
-
-      const observedStr = initialWeather.observedAt
-        ? new Date(initialWeather.observedAt).toLocaleTimeString([], {
-            hour: "2-digit",
-            minute: "2-digit",
-          })
-        : "Live";
-
-      return {
-        available: true,
-        temp: Math.round(initialWeather.temperature),
-        condition: initialWeather.conditionText,
-        freshness: `Open-Meteo • ${observedStr}`,
-        icon,
-      };
-    }
-    return {
-      available: false,
-      temp: null,
-      condition: "Sensors Offline",
-      freshness: "Weather Telemetry Unavailable",
-      icon: Cloud,
-    };
-  }, [initialWeather]);
-
-  // 6. Notifications State & Dropdown
+  // 5. Notifications State & Dropdown
   const [notificationsList, setNotificationsList] = useState<any[]>(dbUser?.notifications || []);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const unreadNotificationsCount = useMemo(() => {
@@ -455,12 +301,12 @@ export function HomeDashboardView({
         );
       }
       if (intelFilter === "Nearby") {
-        if (!deviceCoords || item.latitude == null || item.longitude == null) {
+        if (item.latitude == null || item.longitude == null) {
           return false;
         }
         const dist = calculateHaversineDistance(
-          deviceCoords.lat,
-          deviceCoords.lng,
+          sharedLocation.lat,
+          sharedLocation.lng,
           item.latitude,
           item.longitude,
         );
@@ -468,7 +314,7 @@ export function HomeDashboardView({
       }
       return true;
     });
-  }, [initialFeed, intelFilter, deviceCoords]);
+  }, [initialFeed, intelFilter, sharedLocation]);
 
   // 9. Statistics Counters (real application data)
   const stats = useMemo(() => {
@@ -516,9 +362,6 @@ export function HomeDashboardView({
     }
   };
 
-  // User display name
-  const firstName = dbUser?.full_name ? dbUser.full_name.trim().split(/\s+/)[0] : "Member";
-
   // Real entitlement check: only show Premium if role === ADMIN or explicit entitlement
   const isPremiumUser =
     dbUser?.role === "ADMIN" ||
@@ -528,146 +371,7 @@ export function HomeDashboardView({
     : dbUser?.membership || "Standard Member";
 
   return (
-    <div className="space-y-8">
-      {/* Top Header Row with Real Telemetry */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-[#6D2E5B]/10">
-        <div>
-          <h1 className="font-serif text-2xl md:text-3xl font-bold text-[#54204E] flex items-center gap-2">
-            <span>
-              {greeting.title}, {firstName} 👋
-            </span>
-          </h1>
-          <p className="text-xs text-[#817180] mt-1">{greeting.subtitle}</p>
-        </div>
-
-        <div className="flex items-center gap-2.5 flex-wrap">
-          {/* Real Location Sourcing Pill */}
-          <div
-            title={`Source: ${locationSourceInfo.label}${locationSourceInfo.accuracy ? ` (${locationSourceInfo.accuracy})` : ""}`}
-            className="flex items-center gap-1.5 bg-white/90 border border-[#F0E4E9] px-3 py-1.5 rounded-full shadow-xs text-xs"
-          >
-            <MapPin
-              className={`h-3.5 w-3.5 shrink-0 ${locationSourceInfo.isAvailable ? "text-[#8C4BB1]" : "text-amber-500"}`}
-            />
-            <span className="font-bold text-[#302139] max-w-[190px] truncate">
-              {locationSourceInfo.text}
-            </span>
-            <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-purple-50 text-[#8C4BB1] border border-purple-100/50">
-              {locationSourceInfo.label}
-            </span>
-          </div>
-
-          {/* Real Weather Pill */}
-          <div
-            title={weather.freshness}
-            className="flex items-center gap-1.5 bg-white/90 border border-[#F0E4E9] px-3 py-1.5 rounded-full shadow-xs text-xs"
-          >
-            <weather.icon
-              className={`h-4 w-4 shrink-0 ${weather.available ? "text-sky-500" : "text-gray-400"}`}
-            />
-            {weather.available ? (
-              <div className="flex items-center gap-1">
-                <span className="font-bold text-[#302139]">{weather.temp}°C</span>
-                <span className="text-[#817180] text-[11px] truncate max-w-[110px]">
-                  {weather.condition}
-                </span>
-              </div>
-            ) : (
-              <span className="text-[#817180] text-[11px]">Weather Unavailable</span>
-            )}
-          </div>
-
-          {/* Real Notification Bell with Active Dropdown */}
-          <div className="relative">
-            <button
-              onClick={() => setNotificationsOpen(!notificationsOpen)}
-              className="relative h-9 w-9 bg-white/90 rounded-full border border-[#F0E4E9] shadow-xs flex items-center justify-center text-[#54204E] hover:bg-[#FDF4F7] transition cursor-pointer"
-              title="Notifications"
-            >
-              <Bell className="h-4 w-4" />
-              {unreadNotificationsCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[9px] font-extrabold h-4.5 w-4.5 rounded-full flex items-center justify-center border-2 border-white">
-                  {unreadNotificationsCount > 9 ? "9+" : unreadNotificationsCount}
-                </span>
-              )}
-            </button>
-
-            {/* Notifications Dropdown Panel */}
-            <AnimatePresence>
-              {notificationsOpen && (
-                <>
-                  <div className="fixed inset-0 z-40" onClick={() => setNotificationsOpen(false)} />
-                  <motion.div
-                    initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                    className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white border border-[#6D2E5B]/15 shadow-xl z-50 overflow-hidden"
-                  >
-                    <div className="px-4 py-3 bg-[#FFF9F6] border-b border-gray-100 flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <Bell className="h-4 w-4 text-[#6D2E5B]" />
-                        <span className="font-bold text-sm text-[#302139]">
-                          Notifications ({unreadNotificationsCount} unread)
-                        </span>
-                      </div>
-                      {unreadNotificationsCount > 0 && (
-                        <button
-                          onClick={handleMarkAllRead}
-                          className="text-[11px] font-bold text-[#6D2E5B] hover:underline cursor-pointer"
-                        >
-                          Mark all as read
-                        </button>
-                      )}
-                    </div>
-
-                    <div className="max-h-72 overflow-y-auto divide-y divide-gray-50">
-                      {notificationsList.length === 0 ? (
-                        <div className="p-6 text-center text-xs text-muted-foreground">
-                          No notifications logged.
-                        </div>
-                      ) : (
-                        notificationsList.map((notif) => (
-                          <div
-                            key={notif.id}
-                            onClick={() => handleMarkOneRead(notif.id)}
-                            className={`p-3.5 transition text-left cursor-pointer flex gap-3 items-start ${
-                              notif.read
-                                ? "bg-white hover:bg-gray-50"
-                                : "bg-[#FDF6FA] hover:bg-[#FCEEF6]"
-                            }`}
-                          >
-                            <div
-                              className={`h-2 w-2 rounded-full mt-1.5 shrink-0 ${
-                                notif.read ? "bg-transparent" : "bg-[#D0487D]"
-                              }`}
-                            />
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-baseline justify-between gap-1">
-                                <span className="font-bold text-xs text-[#302139] truncate">
-                                  {notif.title}
-                                </span>
-                                <span className="text-[10px] text-muted-foreground shrink-0 font-mono">
-                                  {notif.created_at
-                                    ? formatTimeAgo(new Date(notif.created_at))
-                                    : "Recent"}
-                                </span>
-                              </div>
-                              <p className="text-xs text-gray-600 mt-0.5 leading-snug">
-                                {notif.message}
-                              </p>
-                            </div>
-                          </div>
-                        ))
-                      )}
-                    </div>
-                  </motion.div>
-                </>
-              )}
-            </AnimatePresence>
-          </div>
-        </div>
-      </div>
-
+    <div className="space-y-6">
       {/* Row 1: Four Cards with Real Data */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
         {/* Card 1A: Evidence-Based Safety Overview (replacing static 92/100) */}
@@ -1228,15 +932,14 @@ export function HomeDashboardView({
                   // Calculate real distance only when both coordinates exist
                   let distanceLabel: string | null = null;
                   if (
-                    deviceCoords &&
                     item.latitude != null &&
                     item.longitude != null &&
                     !isNaN(item.latitude) &&
                     !isNaN(item.longitude)
                   ) {
                     const d = calculateHaversineDistance(
-                      deviceCoords.lat,
-                      deviceCoords.lng,
+                      sharedLocation.lat,
+                      sharedLocation.lng,
                       item.latitude,
                       item.longitude,
                     );

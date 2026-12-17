@@ -2,7 +2,6 @@ import { createFileRoute, Link, redirect, useNavigate, isRedirect } from "@tanst
 import { getCurrentUser, logoutUser } from "@/lib/auth.server";
 import { firebaseSignOutUser } from "@/lib/firebase";
 import { getDashboardData, updateUserPreferences, triggerSosAlert } from "@/lib/dashboard.server";
-import { getSafetyIntelligenceData } from "@/lib/safety-intelligence.server";
 import { motion, AnimatePresence } from "motion/react";
 import { toast } from "sonner";
 import {
@@ -42,9 +41,17 @@ import {
   CloudSnow,
   CloudLightning,
   CloudFog,
+  CloudOff,
+  LocateFixed,
+  RefreshCw,
   Newspaper,
 } from "lucide-react";
 import { useEffect, useState, useMemo } from "react";
+import {
+  LocationWeatherProvider,
+  useLocationWeather,
+  formatLocationSourceLabel,
+} from "@/components/dashboard/LocationWeatherContext";
 import logoImg from "@/assets/logo.png";
 import sidebarImg from "@/assets/sidebar_image.jpg";
 import avatar1 from "@/assets/avatar-1.jpg";
@@ -261,7 +268,6 @@ function formatFirstName(fullName: string): string {
 }
 
 function DashboardPage() {
-  const navigate = useNavigate();
   const loaderData = Route.useLoaderData() as {
     dashboardData: any;
     weatherData?: any;
@@ -269,40 +275,100 @@ function DashboardPage() {
     stats?: any;
   };
 
+  const activeJourney = useMemo(() => {
+    return (loaderData.dashboardData?.journeys || []).find((j: any) => j.status === "Active");
+  }, [loaderData.dashboardData?.journeys]);
+
+  return (
+    <LocationWeatherProvider initialWeather={loaderData.weatherData} activeJourney={activeJourney}>
+      <DashboardContent loaderData={loaderData} />
+    </LocationWeatherProvider>
+  );
+}
+
+function DashboardContent({
+  loaderData,
+}: {
+  loaderData: {
+    dashboardData: any;
+    weatherData?: any;
+    publicFeed?: any[];
+    stats?: any;
+  };
+}) {
+  const navigate = useNavigate();
   const dbUser = loaderData.dashboardData;
+
+  const {
+    location: sharedLocation,
+    weather: sharedWeather,
+    weatherLoading,
+    gpsStatus,
+    detectGpsLocation,
+    refreshWeather,
+  } = useLocationWeather();
 
   const unreadCount = useMemo(() => {
     return (dbUser.notifications || []).filter((n: any) => !n.read).length;
   }, [dbUser.notifications]);
 
-  const activeJourney = useMemo(() => {
-    return (dbUser.journeys || []).find((j: any) => j.status === "Active");
-  }, [dbUser.journeys]);
-
   const headerLocation = useMemo(() => {
-    if (activeJourney?.from_name) {
-      return { text: activeJourney.from_name, label: "Journey Pickup" };
-    }
-    return { text: "Location Unavailable", label: "No Active Journey" };
-  }, [activeJourney]);
+    return {
+      text: sharedLocation.displayName,
+      label: formatLocationSourceLabel(sharedLocation.source),
+    };
+  }, [sharedLocation]);
 
   const headerWeather = useMemo(() => {
-    const w = loaderData.weatherData;
-    if (w && w.temperature !== null) {
+    const w = sharedWeather;
+    if (w && w.availability === "available" && w.temperature !== null) {
+      let WeatherIcon = Sun;
+      switch (w.iconName) {
+        case "cloud":
+          WeatherIcon = Cloud;
+          break;
+        case "cloud-rain":
+          WeatherIcon = CloudRain;
+          break;
+        case "cloud-lightning":
+          WeatherIcon = CloudLightning;
+          break;
+        case "cloud-fog":
+          WeatherIcon = CloudFog;
+          break;
+        case "cloud-sun":
+          WeatherIcon = Cloud;
+          break;
+        case "offline":
+          WeatherIcon = CloudOff;
+          break;
+        default:
+          WeatherIcon = Sun;
+      }
+
+      const observedStr = w.observedAt
+        ? new Date(w.observedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        : null;
+      const isStale = w.isStale || w.cacheStatus === "STALE";
+
       return {
         available: true,
-        temp: w.temperature,
+        isStale,
+        temp: Math.round(w.temperature),
         condition: w.conditionText,
-        freshness: w.freshnessLabel || "Live",
+        icon: WeatherIcon,
+        tooltip: `${w.provider}${observedStr ? ` • Observed ${observedStr}` : ""} • ${w.updatedAgo}`,
       };
     }
     return {
       available: false,
+      isStale: false,
       temp: null,
-      condition: "Unavailable",
-      freshness: "No data",
+      condition: "Weather unavailable",
+      icon: CloudOff,
+      tooltip: w?.updatedAgo || "Weather telemetry unavailable",
     };
-  }, [loaderData.weatherData]);
+  }, [sharedWeather]);
 
   const [activeTab, setActiveTab] = useState(() => {
     if (typeof window !== "undefined") {
@@ -342,66 +408,6 @@ function DashboardPage() {
     }, 60000); // Check every 60 seconds
 
     return () => clearInterval(interval);
-  }, []);
-
-  const [weather, setWeather] = useState<{
-    temp: number;
-    condition: string;
-    icon: any;
-    locationName: string;
-    loading: boolean;
-  }>({
-    temp: 28,
-    condition: "Partly Cloudy",
-    icon: Sun,
-    locationName: "Salt Lake, Kolkata",
-    loading: true,
-  });
-
-  useEffect(() => {
-    let cancelled = false;
-    const defaultLat = 22.5726;
-    const defaultLon = 88.3639;
-
-    const fetchWeather = async (lat: number, lon: number) => {
-      try {
-        const result = await getSafetyIntelligenceData({
-          data: { lat, lng: lon, radiusKm: 5 },
-        });
-        if (cancelled) return;
-        const current = result.currentConditions;
-        if (current.availability === "unavailable" || current.temperature === null) {
-          setWeather((prev) => ({ ...prev, loading: false }));
-          return;
-        }
-
-        const conditionText = current.conditionText || "Conditions available";
-        const mainCond = conditionText.toLowerCase();
-        let WeatherIcon = Sun;
-        if (mainCond.includes("cloud")) WeatherIcon = Cloud;
-        else if (mainCond.includes("rain") || mainCond.includes("drizzle")) WeatherIcon = CloudRain;
-        else if (mainCond.includes("thunderstorm")) WeatherIcon = CloudLightning;
-        else if (mainCond.includes("snow")) WeatherIcon = CloudSnow;
-        else if (mainCond.includes("mist") || mainCond.includes("fog") || mainCond.includes("haze"))
-          WeatherIcon = CloudFog;
-
-        setWeather({
-          temp: Math.round(current.temperature),
-          condition: conditionText.charAt(0).toUpperCase() + conditionText.slice(1),
-          icon: WeatherIcon,
-          locationName: "Kolkata",
-          loading: false,
-        });
-      } catch {
-        if (!cancelled) setWeather((prev) => ({ ...prev, loading: false }));
-      }
-    };
-
-    // Use the default city view without requesting precise location automatically.
-    void fetchWeather(defaultLat, defaultLon);
-    return () => {
-      cancelled = true;
-    };
   }, []);
 
   // Dynamic state loaded from PostgreSQL
@@ -742,42 +748,86 @@ function DashboardPage() {
             </div>
 
             <div className="flex items-center gap-3">
-              {/* Location widget pill (Real Sourcing) */}
+              {/* Centralized Location Pill */}
               <div
-                title={`Location Source: ${headerLocation.label}`}
+                title={`Location Source: ${headerLocation.label} (${sharedLocation.lat.toFixed(4)}, ${sharedLocation.lng.toFixed(4)})`}
                 className="hidden md:flex items-center gap-2 bg-white/80 border border-[#F0E4E9] px-3.5 py-1.5 rounded-full shadow-xs"
               >
                 <MapPin className="h-3.5 w-3.5 text-[#8C4BB1] shrink-0" />
-                <span className="font-semibold text-xs text-[#302139] whitespace-nowrap">
+                <span className="font-semibold text-xs text-[#302139] whitespace-nowrap max-w-[180px] truncate">
                   {headerLocation.text}
                 </span>
-                <span className="text-[9px] uppercase px-1.5 py-0.5 rounded bg-purple-50 text-[#8C4BB1] font-bold">
+                <span
+                  className={`inline-flex items-center gap-1 text-[9px] uppercase px-2 py-0.5 rounded-full font-bold whitespace-nowrap border ${
+                    sharedLocation.source === "manual" || sharedLocation.source === "gps"
+                      ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                      : "bg-purple-50 text-[#8C4BB1] border-purple-100"
+                  }`}
+                >
+                  {(sharedLocation.source === "manual" || sharedLocation.source === "gps") && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" />
+                  )}
                   {headerLocation.label}
                 </span>
+                <button
+                  type="button"
+                  onClick={() => void detectGpsLocation()}
+                  disabled={gpsStatus === "detecting"}
+                  title="Detect Device GPS Location"
+                  aria-label="Detect Device GPS Location"
+                  className="p-1 rounded-full hover:bg-purple-50 text-[#6D2E5B] transition cursor-pointer disabled:opacity-50"
+                >
+                  <LocateFixed
+                    className={`h-3.5 w-3.5 ${gpsStatus === "detecting" ? "animate-pulse" : ""}`}
+                  />
+                </button>
               </div>
 
-              {/* Weather widget pill (Open-Meteo Real Data) */}
+              {/* Single Global Weather Pill */}
               <div
-                title={headerWeather.freshness}
+                title={headerWeather.tooltip}
                 className="hidden sm:flex items-center gap-2 bg-white/80 border border-[#F0E4E9] px-3.5 py-1.5 rounded-full shadow-xs"
               >
-                <Cloud
-                  className={`h-4 w-4 shrink-0 ${headerWeather.available ? "text-sky-500" : "text-gray-400"}`}
-                />
-                <div className="flex items-center gap-1.5 text-xs">
-                  {headerWeather.available ? (
-                    <>
+                {weatherLoading && !headerWeather.available ? (
+                  <>
+                    <RefreshCw className="h-3.5 w-3.5 text-[#8C4BB1] animate-spin shrink-0" />
+                    <span className="text-[#817180] font-normal text-[11px] whitespace-nowrap">
+                      Loading weather...
+                    </span>
+                  </>
+                ) : headerWeather.available ? (
+                  <>
+                    <headerWeather.icon className="h-4 w-4 shrink-0 text-sky-500" />
+                    <div className="flex items-center gap-1.5 text-xs">
                       <span className="font-bold text-[#302139]">{headerWeather.temp}°C</span>
                       <span className="text-[#817180] font-normal text-[11px] whitespace-nowrap">
                         {headerWeather.condition}
                       </span>
-                    </>
-                  ) : (
+                      {headerWeather.isStale && (
+                        <span className="text-[9px] uppercase px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-bold">
+                          Stale
+                        </span>
+                      )}
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <CloudOff className="h-3.5 w-3.5 text-gray-400 shrink-0" />
                     <span className="text-[#817180] font-normal text-[11px] whitespace-nowrap">
-                      Weather Unavailable
+                      Weather unavailable
                     </span>
-                  )}
-                </div>
+                  </>
+                )}
+                <button
+                  type="button"
+                  onClick={() => void refreshWeather(true)}
+                  disabled={weatherLoading}
+                  title="Refresh weather"
+                  aria-label="Refresh weather"
+                  className="p-0.5 rounded-full hover:bg-purple-50 text-[#817180] hover:text-[#6D2E5B] transition cursor-pointer disabled:opacity-40"
+                >
+                  <RefreshCw className={`h-3 w-3 ${weatherLoading ? "animate-spin" : ""}`} />
+                </button>
               </div>
 
               {/* Notifications Alert Bell (Real Unread Count) */}
@@ -913,7 +963,6 @@ function DashboardPage() {
           ) : (
             <HomeDashboardView
               dbUser={dbUser}
-              initialWeather={loaderData.weatherData}
               initialFeed={loaderData.publicFeed}
               initialStats={loaderData.stats}
               onNavigateTab={handleTabChange}

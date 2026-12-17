@@ -19,16 +19,17 @@ import {
 } from "@/lib/safety-intelligence.server";
 import { getReportedIncidentsForMap } from "@/lib/news-incident-admin.server";
 import type { ReportedIncidentMapItem } from "@/lib/incident-extraction-types";
-import { DEFAULT_ASSESSMENT_LOCATION } from "@/lib/safety-intelligence-types";
-import type {
-  SafetyIntelligencePayload,
-  NearbyInsight,
-  RouteOption,
-  TimeFilterOption,
-  PlaceCandidate,
-  ActiveJourneyResult,
-  AssessmentLocation,
+import {
+  DEFAULT_ASSESSMENT_LOCATION,
+  type SafetyIntelligencePayload,
+  type NearbyInsight,
+  type RouteOption,
+  type TimeFilterOption,
+  type PlaceCandidate,
+  type ActiveJourneyResult,
+  type AssessmentLocation,
 } from "@/lib/safety-intelligence-types";
+import { useLocationWeather } from "./LocationWeatherContext";
 import { toast } from "sonner";
 import {
   MapPin,
@@ -60,11 +61,25 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
   const [error, setError] = useState<string | null>(null);
   const [showDataQualityModal, setShowDataQualityModal] = useState<boolean>(false);
 
+  const {
+    location: sharedLocation,
+    detectGpsLocation,
+    setManualLocation,
+    syncWeatherFromSafetyIntelligence,
+  } = useLocationWeather();
+
   // Authoritative assessment location and separate device GPS state
-  const [assessmentLocation, setAssessmentLocation] = useState<AssessmentLocation>(
-    DEFAULT_ASSESSMENT_LOCATION,
+  const [assessmentLocation, setAssessmentLocation] = useState<AssessmentLocation>(() => ({
+    name: sharedLocation.displayName,
+    lat: sharedLocation.lat,
+    lng: sharedLocation.lng,
+    district: sharedLocation.district,
+    city: sharedLocation.city,
+    state: sharedLocation.state,
+  }));
+  const [deviceGpsCoords, setDeviceGpsCoords] = useState<{ lat: number; lng: number } | null>(() =>
+    sharedLocation.source === "gps" ? { lat: sharedLocation.lat, lng: sharedLocation.lng } : null,
   );
-  const [deviceGpsCoords, setDeviceGpsCoords] = useState<{ lat: number; lng: number } | null>(null);
 
   const [activeJourney, setActiveJourney] = useState<ActiveJourneyResult | null>(null);
   const [selectedEndpoints, setSelectedEndpoints] = useState<{
@@ -297,6 +312,13 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
         lastFetchedAtRef.current = Date.now();
         lastCompletedLocationRef.current = targetLocation;
         lastSuccessfulRadiusRef.current = radius;
+        if (res.currentConditions) {
+          syncWeatherFromSafetyIntelligence(
+            res.currentConditions,
+            targetLocation.lat,
+            targetLocation.lng,
+          );
+        }
         if (res.routes && res.routes.length > 0) {
           setActiveRouteId((prev) => (prev ? prev : res.routes[0].id));
         }
@@ -332,33 +354,56 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
         }
       }
     },
-    [timeFilter],
+    [timeFilter, syncWeatherFromSafetyIntelligence],
   );
+
+  // Sync external sharedLocation updates (e.g. from global header GPS button)
+  useEffect(() => {
+    const moved =
+      Math.abs(assessmentLocationRef.current.lat - sharedLocation.lat) > 0.001 ||
+      Math.abs(assessmentLocationRef.current.lng - sharedLocation.lng) > 0.001;
+    if (moved) {
+      const nextLoc: AssessmentLocation = {
+        name: sharedLocation.displayName,
+        lat: sharedLocation.lat,
+        lng: sharedLocation.lng,
+        district: sharedLocation.district,
+        city: sharedLocation.city,
+        state: sharedLocation.state,
+      };
+      if (sharedLocation.source === "gps") {
+        setDeviceGpsCoords({ lat: sharedLocation.lat, lng: sharedLocation.lng });
+      }
+      setAssessmentLocation(nextLoc);
+      void loadData(nextLoc, timeFilter, false);
+    }
+  }, [sharedLocation, loadData, timeFilter]);
 
   // Initial fetch using authoritative assessment location
   useEffect(() => {
     loadData(assessmentLocationRef.current, timeFilter, false);
   }, [loadData, timeFilter]);
 
-  // Real-time Refresh: Page Visibility and Bounded Interval Polling (60s) using authoritative location
+  // Real-time Refresh: Page Visibility and 5-minute Polling using authoritative location
   useEffect(() => {
+    const POLL_MS = 5 * 60 * 1000;
     // 1. Visibility listener: pause when tab hidden; immediate refresh on resume if stale
     const handleVisibilityChange = () => {
       const isVisible = !document.hidden;
       isPageVisibleRef.current = isVisible;
-      if (isVisible && Date.now() - lastFetchedAtRef.current > 60000) {
+      if (isVisible && Date.now() - lastFetchedAtRef.current > POLL_MS) {
         loadData(assessmentLocationRef.current, timeFilter, true);
       }
     };
 
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
-    // 2. 60-second polling interval while page is active using authoritative location
+    // 2. 5-minute polling interval while page is active using authoritative location
     const intervalId = setInterval(() => {
       if (isPageVisibleRef.current) {
         loadData(assessmentLocationRef.current, timeFilter, true);
       }
-    }, 60000);
+    }, POLL_MS);
 
     return () => {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
@@ -412,38 +457,21 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
     [reportedIncidents],
   );
 
-  // Handle browser geolocation detection
-  const handleDetectLocation = () => {
-    if (!navigator.geolocation) {
-      toast.error("Geolocation is not supported by your browser");
-      return;
-    }
-
-    toast.info("Requesting your device GPS location...");
-    navigator.geolocation.getCurrentPosition(
-      async (pos) => {
-        const coords = {
-          lat: pos.coords.latitude,
-          lng: pos.coords.longitude,
-        };
-        const gpsLocation: AssessmentLocation = {
-          name: "Current GPS Location",
-          lat: coords.lat,
-          lng: coords.lng,
-        };
-        setDeviceGpsCoords(coords);
-        setAssessmentLocation(gpsLocation);
-        toast.success(`Location detected: ${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}`);
-        await loadData(gpsLocation, timeFilter, false);
-      },
-      (geoError) => {
-        console.warn("Geolocation permission notice:", geoError.message);
-        toast.info(
-          "Location permission not granted or unavailable. Defaulting to Kolkata metropolitan corridor.",
-        );
-      },
-      { timeout: 8000, maximumAge: 60000, enableHighAccuracy: false },
-    );
+  // Handle browser geolocation detection via centralized LocationWeatherContext
+  const handleDetectLocation = async () => {
+    const detected = await detectGpsLocation();
+    if (!detected) return;
+    const gpsLocation: AssessmentLocation = {
+      name: detected.displayName,
+      lat: detected.lat,
+      lng: detected.lng,
+      city: detected.city,
+      district: detected.district,
+      state: detected.state,
+    };
+    setDeviceGpsCoords({ lat: detected.lat, lng: detected.lng });
+    setAssessmentLocation(gpsLocation);
+    await loadData(gpsLocation, timeFilter, false);
   };
 
   // Time filter switching handler with live server evaluation
@@ -621,6 +649,11 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
           lng: authoritativeJourney.origin.lng,
         };
         setAssessmentLocation(originLocation);
+        setManualLocation({
+          lat: originLocation.lat,
+          lng: originLocation.lng,
+          displayName: originLocation.name,
+        });
 
         // Trigger area evaluation and nearby insights for the origin locality
         loadData(originLocation, timeFilter, false);

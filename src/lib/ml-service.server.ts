@@ -289,18 +289,33 @@ export const getDatasetsCatalog = createServerFn({ method: "GET" }).handler(asyn
  * 4. Server Function: Trigger Model Retraining (Admin Only)
  */
 export const triggerModelRetraining = createServerFn({ method: "POST" }).handler(async () => {
-  const token = getCookie(COOKIE_NAME);
-  if (!token) throw new Error("Unauthorized");
-  const payload = await verifyJWT(token);
-  if (!payload) throw new Error("Unauthorized");
+  const { ADMIN_COOKIE_NAME, verifyAdminJWT } = await import("./auth.server.ts");
+  const { isAdminPortalRole } = await import("./admin-rbac.ts");
+  let userId: string | null = null;
+
+  const adminToken = getCookie(ADMIN_COOKIE_NAME);
+  if (adminToken) {
+    const adminPayload = await verifyAdminJWT(adminToken);
+    if (adminPayload?.userId) userId = adminPayload.userId;
+  }
+
+  if (!userId) {
+    const token = getCookie(COOKIE_NAME);
+    if (token) {
+      const payload = await verifyJWT(token);
+      if (payload?.userId) userId = payload.userId;
+    }
+  }
+
+  if (!userId) throw new Error("Unauthorized");
 
   const { db } = await import("./db");
   const user = await db.user.findUnique({
-    where: { id: payload.userId },
+    where: { id: userId },
     select: { role: true },
   });
 
-  if (user?.role !== "ADMIN") {
+  if (!user || !isAdminPortalRole(user.role)) {
     throw new Error("Forbidden: Administrator access required to train ML models.");
   }
 
@@ -310,7 +325,7 @@ export const triggerModelRetraining = createServerFn({ method: "POST" }).handler
       model_version: "v1.0.1-rf-ensemble",
       algorithm: "VotingClassifier (RandomForest + GradientBoosting)",
       status: "RUNNING",
-      trained_by_id: payload.userId,
+      trained_by_id: userId,
     },
   });
 
@@ -335,7 +350,7 @@ export const triggerModelRetraining = createServerFn({ method: "POST" }).handler
     // Record admin audit log
     await db.adminAuditLog.create({
       data: {
-        admin_user_id: payload.userId,
+        admin_user_id: userId,
         action: "MODEL_RETRAINED",
         target_type: "ML_MODEL",
         target_id: trainingRun.id,

@@ -91,7 +91,7 @@ export const getDashboardData = createServerFn({ method: "GET" }).handler(async 
   // Live environmental weather conditions for current/journey area
   let weatherData: any = null;
   try {
-    const lat = user.journeys[0]?.start_lat ?? 22.5726;
+    const lat = user.journeys[0]?.start_lat ?? 22.5735;
     const lng = user.journeys[0]?.start_lng ?? 88.4331;
     const { getLiveEnvironmentalConditions } = await import("./safety-weather");
     weatherData = await getLiveEnvironmentalConditions({ lat, lng });
@@ -830,4 +830,25 @@ export const scanNumberPlate = createServerFn({ method: "POST" })
         }
       }
     }
+  });
+
+// Centralized Weather Endpoint (Single Normalized Backend Weather Service)
+export const getCentralizedWeather = createServerFn({ method: "POST" })
+  .validator((data: unknown) => {
+    const payload = data && typeof data === "object" && "data" in data ? (data as any).data : data;
+    return z
+      .object({
+        lat: z.number().min(-90).max(90),
+        lng: z.number().min(-180).max(180),
+        forceRefresh: z.boolean().optional(),
+      })
+      .parse(payload);
+  })
+  .handler(async ({ data }) => {
+    const { getLiveEnvironmentalConditions } = await import("./safety-weather");
+    return getLiveEnvironmentalConditions({
+      lat: data.lat,
+      lng: data.lng,
+      forceRefresh: data.forceRefresh,
+    });
   });

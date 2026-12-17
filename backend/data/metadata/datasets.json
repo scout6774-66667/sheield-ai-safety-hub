@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-18T11:32:57.206835",
+  "updated_at": "2026-12-12T00:03:50.919144",
   "total_datasets": 2,
   "datasets": [
     {
@@ -19,7 +19,7 @@
         "baseline_safety_index"
       ],
       "is_training_eligible": false,
-      "last_scanned": "2026-11-18T11:32:57.201248"
+      "last_scanned": "2026-12-12T00:03:50.913056"
     },
     {
       "name": "contextual_commute_incidents.csv",
@@ -47,7 +47,7 @@
         "risk_category"
       ],
       "is_training_eligible": true,
-      "last_scanned": "2026-11-18T11:32:57.203875"
+      "last_scanned": "2026-12-12T00:03:50.915847"
     }
   ]
 }

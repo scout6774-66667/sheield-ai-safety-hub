@@ -224,6 +224,16 @@ export type MLPredictionLog = $Result.DefaultSelection<Prisma.$MLPredictionLogPa
  */
 export type AdminAuditLog = $Result.DefaultSelection<Prisma.$AdminAuditLogPayload>
 /**
+ * Model SystemConfig
+ * 
+ */
+export type SystemConfig = $Result.DefaultSelection<Prisma.$SystemConfigPayload>
+/**
+ * Model SecurityEvent
+ * 
+ */
+export type SecurityEvent = $Result.DefaultSelection<Prisma.$SecurityEventPayload>
+/**
  * Model SupportInquiry
  * 
  */
@@ -1041,6 +1051,26 @@ export class PrismaClient<
   get adminAuditLog(): Prisma.AdminAuditLogDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.systemConfig`: Exposes CRUD operations for the **SystemConfig** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SystemConfigs
+    * const systemConfigs = await prisma.systemConfig.findMany()
+    * ```
+    */
+  get systemConfig(): Prisma.SystemConfigDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.securityEvent`: Exposes CRUD operations for the **SecurityEvent** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SecurityEvents
+    * const securityEvents = await prisma.securityEvent.findMany()
+    * ```
+    */
+  get securityEvent(): Prisma.SecurityEventDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.supportInquiry`: Exposes CRUD operations for the **SupportInquiry** model.
     * Example usage:
     * ```ts
@@ -1552,6 +1582,8 @@ export namespace Prisma {
     MLTrainingRun: 'MLTrainingRun',
     MLPredictionLog: 'MLPredictionLog',
     AdminAuditLog: 'AdminAuditLog',
+    SystemConfig: 'SystemConfig',
+    SecurityEvent: 'SecurityEvent',
     SupportInquiry: 'SupportInquiry',
     NewsletterSubscriber: 'NewsletterSubscriber',
     NewsletterRateLimit: 'NewsletterRateLimit'
@@ -1573,7 +1605,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "communityReport" | "communityVerification" | "communityMembershipAuditLog" | "communityDispute" | "communityFlag" | "session" | "loginHistory" | "passwordReset" | "journey" | "journeyEvent" | "report" | "notification" | "userPreference" | "rideVerification" | "historicalCrimeRecord" | "safetyAssessmentSnapshot" | "communityMemberProfile" | "communityGroup" | "communityGroupMember" | "communityPost" | "communityPostAttachment" | "communityPendingMedia" | "communityPostComment" | "communityPostReaction" | "communityPostBookmark" | "communityFollow" | "communityChatMessage" | "communityChatReadState" | "communityBlock" | "communityContentReport" | "safetyNewsArticle" | "safetyNewsSyncState" | "safetyNewsBookmark" | "newsIncident" | "newsIncidentArticle" | "sosAlert" | "safetyFacility" | "datasetMetadata" | "mLTrainingRun" | "mLPredictionLog" | "adminAuditLog" | "supportInquiry" | "newsletterSubscriber" | "newsletterRateLimit"
+      modelProps: "user" | "communityReport" | "communityVerification" | "communityMembershipAuditLog" | "communityDispute" | "communityFlag" | "session" | "loginHistory" | "passwordReset" | "journey" | "journeyEvent" | "report" | "notification" | "userPreference" | "rideVerification" | "historicalCrimeRecord" | "safetyAssessmentSnapshot" | "communityMemberProfile" | "communityGroup" | "communityGroupMember" | "communityPost" | "communityPostAttachment" | "communityPendingMedia" | "communityPostComment" | "communityPostReaction" | "communityPostBookmark" | "communityFollow" | "communityChatMessage" | "communityChatReadState" | "communityBlock" | "communityContentReport" | "safetyNewsArticle" | "safetyNewsSyncState" | "safetyNewsBookmark" | "newsIncident" | "newsIncidentArticle" | "sosAlert" | "safetyFacility" | "datasetMetadata" | "mLTrainingRun" | "mLPredictionLog" | "adminAuditLog" | "systemConfig" | "securityEvent" | "supportInquiry" | "newsletterSubscriber" | "newsletterRateLimit"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4685,6 +4717,154 @@ export namespace Prisma {
           }
         }
       }
+      SystemConfig: {
+        payload: Prisma.$SystemConfigPayload<ExtArgs>
+        fields: Prisma.SystemConfigFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SystemConfigFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemConfigPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SystemConfigFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemConfigPayload>
+          }
+          findFirst: {
+            args: Prisma.SystemConfigFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemConfigPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SystemConfigFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemConfigPayload>
+          }
+          findMany: {
+            args: Prisma.SystemConfigFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemConfigPayload>[]
+          }
+          create: {
+            args: Prisma.SystemConfigCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemConfigPayload>
+          }
+          createMany: {
+            args: Prisma.SystemConfigCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SystemConfigCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemConfigPayload>[]
+          }
+          delete: {
+            args: Prisma.SystemConfigDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemConfigPayload>
+          }
+          update: {
+            args: Prisma.SystemConfigUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemConfigPayload>
+          }
+          deleteMany: {
+            args: Prisma.SystemConfigDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SystemConfigUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SystemConfigUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemConfigPayload>[]
+          }
+          upsert: {
+            args: Prisma.SystemConfigUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SystemConfigPayload>
+          }
+          aggregate: {
+            args: Prisma.SystemConfigAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSystemConfig>
+          }
+          groupBy: {
+            args: Prisma.SystemConfigGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SystemConfigGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SystemConfigCountArgs<ExtArgs>
+            result: $Utils.Optional<SystemConfigCountAggregateOutputType> | number
+          }
+        }
+      }
+      SecurityEvent: {
+        payload: Prisma.$SecurityEventPayload<ExtArgs>
+        fields: Prisma.SecurityEventFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SecurityEventFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SecurityEventFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload>
+          }
+          findFirst: {
+            args: Prisma.SecurityEventFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SecurityEventFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload>
+          }
+          findMany: {
+            args: Prisma.SecurityEventFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload>[]
+          }
+          create: {
+            args: Prisma.SecurityEventCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload>
+          }
+          createMany: {
+            args: Prisma.SecurityEventCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SecurityEventCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload>[]
+          }
+          delete: {
+            args: Prisma.SecurityEventDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload>
+          }
+          update: {
+            args: Prisma.SecurityEventUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload>
+          }
+          deleteMany: {
+            args: Prisma.SecurityEventDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SecurityEventUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SecurityEventUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload>[]
+          }
+          upsert: {
+            args: Prisma.SecurityEventUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload>
+          }
+          aggregate: {
+            args: Prisma.SecurityEventAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSecurityEvent>
+          }
+          groupBy: {
+            args: Prisma.SecurityEventGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SecurityEventGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SecurityEventCountArgs<ExtArgs>
+            result: $Utils.Optional<SecurityEventCountAggregateOutputType> | number
+          }
+        }
+      }
       SupportInquiry: {
         payload: Prisma.$SupportInquiryPayload<ExtArgs>
         fields: Prisma.SupportInquiryFieldRefs
@@ -5045,6 +5225,8 @@ export namespace Prisma {
     mLTrainingRun?: MLTrainingRunOmit
     mLPredictionLog?: MLPredictionLogOmit
     adminAuditLog?: AdminAuditLogOmit
+    systemConfig?: SystemConfigOmit
+    securityEvent?: SecurityEventOmit
     supportInquiry?: SupportInquiryOmit
     newsletterSubscriber?: NewsletterSubscriberOmit
     newsletterRateLimit?: NewsletterRateLimitOmit
@@ -5745,6 +5927,11 @@ export namespace Prisma {
     priv_profile_visibility: boolean | null
     membership: string | null
     role: string | null
+    is_verified: boolean | null
+    is_suspended: boolean | null
+    suspended_reason: string | null
+    suspended_at: Date | null
+    last_login_at: Date | null
     last_password_change: Date | null
   }
 
@@ -5787,6 +5974,11 @@ export namespace Prisma {
     priv_profile_visibility: boolean | null
     membership: string | null
     role: string | null
+    is_verified: boolean | null
+    is_suspended: boolean | null
+    suspended_reason: string | null
+    suspended_at: Date | null
+    last_login_at: Date | null
     last_password_change: Date | null
   }
 
@@ -5830,6 +6022,12 @@ export namespace Prisma {
     priv_profile_visibility: number
     membership: number
     role: number
+    is_verified: number
+    is_suspended: number
+    suspended_reason: number
+    suspended_at: number
+    last_login_at: number
+    admin_permissions: number
     last_password_change: number
     _all: number
   }
@@ -5882,6 +6080,11 @@ export namespace Prisma {
     priv_profile_visibility?: true
     membership?: true
     role?: true
+    is_verified?: true
+    is_suspended?: true
+    suspended_reason?: true
+    suspended_at?: true
+    last_login_at?: true
     last_password_change?: true
   }
 
@@ -5924,6 +6127,11 @@ export namespace Prisma {
     priv_profile_visibility?: true
     membership?: true
     role?: true
+    is_verified?: true
+    is_suspended?: true
+    suspended_reason?: true
+    suspended_at?: true
+    last_login_at?: true
     last_password_change?: true
   }
 
@@ -5967,6 +6175,12 @@ export namespace Prisma {
     priv_profile_visibility?: true
     membership?: true
     role?: true
+    is_verified?: true
+    is_suspended?: true
+    suspended_reason?: true
+    suspended_at?: true
+    last_login_at?: true
+    admin_permissions?: true
     last_password_change?: true
     _all?: true
   }
@@ -6097,6 +6311,12 @@ export namespace Prisma {
     priv_profile_visibility: boolean
     membership: string
     role: string
+    is_verified: boolean
+    is_suspended: boolean
+    suspended_reason: string | null
+    suspended_at: Date | null
+    last_login_at: Date | null
+    admin_permissions: JsonValue | null
     last_password_change: Date | null
     _count: UserCountAggregateOutputType | null
     _avg: UserAvgAggregateOutputType | null
@@ -6159,6 +6379,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: boolean
     role?: boolean
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: boolean
+    suspended_at?: boolean
+    last_login_at?: boolean
+    admin_permissions?: boolean
     last_password_change?: boolean
     login_histories?: boolean | User$login_historiesArgs<ExtArgs>
     journeys?: boolean | User$journeysArgs<ExtArgs>
@@ -6235,6 +6461,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: boolean
     role?: boolean
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: boolean
+    suspended_at?: boolean
+    last_login_at?: boolean
+    admin_permissions?: boolean
     last_password_change?: boolean
   }, ExtArgs["result"]["user"]>
 
@@ -6278,6 +6510,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: boolean
     role?: boolean
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: boolean
+    suspended_at?: boolean
+    last_login_at?: boolean
+    admin_permissions?: boolean
     last_password_change?: boolean
   }, ExtArgs["result"]["user"]>
 
@@ -6321,10 +6559,16 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: boolean
     role?: boolean
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: boolean
+    suspended_at?: boolean
+    last_login_at?: boolean
+    admin_permissions?: boolean
     last_password_change?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "firebase_uid" | "auth_provider" | "full_name" | "email" | "phone" | "password_hash" | "emergency_contact_name" | "emergency_contact_number" | "profile_image" | "safety_score" | "created_at" | "updated_at" | "username" | "dob" | "gender" | "address_location" | "address_city" | "address_state" | "address_country" | "address_pincode" | "emergency_contacts" | "medical_blood_group" | "medical_allergies" | "medical_conditions" | "medical_notes" | "notif_journey_alerts" | "notif_emergency_notifs" | "notif_community_updates" | "notif_email_notifications" | "notif_sms_alerts" | "notif_push_notifications" | "priv_location_sharing" | "priv_trusted_contacts" | "priv_journey_history" | "priv_anonymous_reports" | "priv_profile_visibility" | "membership" | "role" | "last_password_change", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "firebase_uid" | "auth_provider" | "full_name" | "email" | "phone" | "password_hash" | "emergency_contact_name" | "emergency_contact_number" | "profile_image" | "safety_score" | "created_at" | "updated_at" | "username" | "dob" | "gender" | "address_location" | "address_city" | "address_state" | "address_country" | "address_pincode" | "emergency_contacts" | "medical_blood_group" | "medical_allergies" | "medical_conditions" | "medical_notes" | "notif_journey_alerts" | "notif_emergency_notifs" | "notif_community_updates" | "notif_email_notifications" | "notif_sms_alerts" | "notif_push_notifications" | "priv_location_sharing" | "priv_trusted_contacts" | "priv_journey_history" | "priv_anonymous_reports" | "priv_profile_visibility" | "membership" | "role" | "is_verified" | "is_suspended" | "suspended_reason" | "suspended_at" | "last_login_at" | "admin_permissions" | "last_password_change", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     login_histories?: boolean | User$login_historiesArgs<ExtArgs>
     journeys?: boolean | User$journeysArgs<ExtArgs>
@@ -6439,6 +6683,12 @@ export namespace Prisma {
       priv_profile_visibility: boolean
       membership: string
       role: string
+      is_verified: boolean
+      is_suspended: boolean
+      suspended_reason: string | null
+      suspended_at: Date | null
+      last_login_at: Date | null
+      admin_permissions: Prisma.JsonValue | null
       last_password_change: Date | null
     }, ExtArgs["result"]["user"]>
     composites: {}
@@ -6934,6 +7184,12 @@ export namespace Prisma {
     readonly priv_profile_visibility: FieldRef<"User", 'Boolean'>
     readonly membership: FieldRef<"User", 'String'>
     readonly role: FieldRef<"User", 'String'>
+    readonly is_verified: FieldRef<"User", 'Boolean'>
+    readonly is_suspended: FieldRef<"User", 'Boolean'>
+    readonly suspended_reason: FieldRef<"User", 'String'>
+    readonly suspended_at: FieldRef<"User", 'DateTime'>
+    readonly last_login_at: FieldRef<"User", 'DateTime'>
+    readonly admin_permissions: FieldRef<"User", 'Json'>
     readonly last_password_change: FieldRef<"User", 'DateTime'>
   }
     
@@ -8139,6 +8395,10 @@ export namespace Prisma {
     verification_count: number | null
     dispute_count: number | null
     evidence_url: string | null
+    assigned_reviewer_id: string | null
+    moderation_notes: string | null
+    clarification_request: string | null
+    is_flagged_spam: boolean | null
     created_at: Date | null
     updated_at: Date | null
     resolved_at: Date | null
@@ -8158,6 +8418,10 @@ export namespace Prisma {
     verification_count: number | null
     dispute_count: number | null
     evidence_url: string | null
+    assigned_reviewer_id: string | null
+    moderation_notes: string | null
+    clarification_request: string | null
+    is_flagged_spam: boolean | null
     created_at: Date | null
     updated_at: Date | null
     resolved_at: Date | null
@@ -8177,6 +8441,11 @@ export namespace Prisma {
     verification_count: number
     dispute_count: number
     evidence_url: number
+    assigned_reviewer_id: number
+    moderation_notes: number
+    moderation_history: number
+    clarification_request: number
+    is_flagged_spam: number
     created_at: number
     updated_at: number
     resolved_at: number
@@ -8212,6 +8481,10 @@ export namespace Prisma {
     verification_count?: true
     dispute_count?: true
     evidence_url?: true
+    assigned_reviewer_id?: true
+    moderation_notes?: true
+    clarification_request?: true
+    is_flagged_spam?: true
     created_at?: true
     updated_at?: true
     resolved_at?: true
@@ -8231,6 +8504,10 @@ export namespace Prisma {
     verification_count?: true
     dispute_count?: true
     evidence_url?: true
+    assigned_reviewer_id?: true
+    moderation_notes?: true
+    clarification_request?: true
+    is_flagged_spam?: true
     created_at?: true
     updated_at?: true
     resolved_at?: true
@@ -8250,6 +8527,11 @@ export namespace Prisma {
     verification_count?: true
     dispute_count?: true
     evidence_url?: true
+    assigned_reviewer_id?: true
+    moderation_notes?: true
+    moderation_history?: true
+    clarification_request?: true
+    is_flagged_spam?: true
     created_at?: true
     updated_at?: true
     resolved_at?: true
@@ -8356,6 +8638,11 @@ export namespace Prisma {
     verification_count: number
     dispute_count: number
     evidence_url: string | null
+    assigned_reviewer_id: string | null
+    moderation_notes: string | null
+    moderation_history: JsonValue | null
+    clarification_request: string | null
+    is_flagged_spam: boolean
     created_at: Date
     updated_at: Date
     resolved_at: Date | null
@@ -8394,6 +8681,11 @@ export namespace Prisma {
     verification_count?: boolean
     dispute_count?: boolean
     evidence_url?: boolean
+    assigned_reviewer_id?: boolean
+    moderation_notes?: boolean
+    moderation_history?: boolean
+    clarification_request?: boolean
+    is_flagged_spam?: boolean
     created_at?: boolean
     updated_at?: boolean
     resolved_at?: boolean
@@ -8418,6 +8710,11 @@ export namespace Prisma {
     verification_count?: boolean
     dispute_count?: boolean
     evidence_url?: boolean
+    assigned_reviewer_id?: boolean
+    moderation_notes?: boolean
+    moderation_history?: boolean
+    clarification_request?: boolean
+    is_flagged_spam?: boolean
     created_at?: boolean
     updated_at?: boolean
     resolved_at?: boolean
@@ -8438,6 +8735,11 @@ export namespace Prisma {
     verification_count?: boolean
     dispute_count?: boolean
     evidence_url?: boolean
+    assigned_reviewer_id?: boolean
+    moderation_notes?: boolean
+    moderation_history?: boolean
+    clarification_request?: boolean
+    is_flagged_spam?: boolean
     created_at?: boolean
     updated_at?: boolean
     resolved_at?: boolean
@@ -8458,12 +8760,17 @@ export namespace Prisma {
     verification_count?: boolean
     dispute_count?: boolean
     evidence_url?: boolean
+    assigned_reviewer_id?: boolean
+    moderation_notes?: boolean
+    moderation_history?: boolean
+    clarification_request?: boolean
+    is_flagged_spam?: boolean
     created_at?: boolean
     updated_at?: boolean
     resolved_at?: boolean
   }
 
-  export type CommunityReportOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "user_id" | "category" | "title" | "description" | "location_name" | "latitude" | "longitude" | "status" | "severity" | "verification_count" | "dispute_count" | "evidence_url" | "created_at" | "updated_at" | "resolved_at", ExtArgs["result"]["communityReport"]>
+  export type CommunityReportOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "user_id" | "category" | "title" | "description" | "location_name" | "latitude" | "longitude" | "status" | "severity" | "verification_count" | "dispute_count" | "evidence_url" | "assigned_reviewer_id" | "moderation_notes" | "moderation_history" | "clarification_request" | "is_flagged_spam" | "created_at" | "updated_at" | "resolved_at", ExtArgs["result"]["communityReport"]>
   export type CommunityReportInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
     verifications?: boolean | CommunityReport$verificationsArgs<ExtArgs>
@@ -8500,6 +8807,11 @@ export namespace Prisma {
       verification_count: number
       dispute_count: number
       evidence_url: string | null
+      assigned_reviewer_id: string | null
+      moderation_notes: string | null
+      moderation_history: Prisma.JsonValue | null
+      clarification_request: string | null
+      is_flagged_spam: boolean
       created_at: Date
       updated_at: Date
       resolved_at: Date | null
@@ -8943,6 +9255,11 @@ export namespace Prisma {
     readonly verification_count: FieldRef<"CommunityReport", 'Int'>
     readonly dispute_count: FieldRef<"CommunityReport", 'Int'>
     readonly evidence_url: FieldRef<"CommunityReport", 'String'>
+    readonly assigned_reviewer_id: FieldRef<"CommunityReport", 'String'>
+    readonly moderation_notes: FieldRef<"CommunityReport", 'String'>
+    readonly moderation_history: FieldRef<"CommunityReport", 'Json'>
+    readonly clarification_request: FieldRef<"CommunityReport", 'String'>
+    readonly is_flagged_spam: FieldRef<"CommunityReport", 'Boolean'>
     readonly created_at: FieldRef<"CommunityReport", 'DateTime'>
     readonly updated_at: FieldRef<"CommunityReport", 'DateTime'>
     readonly resolved_at: FieldRef<"CommunityReport", 'DateTime'>
@@ -48112,6 +48429,11 @@ export namespace Prisma {
     location_address: string | null
     sms_dispatched_count: number | null
     delivery_status: string | null
+    response_status: string | null
+    assigned_operator_id: string | null
+    acknowledged_at: Date | null
+    resolved_by_id: string | null
+    resolution_notes: string | null
     cancellation_reason: string | null
     escalation_tier: number | null
     resolved_at: Date | null
@@ -48129,6 +48451,11 @@ export namespace Prisma {
     location_address: string | null
     sms_dispatched_count: number | null
     delivery_status: string | null
+    response_status: string | null
+    assigned_operator_id: string | null
+    acknowledged_at: Date | null
+    resolved_by_id: string | null
+    resolution_notes: string | null
     cancellation_reason: string | null
     escalation_tier: number | null
     resolved_at: Date | null
@@ -48147,6 +48474,13 @@ export namespace Prisma {
     sms_dispatched_count: number
     contacts_notified: number
     delivery_status: number
+    response_status: number
+    assigned_operator_id: number
+    operator_notes: number
+    escalation_history: number
+    acknowledged_at: number
+    resolved_by_id: number
+    resolution_notes: number
     cancellation_reason: number
     escalation_tier: number
     resolved_at: number
@@ -48180,6 +48514,11 @@ export namespace Prisma {
     location_address?: true
     sms_dispatched_count?: true
     delivery_status?: true
+    response_status?: true
+    assigned_operator_id?: true
+    acknowledged_at?: true
+    resolved_by_id?: true
+    resolution_notes?: true
     cancellation_reason?: true
     escalation_tier?: true
     resolved_at?: true
@@ -48197,6 +48536,11 @@ export namespace Prisma {
     location_address?: true
     sms_dispatched_count?: true
     delivery_status?: true
+    response_status?: true
+    assigned_operator_id?: true
+    acknowledged_at?: true
+    resolved_by_id?: true
+    resolution_notes?: true
     cancellation_reason?: true
     escalation_tier?: true
     resolved_at?: true
@@ -48215,6 +48559,13 @@ export namespace Prisma {
     sms_dispatched_count?: true
     contacts_notified?: true
     delivery_status?: true
+    response_status?: true
+    assigned_operator_id?: true
+    operator_notes?: true
+    escalation_history?: true
+    acknowledged_at?: true
+    resolved_by_id?: true
+    resolution_notes?: true
     cancellation_reason?: true
     escalation_tier?: true
     resolved_at?: true
@@ -48320,6 +48671,13 @@ export namespace Prisma {
     sms_dispatched_count: number
     contacts_notified: JsonValue | null
     delivery_status: string
+    response_status: string
+    assigned_operator_id: string | null
+    operator_notes: JsonValue | null
+    escalation_history: JsonValue | null
+    acknowledged_at: Date | null
+    resolved_by_id: string | null
+    resolution_notes: string | null
     cancellation_reason: string | null
     escalation_tier: number
     resolved_at: Date | null
@@ -48357,6 +48715,13 @@ export namespace Prisma {
     sms_dispatched_count?: boolean
     contacts_notified?: boolean
     delivery_status?: boolean
+    response_status?: boolean
+    assigned_operator_id?: boolean
+    operator_notes?: boolean
+    escalation_history?: boolean
+    acknowledged_at?: boolean
+    resolved_by_id?: boolean
+    resolution_notes?: boolean
     cancellation_reason?: boolean
     escalation_tier?: boolean
     resolved_at?: boolean
@@ -48376,6 +48741,13 @@ export namespace Prisma {
     sms_dispatched_count?: boolean
     contacts_notified?: boolean
     delivery_status?: boolean
+    response_status?: boolean
+    assigned_operator_id?: boolean
+    operator_notes?: boolean
+    escalation_history?: boolean
+    acknowledged_at?: boolean
+    resolved_by_id?: boolean
+    resolution_notes?: boolean
     cancellation_reason?: boolean
     escalation_tier?: boolean
     resolved_at?: boolean
@@ -48395,6 +48767,13 @@ export namespace Prisma {
     sms_dispatched_count?: boolean
     contacts_notified?: boolean
     delivery_status?: boolean
+    response_status?: boolean
+    assigned_operator_id?: boolean
+    operator_notes?: boolean
+    escalation_history?: boolean
+    acknowledged_at?: boolean
+    resolved_by_id?: boolean
+    resolution_notes?: boolean
     cancellation_reason?: boolean
     escalation_tier?: boolean
     resolved_at?: boolean
@@ -48414,6 +48793,13 @@ export namespace Prisma {
     sms_dispatched_count?: boolean
     contacts_notified?: boolean
     delivery_status?: boolean
+    response_status?: boolean
+    assigned_operator_id?: boolean
+    operator_notes?: boolean
+    escalation_history?: boolean
+    acknowledged_at?: boolean
+    resolved_by_id?: boolean
+    resolution_notes?: boolean
     cancellation_reason?: boolean
     escalation_tier?: boolean
     resolved_at?: boolean
@@ -48421,7 +48807,7 @@ export namespace Prisma {
     updated_at?: boolean
   }
 
-  export type SosAlertOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "user_id" | "status" | "trigger_type" | "latitude" | "longitude" | "location_address" | "sms_dispatched_count" | "contacts_notified" | "delivery_status" | "cancellation_reason" | "escalation_tier" | "resolved_at" | "created_at" | "updated_at", ExtArgs["result"]["sosAlert"]>
+  export type SosAlertOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "user_id" | "status" | "trigger_type" | "latitude" | "longitude" | "location_address" | "sms_dispatched_count" | "contacts_notified" | "delivery_status" | "response_status" | "assigned_operator_id" | "operator_notes" | "escalation_history" | "acknowledged_at" | "resolved_by_id" | "resolution_notes" | "cancellation_reason" | "escalation_tier" | "resolved_at" | "created_at" | "updated_at", ExtArgs["result"]["sosAlert"]>
   export type SosAlertInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
   }
@@ -48448,6 +48834,13 @@ export namespace Prisma {
       sms_dispatched_count: number
       contacts_notified: Prisma.JsonValue | null
       delivery_status: string
+      response_status: string
+      assigned_operator_id: string | null
+      operator_notes: Prisma.JsonValue | null
+      escalation_history: Prisma.JsonValue | null
+      acknowledged_at: Date | null
+      resolved_by_id: string | null
+      resolution_notes: string | null
       cancellation_reason: string | null
       escalation_tier: number
       resolved_at: Date | null
@@ -48887,6 +49280,13 @@ export namespace Prisma {
     readonly sms_dispatched_count: FieldRef<"SosAlert", 'Int'>
     readonly contacts_notified: FieldRef<"SosAlert", 'Json'>
     readonly delivery_status: FieldRef<"SosAlert", 'String'>
+    readonly response_status: FieldRef<"SosAlert", 'String'>
+    readonly assigned_operator_id: FieldRef<"SosAlert", 'String'>
+    readonly operator_notes: FieldRef<"SosAlert", 'Json'>
+    readonly escalation_history: FieldRef<"SosAlert", 'Json'>
+    readonly acknowledged_at: FieldRef<"SosAlert", 'DateTime'>
+    readonly resolved_by_id: FieldRef<"SosAlert", 'String'>
+    readonly resolution_notes: FieldRef<"SosAlert", 'String'>
     readonly cancellation_reason: FieldRef<"SosAlert", 'String'>
     readonly escalation_tier: FieldRef<"SosAlert", 'Int'>
     readonly resolved_at: FieldRef<"SosAlert", 'DateTime'>
@@ -53851,9 +54251,11 @@ export namespace Prisma {
   export type AdminAuditLogMinAggregateOutputType = {
     id: string | null
     admin_user_id: string | null
+    actor_role: string | null
     action: string | null
     target_type: string | null
     target_id: string | null
+    outcome: string | null
     ip_address: string | null
     created_at: Date | null
   }
@@ -53861,9 +54263,11 @@ export namespace Prisma {
   export type AdminAuditLogMaxAggregateOutputType = {
     id: string | null
     admin_user_id: string | null
+    actor_role: string | null
     action: string | null
     target_type: string | null
     target_id: string | null
+    outcome: string | null
     ip_address: string | null
     created_at: Date | null
   }
@@ -53871,9 +54275,11 @@ export namespace Prisma {
   export type AdminAuditLogCountAggregateOutputType = {
     id: number
     admin_user_id: number
+    actor_role: number
     action: number
     target_type: number
     target_id: number
+    outcome: number
     details_json: number
     ip_address: number
     created_at: number
@@ -53884,9 +54290,11 @@ export namespace Prisma {
   export type AdminAuditLogMinAggregateInputType = {
     id?: true
     admin_user_id?: true
+    actor_role?: true
     action?: true
     target_type?: true
     target_id?: true
+    outcome?: true
     ip_address?: true
     created_at?: true
   }
@@ -53894,9 +54302,11 @@ export namespace Prisma {
   export type AdminAuditLogMaxAggregateInputType = {
     id?: true
     admin_user_id?: true
+    actor_role?: true
     action?: true
     target_type?: true
     target_id?: true
+    outcome?: true
     ip_address?: true
     created_at?: true
   }
@@ -53904,9 +54314,11 @@ export namespace Prisma {
   export type AdminAuditLogCountAggregateInputType = {
     id?: true
     admin_user_id?: true
+    actor_role?: true
     action?: true
     target_type?: true
     target_id?: true
+    outcome?: true
     details_json?: true
     ip_address?: true
     created_at?: true
@@ -53988,9 +54400,11 @@ export namespace Prisma {
   export type AdminAuditLogGroupByOutputType = {
     id: string
     admin_user_id: string
+    actor_role: string | null
     action: string
     target_type: string
     target_id: string | null
+    outcome: string
     details_json: JsonValue | null
     ip_address: string | null
     created_at: Date
@@ -54016,9 +54430,11 @@ export namespace Prisma {
   export type AdminAuditLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     admin_user_id?: boolean
+    actor_role?: boolean
     action?: boolean
     target_type?: boolean
     target_id?: boolean
+    outcome?: boolean
     details_json?: boolean
     ip_address?: boolean
     created_at?: boolean
@@ -54028,9 +54444,11 @@ export namespace Prisma {
   export type AdminAuditLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     admin_user_id?: boolean
+    actor_role?: boolean
     action?: boolean
     target_type?: boolean
     target_id?: boolean
+    outcome?: boolean
     details_json?: boolean
     ip_address?: boolean
     created_at?: boolean
@@ -54040,9 +54458,11 @@ export namespace Prisma {
   export type AdminAuditLogSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     admin_user_id?: boolean
+    actor_role?: boolean
     action?: boolean
     target_type?: boolean
     target_id?: boolean
+    outcome?: boolean
     details_json?: boolean
     ip_address?: boolean
     created_at?: boolean
@@ -54052,15 +54472,17 @@ export namespace Prisma {
   export type AdminAuditLogSelectScalar = {
     id?: boolean
     admin_user_id?: boolean
+    actor_role?: boolean
     action?: boolean
     target_type?: boolean
     target_id?: boolean
+    outcome?: boolean
     details_json?: boolean
     ip_address?: boolean
     created_at?: boolean
   }
 
-  export type AdminAuditLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "admin_user_id" | "action" | "target_type" | "target_id" | "details_json" | "ip_address" | "created_at", ExtArgs["result"]["adminAuditLog"]>
+  export type AdminAuditLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "admin_user_id" | "actor_role" | "action" | "target_type" | "target_id" | "outcome" | "details_json" | "ip_address" | "created_at", ExtArgs["result"]["adminAuditLog"]>
   export type AdminAuditLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     admin_user?: boolean | UserDefaultArgs<ExtArgs>
   }
@@ -54079,9 +54501,11 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: string
       admin_user_id: string
+      actor_role: string | null
       action: string
       target_type: string
       target_id: string | null
+      outcome: string
       details_json: Prisma.JsonValue | null
       ip_address: string | null
       created_at: Date
@@ -54511,9 +54935,11 @@ export namespace Prisma {
   interface AdminAuditLogFieldRefs {
     readonly id: FieldRef<"AdminAuditLog", 'String'>
     readonly admin_user_id: FieldRef<"AdminAuditLog", 'String'>
+    readonly actor_role: FieldRef<"AdminAuditLog", 'String'>
     readonly action: FieldRef<"AdminAuditLog", 'String'>
     readonly target_type: FieldRef<"AdminAuditLog", 'String'>
     readonly target_id: FieldRef<"AdminAuditLog", 'String'>
+    readonly outcome: FieldRef<"AdminAuditLog", 'String'>
     readonly details_json: FieldRef<"AdminAuditLog", 'Json'>
     readonly ip_address: FieldRef<"AdminAuditLog", 'String'>
     readonly created_at: FieldRef<"AdminAuditLog", 'DateTime'>
@@ -54928,6 +55354,2105 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: AdminAuditLogInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SystemConfig
+   */
+
+  export type AggregateSystemConfig = {
+    _count: SystemConfigCountAggregateOutputType | null
+    _min: SystemConfigMinAggregateOutputType | null
+    _max: SystemConfigMaxAggregateOutputType | null
+  }
+
+  export type SystemConfigMinAggregateOutputType = {
+    id: string | null
+    key: string | null
+    category: string | null
+    is_sensitive: boolean | null
+    description: string | null
+    updated_by_id: string | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type SystemConfigMaxAggregateOutputType = {
+    id: string | null
+    key: string | null
+    category: string | null
+    is_sensitive: boolean | null
+    description: string | null
+    updated_by_id: string | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type SystemConfigCountAggregateOutputType = {
+    id: number
+    key: number
+    category: number
+    value_json: number
+    is_sensitive: number
+    description: number
+    updated_by_id: number
+    created_at: number
+    updated_at: number
+    _all: number
+  }
+
+
+  export type SystemConfigMinAggregateInputType = {
+    id?: true
+    key?: true
+    category?: true
+    is_sensitive?: true
+    description?: true
+    updated_by_id?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type SystemConfigMaxAggregateInputType = {
+    id?: true
+    key?: true
+    category?: true
+    is_sensitive?: true
+    description?: true
+    updated_by_id?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type SystemConfigCountAggregateInputType = {
+    id?: true
+    key?: true
+    category?: true
+    value_json?: true
+    is_sensitive?: true
+    description?: true
+    updated_by_id?: true
+    created_at?: true
+    updated_at?: true
+    _all?: true
+  }
+
+  export type SystemConfigAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SystemConfig to aggregate.
+     */
+    where?: SystemConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemConfigs to fetch.
+     */
+    orderBy?: SystemConfigOrderByWithRelationInput | SystemConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SystemConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SystemConfigs
+    **/
+    _count?: true | SystemConfigCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SystemConfigMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SystemConfigMaxAggregateInputType
+  }
+
+  export type GetSystemConfigAggregateType<T extends SystemConfigAggregateArgs> = {
+        [P in keyof T & keyof AggregateSystemConfig]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSystemConfig[P]>
+      : GetScalarType<T[P], AggregateSystemConfig[P]>
+  }
+
+
+
+
+  export type SystemConfigGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SystemConfigWhereInput
+    orderBy?: SystemConfigOrderByWithAggregationInput | SystemConfigOrderByWithAggregationInput[]
+    by: SystemConfigScalarFieldEnum[] | SystemConfigScalarFieldEnum
+    having?: SystemConfigScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SystemConfigCountAggregateInputType | true
+    _min?: SystemConfigMinAggregateInputType
+    _max?: SystemConfigMaxAggregateInputType
+  }
+
+  export type SystemConfigGroupByOutputType = {
+    id: string
+    key: string
+    category: string
+    value_json: JsonValue
+    is_sensitive: boolean
+    description: string | null
+    updated_by_id: string | null
+    created_at: Date
+    updated_at: Date
+    _count: SystemConfigCountAggregateOutputType | null
+    _min: SystemConfigMinAggregateOutputType | null
+    _max: SystemConfigMaxAggregateOutputType | null
+  }
+
+  type GetSystemConfigGroupByPayload<T extends SystemConfigGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SystemConfigGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SystemConfigGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SystemConfigGroupByOutputType[P]>
+            : GetScalarType<T[P], SystemConfigGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SystemConfigSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    key?: boolean
+    category?: boolean
+    value_json?: boolean
+    is_sensitive?: boolean
+    description?: boolean
+    updated_by_id?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+  }, ExtArgs["result"]["systemConfig"]>
+
+  export type SystemConfigSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    key?: boolean
+    category?: boolean
+    value_json?: boolean
+    is_sensitive?: boolean
+    description?: boolean
+    updated_by_id?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+  }, ExtArgs["result"]["systemConfig"]>
+
+  export type SystemConfigSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    key?: boolean
+    category?: boolean
+    value_json?: boolean
+    is_sensitive?: boolean
+    description?: boolean
+    updated_by_id?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+  }, ExtArgs["result"]["systemConfig"]>
+
+  export type SystemConfigSelectScalar = {
+    id?: boolean
+    key?: boolean
+    category?: boolean
+    value_json?: boolean
+    is_sensitive?: boolean
+    description?: boolean
+    updated_by_id?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+  }
+
+  export type SystemConfigOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "key" | "category" | "value_json" | "is_sensitive" | "description" | "updated_by_id" | "created_at" | "updated_at", ExtArgs["result"]["systemConfig"]>
+
+  export type $SystemConfigPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SystemConfig"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      key: string
+      category: string
+      value_json: Prisma.JsonValue
+      is_sensitive: boolean
+      description: string | null
+      updated_by_id: string | null
+      created_at: Date
+      updated_at: Date
+    }, ExtArgs["result"]["systemConfig"]>
+    composites: {}
+  }
+
+  type SystemConfigGetPayload<S extends boolean | null | undefined | SystemConfigDefaultArgs> = $Result.GetResult<Prisma.$SystemConfigPayload, S>
+
+  type SystemConfigCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SystemConfigFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SystemConfigCountAggregateInputType | true
+    }
+
+  export interface SystemConfigDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SystemConfig'], meta: { name: 'SystemConfig' } }
+    /**
+     * Find zero or one SystemConfig that matches the filter.
+     * @param {SystemConfigFindUniqueArgs} args - Arguments to find a SystemConfig
+     * @example
+     * // Get one SystemConfig
+     * const systemConfig = await prisma.systemConfig.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SystemConfigFindUniqueArgs>(args: SelectSubset<T, SystemConfigFindUniqueArgs<ExtArgs>>): Prisma__SystemConfigClient<$Result.GetResult<Prisma.$SystemConfigPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SystemConfig that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SystemConfigFindUniqueOrThrowArgs} args - Arguments to find a SystemConfig
+     * @example
+     * // Get one SystemConfig
+     * const systemConfig = await prisma.systemConfig.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SystemConfigFindUniqueOrThrowArgs>(args: SelectSubset<T, SystemConfigFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SystemConfigClient<$Result.GetResult<Prisma.$SystemConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SystemConfig that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemConfigFindFirstArgs} args - Arguments to find a SystemConfig
+     * @example
+     * // Get one SystemConfig
+     * const systemConfig = await prisma.systemConfig.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SystemConfigFindFirstArgs>(args?: SelectSubset<T, SystemConfigFindFirstArgs<ExtArgs>>): Prisma__SystemConfigClient<$Result.GetResult<Prisma.$SystemConfigPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SystemConfig that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemConfigFindFirstOrThrowArgs} args - Arguments to find a SystemConfig
+     * @example
+     * // Get one SystemConfig
+     * const systemConfig = await prisma.systemConfig.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SystemConfigFindFirstOrThrowArgs>(args?: SelectSubset<T, SystemConfigFindFirstOrThrowArgs<ExtArgs>>): Prisma__SystemConfigClient<$Result.GetResult<Prisma.$SystemConfigPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SystemConfigs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemConfigFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SystemConfigs
+     * const systemConfigs = await prisma.systemConfig.findMany()
+     * 
+     * // Get first 10 SystemConfigs
+     * const systemConfigs = await prisma.systemConfig.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const systemConfigWithIdOnly = await prisma.systemConfig.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SystemConfigFindManyArgs>(args?: SelectSubset<T, SystemConfigFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemConfigPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SystemConfig.
+     * @param {SystemConfigCreateArgs} args - Arguments to create a SystemConfig.
+     * @example
+     * // Create one SystemConfig
+     * const SystemConfig = await prisma.systemConfig.create({
+     *   data: {
+     *     // ... data to create a SystemConfig
+     *   }
+     * })
+     * 
+     */
+    create<T extends SystemConfigCreateArgs>(args: SelectSubset<T, SystemConfigCreateArgs<ExtArgs>>): Prisma__SystemConfigClient<$Result.GetResult<Prisma.$SystemConfigPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SystemConfigs.
+     * @param {SystemConfigCreateManyArgs} args - Arguments to create many SystemConfigs.
+     * @example
+     * // Create many SystemConfigs
+     * const systemConfig = await prisma.systemConfig.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SystemConfigCreateManyArgs>(args?: SelectSubset<T, SystemConfigCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SystemConfigs and returns the data saved in the database.
+     * @param {SystemConfigCreateManyAndReturnArgs} args - Arguments to create many SystemConfigs.
+     * @example
+     * // Create many SystemConfigs
+     * const systemConfig = await prisma.systemConfig.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SystemConfigs and only return the `id`
+     * const systemConfigWithIdOnly = await prisma.systemConfig.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SystemConfigCreateManyAndReturnArgs>(args?: SelectSubset<T, SystemConfigCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemConfigPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SystemConfig.
+     * @param {SystemConfigDeleteArgs} args - Arguments to delete one SystemConfig.
+     * @example
+     * // Delete one SystemConfig
+     * const SystemConfig = await prisma.systemConfig.delete({
+     *   where: {
+     *     // ... filter to delete one SystemConfig
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SystemConfigDeleteArgs>(args: SelectSubset<T, SystemConfigDeleteArgs<ExtArgs>>): Prisma__SystemConfigClient<$Result.GetResult<Prisma.$SystemConfigPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SystemConfig.
+     * @param {SystemConfigUpdateArgs} args - Arguments to update one SystemConfig.
+     * @example
+     * // Update one SystemConfig
+     * const systemConfig = await prisma.systemConfig.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SystemConfigUpdateArgs>(args: SelectSubset<T, SystemConfigUpdateArgs<ExtArgs>>): Prisma__SystemConfigClient<$Result.GetResult<Prisma.$SystemConfigPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SystemConfigs.
+     * @param {SystemConfigDeleteManyArgs} args - Arguments to filter SystemConfigs to delete.
+     * @example
+     * // Delete a few SystemConfigs
+     * const { count } = await prisma.systemConfig.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SystemConfigDeleteManyArgs>(args?: SelectSubset<T, SystemConfigDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SystemConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemConfigUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SystemConfigs
+     * const systemConfig = await prisma.systemConfig.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SystemConfigUpdateManyArgs>(args: SelectSubset<T, SystemConfigUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SystemConfigs and returns the data updated in the database.
+     * @param {SystemConfigUpdateManyAndReturnArgs} args - Arguments to update many SystemConfigs.
+     * @example
+     * // Update many SystemConfigs
+     * const systemConfig = await prisma.systemConfig.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SystemConfigs and only return the `id`
+     * const systemConfigWithIdOnly = await prisma.systemConfig.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SystemConfigUpdateManyAndReturnArgs>(args: SelectSubset<T, SystemConfigUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemConfigPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SystemConfig.
+     * @param {SystemConfigUpsertArgs} args - Arguments to update or create a SystemConfig.
+     * @example
+     * // Update or create a SystemConfig
+     * const systemConfig = await prisma.systemConfig.upsert({
+     *   create: {
+     *     // ... data to create a SystemConfig
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SystemConfig we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SystemConfigUpsertArgs>(args: SelectSubset<T, SystemConfigUpsertArgs<ExtArgs>>): Prisma__SystemConfigClient<$Result.GetResult<Prisma.$SystemConfigPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SystemConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemConfigCountArgs} args - Arguments to filter SystemConfigs to count.
+     * @example
+     * // Count the number of SystemConfigs
+     * const count = await prisma.systemConfig.count({
+     *   where: {
+     *     // ... the filter for the SystemConfigs we want to count
+     *   }
+     * })
+    **/
+    count<T extends SystemConfigCountArgs>(
+      args?: Subset<T, SystemConfigCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SystemConfigCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SystemConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemConfigAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SystemConfigAggregateArgs>(args: Subset<T, SystemConfigAggregateArgs>): Prisma.PrismaPromise<GetSystemConfigAggregateType<T>>
+
+    /**
+     * Group by SystemConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SystemConfigGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SystemConfigGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SystemConfigGroupByArgs['orderBy'] }
+        : { orderBy?: SystemConfigGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SystemConfigGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSystemConfigGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SystemConfig model
+   */
+  readonly fields: SystemConfigFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SystemConfig.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SystemConfigClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SystemConfig model
+   */
+  interface SystemConfigFieldRefs {
+    readonly id: FieldRef<"SystemConfig", 'String'>
+    readonly key: FieldRef<"SystemConfig", 'String'>
+    readonly category: FieldRef<"SystemConfig", 'String'>
+    readonly value_json: FieldRef<"SystemConfig", 'Json'>
+    readonly is_sensitive: FieldRef<"SystemConfig", 'Boolean'>
+    readonly description: FieldRef<"SystemConfig", 'String'>
+    readonly updated_by_id: FieldRef<"SystemConfig", 'String'>
+    readonly created_at: FieldRef<"SystemConfig", 'DateTime'>
+    readonly updated_at: FieldRef<"SystemConfig", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SystemConfig findUnique
+   */
+  export type SystemConfigFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemConfig
+     */
+    select?: SystemConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemConfig
+     */
+    omit?: SystemConfigOmit<ExtArgs> | null
+    /**
+     * Filter, which SystemConfig to fetch.
+     */
+    where: SystemConfigWhereUniqueInput
+  }
+
+  /**
+   * SystemConfig findUniqueOrThrow
+   */
+  export type SystemConfigFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemConfig
+     */
+    select?: SystemConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemConfig
+     */
+    omit?: SystemConfigOmit<ExtArgs> | null
+    /**
+     * Filter, which SystemConfig to fetch.
+     */
+    where: SystemConfigWhereUniqueInput
+  }
+
+  /**
+   * SystemConfig findFirst
+   */
+  export type SystemConfigFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemConfig
+     */
+    select?: SystemConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemConfig
+     */
+    omit?: SystemConfigOmit<ExtArgs> | null
+    /**
+     * Filter, which SystemConfig to fetch.
+     */
+    where?: SystemConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemConfigs to fetch.
+     */
+    orderBy?: SystemConfigOrderByWithRelationInput | SystemConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SystemConfigs.
+     */
+    cursor?: SystemConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SystemConfigs.
+     */
+    distinct?: SystemConfigScalarFieldEnum | SystemConfigScalarFieldEnum[]
+  }
+
+  /**
+   * SystemConfig findFirstOrThrow
+   */
+  export type SystemConfigFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemConfig
+     */
+    select?: SystemConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemConfig
+     */
+    omit?: SystemConfigOmit<ExtArgs> | null
+    /**
+     * Filter, which SystemConfig to fetch.
+     */
+    where?: SystemConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemConfigs to fetch.
+     */
+    orderBy?: SystemConfigOrderByWithRelationInput | SystemConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SystemConfigs.
+     */
+    cursor?: SystemConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SystemConfigs.
+     */
+    distinct?: SystemConfigScalarFieldEnum | SystemConfigScalarFieldEnum[]
+  }
+
+  /**
+   * SystemConfig findMany
+   */
+  export type SystemConfigFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemConfig
+     */
+    select?: SystemConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemConfig
+     */
+    omit?: SystemConfigOmit<ExtArgs> | null
+    /**
+     * Filter, which SystemConfigs to fetch.
+     */
+    where?: SystemConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SystemConfigs to fetch.
+     */
+    orderBy?: SystemConfigOrderByWithRelationInput | SystemConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SystemConfigs.
+     */
+    cursor?: SystemConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SystemConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SystemConfigs.
+     */
+    skip?: number
+    distinct?: SystemConfigScalarFieldEnum | SystemConfigScalarFieldEnum[]
+  }
+
+  /**
+   * SystemConfig create
+   */
+  export type SystemConfigCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemConfig
+     */
+    select?: SystemConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemConfig
+     */
+    omit?: SystemConfigOmit<ExtArgs> | null
+    /**
+     * The data needed to create a SystemConfig.
+     */
+    data: XOR<SystemConfigCreateInput, SystemConfigUncheckedCreateInput>
+  }
+
+  /**
+   * SystemConfig createMany
+   */
+  export type SystemConfigCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SystemConfigs.
+     */
+    data: SystemConfigCreateManyInput | SystemConfigCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SystemConfig createManyAndReturn
+   */
+  export type SystemConfigCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemConfig
+     */
+    select?: SystemConfigSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemConfig
+     */
+    omit?: SystemConfigOmit<ExtArgs> | null
+    /**
+     * The data used to create many SystemConfigs.
+     */
+    data: SystemConfigCreateManyInput | SystemConfigCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SystemConfig update
+   */
+  export type SystemConfigUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemConfig
+     */
+    select?: SystemConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemConfig
+     */
+    omit?: SystemConfigOmit<ExtArgs> | null
+    /**
+     * The data needed to update a SystemConfig.
+     */
+    data: XOR<SystemConfigUpdateInput, SystemConfigUncheckedUpdateInput>
+    /**
+     * Choose, which SystemConfig to update.
+     */
+    where: SystemConfigWhereUniqueInput
+  }
+
+  /**
+   * SystemConfig updateMany
+   */
+  export type SystemConfigUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SystemConfigs.
+     */
+    data: XOR<SystemConfigUpdateManyMutationInput, SystemConfigUncheckedUpdateManyInput>
+    /**
+     * Filter which SystemConfigs to update
+     */
+    where?: SystemConfigWhereInput
+    /**
+     * Limit how many SystemConfigs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SystemConfig updateManyAndReturn
+   */
+  export type SystemConfigUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemConfig
+     */
+    select?: SystemConfigSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemConfig
+     */
+    omit?: SystemConfigOmit<ExtArgs> | null
+    /**
+     * The data used to update SystemConfigs.
+     */
+    data: XOR<SystemConfigUpdateManyMutationInput, SystemConfigUncheckedUpdateManyInput>
+    /**
+     * Filter which SystemConfigs to update
+     */
+    where?: SystemConfigWhereInput
+    /**
+     * Limit how many SystemConfigs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SystemConfig upsert
+   */
+  export type SystemConfigUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemConfig
+     */
+    select?: SystemConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemConfig
+     */
+    omit?: SystemConfigOmit<ExtArgs> | null
+    /**
+     * The filter to search for the SystemConfig to update in case it exists.
+     */
+    where: SystemConfigWhereUniqueInput
+    /**
+     * In case the SystemConfig found by the `where` argument doesn't exist, create a new SystemConfig with this data.
+     */
+    create: XOR<SystemConfigCreateInput, SystemConfigUncheckedCreateInput>
+    /**
+     * In case the SystemConfig was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SystemConfigUpdateInput, SystemConfigUncheckedUpdateInput>
+  }
+
+  /**
+   * SystemConfig delete
+   */
+  export type SystemConfigDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemConfig
+     */
+    select?: SystemConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemConfig
+     */
+    omit?: SystemConfigOmit<ExtArgs> | null
+    /**
+     * Filter which SystemConfig to delete.
+     */
+    where: SystemConfigWhereUniqueInput
+  }
+
+  /**
+   * SystemConfig deleteMany
+   */
+  export type SystemConfigDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SystemConfigs to delete
+     */
+    where?: SystemConfigWhereInput
+    /**
+     * Limit how many SystemConfigs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SystemConfig without action
+   */
+  export type SystemConfigDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SystemConfig
+     */
+    select?: SystemConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SystemConfig
+     */
+    omit?: SystemConfigOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SecurityEvent
+   */
+
+  export type AggregateSecurityEvent = {
+    _count: SecurityEventCountAggregateOutputType | null
+    _min: SecurityEventMinAggregateOutputType | null
+    _max: SecurityEventMaxAggregateOutputType | null
+  }
+
+  export type SecurityEventMinAggregateOutputType = {
+    id: string | null
+    event_type: string | null
+    severity: string | null
+    user_id: string | null
+    email: string | null
+    ip_address: string | null
+    user_agent: string | null
+    resolved: boolean | null
+    created_at: Date | null
+  }
+
+  export type SecurityEventMaxAggregateOutputType = {
+    id: string | null
+    event_type: string | null
+    severity: string | null
+    user_id: string | null
+    email: string | null
+    ip_address: string | null
+    user_agent: string | null
+    resolved: boolean | null
+    created_at: Date | null
+  }
+
+  export type SecurityEventCountAggregateOutputType = {
+    id: number
+    event_type: number
+    severity: number
+    user_id: number
+    email: number
+    ip_address: number
+    user_agent: number
+    details_json: number
+    resolved: number
+    created_at: number
+    _all: number
+  }
+
+
+  export type SecurityEventMinAggregateInputType = {
+    id?: true
+    event_type?: true
+    severity?: true
+    user_id?: true
+    email?: true
+    ip_address?: true
+    user_agent?: true
+    resolved?: true
+    created_at?: true
+  }
+
+  export type SecurityEventMaxAggregateInputType = {
+    id?: true
+    event_type?: true
+    severity?: true
+    user_id?: true
+    email?: true
+    ip_address?: true
+    user_agent?: true
+    resolved?: true
+    created_at?: true
+  }
+
+  export type SecurityEventCountAggregateInputType = {
+    id?: true
+    event_type?: true
+    severity?: true
+    user_id?: true
+    email?: true
+    ip_address?: true
+    user_agent?: true
+    details_json?: true
+    resolved?: true
+    created_at?: true
+    _all?: true
+  }
+
+  export type SecurityEventAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SecurityEvent to aggregate.
+     */
+    where?: SecurityEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SecurityEvents to fetch.
+     */
+    orderBy?: SecurityEventOrderByWithRelationInput | SecurityEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SecurityEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SecurityEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SecurityEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SecurityEvents
+    **/
+    _count?: true | SecurityEventCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SecurityEventMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SecurityEventMaxAggregateInputType
+  }
+
+  export type GetSecurityEventAggregateType<T extends SecurityEventAggregateArgs> = {
+        [P in keyof T & keyof AggregateSecurityEvent]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSecurityEvent[P]>
+      : GetScalarType<T[P], AggregateSecurityEvent[P]>
+  }
+
+
+
+
+  export type SecurityEventGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SecurityEventWhereInput
+    orderBy?: SecurityEventOrderByWithAggregationInput | SecurityEventOrderByWithAggregationInput[]
+    by: SecurityEventScalarFieldEnum[] | SecurityEventScalarFieldEnum
+    having?: SecurityEventScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SecurityEventCountAggregateInputType | true
+    _min?: SecurityEventMinAggregateInputType
+    _max?: SecurityEventMaxAggregateInputType
+  }
+
+  export type SecurityEventGroupByOutputType = {
+    id: string
+    event_type: string
+    severity: string
+    user_id: string | null
+    email: string | null
+    ip_address: string | null
+    user_agent: string | null
+    details_json: JsonValue | null
+    resolved: boolean
+    created_at: Date
+    _count: SecurityEventCountAggregateOutputType | null
+    _min: SecurityEventMinAggregateOutputType | null
+    _max: SecurityEventMaxAggregateOutputType | null
+  }
+
+  type GetSecurityEventGroupByPayload<T extends SecurityEventGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SecurityEventGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SecurityEventGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SecurityEventGroupByOutputType[P]>
+            : GetScalarType<T[P], SecurityEventGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SecurityEventSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    event_type?: boolean
+    severity?: boolean
+    user_id?: boolean
+    email?: boolean
+    ip_address?: boolean
+    user_agent?: boolean
+    details_json?: boolean
+    resolved?: boolean
+    created_at?: boolean
+  }, ExtArgs["result"]["securityEvent"]>
+
+  export type SecurityEventSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    event_type?: boolean
+    severity?: boolean
+    user_id?: boolean
+    email?: boolean
+    ip_address?: boolean
+    user_agent?: boolean
+    details_json?: boolean
+    resolved?: boolean
+    created_at?: boolean
+  }, ExtArgs["result"]["securityEvent"]>
+
+  export type SecurityEventSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    event_type?: boolean
+    severity?: boolean
+    user_id?: boolean
+    email?: boolean
+    ip_address?: boolean
+    user_agent?: boolean
+    details_json?: boolean
+    resolved?: boolean
+    created_at?: boolean
+  }, ExtArgs["result"]["securityEvent"]>
+
+  export type SecurityEventSelectScalar = {
+    id?: boolean
+    event_type?: boolean
+    severity?: boolean
+    user_id?: boolean
+    email?: boolean
+    ip_address?: boolean
+    user_agent?: boolean
+    details_json?: boolean
+    resolved?: boolean
+    created_at?: boolean
+  }
+
+  export type SecurityEventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "event_type" | "severity" | "user_id" | "email" | "ip_address" | "user_agent" | "details_json" | "resolved" | "created_at", ExtArgs["result"]["securityEvent"]>
+
+  export type $SecurityEventPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SecurityEvent"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      event_type: string
+      severity: string
+      user_id: string | null
+      email: string | null
+      ip_address: string | null
+      user_agent: string | null
+      details_json: Prisma.JsonValue | null
+      resolved: boolean
+      created_at: Date
+    }, ExtArgs["result"]["securityEvent"]>
+    composites: {}
+  }
+
+  type SecurityEventGetPayload<S extends boolean | null | undefined | SecurityEventDefaultArgs> = $Result.GetResult<Prisma.$SecurityEventPayload, S>
+
+  type SecurityEventCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SecurityEventFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SecurityEventCountAggregateInputType | true
+    }
+
+  export interface SecurityEventDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SecurityEvent'], meta: { name: 'SecurityEvent' } }
+    /**
+     * Find zero or one SecurityEvent that matches the filter.
+     * @param {SecurityEventFindUniqueArgs} args - Arguments to find a SecurityEvent
+     * @example
+     * // Get one SecurityEvent
+     * const securityEvent = await prisma.securityEvent.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SecurityEventFindUniqueArgs>(args: SelectSubset<T, SecurityEventFindUniqueArgs<ExtArgs>>): Prisma__SecurityEventClient<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SecurityEvent that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SecurityEventFindUniqueOrThrowArgs} args - Arguments to find a SecurityEvent
+     * @example
+     * // Get one SecurityEvent
+     * const securityEvent = await prisma.securityEvent.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SecurityEventFindUniqueOrThrowArgs>(args: SelectSubset<T, SecurityEventFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SecurityEventClient<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SecurityEvent that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SecurityEventFindFirstArgs} args - Arguments to find a SecurityEvent
+     * @example
+     * // Get one SecurityEvent
+     * const securityEvent = await prisma.securityEvent.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SecurityEventFindFirstArgs>(args?: SelectSubset<T, SecurityEventFindFirstArgs<ExtArgs>>): Prisma__SecurityEventClient<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SecurityEvent that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SecurityEventFindFirstOrThrowArgs} args - Arguments to find a SecurityEvent
+     * @example
+     * // Get one SecurityEvent
+     * const securityEvent = await prisma.securityEvent.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SecurityEventFindFirstOrThrowArgs>(args?: SelectSubset<T, SecurityEventFindFirstOrThrowArgs<ExtArgs>>): Prisma__SecurityEventClient<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SecurityEvents that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SecurityEventFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SecurityEvents
+     * const securityEvents = await prisma.securityEvent.findMany()
+     * 
+     * // Get first 10 SecurityEvents
+     * const securityEvents = await prisma.securityEvent.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const securityEventWithIdOnly = await prisma.securityEvent.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SecurityEventFindManyArgs>(args?: SelectSubset<T, SecurityEventFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SecurityEvent.
+     * @param {SecurityEventCreateArgs} args - Arguments to create a SecurityEvent.
+     * @example
+     * // Create one SecurityEvent
+     * const SecurityEvent = await prisma.securityEvent.create({
+     *   data: {
+     *     // ... data to create a SecurityEvent
+     *   }
+     * })
+     * 
+     */
+    create<T extends SecurityEventCreateArgs>(args: SelectSubset<T, SecurityEventCreateArgs<ExtArgs>>): Prisma__SecurityEventClient<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SecurityEvents.
+     * @param {SecurityEventCreateManyArgs} args - Arguments to create many SecurityEvents.
+     * @example
+     * // Create many SecurityEvents
+     * const securityEvent = await prisma.securityEvent.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SecurityEventCreateManyArgs>(args?: SelectSubset<T, SecurityEventCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SecurityEvents and returns the data saved in the database.
+     * @param {SecurityEventCreateManyAndReturnArgs} args - Arguments to create many SecurityEvents.
+     * @example
+     * // Create many SecurityEvents
+     * const securityEvent = await prisma.securityEvent.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SecurityEvents and only return the `id`
+     * const securityEventWithIdOnly = await prisma.securityEvent.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SecurityEventCreateManyAndReturnArgs>(args?: SelectSubset<T, SecurityEventCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SecurityEvent.
+     * @param {SecurityEventDeleteArgs} args - Arguments to delete one SecurityEvent.
+     * @example
+     * // Delete one SecurityEvent
+     * const SecurityEvent = await prisma.securityEvent.delete({
+     *   where: {
+     *     // ... filter to delete one SecurityEvent
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SecurityEventDeleteArgs>(args: SelectSubset<T, SecurityEventDeleteArgs<ExtArgs>>): Prisma__SecurityEventClient<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SecurityEvent.
+     * @param {SecurityEventUpdateArgs} args - Arguments to update one SecurityEvent.
+     * @example
+     * // Update one SecurityEvent
+     * const securityEvent = await prisma.securityEvent.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SecurityEventUpdateArgs>(args: SelectSubset<T, SecurityEventUpdateArgs<ExtArgs>>): Prisma__SecurityEventClient<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SecurityEvents.
+     * @param {SecurityEventDeleteManyArgs} args - Arguments to filter SecurityEvents to delete.
+     * @example
+     * // Delete a few SecurityEvents
+     * const { count } = await prisma.securityEvent.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SecurityEventDeleteManyArgs>(args?: SelectSubset<T, SecurityEventDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SecurityEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SecurityEventUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SecurityEvents
+     * const securityEvent = await prisma.securityEvent.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SecurityEventUpdateManyArgs>(args: SelectSubset<T, SecurityEventUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SecurityEvents and returns the data updated in the database.
+     * @param {SecurityEventUpdateManyAndReturnArgs} args - Arguments to update many SecurityEvents.
+     * @example
+     * // Update many SecurityEvents
+     * const securityEvent = await prisma.securityEvent.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SecurityEvents and only return the `id`
+     * const securityEventWithIdOnly = await prisma.securityEvent.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SecurityEventUpdateManyAndReturnArgs>(args: SelectSubset<T, SecurityEventUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SecurityEvent.
+     * @param {SecurityEventUpsertArgs} args - Arguments to update or create a SecurityEvent.
+     * @example
+     * // Update or create a SecurityEvent
+     * const securityEvent = await prisma.securityEvent.upsert({
+     *   create: {
+     *     // ... data to create a SecurityEvent
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SecurityEvent we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SecurityEventUpsertArgs>(args: SelectSubset<T, SecurityEventUpsertArgs<ExtArgs>>): Prisma__SecurityEventClient<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SecurityEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SecurityEventCountArgs} args - Arguments to filter SecurityEvents to count.
+     * @example
+     * // Count the number of SecurityEvents
+     * const count = await prisma.securityEvent.count({
+     *   where: {
+     *     // ... the filter for the SecurityEvents we want to count
+     *   }
+     * })
+    **/
+    count<T extends SecurityEventCountArgs>(
+      args?: Subset<T, SecurityEventCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SecurityEventCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SecurityEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SecurityEventAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SecurityEventAggregateArgs>(args: Subset<T, SecurityEventAggregateArgs>): Prisma.PrismaPromise<GetSecurityEventAggregateType<T>>
+
+    /**
+     * Group by SecurityEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SecurityEventGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SecurityEventGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SecurityEventGroupByArgs['orderBy'] }
+        : { orderBy?: SecurityEventGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SecurityEventGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSecurityEventGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SecurityEvent model
+   */
+  readonly fields: SecurityEventFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SecurityEvent.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SecurityEventClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SecurityEvent model
+   */
+  interface SecurityEventFieldRefs {
+    readonly id: FieldRef<"SecurityEvent", 'String'>
+    readonly event_type: FieldRef<"SecurityEvent", 'String'>
+    readonly severity: FieldRef<"SecurityEvent", 'String'>
+    readonly user_id: FieldRef<"SecurityEvent", 'String'>
+    readonly email: FieldRef<"SecurityEvent", 'String'>
+    readonly ip_address: FieldRef<"SecurityEvent", 'String'>
+    readonly user_agent: FieldRef<"SecurityEvent", 'String'>
+    readonly details_json: FieldRef<"SecurityEvent", 'Json'>
+    readonly resolved: FieldRef<"SecurityEvent", 'Boolean'>
+    readonly created_at: FieldRef<"SecurityEvent", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SecurityEvent findUnique
+   */
+  export type SecurityEventFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SecurityEvent
+     */
+    omit?: SecurityEventOmit<ExtArgs> | null
+    /**
+     * Filter, which SecurityEvent to fetch.
+     */
+    where: SecurityEventWhereUniqueInput
+  }
+
+  /**
+   * SecurityEvent findUniqueOrThrow
+   */
+  export type SecurityEventFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SecurityEvent
+     */
+    omit?: SecurityEventOmit<ExtArgs> | null
+    /**
+     * Filter, which SecurityEvent to fetch.
+     */
+    where: SecurityEventWhereUniqueInput
+  }
+
+  /**
+   * SecurityEvent findFirst
+   */
+  export type SecurityEventFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SecurityEvent
+     */
+    omit?: SecurityEventOmit<ExtArgs> | null
+    /**
+     * Filter, which SecurityEvent to fetch.
+     */
+    where?: SecurityEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SecurityEvents to fetch.
+     */
+    orderBy?: SecurityEventOrderByWithRelationInput | SecurityEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SecurityEvents.
+     */
+    cursor?: SecurityEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SecurityEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SecurityEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SecurityEvents.
+     */
+    distinct?: SecurityEventScalarFieldEnum | SecurityEventScalarFieldEnum[]
+  }
+
+  /**
+   * SecurityEvent findFirstOrThrow
+   */
+  export type SecurityEventFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SecurityEvent
+     */
+    omit?: SecurityEventOmit<ExtArgs> | null
+    /**
+     * Filter, which SecurityEvent to fetch.
+     */
+    where?: SecurityEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SecurityEvents to fetch.
+     */
+    orderBy?: SecurityEventOrderByWithRelationInput | SecurityEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SecurityEvents.
+     */
+    cursor?: SecurityEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SecurityEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SecurityEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SecurityEvents.
+     */
+    distinct?: SecurityEventScalarFieldEnum | SecurityEventScalarFieldEnum[]
+  }
+
+  /**
+   * SecurityEvent findMany
+   */
+  export type SecurityEventFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SecurityEvent
+     */
+    omit?: SecurityEventOmit<ExtArgs> | null
+    /**
+     * Filter, which SecurityEvents to fetch.
+     */
+    where?: SecurityEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SecurityEvents to fetch.
+     */
+    orderBy?: SecurityEventOrderByWithRelationInput | SecurityEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SecurityEvents.
+     */
+    cursor?: SecurityEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SecurityEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SecurityEvents.
+     */
+    skip?: number
+    distinct?: SecurityEventScalarFieldEnum | SecurityEventScalarFieldEnum[]
+  }
+
+  /**
+   * SecurityEvent create
+   */
+  export type SecurityEventCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SecurityEvent
+     */
+    omit?: SecurityEventOmit<ExtArgs> | null
+    /**
+     * The data needed to create a SecurityEvent.
+     */
+    data: XOR<SecurityEventCreateInput, SecurityEventUncheckedCreateInput>
+  }
+
+  /**
+   * SecurityEvent createMany
+   */
+  export type SecurityEventCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SecurityEvents.
+     */
+    data: SecurityEventCreateManyInput | SecurityEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SecurityEvent createManyAndReturn
+   */
+  export type SecurityEventCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SecurityEvent
+     */
+    omit?: SecurityEventOmit<ExtArgs> | null
+    /**
+     * The data used to create many SecurityEvents.
+     */
+    data: SecurityEventCreateManyInput | SecurityEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SecurityEvent update
+   */
+  export type SecurityEventUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SecurityEvent
+     */
+    omit?: SecurityEventOmit<ExtArgs> | null
+    /**
+     * The data needed to update a SecurityEvent.
+     */
+    data: XOR<SecurityEventUpdateInput, SecurityEventUncheckedUpdateInput>
+    /**
+     * Choose, which SecurityEvent to update.
+     */
+    where: SecurityEventWhereUniqueInput
+  }
+
+  /**
+   * SecurityEvent updateMany
+   */
+  export type SecurityEventUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SecurityEvents.
+     */
+    data: XOR<SecurityEventUpdateManyMutationInput, SecurityEventUncheckedUpdateManyInput>
+    /**
+     * Filter which SecurityEvents to update
+     */
+    where?: SecurityEventWhereInput
+    /**
+     * Limit how many SecurityEvents to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SecurityEvent updateManyAndReturn
+   */
+  export type SecurityEventUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SecurityEvent
+     */
+    omit?: SecurityEventOmit<ExtArgs> | null
+    /**
+     * The data used to update SecurityEvents.
+     */
+    data: XOR<SecurityEventUpdateManyMutationInput, SecurityEventUncheckedUpdateManyInput>
+    /**
+     * Filter which SecurityEvents to update
+     */
+    where?: SecurityEventWhereInput
+    /**
+     * Limit how many SecurityEvents to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SecurityEvent upsert
+   */
+  export type SecurityEventUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SecurityEvent
+     */
+    omit?: SecurityEventOmit<ExtArgs> | null
+    /**
+     * The filter to search for the SecurityEvent to update in case it exists.
+     */
+    where: SecurityEventWhereUniqueInput
+    /**
+     * In case the SecurityEvent found by the `where` argument doesn't exist, create a new SecurityEvent with this data.
+     */
+    create: XOR<SecurityEventCreateInput, SecurityEventUncheckedCreateInput>
+    /**
+     * In case the SecurityEvent was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SecurityEventUpdateInput, SecurityEventUncheckedUpdateInput>
+  }
+
+  /**
+   * SecurityEvent delete
+   */
+  export type SecurityEventDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SecurityEvent
+     */
+    omit?: SecurityEventOmit<ExtArgs> | null
+    /**
+     * Filter which SecurityEvent to delete.
+     */
+    where: SecurityEventWhereUniqueInput
+  }
+
+  /**
+   * SecurityEvent deleteMany
+   */
+  export type SecurityEventDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SecurityEvents to delete
+     */
+    where?: SecurityEventWhereInput
+    /**
+     * Limit how many SecurityEvents to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SecurityEvent without action
+   */
+  export type SecurityEventDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SecurityEvent
+     */
+    omit?: SecurityEventOmit<ExtArgs> | null
   }
 
 
@@ -58173,6 +60698,12 @@ export namespace Prisma {
     priv_profile_visibility: 'priv_profile_visibility',
     membership: 'membership',
     role: 'role',
+    is_verified: 'is_verified',
+    is_suspended: 'is_suspended',
+    suspended_reason: 'suspended_reason',
+    suspended_at: 'suspended_at',
+    last_login_at: 'last_login_at',
+    admin_permissions: 'admin_permissions',
     last_password_change: 'last_password_change'
   };
 
@@ -58193,6 +60724,11 @@ export namespace Prisma {
     verification_count: 'verification_count',
     dispute_count: 'dispute_count',
     evidence_url: 'evidence_url',
+    assigned_reviewer_id: 'assigned_reviewer_id',
+    moderation_notes: 'moderation_notes',
+    moderation_history: 'moderation_history',
+    clarification_request: 'clarification_request',
+    is_flagged_spam: 'is_flagged_spam',
     created_at: 'created_at',
     updated_at: 'updated_at',
     resolved_at: 'resolved_at'
@@ -58746,6 +61282,13 @@ export namespace Prisma {
     sms_dispatched_count: 'sms_dispatched_count',
     contacts_notified: 'contacts_notified',
     delivery_status: 'delivery_status',
+    response_status: 'response_status',
+    assigned_operator_id: 'assigned_operator_id',
+    operator_notes: 'operator_notes',
+    escalation_history: 'escalation_history',
+    acknowledged_at: 'acknowledged_at',
+    resolved_by_id: 'resolved_by_id',
+    resolution_notes: 'resolution_notes',
     cancellation_reason: 'cancellation_reason',
     escalation_tier: 'escalation_tier',
     resolved_at: 'resolved_at',
@@ -58831,15 +61374,48 @@ export namespace Prisma {
   export const AdminAuditLogScalarFieldEnum: {
     id: 'id',
     admin_user_id: 'admin_user_id',
+    actor_role: 'actor_role',
     action: 'action',
     target_type: 'target_type',
     target_id: 'target_id',
+    outcome: 'outcome',
     details_json: 'details_json',
     ip_address: 'ip_address',
     created_at: 'created_at'
   };
 
   export type AdminAuditLogScalarFieldEnum = (typeof AdminAuditLogScalarFieldEnum)[keyof typeof AdminAuditLogScalarFieldEnum]
+
+
+  export const SystemConfigScalarFieldEnum: {
+    id: 'id',
+    key: 'key',
+    category: 'category',
+    value_json: 'value_json',
+    is_sensitive: 'is_sensitive',
+    description: 'description',
+    updated_by_id: 'updated_by_id',
+    created_at: 'created_at',
+    updated_at: 'updated_at'
+  };
+
+  export type SystemConfigScalarFieldEnum = (typeof SystemConfigScalarFieldEnum)[keyof typeof SystemConfigScalarFieldEnum]
+
+
+  export const SecurityEventScalarFieldEnum: {
+    id: 'id',
+    event_type: 'event_type',
+    severity: 'severity',
+    user_id: 'user_id',
+    email: 'email',
+    ip_address: 'ip_address',
+    user_agent: 'user_agent',
+    details_json: 'details_json',
+    resolved: 'resolved',
+    created_at: 'created_at'
+  };
+
+  export type SecurityEventScalarFieldEnum = (typeof SecurityEventScalarFieldEnum)[keyof typeof SecurityEventScalarFieldEnum]
 
 
   export const SupportInquiryScalarFieldEnum: {
@@ -58902,6 +61478,13 @@ export namespace Prisma {
   };
 
   export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+  export const JsonNullValueInput: {
+    JsonNull: typeof JsonNull
+  };
+
+  export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
   export const QueryMode: {
@@ -59295,6 +61878,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFilter<"User"> | boolean
     membership?: StringFilter<"User"> | string
     role?: StringFilter<"User"> | string
+    is_verified?: BoolFilter<"User"> | boolean
+    is_suspended?: BoolFilter<"User"> | boolean
+    suspended_reason?: StringNullableFilter<"User"> | string | null
+    suspended_at?: DateTimeNullableFilter<"User"> | Date | string | null
+    last_login_at?: DateTimeNullableFilter<"User"> | Date | string | null
+    admin_permissions?: JsonNullableFilter<"User">
     last_password_change?: DateTimeNullableFilter<"User"> | Date | string | null
     login_histories?: LoginHistoryListRelationFilter
     journeys?: JourneyListRelationFilter
@@ -59370,6 +61959,12 @@ export namespace Prisma {
     priv_profile_visibility?: SortOrder
     membership?: SortOrder
     role?: SortOrder
+    is_verified?: SortOrder
+    is_suspended?: SortOrder
+    suspended_reason?: SortOrderInput | SortOrder
+    suspended_at?: SortOrderInput | SortOrder
+    last_login_at?: SortOrderInput | SortOrder
+    admin_permissions?: SortOrderInput | SortOrder
     last_password_change?: SortOrderInput | SortOrder
     login_histories?: LoginHistoryOrderByRelationAggregateInput
     journeys?: JourneyOrderByRelationAggregateInput
@@ -59448,6 +62043,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFilter<"User"> | boolean
     membership?: StringFilter<"User"> | string
     role?: StringFilter<"User"> | string
+    is_verified?: BoolFilter<"User"> | boolean
+    is_suspended?: BoolFilter<"User"> | boolean
+    suspended_reason?: StringNullableFilter<"User"> | string | null
+    suspended_at?: DateTimeNullableFilter<"User"> | Date | string | null
+    last_login_at?: DateTimeNullableFilter<"User"> | Date | string | null
+    admin_permissions?: JsonNullableFilter<"User">
     last_password_change?: DateTimeNullableFilter<"User"> | Date | string | null
     login_histories?: LoginHistoryListRelationFilter
     journeys?: JourneyListRelationFilter
@@ -59523,6 +62124,12 @@ export namespace Prisma {
     priv_profile_visibility?: SortOrder
     membership?: SortOrder
     role?: SortOrder
+    is_verified?: SortOrder
+    is_suspended?: SortOrder
+    suspended_reason?: SortOrderInput | SortOrder
+    suspended_at?: SortOrderInput | SortOrder
+    last_login_at?: SortOrderInput | SortOrder
+    admin_permissions?: SortOrderInput | SortOrder
     last_password_change?: SortOrderInput | SortOrder
     _count?: UserCountOrderByAggregateInput
     _avg?: UserAvgOrderByAggregateInput
@@ -59574,6 +62181,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolWithAggregatesFilter<"User"> | boolean
     membership?: StringWithAggregatesFilter<"User"> | string
     role?: StringWithAggregatesFilter<"User"> | string
+    is_verified?: BoolWithAggregatesFilter<"User"> | boolean
+    is_suspended?: BoolWithAggregatesFilter<"User"> | boolean
+    suspended_reason?: StringNullableWithAggregatesFilter<"User"> | string | null
+    suspended_at?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+    last_login_at?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+    admin_permissions?: JsonNullableWithAggregatesFilter<"User">
     last_password_change?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   }
 
@@ -59594,6 +62207,11 @@ export namespace Prisma {
     verification_count?: IntFilter<"CommunityReport"> | number
     dispute_count?: IntFilter<"CommunityReport"> | number
     evidence_url?: StringNullableFilter<"CommunityReport"> | string | null
+    assigned_reviewer_id?: StringNullableFilter<"CommunityReport"> | string | null
+    moderation_notes?: StringNullableFilter<"CommunityReport"> | string | null
+    moderation_history?: JsonNullableFilter<"CommunityReport">
+    clarification_request?: StringNullableFilter<"CommunityReport"> | string | null
+    is_flagged_spam?: BoolFilter<"CommunityReport"> | boolean
     created_at?: DateTimeFilter<"CommunityReport"> | Date | string
     updated_at?: DateTimeFilter<"CommunityReport"> | Date | string
     resolved_at?: DateTimeNullableFilter<"CommunityReport"> | Date | string | null
@@ -59617,6 +62235,11 @@ export namespace Prisma {
     verification_count?: SortOrder
     dispute_count?: SortOrder
     evidence_url?: SortOrderInput | SortOrder
+    assigned_reviewer_id?: SortOrderInput | SortOrder
+    moderation_notes?: SortOrderInput | SortOrder
+    moderation_history?: SortOrderInput | SortOrder
+    clarification_request?: SortOrderInput | SortOrder
+    is_flagged_spam?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
     resolved_at?: SortOrderInput | SortOrder
@@ -59643,6 +62266,11 @@ export namespace Prisma {
     verification_count?: IntFilter<"CommunityReport"> | number
     dispute_count?: IntFilter<"CommunityReport"> | number
     evidence_url?: StringNullableFilter<"CommunityReport"> | string | null
+    assigned_reviewer_id?: StringNullableFilter<"CommunityReport"> | string | null
+    moderation_notes?: StringNullableFilter<"CommunityReport"> | string | null
+    moderation_history?: JsonNullableFilter<"CommunityReport">
+    clarification_request?: StringNullableFilter<"CommunityReport"> | string | null
+    is_flagged_spam?: BoolFilter<"CommunityReport"> | boolean
     created_at?: DateTimeFilter<"CommunityReport"> | Date | string
     updated_at?: DateTimeFilter<"CommunityReport"> | Date | string
     resolved_at?: DateTimeNullableFilter<"CommunityReport"> | Date | string | null
@@ -59666,6 +62294,11 @@ export namespace Prisma {
     verification_count?: SortOrder
     dispute_count?: SortOrder
     evidence_url?: SortOrderInput | SortOrder
+    assigned_reviewer_id?: SortOrderInput | SortOrder
+    moderation_notes?: SortOrderInput | SortOrder
+    moderation_history?: SortOrderInput | SortOrder
+    clarification_request?: SortOrderInput | SortOrder
+    is_flagged_spam?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
     resolved_at?: SortOrderInput | SortOrder
@@ -59693,6 +62326,11 @@ export namespace Prisma {
     verification_count?: IntWithAggregatesFilter<"CommunityReport"> | number
     dispute_count?: IntWithAggregatesFilter<"CommunityReport"> | number
     evidence_url?: StringNullableWithAggregatesFilter<"CommunityReport"> | string | null
+    assigned_reviewer_id?: StringNullableWithAggregatesFilter<"CommunityReport"> | string | null
+    moderation_notes?: StringNullableWithAggregatesFilter<"CommunityReport"> | string | null
+    moderation_history?: JsonNullableWithAggregatesFilter<"CommunityReport">
+    clarification_request?: StringNullableWithAggregatesFilter<"CommunityReport"> | string | null
+    is_flagged_spam?: BoolWithAggregatesFilter<"CommunityReport"> | boolean
     created_at?: DateTimeWithAggregatesFilter<"CommunityReport"> | Date | string
     updated_at?: DateTimeWithAggregatesFilter<"CommunityReport"> | Date | string
     resolved_at?: DateTimeNullableWithAggregatesFilter<"CommunityReport"> | Date | string | null
@@ -62477,6 +65115,13 @@ export namespace Prisma {
     sms_dispatched_count?: IntFilter<"SosAlert"> | number
     contacts_notified?: JsonNullableFilter<"SosAlert">
     delivery_status?: StringFilter<"SosAlert"> | string
+    response_status?: StringFilter<"SosAlert"> | string
+    assigned_operator_id?: StringNullableFilter<"SosAlert"> | string | null
+    operator_notes?: JsonNullableFilter<"SosAlert">
+    escalation_history?: JsonNullableFilter<"SosAlert">
+    acknowledged_at?: DateTimeNullableFilter<"SosAlert"> | Date | string | null
+    resolved_by_id?: StringNullableFilter<"SosAlert"> | string | null
+    resolution_notes?: StringNullableFilter<"SosAlert"> | string | null
     cancellation_reason?: StringNullableFilter<"SosAlert"> | string | null
     escalation_tier?: IntFilter<"SosAlert"> | number
     resolved_at?: DateTimeNullableFilter<"SosAlert"> | Date | string | null
@@ -62496,6 +65141,13 @@ export namespace Prisma {
     sms_dispatched_count?: SortOrder
     contacts_notified?: SortOrderInput | SortOrder
     delivery_status?: SortOrder
+    response_status?: SortOrder
+    assigned_operator_id?: SortOrderInput | SortOrder
+    operator_notes?: SortOrderInput | SortOrder
+    escalation_history?: SortOrderInput | SortOrder
+    acknowledged_at?: SortOrderInput | SortOrder
+    resolved_by_id?: SortOrderInput | SortOrder
+    resolution_notes?: SortOrderInput | SortOrder
     cancellation_reason?: SortOrderInput | SortOrder
     escalation_tier?: SortOrder
     resolved_at?: SortOrderInput | SortOrder
@@ -62518,6 +65170,13 @@ export namespace Prisma {
     sms_dispatched_count?: IntFilter<"SosAlert"> | number
     contacts_notified?: JsonNullableFilter<"SosAlert">
     delivery_status?: StringFilter<"SosAlert"> | string
+    response_status?: StringFilter<"SosAlert"> | string
+    assigned_operator_id?: StringNullableFilter<"SosAlert"> | string | null
+    operator_notes?: JsonNullableFilter<"SosAlert">
+    escalation_history?: JsonNullableFilter<"SosAlert">
+    acknowledged_at?: DateTimeNullableFilter<"SosAlert"> | Date | string | null
+    resolved_by_id?: StringNullableFilter<"SosAlert"> | string | null
+    resolution_notes?: StringNullableFilter<"SosAlert"> | string | null
     cancellation_reason?: StringNullableFilter<"SosAlert"> | string | null
     escalation_tier?: IntFilter<"SosAlert"> | number
     resolved_at?: DateTimeNullableFilter<"SosAlert"> | Date | string | null
@@ -62537,6 +65196,13 @@ export namespace Prisma {
     sms_dispatched_count?: SortOrder
     contacts_notified?: SortOrderInput | SortOrder
     delivery_status?: SortOrder
+    response_status?: SortOrder
+    assigned_operator_id?: SortOrderInput | SortOrder
+    operator_notes?: SortOrderInput | SortOrder
+    escalation_history?: SortOrderInput | SortOrder
+    acknowledged_at?: SortOrderInput | SortOrder
+    resolved_by_id?: SortOrderInput | SortOrder
+    resolution_notes?: SortOrderInput | SortOrder
     cancellation_reason?: SortOrderInput | SortOrder
     escalation_tier?: SortOrder
     resolved_at?: SortOrderInput | SortOrder
@@ -62563,6 +65229,13 @@ export namespace Prisma {
     sms_dispatched_count?: IntWithAggregatesFilter<"SosAlert"> | number
     contacts_notified?: JsonNullableWithAggregatesFilter<"SosAlert">
     delivery_status?: StringWithAggregatesFilter<"SosAlert"> | string
+    response_status?: StringWithAggregatesFilter<"SosAlert"> | string
+    assigned_operator_id?: StringNullableWithAggregatesFilter<"SosAlert"> | string | null
+    operator_notes?: JsonNullableWithAggregatesFilter<"SosAlert">
+    escalation_history?: JsonNullableWithAggregatesFilter<"SosAlert">
+    acknowledged_at?: DateTimeNullableWithAggregatesFilter<"SosAlert"> | Date | string | null
+    resolved_by_id?: StringNullableWithAggregatesFilter<"SosAlert"> | string | null
+    resolution_notes?: StringNullableWithAggregatesFilter<"SosAlert"> | string | null
     cancellation_reason?: StringNullableWithAggregatesFilter<"SosAlert"> | string | null
     escalation_tier?: IntWithAggregatesFilter<"SosAlert"> | number
     resolved_at?: DateTimeNullableWithAggregatesFilter<"SosAlert"> | Date | string | null
@@ -62933,9 +65606,11 @@ export namespace Prisma {
     NOT?: AdminAuditLogWhereInput | AdminAuditLogWhereInput[]
     id?: StringFilter<"AdminAuditLog"> | string
     admin_user_id?: StringFilter<"AdminAuditLog"> | string
+    actor_role?: StringNullableFilter<"AdminAuditLog"> | string | null
     action?: StringFilter<"AdminAuditLog"> | string
     target_type?: StringFilter<"AdminAuditLog"> | string
     target_id?: StringNullableFilter<"AdminAuditLog"> | string | null
+    outcome?: StringFilter<"AdminAuditLog"> | string
     details_json?: JsonNullableFilter<"AdminAuditLog">
     ip_address?: StringNullableFilter<"AdminAuditLog"> | string | null
     created_at?: DateTimeFilter<"AdminAuditLog"> | Date | string
@@ -62945,9 +65620,11 @@ export namespace Prisma {
   export type AdminAuditLogOrderByWithRelationInput = {
     id?: SortOrder
     admin_user_id?: SortOrder
+    actor_role?: SortOrderInput | SortOrder
     action?: SortOrder
     target_type?: SortOrder
     target_id?: SortOrderInput | SortOrder
+    outcome?: SortOrder
     details_json?: SortOrderInput | SortOrder
     ip_address?: SortOrderInput | SortOrder
     created_at?: SortOrder
@@ -62960,9 +65637,11 @@ export namespace Prisma {
     OR?: AdminAuditLogWhereInput[]
     NOT?: AdminAuditLogWhereInput | AdminAuditLogWhereInput[]
     admin_user_id?: StringFilter<"AdminAuditLog"> | string
+    actor_role?: StringNullableFilter<"AdminAuditLog"> | string | null
     action?: StringFilter<"AdminAuditLog"> | string
     target_type?: StringFilter<"AdminAuditLog"> | string
     target_id?: StringNullableFilter<"AdminAuditLog"> | string | null
+    outcome?: StringFilter<"AdminAuditLog"> | string
     details_json?: JsonNullableFilter<"AdminAuditLog">
     ip_address?: StringNullableFilter<"AdminAuditLog"> | string | null
     created_at?: DateTimeFilter<"AdminAuditLog"> | Date | string
@@ -62972,9 +65651,11 @@ export namespace Prisma {
   export type AdminAuditLogOrderByWithAggregationInput = {
     id?: SortOrder
     admin_user_id?: SortOrder
+    actor_role?: SortOrderInput | SortOrder
     action?: SortOrder
     target_type?: SortOrder
     target_id?: SortOrderInput | SortOrder
+    outcome?: SortOrder
     details_json?: SortOrderInput | SortOrder
     ip_address?: SortOrderInput | SortOrder
     created_at?: SortOrder
@@ -62989,12 +65670,163 @@ export namespace Prisma {
     NOT?: AdminAuditLogScalarWhereWithAggregatesInput | AdminAuditLogScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"AdminAuditLog"> | string
     admin_user_id?: StringWithAggregatesFilter<"AdminAuditLog"> | string
+    actor_role?: StringNullableWithAggregatesFilter<"AdminAuditLog"> | string | null
     action?: StringWithAggregatesFilter<"AdminAuditLog"> | string
     target_type?: StringWithAggregatesFilter<"AdminAuditLog"> | string
     target_id?: StringNullableWithAggregatesFilter<"AdminAuditLog"> | string | null
+    outcome?: StringWithAggregatesFilter<"AdminAuditLog"> | string
     details_json?: JsonNullableWithAggregatesFilter<"AdminAuditLog">
     ip_address?: StringNullableWithAggregatesFilter<"AdminAuditLog"> | string | null
     created_at?: DateTimeWithAggregatesFilter<"AdminAuditLog"> | Date | string
+  }
+
+  export type SystemConfigWhereInput = {
+    AND?: SystemConfigWhereInput | SystemConfigWhereInput[]
+    OR?: SystemConfigWhereInput[]
+    NOT?: SystemConfigWhereInput | SystemConfigWhereInput[]
+    id?: StringFilter<"SystemConfig"> | string
+    key?: StringFilter<"SystemConfig"> | string
+    category?: StringFilter<"SystemConfig"> | string
+    value_json?: JsonFilter<"SystemConfig">
+    is_sensitive?: BoolFilter<"SystemConfig"> | boolean
+    description?: StringNullableFilter<"SystemConfig"> | string | null
+    updated_by_id?: StringNullableFilter<"SystemConfig"> | string | null
+    created_at?: DateTimeFilter<"SystemConfig"> | Date | string
+    updated_at?: DateTimeFilter<"SystemConfig"> | Date | string
+  }
+
+  export type SystemConfigOrderByWithRelationInput = {
+    id?: SortOrder
+    key?: SortOrder
+    category?: SortOrder
+    value_json?: SortOrder
+    is_sensitive?: SortOrder
+    description?: SortOrderInput | SortOrder
+    updated_by_id?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type SystemConfigWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    key?: string
+    AND?: SystemConfigWhereInput | SystemConfigWhereInput[]
+    OR?: SystemConfigWhereInput[]
+    NOT?: SystemConfigWhereInput | SystemConfigWhereInput[]
+    category?: StringFilter<"SystemConfig"> | string
+    value_json?: JsonFilter<"SystemConfig">
+    is_sensitive?: BoolFilter<"SystemConfig"> | boolean
+    description?: StringNullableFilter<"SystemConfig"> | string | null
+    updated_by_id?: StringNullableFilter<"SystemConfig"> | string | null
+    created_at?: DateTimeFilter<"SystemConfig"> | Date | string
+    updated_at?: DateTimeFilter<"SystemConfig"> | Date | string
+  }, "id" | "key">
+
+  export type SystemConfigOrderByWithAggregationInput = {
+    id?: SortOrder
+    key?: SortOrder
+    category?: SortOrder
+    value_json?: SortOrder
+    is_sensitive?: SortOrder
+    description?: SortOrderInput | SortOrder
+    updated_by_id?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    _count?: SystemConfigCountOrderByAggregateInput
+    _max?: SystemConfigMaxOrderByAggregateInput
+    _min?: SystemConfigMinOrderByAggregateInput
+  }
+
+  export type SystemConfigScalarWhereWithAggregatesInput = {
+    AND?: SystemConfigScalarWhereWithAggregatesInput | SystemConfigScalarWhereWithAggregatesInput[]
+    OR?: SystemConfigScalarWhereWithAggregatesInput[]
+    NOT?: SystemConfigScalarWhereWithAggregatesInput | SystemConfigScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SystemConfig"> | string
+    key?: StringWithAggregatesFilter<"SystemConfig"> | string
+    category?: StringWithAggregatesFilter<"SystemConfig"> | string
+    value_json?: JsonWithAggregatesFilter<"SystemConfig">
+    is_sensitive?: BoolWithAggregatesFilter<"SystemConfig"> | boolean
+    description?: StringNullableWithAggregatesFilter<"SystemConfig"> | string | null
+    updated_by_id?: StringNullableWithAggregatesFilter<"SystemConfig"> | string | null
+    created_at?: DateTimeWithAggregatesFilter<"SystemConfig"> | Date | string
+    updated_at?: DateTimeWithAggregatesFilter<"SystemConfig"> | Date | string
+  }
+
+  export type SecurityEventWhereInput = {
+    AND?: SecurityEventWhereInput | SecurityEventWhereInput[]
+    OR?: SecurityEventWhereInput[]
+    NOT?: SecurityEventWhereInput | SecurityEventWhereInput[]
+    id?: StringFilter<"SecurityEvent"> | string
+    event_type?: StringFilter<"SecurityEvent"> | string
+    severity?: StringFilter<"SecurityEvent"> | string
+    user_id?: StringNullableFilter<"SecurityEvent"> | string | null
+    email?: StringNullableFilter<"SecurityEvent"> | string | null
+    ip_address?: StringNullableFilter<"SecurityEvent"> | string | null
+    user_agent?: StringNullableFilter<"SecurityEvent"> | string | null
+    details_json?: JsonNullableFilter<"SecurityEvent">
+    resolved?: BoolFilter<"SecurityEvent"> | boolean
+    created_at?: DateTimeFilter<"SecurityEvent"> | Date | string
+  }
+
+  export type SecurityEventOrderByWithRelationInput = {
+    id?: SortOrder
+    event_type?: SortOrder
+    severity?: SortOrder
+    user_id?: SortOrderInput | SortOrder
+    email?: SortOrderInput | SortOrder
+    ip_address?: SortOrderInput | SortOrder
+    user_agent?: SortOrderInput | SortOrder
+    details_json?: SortOrderInput | SortOrder
+    resolved?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type SecurityEventWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SecurityEventWhereInput | SecurityEventWhereInput[]
+    OR?: SecurityEventWhereInput[]
+    NOT?: SecurityEventWhereInput | SecurityEventWhereInput[]
+    event_type?: StringFilter<"SecurityEvent"> | string
+    severity?: StringFilter<"SecurityEvent"> | string
+    user_id?: StringNullableFilter<"SecurityEvent"> | string | null
+    email?: StringNullableFilter<"SecurityEvent"> | string | null
+    ip_address?: StringNullableFilter<"SecurityEvent"> | string | null
+    user_agent?: StringNullableFilter<"SecurityEvent"> | string | null
+    details_json?: JsonNullableFilter<"SecurityEvent">
+    resolved?: BoolFilter<"SecurityEvent"> | boolean
+    created_at?: DateTimeFilter<"SecurityEvent"> | Date | string
+  }, "id">
+
+  export type SecurityEventOrderByWithAggregationInput = {
+    id?: SortOrder
+    event_type?: SortOrder
+    severity?: SortOrder
+    user_id?: SortOrderInput | SortOrder
+    email?: SortOrderInput | SortOrder
+    ip_address?: SortOrderInput | SortOrder
+    user_agent?: SortOrderInput | SortOrder
+    details_json?: SortOrderInput | SortOrder
+    resolved?: SortOrder
+    created_at?: SortOrder
+    _count?: SecurityEventCountOrderByAggregateInput
+    _max?: SecurityEventMaxOrderByAggregateInput
+    _min?: SecurityEventMinOrderByAggregateInput
+  }
+
+  export type SecurityEventScalarWhereWithAggregatesInput = {
+    AND?: SecurityEventScalarWhereWithAggregatesInput | SecurityEventScalarWhereWithAggregatesInput[]
+    OR?: SecurityEventScalarWhereWithAggregatesInput[]
+    NOT?: SecurityEventScalarWhereWithAggregatesInput | SecurityEventScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SecurityEvent"> | string
+    event_type?: StringWithAggregatesFilter<"SecurityEvent"> | string
+    severity?: StringWithAggregatesFilter<"SecurityEvent"> | string
+    user_id?: StringNullableWithAggregatesFilter<"SecurityEvent"> | string | null
+    email?: StringNullableWithAggregatesFilter<"SecurityEvent"> | string | null
+    ip_address?: StringNullableWithAggregatesFilter<"SecurityEvent"> | string | null
+    user_agent?: StringNullableWithAggregatesFilter<"SecurityEvent"> | string | null
+    details_json?: JsonNullableWithAggregatesFilter<"SecurityEvent">
+    resolved?: BoolWithAggregatesFilter<"SecurityEvent"> | boolean
+    created_at?: DateTimeWithAggregatesFilter<"SecurityEvent"> | Date | string
   }
 
   export type SupportInquiryWhereInput = {
@@ -63260,6 +66092,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -63335,6 +66173,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -63410,6 +66254,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -63485,6 +66335,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -63560,6 +66416,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
   }
 
@@ -63603,6 +66465,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
@@ -63646,6 +66514,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
@@ -63662,6 +66536,11 @@ export namespace Prisma {
     verification_count?: number
     dispute_count?: number
     evidence_url?: string | null
+    assigned_reviewer_id?: string | null
+    moderation_notes?: string | null
+    moderation_history?: NullableJsonNullValueInput | InputJsonValue
+    clarification_request?: string | null
+    is_flagged_spam?: boolean
     created_at?: Date | string
     updated_at?: Date | string
     resolved_at?: Date | string | null
@@ -63685,6 +66564,11 @@ export namespace Prisma {
     verification_count?: number
     dispute_count?: number
     evidence_url?: string | null
+    assigned_reviewer_id?: string | null
+    moderation_notes?: string | null
+    moderation_history?: NullableJsonNullValueInput | InputJsonValue
+    clarification_request?: string | null
+    is_flagged_spam?: boolean
     created_at?: Date | string
     updated_at?: Date | string
     resolved_at?: Date | string | null
@@ -63706,6 +66590,11 @@ export namespace Prisma {
     verification_count?: IntFieldUpdateOperationsInput | number
     dispute_count?: IntFieldUpdateOperationsInput | number
     evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    assigned_reviewer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_history?: NullableJsonNullValueInput | InputJsonValue
+    clarification_request?: NullableStringFieldUpdateOperationsInput | string | null
+    is_flagged_spam?: BoolFieldUpdateOperationsInput | boolean
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -63729,6 +66618,11 @@ export namespace Prisma {
     verification_count?: IntFieldUpdateOperationsInput | number
     dispute_count?: IntFieldUpdateOperationsInput | number
     evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    assigned_reviewer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_history?: NullableJsonNullValueInput | InputJsonValue
+    clarification_request?: NullableStringFieldUpdateOperationsInput | string | null
+    is_flagged_spam?: BoolFieldUpdateOperationsInput | boolean
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -63751,6 +66645,11 @@ export namespace Prisma {
     verification_count?: number
     dispute_count?: number
     evidence_url?: string | null
+    assigned_reviewer_id?: string | null
+    moderation_notes?: string | null
+    moderation_history?: NullableJsonNullValueInput | InputJsonValue
+    clarification_request?: string | null
+    is_flagged_spam?: boolean
     created_at?: Date | string
     updated_at?: Date | string
     resolved_at?: Date | string | null
@@ -63769,6 +66668,11 @@ export namespace Prisma {
     verification_count?: IntFieldUpdateOperationsInput | number
     dispute_count?: IntFieldUpdateOperationsInput | number
     evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    assigned_reviewer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_history?: NullableJsonNullValueInput | InputJsonValue
+    clarification_request?: NullableStringFieldUpdateOperationsInput | string | null
+    is_flagged_spam?: BoolFieldUpdateOperationsInput | boolean
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -63788,6 +66692,11 @@ export namespace Prisma {
     verification_count?: IntFieldUpdateOperationsInput | number
     dispute_count?: IntFieldUpdateOperationsInput | number
     evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    assigned_reviewer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_history?: NullableJsonNullValueInput | InputJsonValue
+    clarification_request?: NullableStringFieldUpdateOperationsInput | string | null
+    is_flagged_spam?: BoolFieldUpdateOperationsInput | boolean
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -66832,6 +69741,13 @@ export namespace Prisma {
     sms_dispatched_count?: number
     contacts_notified?: NullableJsonNullValueInput | InputJsonValue
     delivery_status?: string
+    response_status?: string
+    assigned_operator_id?: string | null
+    operator_notes?: NullableJsonNullValueInput | InputJsonValue
+    escalation_history?: NullableJsonNullValueInput | InputJsonValue
+    acknowledged_at?: Date | string | null
+    resolved_by_id?: string | null
+    resolution_notes?: string | null
     cancellation_reason?: string | null
     escalation_tier?: number
     resolved_at?: Date | string | null
@@ -66851,6 +69767,13 @@ export namespace Prisma {
     sms_dispatched_count?: number
     contacts_notified?: NullableJsonNullValueInput | InputJsonValue
     delivery_status?: string
+    response_status?: string
+    assigned_operator_id?: string | null
+    operator_notes?: NullableJsonNullValueInput | InputJsonValue
+    escalation_history?: NullableJsonNullValueInput | InputJsonValue
+    acknowledged_at?: Date | string | null
+    resolved_by_id?: string | null
+    resolution_notes?: string | null
     cancellation_reason?: string | null
     escalation_tier?: number
     resolved_at?: Date | string | null
@@ -66868,6 +69791,13 @@ export namespace Prisma {
     sms_dispatched_count?: IntFieldUpdateOperationsInput | number
     contacts_notified?: NullableJsonNullValueInput | InputJsonValue
     delivery_status?: StringFieldUpdateOperationsInput | string
+    response_status?: StringFieldUpdateOperationsInput | string
+    assigned_operator_id?: NullableStringFieldUpdateOperationsInput | string | null
+    operator_notes?: NullableJsonNullValueInput | InputJsonValue
+    escalation_history?: NullableJsonNullValueInput | InputJsonValue
+    acknowledged_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolved_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    resolution_notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancellation_reason?: NullableStringFieldUpdateOperationsInput | string | null
     escalation_tier?: IntFieldUpdateOperationsInput | number
     resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -66887,6 +69817,13 @@ export namespace Prisma {
     sms_dispatched_count?: IntFieldUpdateOperationsInput | number
     contacts_notified?: NullableJsonNullValueInput | InputJsonValue
     delivery_status?: StringFieldUpdateOperationsInput | string
+    response_status?: StringFieldUpdateOperationsInput | string
+    assigned_operator_id?: NullableStringFieldUpdateOperationsInput | string | null
+    operator_notes?: NullableJsonNullValueInput | InputJsonValue
+    escalation_history?: NullableJsonNullValueInput | InputJsonValue
+    acknowledged_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolved_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    resolution_notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancellation_reason?: NullableStringFieldUpdateOperationsInput | string | null
     escalation_tier?: IntFieldUpdateOperationsInput | number
     resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -66905,6 +69842,13 @@ export namespace Prisma {
     sms_dispatched_count?: number
     contacts_notified?: NullableJsonNullValueInput | InputJsonValue
     delivery_status?: string
+    response_status?: string
+    assigned_operator_id?: string | null
+    operator_notes?: NullableJsonNullValueInput | InputJsonValue
+    escalation_history?: NullableJsonNullValueInput | InputJsonValue
+    acknowledged_at?: Date | string | null
+    resolved_by_id?: string | null
+    resolution_notes?: string | null
     cancellation_reason?: string | null
     escalation_tier?: number
     resolved_at?: Date | string | null
@@ -66922,6 +69866,13 @@ export namespace Prisma {
     sms_dispatched_count?: IntFieldUpdateOperationsInput | number
     contacts_notified?: NullableJsonNullValueInput | InputJsonValue
     delivery_status?: StringFieldUpdateOperationsInput | string
+    response_status?: StringFieldUpdateOperationsInput | string
+    assigned_operator_id?: NullableStringFieldUpdateOperationsInput | string | null
+    operator_notes?: NullableJsonNullValueInput | InputJsonValue
+    escalation_history?: NullableJsonNullValueInput | InputJsonValue
+    acknowledged_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolved_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    resolution_notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancellation_reason?: NullableStringFieldUpdateOperationsInput | string | null
     escalation_tier?: IntFieldUpdateOperationsInput | number
     resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -66940,6 +69891,13 @@ export namespace Prisma {
     sms_dispatched_count?: IntFieldUpdateOperationsInput | number
     contacts_notified?: NullableJsonNullValueInput | InputJsonValue
     delivery_status?: StringFieldUpdateOperationsInput | string
+    response_status?: StringFieldUpdateOperationsInput | string
+    assigned_operator_id?: NullableStringFieldUpdateOperationsInput | string | null
+    operator_notes?: NullableJsonNullValueInput | InputJsonValue
+    escalation_history?: NullableJsonNullValueInput | InputJsonValue
+    acknowledged_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolved_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    resolution_notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancellation_reason?: NullableStringFieldUpdateOperationsInput | string | null
     escalation_tier?: IntFieldUpdateOperationsInput | number
     resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -67368,9 +70326,11 @@ export namespace Prisma {
 
   export type AdminAuditLogCreateInput = {
     id?: string
+    actor_role?: string | null
     action: string
     target_type: string
     target_id?: string | null
+    outcome?: string
     details_json?: NullableJsonNullValueInput | InputJsonValue
     ip_address?: string | null
     created_at?: Date | string
@@ -67380,9 +70340,11 @@ export namespace Prisma {
   export type AdminAuditLogUncheckedCreateInput = {
     id?: string
     admin_user_id: string
+    actor_role?: string | null
     action: string
     target_type: string
     target_id?: string | null
+    outcome?: string
     details_json?: NullableJsonNullValueInput | InputJsonValue
     ip_address?: string | null
     created_at?: Date | string
@@ -67390,9 +70352,11 @@ export namespace Prisma {
 
   export type AdminAuditLogUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    actor_role?: NullableStringFieldUpdateOperationsInput | string | null
     action?: StringFieldUpdateOperationsInput | string
     target_type?: StringFieldUpdateOperationsInput | string
     target_id?: NullableStringFieldUpdateOperationsInput | string | null
+    outcome?: StringFieldUpdateOperationsInput | string
     details_json?: NullableJsonNullValueInput | InputJsonValue
     ip_address?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -67402,9 +70366,11 @@ export namespace Prisma {
   export type AdminAuditLogUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     admin_user_id?: StringFieldUpdateOperationsInput | string
+    actor_role?: NullableStringFieldUpdateOperationsInput | string | null
     action?: StringFieldUpdateOperationsInput | string
     target_type?: StringFieldUpdateOperationsInput | string
     target_id?: NullableStringFieldUpdateOperationsInput | string | null
+    outcome?: StringFieldUpdateOperationsInput | string
     details_json?: NullableJsonNullValueInput | InputJsonValue
     ip_address?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -67413,9 +70379,11 @@ export namespace Prisma {
   export type AdminAuditLogCreateManyInput = {
     id?: string
     admin_user_id: string
+    actor_role?: string | null
     action: string
     target_type: string
     target_id?: string | null
+    outcome?: string
     details_json?: NullableJsonNullValueInput | InputJsonValue
     ip_address?: string | null
     created_at?: Date | string
@@ -67423,9 +70391,11 @@ export namespace Prisma {
 
   export type AdminAuditLogUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    actor_role?: NullableStringFieldUpdateOperationsInput | string | null
     action?: StringFieldUpdateOperationsInput | string
     target_type?: StringFieldUpdateOperationsInput | string
     target_id?: NullableStringFieldUpdateOperationsInput | string | null
+    outcome?: StringFieldUpdateOperationsInput | string
     details_json?: NullableJsonNullValueInput | InputJsonValue
     ip_address?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -67434,11 +70404,188 @@ export namespace Prisma {
   export type AdminAuditLogUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     admin_user_id?: StringFieldUpdateOperationsInput | string
+    actor_role?: NullableStringFieldUpdateOperationsInput | string | null
     action?: StringFieldUpdateOperationsInput | string
     target_type?: StringFieldUpdateOperationsInput | string
     target_id?: NullableStringFieldUpdateOperationsInput | string | null
+    outcome?: StringFieldUpdateOperationsInput | string
     details_json?: NullableJsonNullValueInput | InputJsonValue
     ip_address?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemConfigCreateInput = {
+    id?: string
+    key: string
+    category: string
+    value_json: JsonNullValueInput | InputJsonValue
+    is_sensitive?: boolean
+    description?: string | null
+    updated_by_id?: string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type SystemConfigUncheckedCreateInput = {
+    id?: string
+    key: string
+    category: string
+    value_json: JsonNullValueInput | InputJsonValue
+    is_sensitive?: boolean
+    description?: string | null
+    updated_by_id?: string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type SystemConfigUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    value_json?: JsonNullValueInput | InputJsonValue
+    is_sensitive?: BoolFieldUpdateOperationsInput | boolean
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    updated_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemConfigUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    value_json?: JsonNullValueInput | InputJsonValue
+    is_sensitive?: BoolFieldUpdateOperationsInput | boolean
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    updated_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemConfigCreateManyInput = {
+    id?: string
+    key: string
+    category: string
+    value_json: JsonNullValueInput | InputJsonValue
+    is_sensitive?: boolean
+    description?: string | null
+    updated_by_id?: string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type SystemConfigUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    value_json?: JsonNullValueInput | InputJsonValue
+    is_sensitive?: BoolFieldUpdateOperationsInput | boolean
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    updated_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SystemConfigUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    key?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    value_json?: JsonNullValueInput | InputJsonValue
+    is_sensitive?: BoolFieldUpdateOperationsInput | boolean
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    updated_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SecurityEventCreateInput = {
+    id?: string
+    event_type: string
+    severity?: string
+    user_id?: string | null
+    email?: string | null
+    ip_address?: string | null
+    user_agent?: string | null
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    resolved?: boolean
+    created_at?: Date | string
+  }
+
+  export type SecurityEventUncheckedCreateInput = {
+    id?: string
+    event_type: string
+    severity?: string
+    user_id?: string | null
+    email?: string | null
+    ip_address?: string | null
+    user_agent?: string | null
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    resolved?: boolean
+    created_at?: Date | string
+  }
+
+  export type SecurityEventUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    event_type?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    ip_address?: NullableStringFieldUpdateOperationsInput | string | null
+    user_agent?: NullableStringFieldUpdateOperationsInput | string | null
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    resolved?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SecurityEventUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    event_type?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    ip_address?: NullableStringFieldUpdateOperationsInput | string | null
+    user_agent?: NullableStringFieldUpdateOperationsInput | string | null
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    resolved?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SecurityEventCreateManyInput = {
+    id?: string
+    event_type: string
+    severity?: string
+    user_id?: string | null
+    email?: string | null
+    ip_address?: string | null
+    user_agent?: string | null
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    resolved?: boolean
+    created_at?: Date | string
+  }
+
+  export type SecurityEventUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    event_type?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    ip_address?: NullableStringFieldUpdateOperationsInput | string | null
+    user_agent?: NullableStringFieldUpdateOperationsInput | string | null
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    resolved?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SecurityEventUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    event_type?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    ip_address?: NullableStringFieldUpdateOperationsInput | string | null
+    user_agent?: NullableStringFieldUpdateOperationsInput | string | null
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    resolved?: BoolFieldUpdateOperationsInput | boolean
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -68107,6 +71254,12 @@ export namespace Prisma {
     priv_profile_visibility?: SortOrder
     membership?: SortOrder
     role?: SortOrder
+    is_verified?: SortOrder
+    is_suspended?: SortOrder
+    suspended_reason?: SortOrder
+    suspended_at?: SortOrder
+    last_login_at?: SortOrder
+    admin_permissions?: SortOrder
     last_password_change?: SortOrder
   }
 
@@ -68153,6 +71306,11 @@ export namespace Prisma {
     priv_profile_visibility?: SortOrder
     membership?: SortOrder
     role?: SortOrder
+    is_verified?: SortOrder
+    is_suspended?: SortOrder
+    suspended_reason?: SortOrder
+    suspended_at?: SortOrder
+    last_login_at?: SortOrder
     last_password_change?: SortOrder
   }
 
@@ -68195,6 +71353,11 @@ export namespace Prisma {
     priv_profile_visibility?: SortOrder
     membership?: SortOrder
     role?: SortOrder
+    is_verified?: SortOrder
+    is_suspended?: SortOrder
+    suspended_reason?: SortOrder
+    suspended_at?: SortOrder
+    last_login_at?: SortOrder
     last_password_change?: SortOrder
   }
 
@@ -68367,6 +71530,11 @@ export namespace Prisma {
     verification_count?: SortOrder
     dispute_count?: SortOrder
     evidence_url?: SortOrder
+    assigned_reviewer_id?: SortOrder
+    moderation_notes?: SortOrder
+    moderation_history?: SortOrder
+    clarification_request?: SortOrder
+    is_flagged_spam?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
     resolved_at?: SortOrder
@@ -68393,6 +71561,10 @@ export namespace Prisma {
     verification_count?: SortOrder
     dispute_count?: SortOrder
     evidence_url?: SortOrder
+    assigned_reviewer_id?: SortOrder
+    moderation_notes?: SortOrder
+    clarification_request?: SortOrder
+    is_flagged_spam?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
     resolved_at?: SortOrder
@@ -68412,6 +71584,10 @@ export namespace Prisma {
     verification_count?: SortOrder
     dispute_count?: SortOrder
     evidence_url?: SortOrder
+    assigned_reviewer_id?: SortOrder
+    moderation_notes?: SortOrder
+    clarification_request?: SortOrder
+    is_flagged_spam?: SortOrder
     created_at?: SortOrder
     updated_at?: SortOrder
     resolved_at?: SortOrder
@@ -70319,6 +73495,13 @@ export namespace Prisma {
     sms_dispatched_count?: SortOrder
     contacts_notified?: SortOrder
     delivery_status?: SortOrder
+    response_status?: SortOrder
+    assigned_operator_id?: SortOrder
+    operator_notes?: SortOrder
+    escalation_history?: SortOrder
+    acknowledged_at?: SortOrder
+    resolved_by_id?: SortOrder
+    resolution_notes?: SortOrder
     cancellation_reason?: SortOrder
     escalation_tier?: SortOrder
     resolved_at?: SortOrder
@@ -70343,6 +73526,11 @@ export namespace Prisma {
     location_address?: SortOrder
     sms_dispatched_count?: SortOrder
     delivery_status?: SortOrder
+    response_status?: SortOrder
+    assigned_operator_id?: SortOrder
+    acknowledged_at?: SortOrder
+    resolved_by_id?: SortOrder
+    resolution_notes?: SortOrder
     cancellation_reason?: SortOrder
     escalation_tier?: SortOrder
     resolved_at?: SortOrder
@@ -70360,6 +73548,11 @@ export namespace Prisma {
     location_address?: SortOrder
     sms_dispatched_count?: SortOrder
     delivery_status?: SortOrder
+    response_status?: SortOrder
+    assigned_operator_id?: SortOrder
+    acknowledged_at?: SortOrder
+    resolved_by_id?: SortOrder
+    resolution_notes?: SortOrder
     cancellation_reason?: SortOrder
     escalation_tier?: SortOrder
     resolved_at?: SortOrder
@@ -70620,9 +73813,11 @@ export namespace Prisma {
   export type AdminAuditLogCountOrderByAggregateInput = {
     id?: SortOrder
     admin_user_id?: SortOrder
+    actor_role?: SortOrder
     action?: SortOrder
     target_type?: SortOrder
     target_id?: SortOrder
+    outcome?: SortOrder
     details_json?: SortOrder
     ip_address?: SortOrder
     created_at?: SortOrder
@@ -70631,9 +73826,11 @@ export namespace Prisma {
   export type AdminAuditLogMaxOrderByAggregateInput = {
     id?: SortOrder
     admin_user_id?: SortOrder
+    actor_role?: SortOrder
     action?: SortOrder
     target_type?: SortOrder
     target_id?: SortOrder
+    outcome?: SortOrder
     ip_address?: SortOrder
     created_at?: SortOrder
   }
@@ -70641,10 +73838,132 @@ export namespace Prisma {
   export type AdminAuditLogMinOrderByAggregateInput = {
     id?: SortOrder
     admin_user_id?: SortOrder
+    actor_role?: SortOrder
     action?: SortOrder
     target_type?: SortOrder
     target_id?: SortOrder
+    outcome?: SortOrder
     ip_address?: SortOrder
+    created_at?: SortOrder
+  }
+  export type JsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type SystemConfigCountOrderByAggregateInput = {
+    id?: SortOrder
+    key?: SortOrder
+    category?: SortOrder
+    value_json?: SortOrder
+    is_sensitive?: SortOrder
+    description?: SortOrder
+    updated_by_id?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type SystemConfigMaxOrderByAggregateInput = {
+    id?: SortOrder
+    key?: SortOrder
+    category?: SortOrder
+    is_sensitive?: SortOrder
+    description?: SortOrder
+    updated_by_id?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type SystemConfigMinOrderByAggregateInput = {
+    id?: SortOrder
+    key?: SortOrder
+    category?: SortOrder
+    is_sensitive?: SortOrder
+    description?: SortOrder
+    updated_by_id?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+  export type JsonWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedJsonFilter<$PrismaModel>
+    _max?: NestedJsonFilter<$PrismaModel>
+  }
+
+  export type SecurityEventCountOrderByAggregateInput = {
+    id?: SortOrder
+    event_type?: SortOrder
+    severity?: SortOrder
+    user_id?: SortOrder
+    email?: SortOrder
+    ip_address?: SortOrder
+    user_agent?: SortOrder
+    details_json?: SortOrder
+    resolved?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type SecurityEventMaxOrderByAggregateInput = {
+    id?: SortOrder
+    event_type?: SortOrder
+    severity?: SortOrder
+    user_id?: SortOrder
+    email?: SortOrder
+    ip_address?: SortOrder
+    user_agent?: SortOrder
+    resolved?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type SecurityEventMinOrderByAggregateInput = {
+    id?: SortOrder
+    event_type?: SortOrder
+    severity?: SortOrder
+    user_id?: SortOrder
+    email?: SortOrder
+    ip_address?: SortOrder
+    user_agent?: SortOrder
+    resolved?: SortOrder
     created_at?: SortOrder
   }
 
@@ -74071,6 +77390,29 @@ export namespace Prisma {
     _min?: NestedEnumFacilityCategoryFilter<$PrismaModel>
     _max?: NestedEnumFacilityCategoryFilter<$PrismaModel>
   }
+  export type NestedJsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
 
   export type LoginHistoryCreateWithoutUserInput = {
     id?: string
@@ -74277,6 +77619,13 @@ export namespace Prisma {
     sms_dispatched_count?: number
     contacts_notified?: NullableJsonNullValueInput | InputJsonValue
     delivery_status?: string
+    response_status?: string
+    assigned_operator_id?: string | null
+    operator_notes?: NullableJsonNullValueInput | InputJsonValue
+    escalation_history?: NullableJsonNullValueInput | InputJsonValue
+    acknowledged_at?: Date | string | null
+    resolved_by_id?: string | null
+    resolution_notes?: string | null
     cancellation_reason?: string | null
     escalation_tier?: number
     resolved_at?: Date | string | null
@@ -74294,6 +77643,13 @@ export namespace Prisma {
     sms_dispatched_count?: number
     contacts_notified?: NullableJsonNullValueInput | InputJsonValue
     delivery_status?: string
+    response_status?: string
+    assigned_operator_id?: string | null
+    operator_notes?: NullableJsonNullValueInput | InputJsonValue
+    escalation_history?: NullableJsonNullValueInput | InputJsonValue
+    acknowledged_at?: Date | string | null
+    resolved_by_id?: string | null
+    resolution_notes?: string | null
     cancellation_reason?: string | null
     escalation_tier?: number
     resolved_at?: Date | string | null
@@ -74349,9 +77705,11 @@ export namespace Prisma {
 
   export type AdminAuditLogCreateWithoutAdmin_userInput = {
     id?: string
+    actor_role?: string | null
     action: string
     target_type: string
     target_id?: string | null
+    outcome?: string
     details_json?: NullableJsonNullValueInput | InputJsonValue
     ip_address?: string | null
     created_at?: Date | string
@@ -74359,9 +77717,11 @@ export namespace Prisma {
 
   export type AdminAuditLogUncheckedCreateWithoutAdmin_userInput = {
     id?: string
+    actor_role?: string | null
     action: string
     target_type: string
     target_id?: string | null
+    outcome?: string
     details_json?: NullableJsonNullValueInput | InputJsonValue
     ip_address?: string | null
     created_at?: Date | string
@@ -74390,6 +77750,11 @@ export namespace Prisma {
     verification_count?: number
     dispute_count?: number
     evidence_url?: string | null
+    assigned_reviewer_id?: string | null
+    moderation_notes?: string | null
+    moderation_history?: NullableJsonNullValueInput | InputJsonValue
+    clarification_request?: string | null
+    is_flagged_spam?: boolean
     created_at?: Date | string
     updated_at?: Date | string
     resolved_at?: Date | string | null
@@ -74411,6 +77776,11 @@ export namespace Prisma {
     verification_count?: number
     dispute_count?: number
     evidence_url?: string | null
+    assigned_reviewer_id?: string | null
+    moderation_notes?: string | null
+    moderation_history?: NullableJsonNullValueInput | InputJsonValue
+    clarification_request?: string | null
+    is_flagged_spam?: boolean
     created_at?: Date | string
     updated_at?: Date | string
     resolved_at?: Date | string | null
@@ -75459,6 +78829,13 @@ export namespace Prisma {
     sms_dispatched_count?: IntFilter<"SosAlert"> | number
     contacts_notified?: JsonNullableFilter<"SosAlert">
     delivery_status?: StringFilter<"SosAlert"> | string
+    response_status?: StringFilter<"SosAlert"> | string
+    assigned_operator_id?: StringNullableFilter<"SosAlert"> | string | null
+    operator_notes?: JsonNullableFilter<"SosAlert">
+    escalation_history?: JsonNullableFilter<"SosAlert">
+    acknowledged_at?: DateTimeNullableFilter<"SosAlert"> | Date | string | null
+    resolved_by_id?: StringNullableFilter<"SosAlert"> | string | null
+    resolution_notes?: StringNullableFilter<"SosAlert"> | string | null
     cancellation_reason?: StringNullableFilter<"SosAlert"> | string | null
     escalation_tier?: IntFilter<"SosAlert"> | number
     resolved_at?: DateTimeNullableFilter<"SosAlert"> | Date | string | null
@@ -75521,9 +78898,11 @@ export namespace Prisma {
     NOT?: AdminAuditLogScalarWhereInput | AdminAuditLogScalarWhereInput[]
     id?: StringFilter<"AdminAuditLog"> | string
     admin_user_id?: StringFilter<"AdminAuditLog"> | string
+    actor_role?: StringNullableFilter<"AdminAuditLog"> | string | null
     action?: StringFilter<"AdminAuditLog"> | string
     target_type?: StringFilter<"AdminAuditLog"> | string
     target_id?: StringNullableFilter<"AdminAuditLog"> | string | null
+    outcome?: StringFilter<"AdminAuditLog"> | string
     details_json?: JsonNullableFilter<"AdminAuditLog">
     ip_address?: StringNullableFilter<"AdminAuditLog"> | string | null
     created_at?: DateTimeFilter<"AdminAuditLog"> | Date | string
@@ -75562,6 +78941,11 @@ export namespace Prisma {
     verification_count?: IntFilter<"CommunityReport"> | number
     dispute_count?: IntFilter<"CommunityReport"> | number
     evidence_url?: StringNullableFilter<"CommunityReport"> | string | null
+    assigned_reviewer_id?: StringNullableFilter<"CommunityReport"> | string | null
+    moderation_notes?: StringNullableFilter<"CommunityReport"> | string | null
+    moderation_history?: JsonNullableFilter<"CommunityReport">
+    clarification_request?: StringNullableFilter<"CommunityReport"> | string | null
+    is_flagged_spam?: BoolFilter<"CommunityReport"> | boolean
     created_at?: DateTimeFilter<"CommunityReport"> | Date | string
     updated_at?: DateTimeFilter<"CommunityReport"> | Date | string
     resolved_at?: DateTimeNullableFilter<"CommunityReport"> | Date | string | null
@@ -76252,6 +79636,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -76326,6 +79716,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -76488,6 +79884,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -76562,6 +79964,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -76657,6 +80065,11 @@ export namespace Prisma {
     verification_count?: number
     dispute_count?: number
     evidence_url?: string | null
+    assigned_reviewer_id?: string | null
+    moderation_notes?: string | null
+    moderation_history?: NullableJsonNullValueInput | InputJsonValue
+    clarification_request?: string | null
+    is_flagged_spam?: boolean
     created_at?: Date | string
     updated_at?: Date | string
     resolved_at?: Date | string | null
@@ -76679,6 +80092,11 @@ export namespace Prisma {
     verification_count?: number
     dispute_count?: number
     evidence_url?: string | null
+    assigned_reviewer_id?: string | null
+    moderation_notes?: string | null
+    moderation_history?: NullableJsonNullValueInput | InputJsonValue
+    clarification_request?: string | null
+    is_flagged_spam?: boolean
     created_at?: Date | string
     updated_at?: Date | string
     resolved_at?: Date | string | null
@@ -76731,6 +80149,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -76805,6 +80229,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -76868,6 +80298,11 @@ export namespace Prisma {
     verification_count?: IntFieldUpdateOperationsInput | number
     dispute_count?: IntFieldUpdateOperationsInput | number
     evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    assigned_reviewer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_history?: NullableJsonNullValueInput | InputJsonValue
+    clarification_request?: NullableStringFieldUpdateOperationsInput | string | null
+    is_flagged_spam?: BoolFieldUpdateOperationsInput | boolean
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -76890,6 +80325,11 @@ export namespace Prisma {
     verification_count?: IntFieldUpdateOperationsInput | number
     dispute_count?: IntFieldUpdateOperationsInput | number
     evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    assigned_reviewer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_history?: NullableJsonNullValueInput | InputJsonValue
+    clarification_request?: NullableStringFieldUpdateOperationsInput | string | null
+    is_flagged_spam?: BoolFieldUpdateOperationsInput | boolean
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -76948,6 +80388,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -77022,6 +80468,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -77096,6 +80548,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -77170,6 +80628,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -77249,6 +80713,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -77323,6 +80793,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -77413,6 +80889,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -77487,6 +80969,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -77572,6 +81060,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -77646,6 +81140,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -77693,6 +81193,11 @@ export namespace Prisma {
     verification_count?: number
     dispute_count?: number
     evidence_url?: string | null
+    assigned_reviewer_id?: string | null
+    moderation_notes?: string | null
+    moderation_history?: NullableJsonNullValueInput | InputJsonValue
+    clarification_request?: string | null
+    is_flagged_spam?: boolean
     created_at?: Date | string
     updated_at?: Date | string
     resolved_at?: Date | string | null
@@ -77715,6 +81220,11 @@ export namespace Prisma {
     verification_count?: number
     dispute_count?: number
     evidence_url?: string | null
+    assigned_reviewer_id?: string | null
+    moderation_notes?: string | null
+    moderation_history?: NullableJsonNullValueInput | InputJsonValue
+    clarification_request?: string | null
+    is_flagged_spam?: boolean
     created_at?: Date | string
     updated_at?: Date | string
     resolved_at?: Date | string | null
@@ -77767,6 +81277,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -77841,6 +81357,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -77904,6 +81426,11 @@ export namespace Prisma {
     verification_count?: IntFieldUpdateOperationsInput | number
     dispute_count?: IntFieldUpdateOperationsInput | number
     evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    assigned_reviewer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_history?: NullableJsonNullValueInput | InputJsonValue
+    clarification_request?: NullableStringFieldUpdateOperationsInput | string | null
+    is_flagged_spam?: BoolFieldUpdateOperationsInput | boolean
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -77926,6 +81453,11 @@ export namespace Prisma {
     verification_count?: IntFieldUpdateOperationsInput | number
     dispute_count?: IntFieldUpdateOperationsInput | number
     evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    assigned_reviewer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_history?: NullableJsonNullValueInput | InputJsonValue
+    clarification_request?: NullableStringFieldUpdateOperationsInput | string | null
+    is_flagged_spam?: BoolFieldUpdateOperationsInput | boolean
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -77984,6 +81516,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -78058,6 +81596,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -78105,6 +81649,11 @@ export namespace Prisma {
     verification_count?: number
     dispute_count?: number
     evidence_url?: string | null
+    assigned_reviewer_id?: string | null
+    moderation_notes?: string | null
+    moderation_history?: NullableJsonNullValueInput | InputJsonValue
+    clarification_request?: string | null
+    is_flagged_spam?: boolean
     created_at?: Date | string
     updated_at?: Date | string
     resolved_at?: Date | string | null
@@ -78127,6 +81676,11 @@ export namespace Prisma {
     verification_count?: number
     dispute_count?: number
     evidence_url?: string | null
+    assigned_reviewer_id?: string | null
+    moderation_notes?: string | null
+    moderation_history?: NullableJsonNullValueInput | InputJsonValue
+    clarification_request?: string | null
+    is_flagged_spam?: boolean
     created_at?: Date | string
     updated_at?: Date | string
     resolved_at?: Date | string | null
@@ -78179,6 +81733,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -78253,6 +81813,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -78316,6 +81882,11 @@ export namespace Prisma {
     verification_count?: IntFieldUpdateOperationsInput | number
     dispute_count?: IntFieldUpdateOperationsInput | number
     evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    assigned_reviewer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_history?: NullableJsonNullValueInput | InputJsonValue
+    clarification_request?: NullableStringFieldUpdateOperationsInput | string | null
+    is_flagged_spam?: BoolFieldUpdateOperationsInput | boolean
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -78338,6 +81909,11 @@ export namespace Prisma {
     verification_count?: IntFieldUpdateOperationsInput | number
     dispute_count?: IntFieldUpdateOperationsInput | number
     evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    assigned_reviewer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_history?: NullableJsonNullValueInput | InputJsonValue
+    clarification_request?: NullableStringFieldUpdateOperationsInput | string | null
+    is_flagged_spam?: BoolFieldUpdateOperationsInput | boolean
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -78396,6 +81972,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -78470,6 +82052,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -78544,6 +82132,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     journeys?: JourneyCreateNestedManyWithoutUserInput
     reports?: ReportCreateNestedManyWithoutUserInput
@@ -78618,6 +82212,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
     reports?: ReportUncheckedCreateNestedManyWithoutUserInput
@@ -78708,6 +82308,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     journeys?: JourneyUpdateManyWithoutUserNestedInput
     reports?: ReportUpdateManyWithoutUserNestedInput
@@ -78782,6 +82388,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
     reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
@@ -78856,6 +82468,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     reports?: ReportCreateNestedManyWithoutUserInput
@@ -78930,6 +82548,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     reports?: ReportUncheckedCreateNestedManyWithoutUserInput
@@ -79048,6 +82672,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     reports?: ReportUpdateManyWithoutUserNestedInput
@@ -79122,6 +82752,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
@@ -79333,6 +82969,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -79407,6 +83049,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -79497,6 +83145,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -79571,6 +83225,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -79645,6 +83305,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -79719,6 +83385,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -79809,6 +83481,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -79883,6 +83561,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -79957,6 +83641,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -80031,6 +83721,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -80121,6 +83817,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -80195,6 +83897,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -80269,6 +83977,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -80343,6 +84057,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -80433,6 +84153,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -80507,6 +84233,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -80581,6 +84313,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -80655,6 +84393,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -80745,6 +84489,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -80819,6 +84569,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -80893,6 +84649,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -80967,6 +84729,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -81207,6 +84975,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -81281,6 +85055,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -81454,6 +85234,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -81528,6 +85314,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -81659,6 +85451,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -81733,6 +85531,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -81807,6 +85611,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -81881,6 +85691,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -82118,6 +85934,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -82192,6 +86014,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -82607,6 +86435,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -82681,6 +86515,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -82848,6 +86688,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -82922,6 +86768,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -83067,6 +86919,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -83141,6 +86999,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -83308,6 +87172,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -83382,6 +87252,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -83527,6 +87403,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -83601,6 +87483,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -83768,6 +87656,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -83842,6 +87736,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -83916,6 +87816,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -83990,6 +87896,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -84069,6 +87981,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -84143,6 +88061,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -84233,6 +88157,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -84307,6 +88237,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -84392,6 +88328,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -84466,6 +88408,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -84575,6 +88523,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -84649,6 +88603,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -84780,6 +88740,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -84854,6 +88820,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -84963,6 +88935,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -85037,6 +89015,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -85168,6 +89152,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -85242,6 +89232,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -85316,6 +89312,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -85390,6 +89392,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -85469,6 +89477,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -85543,6 +89557,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -85633,6 +89653,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -85707,6 +89733,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -85792,6 +89824,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -85866,6 +89904,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -85940,6 +89984,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -86014,6 +90064,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -86104,6 +90160,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -86178,6 +90240,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -86559,6 +90627,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -86633,6 +90707,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -86774,6 +90854,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -86848,6 +90934,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -86922,6 +91014,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -86996,6 +91094,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -87075,6 +91179,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -87149,6 +91259,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -87321,6 +91437,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -87395,6 +91517,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -87480,6 +91608,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -87554,6 +91688,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -87922,6 +92062,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -87996,6 +92142,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -88086,6 +92238,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -88160,6 +92318,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -88234,6 +92398,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -88308,6 +92478,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -88398,6 +92574,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -88472,6 +92654,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -88546,6 +92734,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
     journeys?: JourneyCreateNestedManyWithoutUserInput
@@ -88620,6 +92814,12 @@ export namespace Prisma {
     priv_profile_visibility?: boolean
     membership?: string
     role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: Date | string | null
     login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
     journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
@@ -88710,6 +92910,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
     journeys?: JourneyUpdateManyWithoutUserNestedInput
@@ -88784,6 +92990,12 @@ export namespace Prisma {
     priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
     membership?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
     last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
     journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
@@ -88890,6 +93102,13 @@ export namespace Prisma {
     sms_dispatched_count?: number
     contacts_notified?: NullableJsonNullValueInput | InputJsonValue
     delivery_status?: string
+    response_status?: string
+    assigned_operator_id?: string | null
+    operator_notes?: NullableJsonNullValueInput | InputJsonValue
+    escalation_history?: NullableJsonNullValueInput | InputJsonValue
+    acknowledged_at?: Date | string | null
+    resolved_by_id?: string | null
+    resolution_notes?: string | null
     cancellation_reason?: string | null
     escalation_tier?: number
     resolved_at?: Date | string | null
@@ -88912,9 +93131,11 @@ export namespace Prisma {
 
   export type AdminAuditLogCreateManyAdmin_userInput = {
     id?: string
+    actor_role?: string | null
     action: string
     target_type: string
     target_id?: string | null
+    outcome?: string
     details_json?: NullableJsonNullValueInput | InputJsonValue
     ip_address?: string | null
     created_at?: Date | string
@@ -88933,6 +93154,11 @@ export namespace Prisma {
     verification_count?: number
     dispute_count?: number
     evidence_url?: string | null
+    assigned_reviewer_id?: string | null
+    moderation_notes?: string | null
+    moderation_history?: NullableJsonNullValueInput | InputJsonValue
+    clarification_request?: string | null
+    is_flagged_spam?: boolean
     created_at?: Date | string
     updated_at?: Date | string
     resolved_at?: Date | string | null
@@ -89407,6 +93633,13 @@ export namespace Prisma {
     sms_dispatched_count?: IntFieldUpdateOperationsInput | number
     contacts_notified?: NullableJsonNullValueInput | InputJsonValue
     delivery_status?: StringFieldUpdateOperationsInput | string
+    response_status?: StringFieldUpdateOperationsInput | string
+    assigned_operator_id?: NullableStringFieldUpdateOperationsInput | string | null
+    operator_notes?: NullableJsonNullValueInput | InputJsonValue
+    escalation_history?: NullableJsonNullValueInput | InputJsonValue
+    acknowledged_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolved_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    resolution_notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancellation_reason?: NullableStringFieldUpdateOperationsInput | string | null
     escalation_tier?: IntFieldUpdateOperationsInput | number
     resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -89424,6 +93657,13 @@ export namespace Prisma {
     sms_dispatched_count?: IntFieldUpdateOperationsInput | number
     contacts_notified?: NullableJsonNullValueInput | InputJsonValue
     delivery_status?: StringFieldUpdateOperationsInput | string
+    response_status?: StringFieldUpdateOperationsInput | string
+    assigned_operator_id?: NullableStringFieldUpdateOperationsInput | string | null
+    operator_notes?: NullableJsonNullValueInput | InputJsonValue
+    escalation_history?: NullableJsonNullValueInput | InputJsonValue
+    acknowledged_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolved_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    resolution_notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancellation_reason?: NullableStringFieldUpdateOperationsInput | string | null
     escalation_tier?: IntFieldUpdateOperationsInput | number
     resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -89441,6 +93681,13 @@ export namespace Prisma {
     sms_dispatched_count?: IntFieldUpdateOperationsInput | number
     contacts_notified?: NullableJsonNullValueInput | InputJsonValue
     delivery_status?: StringFieldUpdateOperationsInput | string
+    response_status?: StringFieldUpdateOperationsInput | string
+    assigned_operator_id?: NullableStringFieldUpdateOperationsInput | string | null
+    operator_notes?: NullableJsonNullValueInput | InputJsonValue
+    escalation_history?: NullableJsonNullValueInput | InputJsonValue
+    acknowledged_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolved_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    resolution_notes?: NullableStringFieldUpdateOperationsInput | string | null
     cancellation_reason?: NullableStringFieldUpdateOperationsInput | string | null
     escalation_tier?: IntFieldUpdateOperationsInput | number
     resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -89489,9 +93736,11 @@ export namespace Prisma {
 
   export type AdminAuditLogUpdateWithoutAdmin_userInput = {
     id?: StringFieldUpdateOperationsInput | string
+    actor_role?: NullableStringFieldUpdateOperationsInput | string | null
     action?: StringFieldUpdateOperationsInput | string
     target_type?: StringFieldUpdateOperationsInput | string
     target_id?: NullableStringFieldUpdateOperationsInput | string | null
+    outcome?: StringFieldUpdateOperationsInput | string
     details_json?: NullableJsonNullValueInput | InputJsonValue
     ip_address?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -89499,9 +93748,11 @@ export namespace Prisma {
 
   export type AdminAuditLogUncheckedUpdateWithoutAdmin_userInput = {
     id?: StringFieldUpdateOperationsInput | string
+    actor_role?: NullableStringFieldUpdateOperationsInput | string | null
     action?: StringFieldUpdateOperationsInput | string
     target_type?: StringFieldUpdateOperationsInput | string
     target_id?: NullableStringFieldUpdateOperationsInput | string | null
+    outcome?: StringFieldUpdateOperationsInput | string
     details_json?: NullableJsonNullValueInput | InputJsonValue
     ip_address?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -89509,9 +93760,11 @@ export namespace Prisma {
 
   export type AdminAuditLogUncheckedUpdateManyWithoutAdmin_userInput = {
     id?: StringFieldUpdateOperationsInput | string
+    actor_role?: NullableStringFieldUpdateOperationsInput | string | null
     action?: StringFieldUpdateOperationsInput | string
     target_type?: StringFieldUpdateOperationsInput | string
     target_id?: NullableStringFieldUpdateOperationsInput | string | null
+    outcome?: StringFieldUpdateOperationsInput | string
     details_json?: NullableJsonNullValueInput | InputJsonValue
     ip_address?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -89530,6 +93783,11 @@ export namespace Prisma {
     verification_count?: IntFieldUpdateOperationsInput | number
     dispute_count?: IntFieldUpdateOperationsInput | number
     evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    assigned_reviewer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_history?: NullableJsonNullValueInput | InputJsonValue
+    clarification_request?: NullableStringFieldUpdateOperationsInput | string | null
+    is_flagged_spam?: BoolFieldUpdateOperationsInput | boolean
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -89551,6 +93809,11 @@ export namespace Prisma {
     verification_count?: IntFieldUpdateOperationsInput | number
     dispute_count?: IntFieldUpdateOperationsInput | number
     evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    assigned_reviewer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_history?: NullableJsonNullValueInput | InputJsonValue
+    clarification_request?: NullableStringFieldUpdateOperationsInput | string | null
+    is_flagged_spam?: BoolFieldUpdateOperationsInput | boolean
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -89572,6 +93835,11 @@ export namespace Prisma {
     verification_count?: IntFieldUpdateOperationsInput | number
     dispute_count?: IntFieldUpdateOperationsInput | number
     evidence_url?: NullableStringFieldUpdateOperationsInput | string | null
+    assigned_reviewer_id?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    moderation_history?: NullableJsonNullValueInput | InputJsonValue
+    clarification_request?: NullableStringFieldUpdateOperationsInput | string | null
+    is_flagged_spam?: BoolFieldUpdateOperationsInput | boolean
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null

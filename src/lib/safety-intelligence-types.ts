@@ -99,7 +99,8 @@ export interface CurrentConditionData {
   updatedAgo: string;
   fetchedAt: string | null;
   observedAt: string | null;
-  cacheStatus?: "LIVE" | "CACHED";
+  cacheStatus?: "LIVE" | "CACHED" | "STALE";
+  isStale?: boolean;
   availability: DataAvailability;
   provider: string;
   limitations?: string[];
