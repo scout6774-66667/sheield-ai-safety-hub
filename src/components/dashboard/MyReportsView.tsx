@@ -31,12 +31,9 @@ export function MyReportsView({ dbUser }: MyReportsViewProps) {
   // Form State
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [locationName, setLocationName] = useState("Salt Lake Sector V, Kolkata");
+  const [locationName, setLocationName] = useState("");
   const [evidenceUrl, setEvidenceUrl] = useState("");
-  const [userCoords, setUserCoords] = useState<{ lat: number; lng: number }>({
-    lat: 22.5726,
-    lng: 88.3639,
-  });
+  const [userCoords, setUserCoords] = useState<{ lat: number; lng: number } | null>(null);
 
   // NLP Realtime Analysis State
   const [nlpAnalysis, setNlpAnalysis] = useState<any>(null);
@@ -88,8 +85,8 @@ export function MyReportsView({ dbUser }: MyReportsViewProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!title || !description) {
-      toast.error("Please provide both title and description.");
+    if (!title.trim() || !description.trim() || !locationName.trim()) {
+      toast.error("Please provide title, location, and description.");
       return;
     }
 
@@ -97,11 +94,11 @@ export function MyReportsView({ dbUser }: MyReportsViewProps) {
     try {
       await submitIncidentReport({
         data: {
-          title,
-          description,
-          locationName,
-          latitude: userCoords.lat,
-          longitude: userCoords.lng,
+          title: title.trim(),
+          description: description.trim(),
+          locationName: locationName.trim(),
+          latitude: userCoords?.lat,
+          longitude: userCoords?.lng,
           evidenceUrl: evidenceUrl || undefined,
           severity: nlpAnalysis?.suggestedSeverity,
           category: nlpAnalysis?.suggestedCategory,

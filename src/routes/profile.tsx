@@ -170,16 +170,21 @@ function ProfilePage() {
   });
   const [isEditingAddress, setIsEditingAddress] = useState(false);
 
-  // Trusted Contacts list
-  const defaultContacts = dbUser.emergency_contacts || [
-    {
-      id: "c1",
-      name: dbUser.emergency_contact_name || "Mom",
-      relationship: "Mother",
-      phone: dbUser.emergency_contact_number || "+91 98765 43210",
-      avatar: "M",
-    },
-  ];
+  // Trusted Contacts list (strictly from persisted DB records; never fabricate fake contacts)
+  const defaultContacts =
+    Array.isArray(dbUser.emergency_contacts) && dbUser.emergency_contacts.length > 0
+      ? dbUser.emergency_contacts
+      : dbUser.emergency_contact_name && dbUser.emergency_contact_number
+        ? [
+            {
+              id: "c1",
+              name: dbUser.emergency_contact_name,
+              relationship: "Emergency Contact",
+              phone: dbUser.emergency_contact_number,
+              avatar: dbUser.emergency_contact_name.charAt(0).toUpperCase(),
+            },
+          ]
+        : [];
   const [contacts, setContacts] = useState<any[]>(defaultContacts);
   const [isAddingContact, setIsAddingContact] = useState(false);
   const [newContact, setNewContact] = useState({ name: "", relationship: "Mother", phone: "" });
@@ -247,13 +252,39 @@ function ProfilePage() {
   };
 
   const handleSosTrigger = async () => {
-    toast.error("🚨 SILENT SOS INITIATED! Broadcasting safety alerts to your contacts.", {
-      duration: 5000,
-    });
     try {
-      await triggerSosAlert({ data: { triggerType: "SILENT" } });
-    } catch (e) {
+      let latitude: number | undefined;
+      let longitude: number | undefined;
+      if (typeof navigator !== "undefined" && navigator.geolocation) {
+        try {
+          const pos = await new Promise<GeolocationPosition>((resolve, reject) => {
+            navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 3000 });
+          });
+          latitude = pos.coords.latitude;
+          longitude = pos.coords.longitude;
+        } catch {
+          // Proceed without coordinates if GPS unavailable
+        }
+      }
+      const idempotencyKey =
+        typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+          ? crypto.randomUUID()
+          : `sos-${Date.now()}`;
+      const res = await triggerSosAlert({
+        data: { triggerType: "SILENT", latitude, longitude, idempotencyKey },
+      });
+      if (res?.deliveryStatus === "FCM_ACCEPTED") {
+        toast.success("Silent SOS recorded. FCM accepted push alert for registered device(s).");
+      } else if (res?.deliveryStatus === "AWAITING_CONFIGURATION") {
+        toast.warning(
+          "Silent SOS recorded. Contacts or Firebase FCM credentials are not configured.",
+        );
+      } else {
+        toast.info(`Silent SOS recorded (${res?.deliveryStatus || "PENDING"}).`);
+      }
+    } catch (e: any) {
       console.error("SOS Trigger failed", e);
+      toast.error(e?.message || "Failed to trigger Silent SOS.");
     }
   };
 
@@ -332,17 +363,13 @@ function ProfilePage() {
           });
           setIsEditingAddress(true);
           toast.success("Address auto-filled successfully!", { id: toastId });
-        } catch (err) {
-          // Fallback to high-fidelity mock info
-          setAddressData({
-            address_location: "Salt Lake, Sector V",
-            address_city: "Kolkata",
-            address_state: "West Bengal",
-            address_country: "India",
-            address_pincode: "700091",
-          });
-          setIsEditingAddress(true);
-          toast.success("Location retrieved (using standard defaults).", { id: toastId });
+        } catch {
+          toast.error(
+            "Could not reverse-geocode your current location. Please enter address details manually.",
+            {
+              id: toastId,
+            },
+          );
         }
       },
       (error) => {

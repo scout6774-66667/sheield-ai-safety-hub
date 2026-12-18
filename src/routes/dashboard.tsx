@@ -471,16 +471,32 @@ function DashboardContent({
   };
 
   const handleSosTrigger = async () => {
-    toast.error("🚨 SILENT SOS INITIATED! Notifying trusted contacts Mom, Riya, Arjun.", {
-      duration: 5000,
-    });
     try {
-      const res = await triggerSosAlert({ data: { triggerType: "SILENT" } });
+      let latitude: number | undefined;
+      let longitude: number | undefined;
+      if (typeof navigator !== "undefined" && navigator.geolocation) {
+        try {
+          const pos = await new Promise<GeolocationPosition>((resolve, reject) => {
+            navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 3000 });
+          });
+          latitude = pos.coords.latitude;
+          longitude = pos.coords.longitude;
+        } catch {
+          // Proceed without coordinates when GPS is unavailable
+        }
+      }
+      const idempotencyKey =
+        typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+          ? crypto.randomUUID()
+          : `sos-${Date.now()}`;
+      const res = await triggerSosAlert({
+        data: { triggerType: "SILENT", latitude, longitude, idempotencyKey },
+      });
       if (res?.alert) {
         setNotificationsList((prev) => [
           {
             id: res.alert.id || Date.now().toString(),
-            title: "SOS Triggered",
+            title: `SOS Triggered (${res.deliveryStatus})`,
             message: res.messageDispatched || "SOS alert has been logged.",
             read: false,
           },
@@ -488,8 +504,20 @@ function DashboardContent({
         ]);
         setAlertsCount((c: number) => c + 1);
       }
-    } catch (e) {
+      if (res?.deliveryStatus === "FCM_ACCEPTED") {
+        toast.success("Silent SOS recorded. FCM accepted push alert for registered device(s).");
+      } else if (res?.deliveryStatus === "PARTIALLY_SENT") {
+        toast.warning("Silent SOS recorded. Some contacts have no registered push device.");
+      } else if (res?.deliveryStatus === "AWAITING_CONFIGURATION") {
+        toast.warning(
+          "Silent SOS recorded. Contacts or Firebase FCM credentials are not configured.",
+        );
+      } else {
+        toast.error("Silent SOS recorded, but push notifications could not be dispatched.");
+      }
+    } catch (e: any) {
       console.error("SOS Trigger failed", e);
+      toast.error(e?.message || "Failed to trigger Silent SOS.");
     }
   };
 

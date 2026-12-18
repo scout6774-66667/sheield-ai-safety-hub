@@ -143,45 +143,39 @@ export function JourneyGuardianView({ dbUser }: JourneyGuardianViewProps) {
 
   const handlePingLocation = async () => {
     if (!activeJourney) return;
-    setIsPinging(true);
-    try {
-      if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(
-          async (pos) => {
-            const res = await pingJourneyLocation({
-              data: {
-                journeyId: activeJourney.id,
-                lat: pos.coords.latitude,
-                lng: pos.coords.longitude,
-              },
-            });
-            if (res.isDeviated) {
-              toast.warning(`Deviation warning! You are ${res.deviationKm}km off corridor.`);
-            } else {
-              toast.success("Location ping recorded successfully.");
-            }
-            loadData();
-            setIsPinging(false);
-          },
-          async () => {
-            // Fallback simulation near current point
-            const lat = (activeJourney.current_lat || 22.58) + 0.001;
-            const lng = (activeJourney.current_lng || 88.42) + 0.001;
-            const res = await pingJourneyLocation({
-              data: { journeyId: activeJourney.id, lat, lng },
-            });
-            toast.info(
-              `Pinged location (${lat.toFixed(4)}, ${lng.toFixed(4)}). Deviation: ${res.deviationKm}km.`,
-            );
-            loadData();
-            setIsPinging(false);
-          },
-        );
-      }
-    } catch (e: any) {
-      toast.error(e.message || "Ping failed.");
-      setIsPinging(false);
+    if (!navigator.geolocation) {
+      toast.error("Browser geolocation is not supported on this device.");
+      return;
     }
+    setIsPinging(true);
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        try {
+          const res = await pingJourneyLocation({
+            data: {
+              journeyId: activeJourney.id,
+              lat: pos.coords.latitude,
+              lng: pos.coords.longitude,
+            },
+          });
+          if (res.isDeviated) {
+            toast.warning(`Deviation warning! You are ${res.deviationKm}km off corridor.`);
+          } else {
+            toast.success("Live GPS location ping recorded successfully.");
+          }
+          loadData();
+        } catch (e: any) {
+          toast.error(e.message || "Failed to record location ping.");
+        } finally {
+          setIsPinging(false);
+        }
+      },
+      () => {
+        toast.error("GPS permission denied or unavailable. Cannot record live location ping.");
+        setIsPinging(false);
+      },
+      { timeout: 8000 },
+    );
   };
 
   const handleComplete = async () => {
