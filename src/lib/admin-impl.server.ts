@@ -12,7 +12,7 @@ import {
   verifyAdminJWT,
   comparePassword,
 } from "./auth.server.ts";
-import { enforceRateLimit } from "./rate-limit.server.ts";
+import { enforceSharedRateLimit } from "./rate-limit.server.ts";
 import {
   type AdminPermission,
   ALL_ASSIGNABLE_ROLES,
@@ -125,7 +125,7 @@ export async function executeAdminLogin(input: { email: string; password: string
   }
 
   try {
-    enforceRateLimit(email, {
+    await enforceSharedRateLimit(email, {
       windowMs: 15 * 60 * 1000,
       maxRequests: 5,
       keyPrefix: "admin_login",

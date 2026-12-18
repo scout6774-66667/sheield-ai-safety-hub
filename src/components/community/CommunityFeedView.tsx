@@ -182,11 +182,22 @@ export function CommunityFeedView({
   useEffect(() => {
     loadFeed(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filter, refreshTrigger, userCoords]);
+  }, [filter, refreshTrigger, userCoords, isApproved]);
+
+  // Periodic background refresh for multi-user feed visibility
+  useEffect(() => {
+    if (!isApproved) return;
+    const interval = setInterval(() => {
+      loadFeed(false);
+    }, 30000);
+    return () => clearInterval(interval);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filter, userCoords, isApproved]);
 
   // Handle Support reaction (Optimistic UI with clean rollback)
   const handleSupport = async (postId: string) => {
-    const previousPost = posts.find((p) => p.id === postId);
+    const previousPost =
+      posts.find((p) => p.id === postId) || pinnedPosts.find((p) => p.id === postId);
     if (!previousPost) return;
 
     const newHasSupported = !previousPost.hasSupported;
@@ -194,40 +205,53 @@ export function CommunityFeedView({
       ? previousPost.supportCount + 1
       : Math.max(0, previousPost.supportCount - 1);
 
-    setPosts((prev) =>
-      prev.map((p) =>
+    const applyUpdate = (list: any[]) =>
+      list.map((p) =>
         p.id === postId ? { ...p, hasSupported: newHasSupported, supportCount: newCount } : p,
-      ),
-    );
+      );
+    const rollbackUpdate = (list: any[]) =>
+      list.map((p) => (p.id === postId ? previousPost : p));
+
+    setPosts(applyUpdate);
+    setPinnedPosts(applyUpdate);
 
     try {
       const res = await togglePostSupport({ data: { postId } });
       if (!res.success) {
-        // Rollback
-        setPosts((prev) => prev.map((p) => (p.id === postId ? previousPost : p)));
+        setPosts(rollbackUpdate);
+        setPinnedPosts(rollbackUpdate);
       }
     } catch {
-      // Rollback
-      setPosts((prev) => prev.map((p) => (p.id === postId ? previousPost : p)));
+      setPosts(rollbackUpdate);
+      setPinnedPosts(rollbackUpdate);
     }
   };
 
   // Handle Bookmark
   const handleBookmark = async (postId: string) => {
-    const previousPost = posts.find((p) => p.id === postId);
+    const previousPost =
+      posts.find((p) => p.id === postId) || pinnedPosts.find((p) => p.id === postId);
     if (!previousPost) return;
 
-    setPosts((prev) => prev.map((p) => (p.id === postId ? { ...p, hasSaved: !p.hasSaved } : p)));
+    const applyUpdate = (list: any[]) =>
+      list.map((p) => (p.id === postId ? { ...p, hasSaved: !p.hasSaved } : p));
+    const rollbackUpdate = (list: any[]) =>
+      list.map((p) => (p.id === postId ? previousPost : p));
+
+    setPosts(applyUpdate);
+    setPinnedPosts(applyUpdate);
 
     try {
       const res = await togglePostBookmark({ data: { postId } });
       if (res.success) {
         toast.success(res.saved ? "Post saved to your bookmarks." : "Post removed from bookmarks.");
       } else {
-        setPosts((prev) => prev.map((p) => (p.id === postId ? previousPost : p)));
+        setPosts(rollbackUpdate);
+        setPinnedPosts(rollbackUpdate);
       }
     } catch {
-      setPosts((prev) => prev.map((p) => (p.id === postId ? previousPost : p)));
+      setPosts(rollbackUpdate);
+      setPinnedPosts(rollbackUpdate);
     }
   };
 
@@ -313,9 +337,10 @@ export function CommunityFeedView({
           },
         }));
         // Increment post comment count
-        setPosts((prev) =>
-          prev.map((p) => (p.id === postId ? { ...p, commentCount: p.commentCount + 1 } : p)),
-        );
+        const incComment = (list: any[]) =>
+          list.map((p) => (p.id === postId ? { ...p, commentCount: p.commentCount + 1 } : p));
+        setPosts(incComment);
+        setPinnedPosts(incComment);
       }
     } catch (err: any) {
       toast.error(err.message || "Failed to post comment.");

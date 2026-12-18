@@ -1,0 +1,16 @@
+{
+  "name": "SHEield AI — Women's Safety Intelligence",
+  "short_name": "SHEield AI",
+  "description": "AI-powered women's safety companion with emergency SOS, Journey Guardian, Safe Zones, and Her Community.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#FFF9F6",
+  "theme_color": "#5C1D4A",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

@@ -85,32 +85,67 @@ export default {
 
     const url = new URL(request.url);
     if (url.pathname === "/api/health") {
+      const { createCorrelationId, logServerEvent } = await import("./lib/logger.server");
+      const correlationId = createCorrelationId();
       try {
         const { getServerEnv, resolvePythonExecutable } = await import("./lib/env.server");
         const validated = getServerEnv();
+        let dbHealthy = false;
+        let dbError = false;
+        if (validated.DATABASE_URL) {
+          try {
+            const { prisma } = await import("./lib/db");
+            await Promise.race([
+              prisma.$queryRaw`SELECT 1`,
+              new Promise((_, reject) => setTimeout(() => reject(new Error("DB timeout")), 3000)),
+            ]);
+            dbHealthy = true;
+          } catch {
+            dbError = true;
+          }
+        }
+        const fcmConfigured = Boolean(
+          process.env.FIREBASE_SERVICE_ACCOUNT_KEY ||
+          (process.env.FIREBASE_CLIENT_EMAIL && process.env.FIREBASE_PRIVATE_KEY),
+        );
+        const statusCode = dbHealthy ? 200 : 503;
         return new Response(
           JSON.stringify({
-            status: "ok",
-            nodeEnv: validated.NODE_ENV,
-            databaseConfigured: Boolean(validated.DATABASE_URL),
-            pythonRuntimeConfigured: Boolean(resolvePythonExecutable()),
+            status: dbHealthy ? "ok" : "degraded",
+            database: dbHealthy ? "connected" : dbError ? "unreachable" : "unconfigured",
+            externalIntegrations: {
+              pythonRuntimeConfigured: Boolean(resolvePythonExecutable()),
+              fcmConfigured,
+            },
             timestamp: new Date().toISOString(),
           }),
           {
-            status: 200,
-            headers: { "content-type": "application/json; charset=utf-8" },
+            status: statusCode,
+            headers: {
+              "content-type": "application/json; charset=utf-8",
+              "x-correlation-id": correlationId,
+            },
           },
         );
       } catch (err) {
+        logServerEvent(
+          "error",
+          "health_check_failed",
+          { error: err instanceof Error ? err.message : "unknown" },
+          correlationId,
+        );
         return new Response(
           JSON.stringify({
             status: "error",
-            message: err instanceof Error ? err.message : "Health check failed",
+            message: "Health check failed",
             timestamp: new Date().toISOString(),
           }),
           {
             status: 503,
-            headers: { "content-type": "application/json; charset=utf-8" },
+            headers: {
+              "content-type": "application/json; charset=utf-8",
+              "x-correlation-id": correlationId,
+            },
           },
         );
       }

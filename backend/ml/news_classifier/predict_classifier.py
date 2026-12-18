@@ -49,7 +49,7 @@ def predict(input_data: dict, artifact: dict) -> dict:
     combined_text = f"{title}\n{summary}\n{content}".strip()
 
     # Guard: Text length
-    if len(combined_text) < 40:
+    if len(combined_text) < _ML_CONFIG.news_min_text_length:
         return {
             "primaryLabel": "INSUFFICIENT_INFO",
             "classProbabilities": {
@@ -67,7 +67,7 @@ def predict(input_data: dict, artifact: dict) -> dict:
             "abstentionReason": "Article text length is insufficient for reliable machine learning classification",
             "modelVersion": artifact.get("version", "v2.0.0-sklearn-calibrated"),
             "inferenceLatencyMs": round((time.perf_counter() - t0) * 1000, 2),
-            "is_genuine_ml": True,
+            "is_genuine_ml": False,
             "inferenceTimestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         }
 

@@ -3,7 +3,7 @@ import { getCookie, setCookie } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { registerSchema, loginSchema } from "./auth-schemas.ts";
 import { verifyFirebaseIdToken } from "./firebase-admin.server.ts";
-import { enforceRateLimit } from "./rate-limit.server.ts";
+import { enforceSharedRateLimit } from "./rate-limit.server.ts";
 
 // JWT Config
 function getJwtSecret(): string {
@@ -212,8 +212,8 @@ export const registerUser = createServerFn({ method: "POST" })
     return parsed.data;
   })
   .handler(async ({ data }) => {
-    // Enforce rate limiting: max 3 registrations per minute per IP/phone
-    enforceRateLimit(data.email.toLowerCase().trim(), {
+    // Enforce rate limiting: max 3 registrations per minute per email
+    await enforceSharedRateLimit(data.email.toLowerCase().trim(), {
       windowMs: 60 * 1000,
       maxRequests: 3,
       keyPrefix: "register",
@@ -235,6 +235,7 @@ export const registerUser = createServerFn({ method: "POST" })
     }
 
     const password_hash = await hashPassword(data.password);
+    const { encryptField } = await import("./crypto.server");
 
     try {
       const user = await db.user.create({
@@ -244,8 +245,12 @@ export const registerUser = createServerFn({ method: "POST" })
           phone: data.phone.trim(),
           password_hash,
           auth_provider: "email",
-          emergency_contact_name: data.emergency_contact_name || null,
-          emergency_contact_number: data.emergency_contact_number || null,
+          emergency_contact_name: data.emergency_contact_name
+            ? encryptField(data.emergency_contact_name)
+            : null,
+          emergency_contact_number: data.emergency_contact_number
+            ? encryptField(data.emergency_contact_number)
+            : null,
         },
       });
 
@@ -267,7 +272,7 @@ export const loginUser = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }) => {
     // Enforce rate limiting: max 5 login attempts per minute per email
-    enforceRateLimit(data.email.toLowerCase().trim(), {
+    await enforceSharedRateLimit(data.email.toLowerCase().trim(), {
       windowMs: 60 * 1000,
       maxRequests: 5,
       keyPrefix: "login",
@@ -558,6 +563,7 @@ export const getCurrentUser = createServerFn({ method: "GET" }).handler(async ()
         email: true,
         phone: true,
         role: true,
+        is_suspended: true,
         membership: true,
         firebase_uid: true,
         auth_provider: true,
@@ -568,6 +574,10 @@ export const getCurrentUser = createServerFn({ method: "GET" }).handler(async ()
         created_at: true,
       },
     });
+
+    if (!user || user.is_suspended) {
+      return { user: null };
+    }
 
     const { decryptUserSensitiveFields } = await import("./crypto.server");
     return { user: decryptUserSensitiveFields(user) };
@@ -590,7 +600,7 @@ export const requestPasswordReset = createServerFn({ method: "POST" })
     const email = data.email.toLowerCase().trim();
 
     // Enforce rate limiting: max 3 requests per 15 minutes per email
-    enforceRateLimit(email, {
+    await enforceSharedRateLimit(email, {
       windowMs: 15 * 60 * 1000,
       maxRequests: 3,
       keyPrefix: "pwd_reset",
@@ -619,6 +629,18 @@ export const requestPasswordReset = createServerFn({ method: "POST" })
           expires,
         },
       });
+
+      const baseUrl = (process.env.APP_BASE_URL || "http://localhost:3000").replace(/\/$/, "");
+      const resetUrl = `${baseUrl}/forgot-password?token=${encodeURIComponent(token)}`;
+      const { sendEmail, isEmailProviderConfigured } = await import("./email.server");
+      if (isEmailProviderConfigured()) {
+        await sendEmail({
+          to: email,
+          subject: "SHEield AI — Password Reset Request",
+          html: `<p>You requested a password reset for your SHEield AI account.</p><p><a href="${resetUrl}">Reset your password</a> (valid for 15 minutes).</p><p>If you did not request this, you can safely ignore this email.</p>`,
+          text: `You requested a password reset for your SHEield AI account. Open this link within 15 minutes to reset your password: ${resetUrl}`,
+        });
+      }
 
       // Never log raw reset tokens to stdout/logs
       console.info(
@@ -657,7 +679,7 @@ export const resetPassword = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }) => {
     // Enforce rate limiting: max 5 reset attempts per minute
-    enforceRateLimit(data.token, {
+    await enforceSharedRateLimit(data.token, {
       windowMs: 60 * 1000,
       maxRequests: 5,
       keyPrefix: "pwd_attempt",

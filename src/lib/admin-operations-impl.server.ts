@@ -244,8 +244,14 @@ export async function executeGetEmergencyOperations(
     (process.env.FIREBASE_CLIENT_EMAIL && process.env.FIREBASE_PRIVATE_KEY),
   );
 
+  const { decryptUserSensitiveFields } = await import("./crypto.server");
+  const decryptedAlerts = alerts.map((a) => ({
+    ...a,
+    user: a.user ? decryptUserSensitiveFields(a.user) : a.user,
+  }));
+
   return {
-    alerts,
+    alerts: decryptedAlerts,
     activeJourneys,
     operators,
     statusCounts: counts.reduce(
@@ -326,7 +332,48 @@ export async function executeUpdateEmergencyAlert(
         "Firebase Cloud Messaging credentials are not configured. Push notifications cannot be dispatched.",
       );
     }
-    deliveryStatus = "DISPATCHING";
+    const devices = await prisma.fcmDeviceRegistration.findMany({
+      where: { user_id: existing.user_id, is_active: true },
+      select: { id: true, fcm_token: true },
+    });
+    if (devices.length === 0) {
+      deliveryStatus = "FAILED";
+      notes.push({
+        id: crypto.randomUUID(),
+        operatorId: admin.id,
+        operatorName: admin.full_name || admin.email,
+        action: "RETRY_NO_DEVICES",
+        note: "No active FCM devices registered for this alert; push notification cannot be dispatched.",
+        timestamp: new Date().toISOString(),
+      });
+    } else {
+      const { getFirebaseAdminMessaging } = await import("./firebase-admin.server");
+      const messaging = await getFirebaseAdminMessaging();
+      if (!messaging) {
+        deliveryStatus = "AWAITING_CONFIGURATION";
+      } else {
+        const res = await messaging.sendEachForMulticast({
+          tokens: devices.map((d: { id: string; fcm_token: string }) => d.fcm_token),
+          notification: {
+            title: "SHEield AI — Emergency SOS Retry",
+            body: `Emergency alert ${existing.id} requires attention.`,
+          },
+          data: {
+            sosAlertId: existing.id,
+            type: "SOS_EMERGENCY_RETRY",
+          },
+        });
+        deliveryStatus = res.successCount > 0 ? "FCM_ACCEPTED" : "FAILED";
+        notes.push({
+          id: crypto.randomUUID(),
+          operatorId: admin.id,
+          operatorName: admin.full_name || admin.email,
+          action: "RETRY_DISPATCHED",
+          note: `FCM multicast retry result: ${res.successCount} accepted, ${res.failureCount} failed.`,
+          timestamp: new Date().toISOString(),
+        });
+      }
+    }
   }
 
   const data: any = {
@@ -1073,9 +1120,9 @@ export async function executeGetAuditLogs(
 // ============================================================================
 
 export async function executeGlobalAdminSearch(adminId: string, query: string) {
-  const { verifyAdminOrGov } = await import("./admin-impl.server.ts");
+  const { verifyAdminPermission } = await import("./admin-impl.server.ts");
   const { hasAdminPermission } = await import("./admin-rbac.ts");
-  const admin = await verifyAdminOrGov(adminId);
+  const admin = await verifyAdminPermission(adminId, "overview:read");
 
   const q = query.trim();
   if (q.length < 2) return [];

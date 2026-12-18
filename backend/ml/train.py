@@ -115,11 +115,18 @@ def train_model():
     # 5. Fit Ensemble on Full Training Split with cost-sensitive sample weights
     full_sw = compute_sample_weight(class_weight=class_weights_map, y=y_train)
     ensemble.fit(X_train, y_train, sample_weight=full_sw)
-    rf.fit(X_train, y_train)  # Fitted for direct feature importance extraction
+    rf.fit(X_train, y_train, sample_weight=full_sw)  # Fitted with same weights for feature importance
 
-    # 6. Evaluate on Unseen Hold-out Test Data
-    y_pred = ensemble.predict(X_test)
+    # 6. Evaluate on Unseen Hold-out Test Data (applying calibrated Critical threshold to match predict.py)
     y_prob = ensemble.predict_proba(X_test)
+    ensemble_classes = list(ensemble.classes_)
+    crit_idx = ensemble_classes.index("Critical") if "Critical" in ensemble_classes else None
+    crit_thresh = calibrated_thresholds.get("Critical")
+    raw_pred = ensemble.predict(X_test)
+    if crit_idx is not None and crit_thresh is not None:
+        y_pred = np.where(y_prob[:, crit_idx] >= float(crit_thresh), "Critical", raw_pred)
+    else:
+        y_pred = raw_pred
 
     acc = float(accuracy_score(y_test, y_pred))
     prec_macro = float(precision_score(y_test, y_pred, average="macro", zero_division=0))
@@ -153,9 +160,15 @@ def train_model():
     joblib.dump(artifact_payload, MODEL_ARTIFACT_PATH)
     logger.info(f"Model artifact saved to {MODEL_ARTIFACT_PATH}")
 
-    # Check optional real-world holdout dataset (never claim production readiness on synthetic data alone)
+    # Check optional real-world holdout dataset (never claim production readiness on synthetic data or < 100 rows)
     real_holdout_path = os.path.join(BASE_DIR, "data", "processed", "real_world_risk_holdout.csv")
-    real_world_validated = os.path.exists(real_holdout_path)
+    real_holdout_rows = 0
+    if os.path.exists(real_holdout_path):
+        try:
+            real_holdout_rows = len(pd.read_csv(real_holdout_path))
+        except Exception:
+            real_holdout_rows = 0
+    real_world_validated = real_holdout_rows >= 100
 
     # 9. Save Evaluation Metrics
     metrics_payload = {

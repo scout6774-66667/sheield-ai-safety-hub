@@ -2,21 +2,18 @@ import { createServerFn } from "@tanstack/react-start";
 import { getCookie } from "@tanstack/react-start/server";
 import { verifyJWT } from "./auth.server.ts";
 import { getAuthorizedMediaSignedUrl } from "./community-media.server.ts";
+import { enforceSharedRateLimit } from "./rate-limit.server.ts";
 import { z } from "zod";
 
 const COOKIE_NAME = "sheield_session";
 
-// In-memory rate limiter for chat and post operations (sliding window per user)
-const chatRateLimitMap = new Map<string, number[]>();
-function checkRateLimit(userId: string, limit = 10, windowMs = 60000): boolean {
-  const now = Date.now();
-  const timestamps = (chatRateLimitMap.get(userId) || []).filter((t) => now - t < windowMs);
-  if (timestamps.length >= limit) {
+async function checkRateLimit(userId: string, limit = 10, windowMs = 60000, keyPrefix = "community"): Promise<boolean> {
+  try {
+    await enforceSharedRateLimit(userId, { maxRequests: limit, windowMs, keyPrefix });
+    return true;
+  } catch {
     return false;
   }
-  timestamps.push(now);
-  chatRateLimitMap.set(userId, timestamps);
-  return true;
 }
 
 // 1. Get current authenticated user ID
@@ -44,6 +41,7 @@ async function getAuthUserWithCommunity(db: any, userId: string) {
       id: true,
       full_name: true,
       role: true,
+      is_suspended: true,
       address_city: true,
       profile_image: true,
       community_profile: true,
@@ -52,6 +50,9 @@ async function getAuthUserWithCommunity(db: any, userId: string) {
 
   if (!user) {
     throw new Error("User account not found.");
+  }
+  if (user.is_suspended) {
+    throw new Error("Your account has been suspended.");
   }
 
   // Derive initial display name (e.g. "Priya S." or chosen display name)
@@ -104,6 +105,56 @@ async function requireModerator(db: any, userId: string) {
     throw new Error("Forbidden: Moderator privileges required.");
   }
   return auth;
+}
+
+// 4b. Authorization helper: Verify post is published, not blocked, and circle membership holds
+async function assertCanAccessPost(db: any, userId: string, postId: string) {
+  const post = await db.communityPost.findUnique({
+    where: { id: postId },
+    select: { id: true, user_id: true, status: true, group_id: true },
+  });
+  if (!post || post.status !== "PUBLISHED") {
+    throw new Error("Post not found or no longer available.");
+  }
+
+  const isBlocked = await db.communityBlock.findFirst({
+    where: {
+      OR: [
+        { blocker_id: post.user_id, blocked_id: userId },
+        { blocker_id: userId, blocked_id: post.user_id },
+      ],
+    },
+  });
+  if (isBlocked) {
+    throw new Error("You do not have access to this post.");
+  }
+
+  if (post.group_id) {
+    const isMember = await db.communityGroupMember.findUnique({
+      where: { group_id_user_id: { group_id: post.group_id, user_id: userId } },
+    });
+    if (!isMember) {
+      throw new Error("You must join this circle to interact with its posts.");
+    }
+  }
+
+  return post;
+}
+
+function mapCategoryToReportEnum(category?: string | null): string {
+  const normalized = (category || "").trim().toLowerCase().replace(/[\s-]+/g, "_");
+  const allowed: Record<string, string> = {
+    poor_lighting: "POOR_LIGHTING",
+    suspicious_activity: "SUSPICIOUS_ACTIVITY",
+    harassment: "HARASSMENT",
+    unsafe_road: "UNSAFE_ROAD",
+    transport_issue: "TRANSPORT_ISSUE",
+    crowded_area: "CROWDED_AREA",
+    missing_person: "MISSING_PERSON",
+    infrastructure: "INFRASTRUCTURE",
+    safe_haven: "SAFE_HAVEN",
+  };
+  return allowed[normalized] || "OTHER";
 }
 
 // 5. Get dedicated membership status for client authorization gates
@@ -486,6 +537,7 @@ export const getCommunityCircles = createServerFn({ method: "GET" }).handler(asy
     const userId = await getAuthUserId();
     await requireApprovedMember(db, userId);
 
+
     await ensureDefaultCommunityCircles(db, userId);
 
     const groups = await db.communityGroup.findMany({
@@ -568,6 +620,7 @@ export const createCommunityCircle = createServerFn({ method: "POST" })
     const userId = await getAuthUserId();
     await requireApprovedMember(db, userId);
 
+
     const slug = data.name
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
@@ -614,6 +667,7 @@ export const toggleCircleMembership = createServerFn({ method: "POST" })
     const { db } = await import("./db");
     const userId = await getAuthUserId();
     await requireApprovedMember(db, userId);
+
 
     const existingMember = await db.communityGroupMember.findUnique({
       where: { group_id_user_id: { group_id: data.groupId, user_id: userId } },
@@ -729,6 +783,7 @@ export const getGroupChatMessages = createServerFn({ method: "GET" })
     const userId = await getAuthUserId();
     await requireApprovedMember(db, userId);
 
+
     // Verify user is member of this group
     const isMember = await db.communityGroupMember.findUnique({
       where: { group_id_user_id: { group_id: data.groupId, user_id: userId } },
@@ -822,6 +877,7 @@ export const sendGroupChatMessage = createServerFn({ method: "POST" })
     const userId = await getAuthUserId();
     await requireApprovedMember(db, userId);
 
+
     // Verify membership
     const isMember = await db.communityGroupMember.findUnique({
       where: { group_id_user_id: { group_id: data.groupId, user_id: userId } },
@@ -831,7 +887,7 @@ export const sendGroupChatMessage = createServerFn({ method: "POST" })
     }
 
     // Rate limit
-    if (!checkRateLimit(userId, 15, 60000)) {
+    if (!(await checkRateLimit(userId, 15, 60000, "community_chat"))) {
       throw new Error("Rate limit reached. Please wait a moment before sending more messages.");
     }
 
@@ -889,6 +945,7 @@ export const getCommunityFeed = createServerFn({ method: "GET" })
       const { db } = await import("./db");
       const userId = await getAuthUserId();
       await requireApprovedMember(db, userId);
+
 
       const filter = data?.filter || "ALL";
       const tab = data?.tab || "FEED";
@@ -974,6 +1031,11 @@ export const getCommunityFeed = createServerFn({ method: "GET" })
         where.user_id = userId;
       } else if (filter === "FOLLOWING") {
         where.user_id = { in: followingIds.length > 0 ? followingIds : ["none"] };
+      } else if (filter === "NEARBY") {
+        where.OR = [
+          { location_name: { not: null } },
+          { latitude: { not: null }, longitude: { not: null } },
+        ];
       }
 
       if (data?.cursor) {
@@ -987,6 +1049,7 @@ export const getCommunityFeed = createServerFn({ method: "GET" })
           where: {
             is_pinned: true,
             status: "PUBLISHED",
+            group_id: null,
             user_id: { notIn: excludedUserIds },
           },
           orderBy: { pinned_at: "desc" },
@@ -995,12 +1058,12 @@ export const getCommunityFeed = createServerFn({ method: "GET" })
       }
 
       // 2. Fetch normal posts
+      const normalWhere =
+        tab === "FEED" && filter === "ALL" && !data?.groupId
+          ? { ...where, is_pinned: false }
+          : where;
       const posts = await db.communityPost.findMany({
-        where: {
-          ...where,
-          // Exclude pinned posts from normal flow so they don't duplicate
-          is_pinned: false,
-        },
+        where: normalWhere,
         orderBy: { created_at: "desc" },
         take: limit + 1,
         include: postInclude,
@@ -1159,7 +1222,7 @@ export const createCommunityPost = createServerFn({ method: "POST" })
     }
 
     // Rate limit
-    if (!checkRateLimit(userId, 10, 60000)) {
+    if (!(await checkRateLimit(userId, 10, 60000, "community_post"))) {
       throw new Error("Please wait a minute before publishing more posts.");
     }
 
@@ -1198,7 +1261,7 @@ export const createCommunityPost = createServerFn({ method: "POST" })
         const commReport = await db.communityReport.create({
           data: {
             user_id: userId,
-            category: "OTHER",
+            category: mapCategoryToReportEnum(data.category) as any,
             title: data.title || "Community Safety Report",
             description: effectiveContent || data.title || "Safety Report",
             location_name: data.locationName || null,
@@ -1280,7 +1343,11 @@ export const togglePostSupport = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { db } = await import("./db");
     const userId = await getAuthUserId();
+    if (!(await checkRateLimit(userId, 30, 60000, "community_react"))) {
+      throw new Error("You are reacting too quickly. Please wait a moment.");
+    }
     const auth = await requireApprovedMember(db, userId);
+    const targetPost = await assertCanAccessPost(db, userId, data.postId);
 
     const existing = await db.communityPostReaction.findUnique({
       where: {
@@ -1302,11 +1369,6 @@ export const togglePostSupport = createServerFn({ method: "POST" })
       ]);
       return { success: true, supported: false };
     } else {
-      const targetPost = await db.communityPost.findUnique({
-        where: { id: data.postId },
-        select: { user_id: true },
-      });
-
       await db.$transaction([
         db.communityPostReaction.create({
           data: { post_id: data.postId, user_id: userId, reaction_type: "SUPPORT" },
@@ -1351,6 +1413,8 @@ export const togglePostBookmark = createServerFn({ method: "POST" })
     const userId = await getAuthUserId();
     await requireApprovedMember(db, userId);
 
+    await assertCanAccessPost(db, userId, data.postId);
+
     const existing = await db.communityPostBookmark.findUnique({
       where: { post_id_user_id: { post_id: data.postId, user_id: userId } },
     });
@@ -1374,12 +1438,25 @@ export const getPostComments = createServerFn({ method: "GET" })
     const userId = await getAuthUserId();
     await requireApprovedMember(db, userId);
 
-    // Blocked users
-    const blocks = await db.communityBlock.findMany({
-      where: { blocker_id: userId },
-      select: { blocked_id: true },
-    });
-    const blockedIds = blocks.map((b) => b.blocked_id);
+    await assertCanAccessPost(db, userId, data.postId);
+
+    // Bidirectional blocked users
+    const [blocksInitiated, blocksReceived] = await Promise.all([
+      db.communityBlock.findMany({
+        where: { blocker_id: userId },
+        select: { blocked_id: true },
+      }),
+      db.communityBlock.findMany({
+        where: { blocked_id: userId },
+        select: { blocker_id: true },
+      }),
+    ]);
+    const blockedIds = Array.from(
+      new Set([
+        ...blocksInitiated.map((b: any) => b.blocked_id),
+        ...blocksReceived.map((b: any) => b.blocker_id),
+      ]),
+    );
 
     const comments = await db.communityPostComment.findMany({
       where: {
@@ -1434,15 +1511,11 @@ export const createPostComment = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { db } = await import("./db");
     const userId = await getAuthUserId();
-    const auth = await requireApprovedMember(db, userId);
-
-    const post = await db.communityPost.findUnique({
-      where: { id: data.postId },
-      select: { id: true, user_id: true },
-    });
-    if (!post) {
-      throw new Error("Post not found.");
+    if (!(await checkRateLimit(userId, 15, 60000, "community_comment"))) {
+      throw new Error("Please wait a moment before posting more comments.");
     }
+    const auth = await requireApprovedMember(db, userId);
+    const post = await assertCanAccessPost(db, userId, data.postId);
 
     const comment = await db.$transaction(async (tx: any) => {
       const c = await tx.communityPostComment.create({
@@ -1521,15 +1594,17 @@ export const editPostComment = createServerFn({ method: "POST" })
     const userId = await getAuthUserId();
     await requireApprovedMember(db, userId);
 
+
     const comment = await db.communityPostComment.findUnique({
       where: { id: data.commentId },
     });
-    if (!comment) {
-      throw new Error("Comment not found.");
+    if (!comment || comment.status !== "ACTIVE") {
+      throw new Error("Comment not found or no longer active.");
     }
     if (comment.user_id !== userId) {
       throw new Error("You can only edit your own comments.");
     }
+    await assertCanAccessPost(db, userId, comment.post_id);
 
     const updated = await db.communityPostComment.update({
       where: { id: data.commentId },
@@ -1571,7 +1646,7 @@ export const deletePostComment = createServerFn({ method: "POST" })
         post: { select: { user_id: true } },
       },
     });
-    if (!comment) {
+    if (!comment || comment.status !== "ACTIVE") {
       throw new Error("Comment not found.");
     }
 
@@ -1583,12 +1658,31 @@ export const deletePostComment = createServerFn({ method: "POST" })
     }
 
     await db.$transaction([
-      db.communityPostComment.delete({ where: { id: data.commentId } }),
+      db.communityPostComment.update({
+        where: { id: data.commentId },
+        data: { status: "REMOVED" },
+      }),
       db.communityPost.update({
         where: { id: comment.post_id },
         data: { comment_count: { decrement: 1 } },
       }),
     ]);
+
+    if (auth.isModerator && comment.user_id !== userId) {
+      try {
+        await db.adminAuditLog.create({
+          data: {
+            admin_user_id: userId,
+            action: "COMMUNITY_COMMENT_REMOVED",
+            target_type: "CommunityPostComment",
+            target_id: data.commentId,
+            details_json: { postId: comment.post_id, authorId: comment.user_id },
+          },
+        });
+      } catch {
+        // Non-critical audit write fallback
+      }
+    }
 
     return { success: true, commentId: data.commentId };
   });
@@ -1616,8 +1710,8 @@ export const editCommunityPostCaption = createServerFn({ method: "POST" })
       where: { id: data.postId },
       include: { attachments: true },
     });
-    if (!post) {
-      throw new Error("Post not found.");
+    if (!post || post.status !== "PUBLISHED") {
+      throw new Error("Post not found or no longer published.");
     }
 
     if (post.user_id !== userId && !auth.isModerator) {
@@ -1664,6 +1758,26 @@ export const toggleFollowMember = createServerFn({ method: "POST" })
     }
     await requireApprovedMember(db, userId);
 
+    const targetProfile = await db.communityMemberProfile.findUnique({
+      where: { user_id: data.targetUserId },
+      select: { status: true },
+    });
+    if (!targetProfile || targetProfile.status !== "APPROVED") {
+      throw new Error("Target member not found or not an approved community member.");
+    }
+
+    const isBlocked = await db.communityBlock.findFirst({
+      where: {
+        OR: [
+          { blocker_id: userId, blocked_id: data.targetUserId },
+          { blocker_id: data.targetUserId, blocked_id: userId },
+        ],
+      },
+    });
+    if (isBlocked) {
+      throw new Error("Cannot follow a member when a block relationship exists.");
+    }
+
     const existing = await db.communityFollow.findUnique({
       where: {
         follower_id_following_id: { follower_id: userId, following_id: data.targetUserId },
@@ -1701,6 +1815,15 @@ export const toggleBlockMember = createServerFn({ method: "POST" })
     if (userId === data.targetUserId) {
       throw new Error("You cannot block yourself.");
     }
+    await requireApprovedMember(db, userId);
+
+    const targetExists = await db.user.findUnique({
+      where: { id: data.targetUserId },
+      select: { id: true },
+    });
+    if (!targetExists) {
+      throw new Error("Member not found.");
+    }
 
     const existing = await db.communityBlock.findUnique({
       where: {
@@ -1712,13 +1835,23 @@ export const toggleBlockMember = createServerFn({ method: "POST" })
       await db.communityBlock.delete({ where: { id: existing.id } });
       return { success: true, isBlocked: false, message: "Member unblocked." };
     } else {
-      await db.communityBlock.create({
-        data: {
-          blocker_id: userId,
-          blocked_id: data.targetUserId,
-          reason: data.reason || null,
-        },
-      });
+      await db.$transaction([
+        db.communityBlock.create({
+          data: {
+            blocker_id: userId,
+            blocked_id: data.targetUserId,
+            reason: data.reason || null,
+          },
+        }),
+        db.communityFollow.deleteMany({
+          where: {
+            OR: [
+              { follower_id: userId, following_id: data.targetUserId },
+              { follower_id: data.targetUserId, following_id: userId },
+            ],
+          },
+        }),
+      ]);
       return { success: true, isBlocked: true, message: "Member blocked." };
     }
   });
@@ -1729,7 +1862,7 @@ export const submitContentReport = createServerFn({ method: "POST" })
     const payload = data && typeof data === "object" && "data" in data ? (data as any).data : data;
     const schema = z.object({
       targetType: z.enum(["POST", "COMMENT", "MESSAGE", "USER"]),
-      targetId: z.string(),
+      targetId: z.string().uuid("Invalid target identifier"),
       reason: z.string().trim().min(3, "Please provide a reason for the report").max(100),
       details: z.string().trim().max(500).optional(),
     });
@@ -1742,6 +1875,29 @@ export const submitContentReport = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { db } = await import("./db");
     const userId = await getAuthUserId();
+    if (!(await checkRateLimit(userId, 5, 60000, "community_report"))) {
+      throw new Error("Please wait before submitting additional reports.");
+    }
+    await requireApprovedMember(db, userId);
+
+    if (data.targetType === "USER" && data.targetId === userId) {
+      throw new Error("You cannot report your own account.");
+    }
+
+    const duplicatePending = await db.communityContentReport.findFirst({
+      where: {
+        reporter_id: userId,
+        target_type: data.targetType,
+        target_id: data.targetId,
+        status: "PENDING",
+      },
+    });
+    if (duplicatePending) {
+      return {
+        success: true,
+        message: "You have already reported this content. Moderators are reviewing it.",
+      };
+    }
 
     await db.communityContentReport.create({
       data: {
@@ -1767,7 +1923,8 @@ export const moderatePostAction = createServerFn({ method: "POST" })
     const payload = data && typeof data === "object" && "data" in data ? (data as any).data : data;
     const schema = z.object({
       postId: z.string().uuid(),
-      action: z.enum(["PIN", "UNPIN", "DELETE"]),
+      action: z.enum(["PIN", "UNPIN", "HIDE", "REMOVE", "RESTORE", "DELETE"]),
+      reason: z.string().trim().max(300).optional(),
     });
     const parsed = schema.safeParse(payload);
     if (!parsed.success) {
@@ -1778,13 +1935,18 @@ export const moderatePostAction = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { db } = await import("./db");
     const userId = await getAuthUserId();
+    const auth = await getAuthUserWithCommunity(db, userId);
+
     const post = await db.communityPost.findUnique({ where: { id: data.postId } });
     if (!post) {
       throw new Error("Post not found.");
     }
 
-    // Owner can delete their own post
+    // Owner can delete their own post only if not suspended
     if (data.action === "DELETE" && post.user_id === userId) {
+      if (auth.status === "SUSPENDED") {
+        throw new Error("Your community access has been suspended.");
+      }
       await db.communityPost.delete({ where: { id: data.postId } });
       return { success: true, action: "DELETED" };
     }
@@ -1792,24 +1954,54 @@ export const moderatePostAction = createServerFn({ method: "POST" })
     // Otherwise requires moderator
     await requireModerator(db, userId);
 
+    let resultAction = "NONE";
     if (data.action === "PIN") {
       await db.communityPost.update({
         where: { id: data.postId },
         data: { is_pinned: true, pinned_at: new Date(), pinned_by_id: userId },
       });
-      return { success: true, action: "PINNED" };
+      resultAction = "PINNED";
     } else if (data.action === "UNPIN") {
       await db.communityPost.update({
         where: { id: data.postId },
         data: { is_pinned: false, pinned_at: null, pinned_by_id: null },
       });
-      return { success: true, action: "UNPINNED" };
-    } else if (data.action === "DELETE") {
+      resultAction = "UNPINNED";
+    } else if (data.action === "HIDE") {
+      await db.communityPost.update({
+        where: { id: data.postId },
+        data: { status: "HIDDEN" },
+      });
+      resultAction = "HIDDEN";
+    } else if (data.action === "REMOVE" || data.action === "DELETE") {
       await db.communityPost.update({
         where: { id: data.postId },
         data: { status: "REMOVED" },
       });
-      return { success: true, action: "REMOVED" };
+      resultAction = "REMOVED";
+    } else if (data.action === "RESTORE") {
+      await db.communityPost.update({
+        where: { id: data.postId },
+        data: { status: "PUBLISHED" },
+      });
+      resultAction = "RESTORED";
+    }
+
+    if (resultAction !== "NONE") {
+      try {
+        await db.adminAuditLog.create({
+          data: {
+            admin_user_id: userId,
+            action: `COMMUNITY_POST_${resultAction}`,
+            target_type: "CommunityPost",
+            target_id: data.postId,
+            details_json: { reason: data.reason || null, postAuthorId: post.user_id },
+          },
+        });
+      } catch {
+        // Audit write non-blocking fallback
+      }
+      return { success: true, action: resultAction };
     }
 
     return { success: false, action: "NONE" };
@@ -1822,6 +2014,7 @@ export const getCommunityMemberProfile = createServerFn({ method: "GET" })
     const { db } = await import("./db");
     const userId = await getAuthUserId();
     await requireApprovedMember(db, userId);
+
 
     const targetUser = await db.user.findUnique({
       where: { id: data.targetUserId },
@@ -1948,10 +2141,14 @@ export const getCommunityMemberProfile = createServerFn({ method: "GET" })
 
 // 27. List Community Content Reports (Moderator)
 export const listCommunityContentReports = createServerFn({ method: "GET" })
-  .validator(
-    (d: { status?: "PENDING" | "REVIEWED" | "DISMISSED" | "ACTION_TAKEN" | "ALL" } | undefined) =>
-      d || {},
-  )
+  .validator((d: unknown) => {
+    const payload = d && typeof d === "object" && "data" in d ? (d as any).data : d || {};
+    return z
+      .object({
+        status: z.enum(["PENDING", "REVIEWED", "DISMISSED", "ACTION_TAKEN", "ALL"]).optional(),
+      })
+      .parse(payload);
+  })
   .handler(async ({ data }) => {
     const { db } = await import("./db");
     const userId = await getAuthUserId();
@@ -1966,7 +2163,6 @@ export const listCommunityContentReports = createServerFn({ method: "GET" })
         reporter: {
           select: {
             id: true,
-            full_name: true,
             community_profile: { select: { display_name: true } },
           },
         },
@@ -1984,8 +2180,7 @@ export const listCommunityContentReports = createServerFn({ method: "GET" })
         status: r.status,
         actionTaken: r.action_taken,
         reporterId: r.reporter_id,
-        reporterName:
-          r.reporter?.community_profile?.display_name || r.reporter?.full_name || "Member",
+        reporterName: r.reporter?.community_profile?.display_name || "Member",
         createdAt: r.created_at.toISOString(),
       })),
     };
@@ -1997,7 +2192,15 @@ export const resolveCommunityContentReport = createServerFn({ method: "POST" })
     const payload = data && typeof data === "object" && "data" in data ? (data as any).data : data;
     const schema = z.object({
       reportId: z.string().uuid(),
-      decision: z.enum(["DISMISS", "REMOVE_POST", "REMOVE_COMMENT", "SUSPEND_USER"]),
+      decision: z.enum([
+        "DISMISS",
+        "HIDE_POST",
+        "REMOVE_POST",
+        "RESTORE_POST",
+        "REMOVE_COMMENT",
+        "REMOVE_MESSAGE",
+        "SUSPEND_USER",
+      ]),
       notes: z.string().max(500).optional(),
     });
     const parsed = schema.safeParse(payload);
@@ -2018,43 +2221,69 @@ export const resolveCommunityContentReport = createServerFn({ method: "POST" })
       throw new Error("Report not found.");
     }
 
-    if (data.decision === "REMOVE_POST" && report.target_type === "POST") {
+    if (data.decision === "HIDE_POST" && report.target_type === "POST") {
+      await db.communityPost.update({
+        where: { id: report.target_id },
+        data: { status: "HIDDEN" },
+      });
+    } else if (data.decision === "REMOVE_POST" && report.target_type === "POST") {
       await db.communityPost.update({
         where: { id: report.target_id },
         data: { status: "REMOVED" },
+      });
+    } else if (data.decision === "RESTORE_POST" && report.target_type === "POST") {
+      await db.communityPost.update({
+        where: { id: report.target_id },
+        data: { status: "PUBLISHED" },
       });
     } else if (data.decision === "REMOVE_COMMENT" && report.target_type === "COMMENT") {
       const comm = await db.communityPostComment.findUnique({
         where: { id: report.target_id },
       });
-      if (comm) {
+      if (comm && comm.status === "ACTIVE") {
         await db.$transaction([
-          db.communityPostComment.delete({ where: { id: report.target_id } }),
+          db.communityPostComment.update({
+            where: { id: report.target_id },
+            data: { status: "REMOVED" },
+          }),
           db.communityPost.update({
             where: { id: comm.post_id },
             data: { comment_count: { decrement: 1 } },
           }),
         ]);
       }
+    } else if (data.decision === "REMOVE_MESSAGE" && report.target_type === "MESSAGE") {
+      await db.communityChatMessage.update({
+        where: { id: report.target_id },
+        data: { status: "REMOVED" },
+      });
     } else if (data.decision === "SUSPEND_USER") {
       const targetUserId =
         report.target_type === "USER"
           ? report.target_id
           : report.target_type === "POST"
             ? (await db.communityPost.findUnique({ where: { id: report.target_id } }))?.user_id
-            : (await db.communityPostComment.findUnique({ where: { id: report.target_id } }))
-                ?.user_id;
+            : report.target_type === "MESSAGE"
+              ? (await db.communityChatMessage.findUnique({ where: { id: report.target_id } }))
+                  ?.sender_id
+              : (await db.communityPostComment.findUnique({ where: { id: report.target_id } }))
+                  ?.user_id;
 
       if (targetUserId) {
-        await db.communityMemberProfile.update({
+        const existingProfile = await db.communityMemberProfile.findUnique({
           where: { user_id: targetUserId },
-          data: {
-            status: "SUSPENDED",
-            reviewed_by_id: userId,
-            reviewed_at: new Date(),
-            review_notes: data.notes || "Suspended due to safety report",
-          },
         });
+        if (existingProfile) {
+          await db.communityMemberProfile.update({
+            where: { user_id: targetUserId },
+            data: {
+              status: "SUSPENDED",
+              reviewed_by_id: userId,
+              reviewed_at: new Date(),
+              review_notes: data.notes || "Suspended due to safety report",
+            },
+          });
+        }
       }
     }
 
@@ -2066,6 +2295,24 @@ export const resolveCommunityContentReport = createServerFn({ method: "POST" })
         action_taken: data.decision + (data.notes ? `: ${data.notes}` : ""),
       },
     });
+
+    try {
+      await db.adminAuditLog.create({
+        data: {
+          admin_user_id: userId,
+          action: `COMMUNITY_REPORT_${data.decision}`,
+          target_type: "CommunityContentReport",
+          target_id: data.reportId,
+          details_json: {
+            targetType: report.target_type,
+            targetId: report.target_id,
+            notes: data.notes || null,
+          },
+        },
+      });
+    } catch {
+      // Audit write non-blocking fallback
+    }
 
     return {
       success: true,

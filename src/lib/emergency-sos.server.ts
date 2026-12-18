@@ -606,15 +606,21 @@ export async function executeAcknowledgeSosAttempt(userId: string, attemptId: st
 
 // TanStack Start Server Functions
 export const triggerSosAlert = createServerFn({ method: "POST" })
-  .validator(
-    (d: {
-      triggerType?: SosTriggerType;
-      latitude?: number;
-      longitude?: number;
-      locationAddress?: string;
-      idempotencyKey?: string;
-    }) => d,
-  )
+  .validator((d: unknown) => {
+    const payload = d && typeof d === "object" && "data" in d ? (d as any).data : d;
+    return z
+      .object({
+        triggerType: z
+          .enum(["STANDARD", "SILENT", "VOICE", "GESTURE", "CHECKIN_ESCALATION"])
+          .optional(),
+        latitude: z.number().min(-90).max(90).optional(),
+        longitude: z.number().min(-180).max(180).optional(),
+        locationAddress: z.string().trim().max(250).optional(),
+        idempotencyKey: z.string().trim().max(120).optional(),
+      })
+      .optional()
+      .parse(payload);
+  })
   .handler(async ({ data }) => {
     const auth = await getCurrentUser();
     if (!auth.user) throw new Error("Unauthorized");
@@ -622,7 +628,15 @@ export const triggerSosAlert = createServerFn({ method: "POST" })
   });
 
 export const cancelSosAlert = createServerFn({ method: "POST" })
-  .validator((d: { alertId: string; reason: string }) => d)
+  .validator((d: unknown) => {
+    const payload = d && typeof d === "object" && "data" in d ? (d as any).data : d;
+    return z
+      .object({
+        alertId: z.string().min(1),
+        reason: z.string().trim().min(1).max(300),
+      })
+      .parse(payload);
+  })
   .handler(async ({ data }) => {
     const auth = await getCurrentUser();
     if (!auth.user) throw new Error("Unauthorized");
@@ -630,7 +644,15 @@ export const cancelSosAlert = createServerFn({ method: "POST" })
   });
 
 export const resolveSosAlert = createServerFn({ method: "POST" })
-  .validator((d: { alertId: string; notes?: string }) => d)
+  .validator((d: unknown) => {
+    const payload = d && typeof d === "object" && "data" in d ? (d as any).data : d;
+    return z
+      .object({
+        alertId: z.string().min(1),
+        notes: z.string().trim().max(500).optional(),
+      })
+      .parse(payload);
+  })
   .handler(async ({ data }) => {
     const auth = await getCurrentUser();
     if (!auth.user) throw new Error("Unauthorized");

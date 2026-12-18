@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getCookie, setCookie } from "@tanstack/react-start/server";
 import { verifyJWT, hashPassword, comparePassword } from "./auth.server";
-import { enforceRateLimit } from "./rate-limit.server";
+import { enforceSharedRateLimit } from "./rate-limit.server";
 import { z } from "zod";
 // Lazy database client loader (avoids leaking Node database internals into client bundles)
 const db = new Proxy({} as any, {
@@ -32,7 +32,21 @@ async function getAuthorizedUserId() {
   if (!payload || !payload.userId || payload.userId === "demo-admin-id") {
     throw new Error("Unauthorized");
   }
+  const user = await db.user.findUnique({
+    where: { id: payload.userId },
+    select: { id: true, is_suspended: true },
+  });
+  if (!user || user.is_suspended) {
+    throw new Error("Unauthorized");
+  }
   return payload.userId;
+}
+
+async function sanitizeProfileUser(user: any) {
+  if (!user) return null;
+  const { password_hash: _ph, firebase_uid: _fuid, ...safeUser } = user;
+  const { decryptUserSensitiveFields } = await import("./crypto.server");
+  return decryptUserSensitiveFields(safeUser);
 }
 
 // 1. Update Personal Info
@@ -95,10 +109,8 @@ export const updatePersonalDetails = createServerFn({ method: "POST" })
       },
     });
 
-    return { success: true, user: updated };
+    return { success: true, user: await sanitizeProfileUser(updated) };
   });
-
-// 2. Update Address Info
 export const updateAddressDetails = createServerFn({ method: "POST" })
   .validator((data: unknown) => {
     const payload = data && typeof data === "object" && "data" in data ? (data as any).data : data;
@@ -130,7 +142,7 @@ export const updateAddressDetails = createServerFn({ method: "POST" })
       },
     });
 
-    return { success: true, user: updated };
+    return { success: true, user: await sanitizeProfileUser(updated) };
   });
 
 // 3. Update Emergency Contacts (Trusted Contacts list)
@@ -239,11 +251,15 @@ export const changeUserPassword = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }) => {
     const userId = await getAuthorizedUserId();
-    enforceRateLimit(userId, {
+    await enforceSharedRateLimit(userId, {
       windowMs: 60 * 1000,
       maxRequests: 5,
       keyPrefix: "pwd_change",
     });
+
+    if (data.newPassword !== data.confirmPassword) {
+      throw new Error("New password and confirmation do not match");
+    }
 
     // Fetch user and check current password
     const user = await db.user.findUnique({
@@ -253,11 +269,15 @@ export const changeUserPassword = createServerFn({ method: "POST" })
       throw new Error("User not found");
     }
 
-    if (user.password_hash) {
-      const isMatch = await comparePassword(data.currentPassword, user.password_hash);
-      if (!isMatch) {
-        throw new Error("Current password is incorrect");
-      }
+    if (!user.password_hash) {
+      throw new Error(
+        "Password change is unavailable for OAuth-only accounts without an existing password",
+      );
+    }
+
+    const isMatch = await comparePassword(data.currentPassword, user.password_hash);
+    if (!isMatch) {
+      throw new Error("Current password is incorrect");
     }
 
     // Hash and save new password
@@ -307,7 +327,7 @@ export const updateNotificationPreferences = createServerFn({ method: "POST" })
       },
     });
 
-    return { success: true, user: updated };
+    return { success: true, user: await sanitizeProfileUser(updated) };
   });
 
 // 7. Update Privacy Settings
@@ -342,7 +362,7 @@ export const updatePrivacySettings = createServerFn({ method: "POST" })
       },
     });
 
-    return { success: true, user: updated };
+    return { success: true, user: await sanitizeProfileUser(updated) };
   });
 
 // 8. Update Profile Avatar
@@ -351,7 +371,16 @@ export const updateAvatar = createServerFn({ method: "POST" })
     const payload = data && typeof data === "object" && "data" in data ? (data as any).data : data;
     const parsed = z
       .object({
-        profile_image: z.string().nullable(),
+        profile_image: z
+          .string()
+          .max(2_800_000, "Profile image exceeds maximum allowed size")
+          .refine(
+            (val) =>
+              /^https?:\/\//i.test(val) ||
+              /^data:image\/(png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=]+$/i.test(val),
+            "Profile image must be a valid HTTP(S) URL or JPEG/PNG/WebP data URI",
+          )
+          .nullable(),
       })
       .safeParse(payload);
     if (!parsed.success) {

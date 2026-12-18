@@ -68,7 +68,13 @@ export const submitContactInquiry = createServerFn({ method: "POST" })
     }
     const rateLimitKey = `${clientIp}:${data.email.toLowerCase()}`;
 
-    if (!checkRateLimit(rateLimitKey)) {
+    const { checkSharedRateLimit } = await import("./rate-limit.server");
+    const rl = await checkSharedRateLimit(rateLimitKey, {
+      windowMs: RATE_LIMIT_WINDOW_MS,
+      maxRequests: RATE_LIMIT_MAX,
+      keyPrefix: "support_inquiry",
+    });
+    if (!rl.allowed) {
       throw new Error(
         "Too many support requests submitted recently. Please wait a few minutes before submitting again.",
       );

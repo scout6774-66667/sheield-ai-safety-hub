@@ -328,6 +328,7 @@ export type CommunityPostType = (typeof CommunityPostType)[keyof typeof Communit
 export const CommunityPostStatus: {
   PUBLISHED: 'PUBLISHED',
   PENDING_REVIEW: 'PENDING_REVIEW',
+  HIDDEN: 'HIDDEN',
   REMOVED: 'REMOVED'
 };
 

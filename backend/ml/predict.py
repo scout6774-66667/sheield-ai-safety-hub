@@ -103,10 +103,10 @@ def predict_risk(inputs: Dict[str, Any]) -> Dict[str, Any]:
     crit_thresh = decision_thresholds.get("Critical")
     if crit_thresh is not None and class_prob_map.get("Critical", 0.0) >= float(crit_thresh):
         predicted_class = "Critical"
+        confidence = float(class_prob_map.get("Critical", max(probabilities)))
     else:
         predicted_class = str(model.predict(X)[0])
-
-    confidence = float(max(probabilities))
+        confidence = float(max(probabilities))
 
     # Derive calibrated continuous numerical risk score (0-100)
     class_weights = {"Low": 20.0, "Moderate": 45.0, "High": 70.0, "Critical": 92.0}
@@ -190,8 +190,11 @@ if __name__ == "__main__":
     if len(sys.argv) > 1:
         try:
             input_json = json.loads(sys.argv[1])
-        except Exception:
-            input_json = {}
+            if not isinstance(input_json, dict):
+                raise ValueError("Input JSON must be an object.")
+        except Exception as exc:
+            print(json.dumps({"error": f"Invalid JSON input: {exc}"}), file=sys.stderr)
+            sys.exit(1)
     else:
         # Default test scenario (Kolkata night commute with 1 hazard)
         input_json = {

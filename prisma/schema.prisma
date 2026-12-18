@@ -111,6 +111,12 @@ model User {
   membership_audits_received  CommunityMembershipAuditLog[] @relation("MembershipAuditUser")
   reviewed_incidents           NewsIncident[]                @relation("IncidentReviewer")
   location_confirmed_incidents NewsIncident[]                @relation("IncidentLocationConfirmer")
+
+  @@index([role])
+  @@index([is_suspended])
+  @@index([created_at])
+  @@index([last_login_at])
+  @@index([address_city])
 }
 
 enum CommunityReportCategory {
@@ -296,6 +302,9 @@ model Journey {
   @@index([user_id])
   @@index([status])
   @@index([created_at])
+  @@index([user_id, status, created_at])
+  @@index([checkin_status])
+  @@index([last_ping_at])
 }
 
 model JourneyEvent {
@@ -416,6 +425,7 @@ enum CommunityPostType {
 enum CommunityPostStatus {
   PUBLISHED
   PENDING_REVIEW
+  HIDDEN
   REMOVED
 }
 
@@ -551,6 +561,9 @@ model CommunityPost {
   @@index([created_at])
   @@index([is_pinned])
   @@index([audience])
+  @@index([status, group_id, is_pinned, created_at])
+  @@index([user_id, status, created_at])
+  @@index([community_report_id])
 }
 
 model CommunityPostAttachment {
@@ -603,6 +616,7 @@ model CommunityPostComment {
   @@index([post_id])
   @@index([user_id])
   @@index([created_at])
+  @@index([post_id, status, created_at])
 }
 
 model CommunityPostReaction {
@@ -711,6 +725,8 @@ model CommunityContentReport {
   @@index([reporter_id])
   @@index([target_type, target_id])
   @@index([status])
+  @@index([status, created_at])
+  @@index([reviewed_by_id])
 }
 
 model SafetyNewsArticle {
@@ -937,6 +953,9 @@ model SosAlert {
   @@index([user_id])
   @@index([status])
   @@index([created_at])
+  @@index([user_id, status, created_at])
+  @@index([status, created_at])
+  @@index([delivery_status])
 }
 
 model FcmDeviceRegistration {
@@ -1104,6 +1123,8 @@ model AdminAuditLog {
   @@index([action])
   @@index([target_type])
   @@index([created_at])
+  @@index([admin_user_id, created_at])
+  @@index([target_type, target_id])
 }
 
 model SystemConfig {

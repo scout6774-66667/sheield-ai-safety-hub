@@ -28,6 +28,8 @@ import {
   queueOfflineSosEvent,
   getPendingOfflineSosEvents,
   clearSyncedOfflineSos,
+  markOfflineSosSyncAttempt,
+  MAX_OFFLINE_SOS_RETRIES,
   buildEmergencySmsUri,
 } from "@/lib/offline-emergency";
 
@@ -83,6 +85,9 @@ export function EmergencySosView({ dbUser }: EmergencySosViewProps) {
     let synced = 0;
     try {
       for (const item of pending) {
+        if ((item.retryCount || 0) >= MAX_OFFLINE_SOS_RETRIES || item.syncStatus === "FAILED") {
+          continue;
+        }
         try {
           await triggerSosAlert({
             data: {
@@ -90,13 +95,13 @@ export function EmergencySosView({ dbUser }: EmergencySosViewProps) {
               latitude: item.latitude,
               longitude: item.longitude,
               locationAddress: `Offline Queued SOS (${item.timestamp})`,
-              idempotencyKey: item.local_id,
+              idempotencyKey: item.idempotencyKey || item.local_id,
             },
           });
           await clearSyncedOfflineSos(item.local_id);
           synced++;
-        } catch {
-          // Preserve item in IndexedDB if sync fails
+        } catch (err: any) {
+          await markOfflineSosSyncAttempt(item.local_id, err?.message);
         }
       }
       if (synced > 0) {
@@ -233,15 +238,25 @@ export function EmergencySosView({ dbUser }: EmergencySosViewProps) {
         await refreshOfflineQueue();
         const fallbackPhone =
           dbUser?.emergency_contacts?.[0]?.phone || dbUser?.emergency_contact_number || "";
+        const smsUri = fallbackPhone
+          ? buildEmergencySmsUri(fallbackPhone, lat, lng, dbUser?.full_name || "User")
+          : null;
         toast.warning(
           fallbackPhone
             ? "Offline Mode: SOS queued locally in IndexedDB (not delivered). Use native SMS fallback if cellular signal is available."
             : "Offline Mode: SOS queued locally in IndexedDB (not delivered). It will sync when connectivity returns.",
-          { duration: 7000 },
+          {
+            duration: 9000,
+            action: smsUri
+              ? {
+                  label: "Open SMS App",
+                  onClick: () => {
+                    window.location.href = smsUri;
+                  },
+                }
+              : undefined,
+          },
         );
-        if (fallbackPhone) {
-          buildEmergencySmsUri(fallbackPhone, lat, lng, dbUser?.full_name || "User");
-        }
         return;
       }
 

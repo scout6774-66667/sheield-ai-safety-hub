@@ -1,6 +1,6 @@
 // SHEield AI Safety Platform - Emergency Service Worker
-const CACHE_NAME = "sheield-safety-v1";
-const OFFLINE_URLS = ["/", "/dashboard", "/mobile", "/favicon.png"];
+const CACHE_NAME = "sheield-safety-v2";
+const OFFLINE_URLS = ["/", "/favicon.png", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -10,7 +10,12 @@ self.addEventListener("install", (event) => {
       });
     }),
   );
-  self.skipWaiting();
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener("activate", (event) => {
@@ -25,8 +30,11 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  // Only handle GET requests
+  // Only handle same-origin GET requests; never cache authenticated API or serverFn calls
   if (event.request.method !== "GET") return;
+  const reqUrl = new URL(event.request.url);
+  if (reqUrl.origin !== self.location.origin) return;
+  if (reqUrl.pathname.startsWith("/api/") || reqUrl.pathname.startsWith("/_serverFn")) return;
 
   event.respondWith(
     fetch(event.request).catch(() => {

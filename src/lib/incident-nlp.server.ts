@@ -94,7 +94,7 @@ export function analyzeIncidentText(text: string): IncidentNlpResult {
 
   const confidence = Math.min(0.95, 0.65 + allDetected.length * 0.08);
 
-  const summary = `AI NLP evaluated severity as ${suggestedSeverity} based on ${allDetected.length} risk terms detected (${allDetected.slice(0, 3).join(", ") || "none"}).`;
+  const summary = `Keyword-based rule classifier evaluated severity as ${suggestedSeverity} based on ${allDetected.length} risk terms detected (${allDetected.slice(0, 3).join(", ") || "none"}).`;
 
   return {
     suggestedSeverity,
@@ -147,24 +147,91 @@ export async function executeSubmitIncidentReport(
 
 // TanStack Start Server Functions
 export const analyzeIncident = createServerFn({ method: "POST" })
-  .validator((d: { text: string }) => d)
+  .validator((d: unknown) => {
+    const payload = d && typeof d === "object" && "data" in d ? (d as any).data : d;
+    const text = typeof payload?.text === "string" ? payload.text.trim() : "";
+    if (!text || text.length > 5000) {
+      throw new Error("Incident text must be between 1 and 5,000 characters.");
+    }
+    return { text };
+  })
   .handler(async ({ data }) => {
+    const auth = await getCurrentUser();
+    if (!auth.user) throw new Error("Unauthorized");
     return analyzeIncidentText(data.text);
   });
 
+const ALLOWED_INCIDENT_CATEGORIES = new Set([
+  "POOR_LIGHTING",
+  "SUSPICIOUS_ACTIVITY",
+  "HARASSMENT",
+  "UNSAFE_ROAD",
+  "TRANSPORT_ISSUE",
+  "CROWDED_AREA",
+  "MISSING_PERSON",
+  "INFRASTRUCTURE",
+  "SAFE_HAVEN",
+  "OTHER",
+]);
+
+const ALLOWED_INCIDENT_SEVERITIES = new Set(["LOW", "MODERATE", "HIGH", "CRITICAL"]);
+
 export const submitIncidentReport = createServerFn({ method: "POST" })
-  .validator(
-    (d: {
-      title: string;
-      description: string;
-      category?: string;
-      severity?: string;
-      locationName?: string;
-      latitude?: number;
-      longitude?: number;
-      evidenceUrl?: string;
-    }) => d,
-  )
+  .validator((d: unknown) => {
+    const payload = d && typeof d === "object" && "data" in d ? (d as any).data : d;
+    if (!payload || typeof payload !== "object") {
+      throw new Error("Invalid incident report payload.");
+    }
+    const title = typeof payload.title === "string" ? payload.title.trim() : "";
+    const description = typeof payload.description === "string" ? payload.description.trim() : "";
+    if (title.length < 3 || title.length > 150) {
+      throw new Error("Incident title must be between 3 and 150 characters.");
+    }
+    if (description.length < 10 || description.length > 3000) {
+      throw new Error("Incident description must be between 10 and 3,000 characters.");
+    }
+    const category =
+      typeof payload.category === "string" && ALLOWED_INCIDENT_CATEGORIES.has(payload.category)
+        ? payload.category
+        : undefined;
+    const severity =
+      typeof payload.severity === "string" && ALLOWED_INCIDENT_SEVERITIES.has(payload.severity)
+        ? payload.severity
+        : undefined;
+    const latitude =
+      typeof payload.latitude === "number" &&
+      Number.isFinite(payload.latitude) &&
+      payload.latitude >= -90 &&
+      payload.latitude <= 90
+        ? payload.latitude
+        : undefined;
+    const longitude =
+      typeof payload.longitude === "number" &&
+      Number.isFinite(payload.longitude) &&
+      payload.longitude >= -180 &&
+      payload.longitude <= 180
+        ? payload.longitude
+        : undefined;
+    let evidenceUrl: string | undefined;
+    if (typeof payload.evidenceUrl === "string" && payload.evidenceUrl.trim()) {
+      const trimmedUrl = payload.evidenceUrl.trim();
+      if (!/^https?:\/\//i.test(trimmedUrl) || trimmedUrl.length > 1000) {
+        throw new Error("Evidence URL must be a valid HTTP/HTTPS URL.");
+      }
+      evidenceUrl = trimmedUrl;
+    }
+    return {
+      title,
+      description,
+      category,
+      severity,
+      locationName:
+        typeof payload.locationName === "string" ? payload.locationName.trim().slice(0, 120) : undefined,
+      latitude,
+      longitude,
+      evidenceUrl,
+    };
+  })
   .handler(async ({ data }) => {
     const auth = await getCurrentUser();
     if (!auth.user) throw new Error("Unauthorized");

@@ -20,7 +20,12 @@ import {
 } from "@/lib/admin-operations.server";
 import { hasAdminPermission } from "@/lib/admin-rbac";
 import type { AdminSessionUser } from "@/lib/admin-types";
-import { AdminEmptyState, AdminLoadingSkeleton, StatusPill } from "./AdminUi";
+import {
+  AdminEmptyState,
+  AdminLoadingSkeleton,
+  ConfirmActionDialog,
+  StatusPill,
+} from "./AdminUi";
 
 interface AdminCommunityViewProps {
   currentAdmin: AdminSessionUser;
@@ -36,7 +41,16 @@ export const AdminCommunityView: React.FC<AdminCommunityViewProps> = ({
   );
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [confirmState, setConfirmState] = useState<{
+    open: boolean;
+    title: string;
+    description: string;
+    confirmLabel: string;
+    tone: "danger" | "warning" | "plum";
+    onConfirm: () => Promise<void>;
+  } | null>(null);
 
   const canModerate = hasAdminPermission(
     currentAdmin.role,
@@ -46,11 +60,14 @@ export const AdminCommunityView: React.FC<AdminCommunityViewProps> = ({
 
   const loadData = useCallback(async () => {
     setLoading(true);
+    setLoadError(null);
     try {
       const res = await getCommunityAdminData();
       setData(res);
     } catch (err: any) {
-      toast.error(err.message || "Failed to load community moderation data.");
+      const msg = err.message || "Failed to load community moderation data.";
+      setLoadError(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -237,7 +254,17 @@ export const AdminCommunityView: React.FC<AdminCommunityViewProps> = ({
                             <button
                               type="button"
                               disabled={busy}
-                              onClick={() => handleMemberAction(m.id, "SUSPENDED")}
+                              onClick={() =>
+                                setConfirmState({
+                                  open: true,
+                                  title: `Suspend ${m.display_name}?`,
+                                  description:
+                                    "This member will lose access to Her Community posting, circles, and chat rooms.",
+                                  confirmLabel: "Suspend Member",
+                                  tone: "danger",
+                                  onConfirm: () => handleMemberAction(m.id, "SUSPENDED"),
+                                })
+                              }
                               className="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 font-bold text-[11px] cursor-pointer"
                             >
                               Suspend
@@ -320,7 +347,17 @@ export const AdminCommunityView: React.FC<AdminCommunityViewProps> = ({
                     <button
                       type="button"
                       disabled={busy}
-                      onClick={() => handlePostAction(p.id, "REMOVED")}
+                      onClick={() =>
+                        setConfirmState({
+                          open: true,
+                          title: "Remove Community Post?",
+                          description:
+                            "The post will be removed from public community feeds and logged in the audit trail.",
+                          confirmLabel: "Remove Post",
+                          tone: "danger",
+                          onConfirm: () => handlePostAction(p.id, "REMOVED"),
+                        })
+                      }
                       className="px-2.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
                     >
                       <XCircle className="h-3 w-3" /> Remove
@@ -377,7 +414,17 @@ export const AdminCommunityView: React.FC<AdminCommunityViewProps> = ({
                     <button
                       type="button"
                       disabled={busy}
-                      onClick={() => handleReportAction(cr.id, "ACTION_TAKEN")}
+                      onClick={() =>
+                        setConfirmState({
+                          open: true,
+                          title: "Remove Reported Content?",
+                          description:
+                            "This will mark the abuse report as Action Taken and remove the offending content.",
+                          confirmLabel: "Remove Content",
+                          tone: "danger",
+                          onConfirm: () => handleReportAction(cr.id, "ACTION_TAKEN"),
+                        })
+                      }
                       className="px-3 py-1.5 rounded-xl bg-rose-700 text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
                     >
                       <Ban className="h-3.5 w-3.5" /> Remove Content
@@ -434,6 +481,34 @@ export const AdminCommunityView: React.FC<AdminCommunityViewProps> = ({
           )}
         </div>
       )}
+
+      {loadError && !data && (
+        <div className="bg-rose-50 border border-rose-200 rounded-2xl p-4 flex items-center justify-between gap-3">
+          <p className="text-xs font-semibold text-rose-800">{loadError}</p>
+          <button
+            type="button"
+            onClick={loadData}
+            className="px-3 py-1.5 rounded-xl bg-white border border-rose-200 text-xs font-bold text-rose-800 cursor-pointer"
+          >
+            Retry
+          </button>
+        </div>
+      )}
+
+      <ConfirmActionDialog
+        open={Boolean(confirmState?.open)}
+        title={confirmState?.title || ""}
+        description={confirmState?.description || ""}
+        confirmLabel={confirmState?.confirmLabel || "Confirm"}
+        variant={confirmState?.tone === "danger" ? "danger" : "primary"}
+        loading={busy}
+        onCancel={() => setConfirmState(null)}
+        onConfirm={async () => {
+          if (!confirmState) return;
+          await confirmState.onConfirm();
+          setConfirmState(null);
+        }}
+      />
     </div>
   );
 };

@@ -32,12 +32,17 @@ export async function storeContactsOffline(
 ) {
   try {
     const db = await openDb();
-    const tx = db.transaction(STORE_CONTACTS, "readwrite");
-    const store = tx.objectStore(STORE_CONTACTS);
-    store.clear();
-    for (const c of contacts) {
-      store.put(c);
-    }
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction(STORE_CONTACTS, "readwrite");
+      const store = tx.objectStore(STORE_CONTACTS);
+      store.clear();
+      for (const c of contacts) {
+        store.put(c);
+      }
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error);
+    });
   } catch (err) {
     console.warn("Failed to cache emergency contacts offline:", err);
   }
@@ -60,26 +65,67 @@ export async function getCachedContactsOffline(): Promise<
   }
 }
 
+export const MAX_OFFLINE_SOS_RETRIES = 5;
+
 export async function queueOfflineSosEvent(event: {
   triggerType: string;
   latitude?: number;
   longitude?: number;
   timestamp: string;
+  idempotencyKey?: string;
 }) {
   try {
     const db = await openDb();
-    const tx = db.transaction(STORE_QUEUED_SOS, "readwrite");
-    const store = tx.objectStore(STORE_QUEUED_SOS);
+    const idempotencyKey =
+      event.idempotencyKey ||
+      (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+        ? crypto.randomUUID()
+        : `offline-${Date.now()}-${Math.random().toString(36).slice(2)}`);
     const item = {
-      local_id: "offline_" + Date.now(),
+      local_id: "offline_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
       ...event,
+      idempotencyKey,
+      retryCount: 0,
+      syncStatus: "QUEUED" as "QUEUED" | "FAILED",
       synced: false,
     };
-    store.put(item);
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction(STORE_QUEUED_SOS, "readwrite");
+      const store = tx.objectStore(STORE_QUEUED_SOS);
+      store.put(item);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error);
+    });
     return item;
   } catch (err) {
     console.warn("Could not queue offline SOS:", err);
     return null;
+  }
+}
+
+export async function markOfflineSosSyncAttempt(localId: string, errorMessage?: string) {
+  try {
+    const db = await openDb();
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction(STORE_QUEUED_SOS, "readwrite");
+      const store = tx.objectStore(STORE_QUEUED_SOS);
+      const getReq = store.get(localId);
+      getReq.onsuccess = () => {
+        const record = getReq.result;
+        if (!record) return;
+        const nextRetry = (record.retryCount || 0) + 1;
+        record.retryCount = nextRetry;
+        record.lastError = errorMessage || "Sync failed";
+        record.syncStatus = nextRetry >= MAX_OFFLINE_SOS_RETRIES ? "FAILED" : "QUEUED";
+        store.put(record);
+      };
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error);
+    });
+  } catch (err) {
+    console.warn("Could not update offline SOS retry status:", err);
   }
 }
 
@@ -101,9 +147,14 @@ export async function getPendingOfflineSosEvents(): Promise<any[]> {
 export async function clearSyncedOfflineSos(localId: string) {
   try {
     const db = await openDb();
-    const tx = db.transaction(STORE_QUEUED_SOS, "readwrite");
-    const store = tx.objectStore(STORE_QUEUED_SOS);
-    store.delete(localId);
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction(STORE_QUEUED_SOS, "readwrite");
+      const store = tx.objectStore(STORE_QUEUED_SOS);
+      store.delete(localId);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error);
+    });
   } catch (err) {
     console.warn("Could not delete synced SOS item:", err);
   }

@@ -352,10 +352,24 @@ export const getSafetyNewsSyncStatus = createServerFn({ method: "GET" }).handler
   };
 });
 
-// 4. Trigger Ingestion Sync (Rate-limited, manual or moderator refresh)
+// 4. Trigger Ingestion Sync (Rate-limited, authenticated moderator/admin only)
 export const triggerSafetyNewsSync = createServerFn({ method: "POST" })
   .validator((d: { force?: boolean } | undefined) => d || {})
   .handler(async ({ data }) => {
+    const { db } = await import("./db");
+    const userId = await requireAuthUserId();
+    const user = await db.user.findUnique({
+      where: { id: userId },
+      select: { role: true, community_profile: { select: { is_moderator: true } } },
+    });
+    const isAuthorized =
+      user?.role === "ADMIN" ||
+      user?.role === "SUPER_ADMIN" ||
+      user?.role === "MODERATOR" ||
+      user?.community_profile?.is_moderator === true;
+    if (!isAuthorized) {
+      throw new Error("Forbidden: Moderator or administrator privileges required to sync news.");
+    }
     const { syncSafetyNews } = await import("./safety-news-ingest");
     const result = await syncSafetyNews({ force: Boolean(data?.force) });
     return result;
@@ -409,6 +423,7 @@ export const fetchUrlMetadata = createServerFn({ method: "POST" })
     return parsed.data;
   })
   .handler(async ({ data }) => {
+    await requireAuthUserId();
     const { fetchSafeMetadata } = await import("./ssrf.ts");
     const metadata = await fetchSafeMetadata(data.url);
     if (!metadata) {

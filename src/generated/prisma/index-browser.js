@@ -903,6 +903,7 @@ exports.CommunityPostType = exports.$Enums.CommunityPostType = {
 exports.CommunityPostStatus = exports.$Enums.CommunityPostStatus = {
   PUBLISHED: 'PUBLISHED',
   PENDING_REVIEW: 'PENDING_REVIEW',
+  HIDDEN: 'HIDDEN',
   REMOVED: 'REMOVED'
 };
 

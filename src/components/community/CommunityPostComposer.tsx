@@ -87,6 +87,39 @@ export function CommunityPostComposer({
   const [newsTitle, setNewsTitle] = useState("");
   const [newsSource, setNewsSource] = useState("");
 
+  const draftStorageKey = `sheield_community_draft_${currentUser.id}`;
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(draftStorageKey);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.activeType) setActiveType(parsed.activeType);
+        if (parsed.title) setTitle(parsed.title);
+        if (parsed.content) setContent(parsed.content);
+        if (parsed.category) setCategory(parsed.category);
+        if (parsed.locationName) setLocationName(parsed.locationName);
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, [draftStorageKey]);
+
+  useEffect(() => {
+    try {
+      if (content.trim() || title.trim() || locationName.trim()) {
+        localStorage.setItem(
+          draftStorageKey,
+          JSON.stringify({ activeType, title, content, category, locationName }),
+        );
+      } else {
+        localStorage.removeItem(draftStorageKey);
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, [draftStorageKey, activeType, title, content, category, locationName]);
+
   useEffect(() => {
     getCommunityMediaConfig()
       .then((res) => {
@@ -279,6 +312,11 @@ export function CommunityPostComposer({
     attachments.forEach((a) => URL.revokeObjectURL(a.previewUrl));
     setAttachments([]);
     setIsExpanded(false);
+    try {
+      localStorage.removeItem(draftStorageKey);
+    } catch {
+      // Ignore storage errors
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {

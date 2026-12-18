@@ -21,6 +21,7 @@ import {
   submitSafetyCheckin,
   escalateMissedCheckin,
   completeJourney,
+  cancelJourney,
   getActiveJourney,
   getJourneyHistory,
 } from "@/lib/journey-guardian.server";
@@ -56,7 +57,14 @@ export function JourneyGuardianView({ dbUser }: JourneyGuardianViewProps) {
       const active = await getActiveJourney();
       setActiveJourney(active);
       if (active) {
-        setCheckinSecondsLeft(active.checkin_interval * 60);
+        const totalSec = active.checkin_interval * 60;
+        const lastCheckMs = active.last_ping_at
+          ? new Date(active.last_ping_at).getTime()
+          : active.created_at
+            ? new Date(active.created_at).getTime()
+            : Date.now();
+        const elapsedSec = Math.max(0, Math.floor((Date.now() - lastCheckMs) / 1000));
+        setCheckinSecondsLeft(Math.max(1, totalSec - elapsedSec));
       }
       const pastJourneys = await getJourneyHistory();
       setHistory(pastJourneys || []);
@@ -179,6 +187,19 @@ export function JourneyGuardianView({ dbUser }: JourneyGuardianViewProps) {
       },
       { timeout: 8000 },
     );
+  };
+
+  const handleCancel = async () => {
+    if (!activeJourney) return;
+    if (!confirm("Cancel this active journey? Monitoring and check-in timers will stop.")) return;
+    try {
+      await cancelJourney({ data: { journeyId: activeJourney.id } });
+      toast.info("Active journey cancelled.");
+      setActiveJourney(null);
+      loadData();
+    } catch (e: any) {
+      toast.error(e.message || "Could not cancel journey.");
+    }
   };
 
   const handleComplete = async () => {
@@ -330,6 +351,13 @@ export function JourneyGuardianView({ dbUser }: JourneyGuardianViewProps) {
                 <CheckCircle2 className="h-4 w-4" />
                 Complete Journey Safely
               </button>
+
+              <button
+                onClick={handleCancel}
+                className="px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 text-xs font-bold hover:bg-gray-50 transition flex items-center gap-2 cursor-pointer"
+              >
+                Cancel Journey
+              </button>
             </div>
           </div>
 
@@ -340,8 +368,9 @@ export function JourneyGuardianView({ dbUser }: JourneyGuardianViewProps) {
                 <Clock className="h-4 w-4 text-[#6D2E5B]" /> Periodic Safety Check-In
               </div>
               <p className="text-xs text-muted-foreground">
-                You must confirm your safety before this timer expires. Failure to respond triggers
-                automatic SMS escalation to your emergency contacts.
+                You must confirm your safety before this timer expires. Failure to respond escalates
+                to your Emergency SOS system and dispatches push notifications to registered
+                contact devices when configured.
               </p>
             </div>
 

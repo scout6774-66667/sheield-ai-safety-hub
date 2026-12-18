@@ -56,7 +56,7 @@
     "disagreementCount": 0,
     "modelWinsCount": 0,
     "ruleWinsCount": 0,
-    "note": "Evaluation is against baseline heuristic rules; no separate ML model trained yet"
+    "note": "Evaluation is against baseline heuristic rules on only 2 samples; insufficient for production acceptance"
   },
   "calibration": {
     "isCalibrated": false,
@@ -64,5 +64,5 @@
     "expectedCalibrationError": null
   },
   "abstentionThreshold": 0.58,
-  "acceptanceCriteriaPassed": true
+  "acceptanceCriteriaPassed": false
 }

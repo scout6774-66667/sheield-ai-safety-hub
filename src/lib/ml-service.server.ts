@@ -452,7 +452,7 @@ export const triggerModelRetraining = createServerFn({ method: "POST" }).handler
   const trainingRun = await db.mLTrainingRun.create({
     data: {
       model_name: "SHEield Safety Risk Classifier",
-      model_version: "v1.0.1-rf-ensemble",
+      model_version: "v1.0.0-rf-ensemble",
       algorithm: "VotingClassifier (RandomForest + GradientBoosting)",
       status: "RUNNING",
       trained_by_id: userId,

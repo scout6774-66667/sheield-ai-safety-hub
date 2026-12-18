@@ -831,9 +831,14 @@ export async function executeSubmitNewsArticleAnnotation(
     incidentEntityId?: string;
   },
 ) {
-  await verifyAdminOrGov(adminId);
+  const admin = await verifyAdminOrGov(adminId);
   const { recordHumanAnnotation } = await import("./news-annotation.server.ts");
-  return recordHumanAnnotation(adminId, input);
+  const result = await recordHumanAnnotation(adminId, input);
+  await logAdminAction(admin.id, "NEWS_ARTICLE_ANNOTATED", "SAFETY_NEWS_ARTICLE", input.articleId, {
+    relevance: input.relevance,
+    categories: input.categories,
+  });
+  return result;
 }
 
 // 13. Stage 4: Trigger News Classifier Retraining from Reviewed Data
@@ -952,6 +957,11 @@ export async function executeVerifyIncidentEvidence(adminId: string, incidentId:
 
     invalidateRouteCache();
     autoQuarantined = true;
+  } else {
+    await logAdminAction(admin.id, "VERIFY_NEWS_INCIDENT_EVIDENCE", "NEWS_INCIDENT", incidentId, {
+      url: existing.primary_source_url,
+      validationStatus: validationResult.status,
+    });
   }
 
   return {
