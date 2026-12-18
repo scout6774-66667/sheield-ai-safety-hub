@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import {
   MapPin,
   Search,
@@ -35,7 +35,7 @@ export function SafeZonesView() {
     lng: 88.3639,
   });
 
-  const loadFacilities = async () => {
+  const loadFacilities = useCallback(async () => {
     try {
       setLoading(true);
       const data = await getSafeZones({
@@ -53,7 +53,7 @@ export function SafeZonesView() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [selectedCategory, searchQuery, userCoords]);
 
   useEffect(() => {
     if (navigator.geolocation) {
@@ -76,7 +76,7 @@ export function SafeZonesView() {
       loadFacilities();
     }, 250);
     return () => clearTimeout(timer);
-  }, [selectedCategory, searchQuery, userCoords]);
+  }, [loadFacilities]);
 
   const getCategoryBadge = (cat: string) => {
     switch (cat) {

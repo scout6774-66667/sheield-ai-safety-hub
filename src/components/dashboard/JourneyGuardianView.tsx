@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   ShieldCheck,
   Navigation,
@@ -72,6 +72,8 @@ export function JourneyGuardianView({ dbUser }: JourneyGuardianViewProps) {
     loadData();
   }, []);
 
+  const handleMissedCheckinRef = useRef<() => Promise<void>>(async () => {});
+
   // Check-in countdown timer
   useEffect(() => {
     if (!activeJourney || activeJourney.status !== "Active") return;
@@ -80,7 +82,7 @@ export function JourneyGuardianView({ dbUser }: JourneyGuardianViewProps) {
       setCheckinSecondsLeft((prev) => {
         if (prev <= 1) {
           clearInterval(timer);
-          handleMissedCheckin();
+          handleMissedCheckinRef.current();
           return 0;
         }
         return prev - 1;
@@ -140,6 +142,7 @@ export function JourneyGuardianView({ dbUser }: JourneyGuardianViewProps) {
       console.error(e);
     }
   };
+  handleMissedCheckinRef.current = handleMissedCheckin;
 
   const handlePingLocation = async () => {
     if (!activeJourney) return;

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import { Link } from "@tanstack/react-router";
 import { globalAdminSearch } from "@/lib/admin-operations.server";
 import {
@@ -38,7 +38,7 @@ export interface AdminNavItem {
   badgeCount?: number;
 }
 
-export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
+const ADMIN_NAV_ITEMS: AdminNavItem[] = [
   {
     id: "overview",
     label: "Overview",
@@ -177,8 +177,12 @@ export const AdminShell: React.FC<AdminShellProps> = ({
   const searchInputRef = useRef<HTMLInputElement>(null);
   const searchBoxRef = useRef<HTMLDivElement>(null);
 
-  const visibleNavItems = ADMIN_NAV_ITEMS.filter((item) =>
-    hasAdminPermission(adminUser.role, item.permission, adminUser.customPermissions),
+  const visibleNavItems = useMemo(
+    () =>
+      ADMIN_NAV_ITEMS.filter((item) =>
+        hasAdminPermission(adminUser.role, item.permission, adminUser.customPermissions),
+      ),
+    [adminUser.role, adminUser.customPermissions],
   );
 
   useEffect(() => {
@@ -245,7 +249,7 @@ export const AdminShell: React.FC<AdminShellProps> = ({
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [globalSearch]);
+  }, [globalSearch, visibleNavItems]);
 
   const activeItem =
     visibleNavItems.find((i) => i.id === activeSection) ||

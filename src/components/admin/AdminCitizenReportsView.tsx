@@ -63,16 +63,16 @@ export const AdminCitizenReportsView: React.FC<AdminCitizenReportsViewProps> = (
     try {
       const data = await getAdminIncidents({ data: { status: statusFilter } });
       setReports(data);
-      if (selectedReport) {
-        const updated = data.find((r: any) => r.id === selectedReport.id);
-        if (updated) setSelectedReport(updated);
-      }
+      setSelectedReport((prev: any) => {
+        if (!prev) return prev;
+        return data.find((r: any) => r.id === prev.id) || prev;
+      });
     } catch (err: any) {
       toast.error(err.message || "Failed to load citizen reports.");
     } finally {
       setLoading(false);
     }
-  }, [statusFilter, selectedReport?.id]);
+  }, [statusFilter]);
 
   useEffect(() => {
     loadReports();

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Shield,
@@ -143,9 +143,11 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
     severity: "MODERATE",
   });
 
+  const loadCommunityRef = useRef<((isManualRefresh?: boolean) => Promise<void>) | null>(null);
+
   // Load live data from database
   useEffect(() => {
-    loadCommunityData();
+    loadCommunityRef.current?.();
   }, []);
 
   const loadCommunityData = async (isManualRefresh = false) => {
@@ -182,6 +184,7 @@ export function CommunityView({ dbUser, onTriggerSos }: CommunityViewProps) {
       setRefreshing(false);
     }
   };
+  loadCommunityRef.current = loadCommunityData;
 
   // Handle report confirmation (Toggle verify)
   const handleConfirmReport = async (id: string) => {

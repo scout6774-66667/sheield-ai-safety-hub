@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   getAdminNewsIncidents,
   reviewNewsIncident,
@@ -141,9 +141,14 @@ export const NewsIncidentReviewPanel: React.FC = () => {
     }
   };
 
+  const loadIncidentsRef = useRef(loadIncidents);
+  loadIncidentsRef.current = loadIncidents;
+  const loadMLMetricsRef = useRef(loadMLMetrics);
+  loadMLMetricsRef.current = loadMLMetrics;
+
   useEffect(() => {
-    loadIncidents();
-    loadMLMetrics();
+    loadIncidentsRef.current();
+    loadMLMetricsRef.current();
   }, [statusFilter, geocodingFilter, categoryFilter]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {

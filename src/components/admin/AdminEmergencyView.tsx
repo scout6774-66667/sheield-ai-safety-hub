@@ -17,7 +17,8 @@ import { toast } from "sonner";
 import { getEmergencyOperations, updateEmergencyAlert } from "@/lib/admin-operations.server";
 import { hasAdminPermission } from "@/lib/admin-rbac";
 import type { AdminSessionUser, EmergencyResponseStatus } from "@/lib/admin-types";
-import { AdminEmptyState, AdminLoadingSkeleton, StatusPill, downloadCsv } from "./AdminUi";
+import { AdminEmptyState, AdminLoadingSkeleton, StatusPill } from "./AdminUi";
+import { downloadCsv } from "./admin-utils";
 
 const LIFECYCLE_STATES: EmergencyResponseStatus[] = [
   "CREATED",
@@ -67,16 +68,16 @@ export const AdminEmergencyView: React.FC<AdminEmergencyViewProps> = ({
         },
       });
       setData(res);
-      if (selectedAlert) {
-        const refreshed = res.alerts.find((a: any) => a.id === selectedAlert.id);
-        if (refreshed) setSelectedAlert(refreshed);
-      }
+      setSelectedAlert((prev: any) => {
+        if (!prev) return prev;
+        return res.alerts.find((a: any) => a.id === prev.id) || prev;
+      });
     } catch (err: any) {
       toast.error(err.message || "Failed to load emergency operations.");
     } finally {
       setLoading(false);
     }
-  }, [statusFilter, responseFilter, search, globalSearch, selectedAlert?.id]);
+  }, [statusFilter, responseFilter, search, globalSearch]);
 
   useEffect(() => {
     loadData();

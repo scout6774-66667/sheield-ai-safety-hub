@@ -96,31 +96,25 @@ export const SafetyMap: React.FC<SafetyMapProps> = ({
   // Auto-enable relevant layer when a feature is selected from Nearby Insights
   useEffect(() => {
     if (!focusedFeature) return;
-    if (
-      focusedFeature.type === "safe_zone" &&
-      activeLayer !== "safezones" &&
-      activeLayer !== "safety"
-    ) {
-      setActiveLayer("safezones");
-    } else if (
-      focusedFeature.type === "lighting" &&
-      activeLayer !== "lighting" &&
-      activeLayer !== "safety"
-    ) {
-      setActiveLayer("lighting");
-    } else if (
-      focusedFeature.type === "transport" &&
-      activeLayer !== "transport" &&
-      activeLayer !== "safety"
-    ) {
-      setActiveLayer("transport");
-    } else if (
-      focusedFeature.type === "incident" &&
-      activeLayer !== "reported_incidents" &&
-      activeLayer !== "safety"
-    ) {
-      setActiveLayer("safety");
-    }
+    setActiveLayer((prev) => {
+      if (focusedFeature.type === "safe_zone" && prev !== "safezones" && prev !== "safety") {
+        return "safezones";
+      }
+      if (focusedFeature.type === "lighting" && prev !== "lighting" && prev !== "safety") {
+        return "lighting";
+      }
+      if (focusedFeature.type === "transport" && prev !== "transport" && prev !== "safety") {
+        return "transport";
+      }
+      if (
+        focusedFeature.type === "incident" &&
+        prev !== "reported_incidents" &&
+        prev !== "safety"
+      ) {
+        return "safety";
+      }
+      return prev;
+    });
   }, [focusedFeature]);
 
   useEffect(() => {

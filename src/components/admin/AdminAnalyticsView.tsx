@@ -2,7 +2,8 @@ import React, { useState, useEffect, useCallback } from "react";
 import { Download, FileText, RefreshCw, Filter, Info } from "lucide-react";
 import { toast } from "sonner";
 import { getAnalyticsData } from "@/lib/admin-operations.server";
-import { AdminLoadingSkeleton, StatusPill, downloadCsv } from "./AdminUi";
+import { AdminLoadingSkeleton, StatusPill } from "./AdminUi";
+import { downloadCsv } from "./admin-utils";
 
 export const AdminAnalyticsView: React.FC = () => {
   const [loading, setLoading] = useState(true);

@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "motion/react";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { toast } from "sonner";
 import {
   Shield,
@@ -174,6 +174,14 @@ function AndroidSimulatorPage() {
     setLongitude("88.4378");
   };
 
+  const changeScreen = useCallback((screen: ScreenType) => {
+    setActiveScreen((current) => {
+      setPrevScreen(current);
+      return screen;
+    });
+    setIsDrawerOpen(false);
+  }, []);
+
   // Splash timeout
   useEffect(() => {
     if (activeScreen === "splash") {
@@ -182,7 +190,7 @@ function AndroidSimulatorPage() {
       }, 2500);
       return () => clearTimeout(timer);
     }
-  }, [activeScreen]);
+  }, [activeScreen, changeScreen]);
 
   // Countdown timer for SOS
   useEffect(() => {
@@ -196,13 +204,7 @@ function AndroidSimulatorPage() {
       changeScreen("emergency_sos");
     }
     return () => clearInterval(interval);
-  }, [isCountdownRunning, silentCountdown]);
-
-  const changeScreen = (screen: ScreenType) => {
-    setPrevScreen(activeScreen);
-    setActiveScreen(screen);
-    setIsDrawerOpen(false);
-  };
+  }, [isCountdownRunning, silentCountdown, changeScreen]);
 
   const handleBack = () => {
     changeScreen(prevScreen);

@@ -10,7 +10,8 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { getAdminAuditLogs } from "@/lib/admin-operations.server";
-import { AdminEmptyState, AdminLoadingSkeleton, StatusPill, downloadCsv } from "./AdminUi";
+import { AdminEmptyState, AdminLoadingSkeleton, StatusPill } from "./AdminUi";
+import { downloadCsv } from "./admin-utils";
 
 interface AdminAuditLogsViewProps {
   globalSearch: string;
