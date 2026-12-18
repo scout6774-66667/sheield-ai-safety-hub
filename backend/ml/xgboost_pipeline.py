@@ -181,14 +181,14 @@ def evaluate_defensible_task(ncrb_rows: List[Dict[str, Any]]) -> Dict[str, Any]:
         "baseline_evaluation": {
             "persistence_baseline": {
                 "formula": "y_pred(t+1) = y(t)",
-                "mae": round(persistence_mae, 4) if persistence_mae else None,
-                "rmse": round(persistence_rmse, 4) if persistence_rmse else None,
+                "mae": round(persistence_mae, 4) if persistence_mae is not None else None,
+                "rmse": round(persistence_rmse, 4) if persistence_rmse is not None else None,
                 "description": "Assumes crime rate persists from prior period."
             },
             "mean_baseline": {
                 "formula": "y_pred(t+1) = mean(y_train)",
-                "mae": round(mean_mae, 4) if mean_mae else None,
-                "rmse": round(mean_rmse, 4) if mean_rmse else None,
+                "mae": round(mean_mae, 4) if mean_mae is not None else None,
+                "rmse": round(mean_rmse, 4) if mean_rmse is not None else None,
                 "description": "Predicts historical cross-sectional mean."
             }
         },

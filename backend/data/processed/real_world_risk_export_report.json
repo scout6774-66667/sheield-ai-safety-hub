@@ -1,0 +1,24 @@
+{
+  "exported_rows": 3,
+  "class_counts": {
+    "Critical": 0,
+    "High": 0,
+    "Moderate": 2,
+    "Low": 1
+  },
+  "minimum_required": {
+    "Critical": 25,
+    "High": 20,
+    "Moderate": 20,
+    "Low": 20
+  },
+  "deficits": {
+    "Critical": 25,
+    "High": 20,
+    "Moderate": 18,
+    "Low": 19
+  },
+  "ready_for_promotion_eval": false,
+  "output_csv": "C:\\Users\\ABIR SAHA\\Downloads\\shield_ai_safety\\sheield-ai-safety-hub\\backend\\data\\processed\\real_world_risk_holdout.csv",
+  "generated_at": "2026-12-18T08:08:51.914179+00:00"
+}

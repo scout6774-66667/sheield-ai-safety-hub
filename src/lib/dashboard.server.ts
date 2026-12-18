@@ -647,14 +647,25 @@ export const scanNumberPlate = createServerFn({ method: "POST" })
       };
     }
 
-    // 3. Optional Remote Microservice Proxy (for Cloudflare Workers / Serverless edge)
-    const remoteServiceUrl = process.env.ML_PLATE_DETECTOR_URL;
-    if (remoteServiceUrl) {
+    // 3. Optional Remote Microservice Proxy (isolated Pipeline B service or serverless edge)
+    const { getServerEnv, resolvePythonExecutable } = await import("./env.server.ts");
+    const env = getServerEnv();
+    const rawRemoteUrl = env.PLATE_OCR_SERVICE_URL || env.ML_PLATE_DETECTOR_URL;
+    if (rawRemoteUrl) {
+      const remoteServiceUrl = rawRemoteUrl.endsWith("/predict")
+        ? rawRemoteUrl
+        : `${rawRemoteUrl.replace(/\/$/, "")}/predict`;
       try {
+        const headers: Record<string, string> = { "Content-Type": "application/json" };
+        if (env.PLATE_OCR_API_KEY) {
+          headers["Authorization"] = `Bearer ${env.PLATE_OCR_API_KEY}`;
+          headers["X-API-Key"] = env.PLATE_OCR_API_KEY;
+        }
         const response = await fetch(remoteServiceUrl, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers,
           body: JSON.stringify({ image: data.image }),
+          signal: AbortSignal.timeout(env.ML_SUBPROCESS_TIMEOUT_MS),
         });
         if (!response.ok) {
           throw new Error(`Remote plate detector returned HTTP ${response.status}`);
@@ -674,22 +685,24 @@ export const scanNumberPlate = createServerFn({ method: "POST" })
     }
 
     const rootDir = process.cwd();
-    const pythonBin = path.join(rootDir, ".venv", "bin", "python");
+    const pythonBin = resolvePythonExecutable();
     const pipelineScript = path.join(rootDir, "backend", "ml", "plate_detector", "pipeline.py");
     const modelPath = path.join(rootDir, "backend", "ml", "models", "plate_detector_best.pt");
 
-    // Check runtime prerequisites
-    try {
-      await fs.access(pythonBin);
-    } catch {
-      return {
-        success: false,
-        status: "BACKEND_UNAVAILABLE",
-        message: "Python virtual environment (.venv) is not available on this server host.",
-        total_plates_detected: 0,
-        primary_plate: null,
-        all_plates: [],
-      };
+    // Check runtime prerequisites (if pythonBin is a path, verify it exists)
+    if (pythonBin.includes(path.sep)) {
+      try {
+        await fs.access(pythonBin);
+      } catch {
+        return {
+          success: false,
+          status: "BACKEND_UNAVAILABLE",
+          message: "Python virtual environment (.venv) is not available on this server host.",
+          total_plates_detected: 0,
+          primary_plate: null,
+          all_plates: [],
+        };
+      }
     }
 
     try {

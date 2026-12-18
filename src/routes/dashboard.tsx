@@ -1,7 +1,8 @@
 import { createFileRoute, Link, redirect, useNavigate, isRedirect } from "@tanstack/react-router";
 import { getCurrentUser, logoutUser } from "@/lib/auth.server";
 import { firebaseSignOutUser } from "@/lib/firebase";
-import { getDashboardData, updateUserPreferences, triggerSosAlert } from "@/lib/dashboard.server";
+import { getDashboardData, updateUserPreferences } from "@/lib/dashboard.server";
+import { triggerSosAlert } from "@/lib/emergency-sos.server";
 import { motion, AnimatePresence } from "motion/react";
 import { toast } from "sonner";
 import {
@@ -422,22 +423,27 @@ function DashboardContent({
   const [notificationsList, setNotificationsList] = useState<any[]>(dbUser.notifications || []);
   const [journeysList, setJourneysList] = useState<any[]>(dbUser.journeys || []);
 
-  // Counter Values with state animations
-  const [journeysCount, setJourneysCount] = useState(0);
-  const [alertsCount, setAlertsCount] = useState(0);
-  const [reportsCount, setReportsCount] = useState(0);
-  const [checkinsCount, setCheckinsCount] = useState(0);
+  // Counter Values sourced from real backend statistics
+  const stats = loaderData?.stats;
+  const [journeysCount, setJourneysCount] = useState(
+    stats?.totalJourneys ?? dbUser.journeys?.length ?? 0,
+  );
+  const [alertsCount, setAlertsCount] = useState(
+    stats?.activeAlerts ?? dbUser.sos_alerts?.length ?? 0,
+  );
+  const [reportsCount, setReportsCount] = useState(
+    stats?.reportsSubmitted ?? dbUser.reports?.length ?? 0,
+  );
+  const [checkinsCount, setCheckinsCount] = useState(
+    stats?.safeCheckins ?? dbUser.journeys?.length ?? 0,
+  );
 
   useEffect(() => {
-    // Animate statistics counters
-    const interval = setTimeout(() => {
-      setJourneysCount(12);
-      setAlertsCount(3);
-      setReportsCount(2);
-      setCheckinsCount(8);
-    }, 150);
-    return () => clearTimeout(interval);
-  }, []);
+    setJourneysCount(stats?.totalJourneys ?? dbUser.journeys?.length ?? 0);
+    setAlertsCount(stats?.activeAlerts ?? dbUser.sos_alerts?.length ?? 0);
+    setReportsCount(stats?.reportsSubmitted ?? dbUser.reports?.length ?? 0);
+    setCheckinsCount(stats?.safeCheckins ?? dbUser.journeys?.length ?? 0);
+  }, [stats, dbUser.journeys?.length, dbUser.sos_alerts?.length, dbUser.reports?.length]);
 
   const handleLogout = async () => {
     setIsLoggingOut(true);
@@ -469,20 +475,18 @@ function DashboardContent({
       duration: 5000,
     });
     try {
-      const res = await triggerSosAlert();
-      if (res.report) {
-        // Prepend new SOS report log and notify
-        setReportsList((prev) => [res.report, ...prev]);
+      const res = await triggerSosAlert({ data: { triggerType: "SILENT" } });
+      if (res?.alert) {
         setNotificationsList((prev) => [
           {
-            id: Date.now().toString(),
+            id: res.alert.id || Date.now().toString(),
             title: "SOS Triggered",
-            message: "SOS alert has been logged.",
+            message: res.messageDispatched || "SOS alert has been logged.",
             read: false,
           },
           ...prev,
         ]);
-        setAlertsCount((c) => c + 1);
+        setAlertsCount((c: number) => c + 1);
       }
     } catch (e) {
       console.error("SOS Trigger failed", e);

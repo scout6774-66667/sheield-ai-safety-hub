@@ -22,8 +22,10 @@ from sklearn.metrics import (
     recall_score,
     f1_score,
     classification_report,
-    confusion_matrix
+    confusion_matrix,
+    precision_recall_curve,
 )
+from sklearn.utils.class_weight import compute_sample_weight
 
 from dataset_loader import load_and_preprocess_master, FEATURE_COLUMNS, TARGET_COLUMN, BASE_DIR
 
@@ -57,13 +59,14 @@ def train_model():
         X, y, test_size=0.20, random_state=42, stratify=y
     )
 
-    # 3. Model Architecture: Calibrated Ensemble of Random Forest and Gradient Boosting
+    # 3. Cost-Sensitive Ensemble (upweighting Critical recall)
+    class_weights_map = {"Low": 1.0, "Moderate": 1.2, "High": 2.0, "Critical": 4.0}
     rf = RandomForestClassifier(
         n_estimators=100,
         max_depth=8,
         min_samples_split=4,
         min_samples_leaf=2,
-        class_weight="balanced",
+        class_weight=class_weights_map,
         random_state=42,
         n_jobs=1
     )
@@ -80,13 +83,38 @@ def train_model():
         voting="soft"
     )
 
-    # 4. Stratified 5-Fold Cross-Validation on Training Data
+    # Internal validation split (strictly inside X_train) for Critical threshold calibration
+    X_tr_sub, X_val_sub, y_tr_sub, y_val_sub = train_test_split(
+        X_train, y_train, test_size=0.2, random_state=42, stratify=y_train
+    )
+    sw_sub = compute_sample_weight(class_weight=class_weights_map, y=y_tr_sub)
+    ensemble.fit(X_tr_sub, y_tr_sub, sample_weight=sw_sub)
+
+    calibrated_thresholds = {}
+    val_probs = ensemble.predict_proba(X_val_sub)
+    ens_classes = list(ensemble.classes_)
+    if "Critical" in ens_classes:
+        crit_idx = ens_classes.index("Critical")
+        y_val_bin = (y_val_sub == "Critical").astype(int)
+        precisions, recalls, thresholds = precision_recall_curve(y_val_bin, val_probs[:, crit_idx])
+        best_thresh = 0.5
+        best_f2 = -1.0
+        for p, r, t in zip(precisions[:-1], recalls[:-1], thresholds):
+            if r >= 0.75 and p >= 0.35:
+                f2 = (5 * p * r) / (4 * p + r) if (4 * p + r) > 0 else 0.0
+                if f2 > best_f2:
+                    best_f2 = f2
+                    best_thresh = float(t)
+        calibrated_thresholds["Critical"] = round(best_thresh, 4)
+
+    # 4. Stratified 5-Fold Cross-Validation on Training Data (evaluating the full ensemble)
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
-    cv_scores = cross_val_score(rf, X_train, y_train, cv=cv, scoring="f1_weighted")
+    cv_scores = cross_val_score(ensemble, X_train, y_train, cv=cv, scoring="f1_weighted")
     logger.info(f"5-Fold Cross Validation F1-Score: Mean = {cv_scores.mean():.4f} (± {cv_scores.std():.4f})")
 
-    # 5. Fit Ensemble on Full Training Split
-    ensemble.fit(X_train, y_train)
+    # 5. Fit Ensemble on Full Training Split with cost-sensitive sample weights
+    full_sw = compute_sample_weight(class_weight=class_weights_map, y=y_train)
+    ensemble.fit(X_train, y_train, sample_weight=full_sw)
     rf.fit(X_train, y_train)  # Fitted for direct feature importance extraction
 
     # 6. Evaluate on Unseen Hold-out Test Data
@@ -116,6 +144,7 @@ def train_model():
         "rf_estimator": rf,
         "feature_columns": FEATURE_COLUMNS,
         "classes": list(ensemble.classes_),
+        "decision_thresholds": calibrated_thresholds,
         "version": MODEL_VERSION,
         "trained_at": datetime.now(timezone.utc).isoformat(),
         "training_samples": len(X_train),
@@ -124,11 +153,23 @@ def train_model():
     joblib.dump(artifact_payload, MODEL_ARTIFACT_PATH)
     logger.info(f"Model artifact saved to {MODEL_ARTIFACT_PATH}")
 
+    # Check optional real-world holdout dataset (never claim production readiness on synthetic data alone)
+    real_holdout_path = os.path.join(BASE_DIR, "data", "processed", "real_world_risk_holdout.csv")
+    real_world_validated = os.path.exists(real_holdout_path)
+
     # 9. Save Evaluation Metrics
     metrics_payload = {
         "model_version": MODEL_VERSION,
         "algorithm": "VotingClassifier (RandomForest + GradientBoosting)",
         "trained_at": datetime.now(timezone.utc).isoformat(),
+        "real_world_validated": real_world_validated,
+        "is_production_ready": False,
+        "validation_limitation": (
+            "Trained and evaluated on synthetic contextual_commute_incidents.csv (Critical class support=8, recall=0.375); "
+            "no real-world labeled commute risk holdout dataset exists on disk."
+            if not real_world_validated
+            else "Evaluated on real_world_risk_holdout.csv."
+        ),
         "dataset_statistics": {
             "total_samples": len(df),
             "train_samples": len(X_train),
@@ -152,7 +193,9 @@ def train_model():
             "classes": classes,
             "matrix": conf_matrix
         },
-        "feature_importances": feature_imp_map
+        "feature_importances": feature_imp_map,
+        "decision_thresholds": calibrated_thresholds,
+        "training_group_ids": sorted(list(set(df["group_id"].astype(str)))) if "group_id" in df.columns else []
     }
 
     with open(METRICS_PATH, "w") as f:

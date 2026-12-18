@@ -1,7 +1,8 @@
 import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 import { getCurrentUser, logoutUser } from "@/lib/auth.server";
 import { firebaseSignOutUser } from "@/lib/firebase";
-import { getDashboardData, triggerSosAlert } from "@/lib/dashboard.server";
+import { getDashboardData } from "@/lib/dashboard.server";
+import { triggerSosAlert } from "@/lib/emergency-sos.server";
 import {
   updatePersonalDetails,
   updateAddressDetails,
@@ -250,7 +251,7 @@ function ProfilePage() {
       duration: 5000,
     });
     try {
-      await triggerSosAlert();
+      await triggerSosAlert({ data: { triggerType: "SILENT" } });
     } catch (e) {
       console.error("SOS Trigger failed", e);
     }

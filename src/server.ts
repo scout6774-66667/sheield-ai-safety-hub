@@ -61,6 +61,39 @@ export default {
         }
       }
     }
+
+    const url = new URL(request.url);
+    if (url.pathname === "/api/health") {
+      try {
+        const { getServerEnv, resolvePythonExecutable } = await import("./lib/env.server");
+        const validated = getServerEnv();
+        return new Response(
+          JSON.stringify({
+            status: "ok",
+            nodeEnv: validated.NODE_ENV,
+            databaseConfigured: Boolean(validated.DATABASE_URL),
+            pythonRuntimeConfigured: Boolean(resolvePythonExecutable()),
+            timestamp: new Date().toISOString(),
+          }),
+          {
+            status: 200,
+            headers: { "content-type": "application/json; charset=utf-8" },
+          },
+        );
+      } catch (err) {
+        return new Response(
+          JSON.stringify({
+            status: "error",
+            message: err instanceof Error ? err.message : "Health check failed",
+            timestamp: new Date().toISOString(),
+          }),
+          {
+            status: 503,
+            headers: { "content-type": "application/json; charset=utf-8" },
+          },
+        );
+      }
+    }
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

@@ -5,6 +5,7 @@
  * structured metrics and model artifacts.
  */
 
+import { loadDotEnvOnce } from "../src/lib/env.server.ts";
 import {
   evaluateModelOnGoldDataset,
   assignGroupedSplits,
@@ -16,6 +17,7 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
 async function main() {
+  loadDotEnvOnce();
   console.log("=== SHEield AI Stage 4 ML Pipeline: Training & Evaluation ===");
   console.log(`Model Version: ${defaultNewsClassifier.version}`);
   console.log(`Dataset Version: ${DATASET_SCHEMA_VERSION}`);

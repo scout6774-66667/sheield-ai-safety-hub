@@ -1,0 +1,18 @@
+# Isolated dependencies for Pipeline B: Plate Detection (YOLO11n) & OCR (PaddleOCR)
+# Keep strictly separate from the risk-model .venv (which uses numpy>=2.1,<2.2)
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.32.0,<1.0.0
+python-multipart>=0.0.12
+pydantic>=2.9.0,<3.0.0
+numpy==1.26.4
+torch==2.8.0
+torchvision==0.23.0
+ultralytics>=8.3.0,<9.0.0
+paddlepaddle>=3.0.0,<4.0.0
+paddleocr>=2.9.0,<4.0.0
+safetensors>=0.4.0
+huggingface_hub>=0.25.0
+PyYAML>=6.0
+scikit-image>=0.22.0
+opencv-python-headless==4.11.0.86
+pillow==11.3.0

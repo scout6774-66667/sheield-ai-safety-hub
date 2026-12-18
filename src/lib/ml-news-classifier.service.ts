@@ -22,6 +22,7 @@ import type {
   LocationPrecision,
 } from "./incident-extraction-types.ts";
 import { INDIAN_STATES_AND_UTS, stripHtmlTags, decodeHtmlEntities } from "./safety-news-utils.ts";
+import { getServerEnv, resolvePythonExecutable } from "./env.server.ts";
 
 // Heuristic multilingual rule-based classifier version (transparently noted as rule-based)
 export const ML_MODEL_VERSION = "v1.1.0-multilingual-rules";
@@ -30,25 +31,7 @@ export const ABSTENTION_CONFIDENCE_THRESHOLD = 0.58;
 export const MIN_TEXT_LENGTH_FOR_INFERENCE = 40;
 
 async function getPythonExecutable(): Promise<string> {
-  const fs = await import("node:fs");
-  const path = await import("node:path");
-  const root = process.cwd();
-
-  if (process.env.PYTHON_BIN && fs.existsSync(process.env.PYTHON_BIN)) {
-    return process.env.PYTHON_BIN;
-  }
-
-  const venvPython = path.join(root, ".venv", "bin", "python");
-  if (fs.existsSync(venvPython)) {
-    return venvPython;
-  }
-
-  const venvPython3 = path.join(root, ".venv", "bin", "python3");
-  if (fs.existsSync(venvPython3)) {
-    return venvPython3;
-  }
-
-  return "python3";
+  return resolvePythonExecutable();
 }
 
 /**
@@ -57,67 +40,52 @@ async function getPythonExecutable(): Promise<string> {
  */
 export async function runPythonNewsClassifier(
   article: ArticleInput,
-  timeoutMs = 8000,
+  timeoutMs?: number,
 ): Promise<MLClassificationResult | null> {
+  const { getNewsWorkerManager } = await import("./news-worker.server.ts");
+  const manager = getNewsWorkerManager();
   try {
-    const fs = await import("node:fs");
-    const path = await import("node:path");
-    const { execFile } = await import("node:child_process");
-    const { promisify } = await import("node:util");
-    const execFileAsync = promisify(execFile);
-
-    const root = process.cwd();
-    const modelPath = path.join(root, "backend", "ml", "models", "news_relevance_model.joblib");
-    if (!fs.existsSync(modelPath)) {
-      return null;
-    }
-
-    const scriptPath = path.join(root, "backend", "ml", "news_classifier", "predict_classifier.py");
-    if (!fs.existsSync(scriptPath)) {
-      return null;
-    }
-
-    const pythonBin = await getPythonExecutable();
-    const inputPayload = JSON.stringify({
+    const payload = {
       title: article.title || "",
       summary: article.summary || "",
       content: article.content || "",
-    });
+    };
 
-    const { stdout } = await execFileAsync(pythonBin, [scriptPath, inputPayload], {
-      timeout: timeoutMs,
-      cwd: root,
-      maxBuffer: 1024 * 1024,
-    });
-
-    const jsonStart = stdout.indexOf("{");
-    const jsonEnd = stdout.lastIndexOf("}");
-    if (jsonStart !== -1 && jsonEnd !== -1) {
-      const parsed = JSON.parse(stdout.slice(jsonStart, jsonEnd + 1));
-      if (parsed.error) return null;
-
-      const lang = detectLanguage(`${article.title}\n${article.summary}`);
-      return {
-        primaryLabel: parsed.primaryLabel,
-        classProbabilities: parsed.classProbabilities,
-        rawScore: parsed.calibratedConfidence,
-        heuristicConfidenceScore: parsed.calibratedConfidence,
-        calibratedConfidence: parsed.calibratedConfidence,
-        isAbstained: parsed.isAbstained,
-        abstentionReason: parsed.abstentionReason,
-        detectedLanguage: lang,
-        predictedCategories: parsed.predictedCategories || [],
-        modelVersion: parsed.modelVersion || TRAINED_SKLEARN_MODEL_VERSION,
-        inferenceTimestamp: parsed.inferenceTimestamp || new Date().toISOString(),
-        is_genuine_ml: true,
-        inferenceLatencyMs: parsed.inferenceLatencyMs,
-      } as MLClassificationResult;
+    const { prediction: parsed, requestId } = await manager.predict(payload);
+    if (!parsed || parsed.error) {
+      manager.recordFallback();
+      return null;
     }
+
+    const lang = detectLanguage(`${article.title}\n${article.summary}`);
+    return {
+      primaryLabel: parsed.primaryLabel,
+      classProbabilities: parsed.classProbabilities,
+      rawScore: parsed.calibratedConfidence,
+      heuristicConfidenceScore: parsed.calibratedConfidence,
+      calibratedConfidence: parsed.calibratedConfidence,
+      isAbstained: parsed.isAbstained,
+      abstentionReason: parsed.abstentionReason,
+      detectedLanguage: lang,
+      predictedCategories: parsed.predictedCategories || [],
+      modelVersion: parsed.modelVersion || TRAINED_SKLEARN_MODEL_VERSION,
+      inferenceTimestamp: parsed.inferenceTimestamp || new Date().toISOString(),
+      is_genuine_ml: true,
+      inferenceLatencyMs: parsed.inferenceLatencyMs,
+      requestId,
+      workerStatus: manager.getTelemetry().state,
+    } as MLClassificationResult;
   } catch (err) {
-    // Gracefully fall back to calibrated heuristic rules
-    console.warn("Python ML news inference notice; using calibrated fallback:", err);
+    manager.recordFallback();
+    const reason = err instanceof Error ? err.message : String(err);
+    // Gracefully fall back to calibrated heuristic rules without leaking article content
+    if (!reason.includes("MODEL_NOT_FOUND")) {
+      console.warn(
+        `[NewsML] Persistent worker fallback (${reason}); state=${manager.getTelemetry().state}`,
+      );
+    }
+    return null;
   }
-  return null;
 }
 
 // Multilingual lexicon weights (English, Hindi, Bengali)

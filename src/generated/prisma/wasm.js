@@ -986,7 +986,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "/Users/sohamghosh/sheield-ai-safety-hub/src/generated/prisma",
+      "value": "C:\\Users\\ABIR SAHA\\Downloads\\shield_ai_safety\\sheield-ai-safety-hub\\src\\generated\\prisma",
       "fromEnvVar": null
     },
     "config": {
@@ -995,12 +995,12 @@ const config = {
     "binaryTargets": [
       {
         "fromEnvVar": null,
-        "value": "darwin-arm64",
+        "value": "windows",
         "native": true
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "/Users/sohamghosh/sheield-ai-safety-hub/prisma/schema.prisma",
+    "sourceFilePath": "C:\\Users\\ABIR SAHA\\Downloads\\shield_ai_safety\\sheield-ai-safety-hub\\prisma\\schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {

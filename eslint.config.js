@@ -13,8 +13,11 @@ export default tseslint.config(
       ".vinxi",
       "src/generated",
       "**/.venv/**",
+      "**/.venv_plate_ocr/**",
       "**/venv/**",
       "**/__pycache__/**",
+      "backend/ml/models/**",
+      "backend/data/**",
     ],
   },
   {

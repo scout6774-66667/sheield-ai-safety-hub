@@ -19,10 +19,12 @@ import pandas as pd
 from datetime import datetime, timezone
 from typing import Dict, Any
 
+from config import get_ml_config
 from dataset_loader import FEATURE_COLUMNS, BASE_DIR
 
-MODEL_DIR = os.path.join(BASE_DIR, "ml", "models")
-MODEL_ARTIFACT_PATH = os.path.join(MODEL_DIR, "safety_risk_model.joblib")
+_ML_CONFIG = get_ml_config()
+MODEL_DIR = str(_ML_CONFIG.models_dir)
+MODEL_ARTIFACT_PATH = str(_ML_CONFIG.risk_model_path)
 
 _model_cache = None
 
@@ -42,6 +44,24 @@ def load_model():
     return _model_cache
 
 
+DEFAULT_FEATURE_VALUES: Dict[str, float] = {
+    "crime_rate_benchmark": 86.5,
+    "crimes_against_women_rate": 45.0,
+    "hour_of_day": 12.0,
+    "is_night": 0.0,
+    "weather_severity": 0.0,
+    "visibility_km": 8.0,
+    "precipitation_prob": 0.0,
+    "traffic_congestion_level": 0.3,
+    "lighting_score": 75.0,
+    "crowd_density_score": 50.0,
+    "nearby_active_hazards": 0.0,
+    "nearby_critical_incidents": 0.0,
+    "safe_havens_proximity_km": 2.0,
+    "transport_hubs_proximity_km": 2.0,
+}
+
+
 def predict_risk(inputs: Dict[str, Any]) -> Dict[str, Any]:
     """
     Takes a dictionary of contextual safety features and returns
@@ -53,34 +73,49 @@ def predict_risk(inputs: Dict[str, Any]) -> Dict[str, Any]:
     feature_cols = bundle["feature_columns"]
     version = bundle.get("version", "v1.0.0-rf-ensemble")
 
-    # Build feature vector with defaults for any missing features
-    feature_vector = []
+    # Normalize inputs consistently for both ML vector and rule/explanation layer
+    normalized: Dict[str, float] = {}
     for col in feature_cols:
-        val = inputs.get(col, 0.0)
-        try:
-            feature_vector.append(float(val))
-        except (ValueError, TypeError):
-            feature_vector.append(0.0)
+        default_val = DEFAULT_FEATURE_VALUES.get(col, 0.0)
+        raw_val = inputs.get(col)
+        if raw_val is None:
+            normalized[col] = default_val
+        else:
+            try:
+                normalized[col] = float(raw_val)
+            except (ValueError, TypeError):
+                normalized[col] = default_val
 
+    # Derive is_night from hour_of_day if is_night was not explicitly provided
+    if "is_night" not in inputs or inputs.get("is_night") is None:
+        hr = normalized.get("hour_of_day", 12.0)
+        normalized["is_night"] = 1.0 if (hr >= 22.0 or hr < 5.0) else 0.0
+
+    feature_vector = [normalized[col] for col in feature_cols]
     X = pd.DataFrame([feature_vector], columns=feature_cols)
 
-    # Model inference
-    predicted_class = str(model.predict(X)[0])
+    # Model inference (apply calibrated Critical threshold if persisted in bundle)
     probabilities = model.predict_proba(X)[0]
     classes = list(model.classes_)
     class_prob_map = {cls: float(prob) for cls, prob in zip(classes, probabilities)}
 
+    decision_thresholds = bundle.get("decision_thresholds") or {}
+    crit_thresh = decision_thresholds.get("Critical")
+    if crit_thresh is not None and class_prob_map.get("Critical", 0.0) >= float(crit_thresh):
+        predicted_class = "Critical"
+    else:
+        predicted_class = str(model.predict(X)[0])
+
     confidence = float(max(probabilities))
 
     # Derive calibrated continuous numerical risk score (0-100)
-    # Weights for expected risk value
     class_weights = {"Low": 20.0, "Moderate": 45.0, "High": 70.0, "Critical": 92.0}
     continuous_score = sum(class_prob_map.get(cls, 0.0) * weight for cls, weight in class_weights.items())
 
-    # Modulate score based on severe indicators
-    if inputs.get("nearby_critical_incidents", 0) > 0:
+    # Modulate score based on severe indicators using the exact same normalized features
+    if normalized.get("nearby_critical_incidents", 0.0) > 0:
         continuous_score = max(continuous_score, 78.0)
-    if inputs.get("is_night", 0) == 1 and inputs.get("lighting_score", 100) < 40:
+    if normalized.get("is_night", 0.0) == 1.0 and normalized.get("lighting_score", 75.0) < 40.0:
         continuous_score = max(continuous_score, 62.0)
 
     numerical_risk_score = int(round(np.clip(continuous_score, 5, 98)))
@@ -92,7 +127,6 @@ def predict_risk(inputs: Dict[str, Any]) -> Dict[str, Any]:
         importances = rf.feature_importances_
         factor_tuples = []
         for col, imp, val in zip(feature_cols, importances, feature_vector):
-            # Directional assessment
             if col == "lighting_score":
                 impact = "elevated_risk" if val < 50 else "protective"
             elif col == "crime_rate_benchmark":
@@ -115,22 +149,21 @@ def predict_risk(inputs: Dict[str, Any]) -> Dict[str, Any]:
                 "impact": impact
             })
 
-        # Sort by importance and take top 4
         contributing_factors = sorted(factor_tuples, key=lambda x: x["importance"], reverse=True)[:4]
 
-    # Generate explainable summary
+    # Generate explainable summary from the same normalized feature dictionary
     reasons = []
-    if inputs.get("is_night", 0) == 1:
+    if normalized.get("is_night", 0.0) == 1.0:
         reasons.append("Late-night travel window active")
-    if inputs.get("lighting_score", 100) < 50:
-        reasons.append(f"Sub-optimal corridor illumination ({inputs.get('lighting_score')}/100)")
-    if inputs.get("nearby_critical_incidents", 0) > 0:
-        reasons.append(f"{int(inputs.get('nearby_critical_incidents'))} high-priority emergency alert(s) in sector")
-    if inputs.get("nearby_active_hazards", 0) > 0:
-        reasons.append(f"{int(inputs.get('nearby_active_hazards'))} community hazard report(s) nearby")
-    if inputs.get("crime_rate_benchmark", 0) > 400:
-        reasons.append(f"Regional NCRB crime baseline rate ({inputs.get('crime_rate_benchmark')}/lakh)")
-    if inputs.get("weather_severity", 0) >= 0.5:
+    if normalized.get("lighting_score", 75.0) < 50.0:
+        reasons.append(f"Sub-optimal corridor illumination ({int(round(normalized['lighting_score']))}/100)")
+    if normalized.get("nearby_critical_incidents", 0.0) > 0:
+        reasons.append(f"{int(normalized['nearby_critical_incidents'])} high-priority emergency alert(s) in sector")
+    if normalized.get("nearby_active_hazards", 0.0) > 0:
+        reasons.append(f"{int(normalized['nearby_active_hazards'])} community hazard report(s) nearby")
+    if normalized.get("crime_rate_benchmark", 0.0) > 400:
+        reasons.append(f"Regional NCRB crime baseline rate ({normalized['crime_rate_benchmark']}/lakh)")
+    if normalized.get("weather_severity", 0.0) >= 0.5:
         reasons.append("Adverse weather precipitation observed")
 
     if not reasons:

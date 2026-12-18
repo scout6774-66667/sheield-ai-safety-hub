@@ -16,11 +16,17 @@ warnings.filterwarnings("ignore")
 CURRENT_FILE = os.path.abspath(__file__)
 NEWS_CLASSIFIER_DIR = os.path.dirname(CURRENT_FILE)
 ML_DIR = os.path.dirname(NEWS_CLASSIFIER_DIR)
-MODELS_DIR = os.path.join(ML_DIR, "models")
-MODEL_PATH = os.path.join(MODELS_DIR, "news_relevance_model.joblib")
+if ML_DIR not in sys.path:
+    sys.path.insert(0, ML_DIR)
 
-MAX_TEXT_LENGTH = 50000
-ABSTENTION_THRESHOLD = 0.58
+from config import get_ml_config
+
+_ML_CONFIG = get_ml_config()
+MODELS_DIR = str(_ML_CONFIG.models_dir)
+MODEL_PATH = str(_ML_CONFIG.news_model_path)
+
+MAX_TEXT_LENGTH = _ML_CONFIG.news_max_text_length
+ABSTENTION_THRESHOLD = _ML_CONFIG.news_abstention_threshold
 
 
 def load_model():

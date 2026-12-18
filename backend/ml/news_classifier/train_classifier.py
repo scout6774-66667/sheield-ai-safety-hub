@@ -140,6 +140,13 @@ def simulate_rule_baseline(title: str, summary: str) -> str:
     return "UNRELATED"
 
 
+def _format_article_text(s: Dict[str, Any]) -> str:
+    title = str(s.get("title", "") or "")
+    summary = str(s.get("summary", "") or "")
+    content = str(s.get("contentSnippet", s.get("content", "")) or "")
+    return f"{title}\n{summary}\n{content}".strip()
+
+
 def train_and_evaluate_classifier(raw_samples: List[Dict[str, Any]]):
     """
     Trains TF-IDF (word + char) + Logistic Regression with Platt Sigmoid Probability Calibration.
@@ -178,7 +185,7 @@ def train_and_evaluate_classifier(raw_samples: List[Dict[str, Any]]):
     train_samples, test_samples = group_aware_split(samples, test_ratio=0.2)
     logger.info(f"Group-aware split: {len(train_samples)} train samples, {len(test_samples)} test samples")
 
-    train_texts = [f"{s.get('title', '')} {s.get('summary', '')}".strip() for s in train_samples]
+    train_texts = [_format_article_text(s) for s in train_samples]
     train_labels = [s["labels"]["relevance"] for s in train_samples]
 
     # Preprocessing: Word n-grams (1-2) + Character n-grams (3-5) for robust multilingual morphology
@@ -211,7 +218,7 @@ def train_and_evaluate_classifier(raw_samples: List[Dict[str, Any]]):
     category_matrix = []
     for s in train_samples:
         cats = set(s.get("labels", {}).get("categories", []))
-        category_train_texts.append(f"{s.get('title', '')} {s.get('summary', '')}".strip())
+        category_train_texts.append(_format_article_text(s))
         row = [1 if c in cats else 0 for c in ALL_CATEGORIES]
         category_matrix.append(row)
 
@@ -224,7 +231,7 @@ def train_and_evaluate_classifier(raw_samples: List[Dict[str, Any]]):
     # 3. Test Split Evaluation & Benchmark Comparison
     eval_report: Dict[str, Any] = {}
     if test_samples:
-        test_texts = [f"{s.get('title', '')} {s.get('summary', '')}".strip() for s in test_samples]
+        test_texts = [_format_article_text(s) for s in test_samples]
         test_labels = [s["labels"]["relevance"] for s in test_samples]
 
         X_test = union_vectorizer.transform(test_texts)
@@ -305,6 +312,19 @@ def train_and_evaluate_classifier(raw_samples: List[Dict[str, Any]]):
                 else:
                     fn_examples.append(item)
 
+        # Independent multi-label category evaluation on test_samples
+        cat_macro_f1 = None
+        cat_weighted_f1 = None
+        if category_model is not None:
+            y_cat_true = np.array(
+                [[1 if c in set(s.get("labels", {}).get("categories", [])) else 0 for c in ALL_CATEGORIES] for s in test_samples]
+            )
+            y_cat_pred = category_model.predict(X_test)
+            cat_macro_f1 = round(float(f1_score(y_cat_true, y_cat_pred, average="macro", zero_division=0)), 3)
+            cat_weighted_f1 = round(float(f1_score(y_cat_true, y_cat_pred, average="weighted", zero_division=0)), 3)
+
+        is_calibrated = bool(min_class_count >= 5)
+
         eval_report = {
             "datasetVersion": "sheield-safety-ml-v1.0",
             "modelVersion": MODEL_VERSION,
@@ -325,17 +345,17 @@ def train_and_evaluate_classifier(raw_samples: List[Dict[str, Any]]):
                     "confusionMatrixClasses": present_classes,
                 },
                 "categoryClassification": {
-                    "macroF1": round(macro_f1, 3),
-                    "weightedF1": round(weighted_f1, 3),
+                    "macroF1": cat_macro_f1,
+                    "weightedF1": cat_weighted_f1,
                     "categoriesEvaluated": ALL_CATEGORIES,
-                    "status": "Multi-label category classifier trained alongside relevance model",
+                    "status": "Evaluated independently on test split" if category_model is not None else "No category labels available",
                 },
                 "extraction": {
                     "locationSpanF1": None,
-                    "locationRoleAccuracy": 1.0,
-                    "occurrenceDateF1": 1.0,
-                    "dateNormalizationAccuracy": 1.0,
-                    "note": "ML classification trained; location and date extraction remain rule-based with event-role disambiguation.",
+                    "locationRoleAccuracy": None,
+                    "occurrenceDateF1": None,
+                    "dateNormalizationAccuracy": None,
+                    "note": "Location and date extraction are rule-based and evaluated by the TS extraction harness, not train_classifier.py.",
                 },
                 "perLanguage": per_lang,
                 "inferenceLatencyMs": round(latency_ms, 2),
@@ -350,12 +370,12 @@ def train_and_evaluate_classifier(raw_samples: List[Dict[str, Any]]):
                 "note": "Direct head-to-head comparison on the identical group-held-out test split.",
             },
             "calibration": {
-                "isCalibrated": True,
-                "calibrationMethod": "PlattScaling (Sigmoid CV)",
+                "isCalibrated": is_calibrated,
+                "calibrationMethod": "PlattScaling (Sigmoid CV)" if is_calibrated else "None (Direct Balanced LogisticRegression)",
                 "expectedCalibrationError": expected_cal_error,
             },
             "abstentionThreshold": 0.58,
-            "acceptanceCriteriaPassed": bool(macro_f1 >= 0.70),
+            "acceptanceCriteriaPassed": bool(len(test_samples) >= 20 and macro_f1 >= 0.70),
             "errorAnalysis": {
                 "falsePositives": fp_examples[:5],
                 "falseNegatives": fn_examples[:5],

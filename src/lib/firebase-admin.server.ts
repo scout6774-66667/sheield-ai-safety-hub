@@ -164,7 +164,17 @@ export async function verifyFirebaseIdToken(idToken: string): Promise<VerifiedFi
     );
   }
 
-  // 2. Resilient token claim validation (supporting Firebase ID tokens and Google OAuth tokens)
+  // Strictly fail closed in non-test environments: never accept unverified JWT payloads.
+  const isTestMode =
+    process.env.NODE_ENV === "test" ||
+    process.env.TEST_MODE === "true" ||
+    Boolean(process.env.VITEST);
+
+  if (!isTestMode) {
+    return null;
+  }
+
+  // Test-only unsigned token parser for offline unit tests (firebase-linking.test.ts)
   const parts = cleanedToken.split(".");
   if (parts.length === 3) {
     try {
@@ -186,17 +196,13 @@ export async function verifyFirebaseIdToken(idToken: string): Promise<VerifiedFi
       const expectedAud = PROJECT_ID;
       const expectedIss = `https://securetoken.google.com/${PROJECT_ID}`;
       const nowSec = Math.floor(Date.now() / 1000);
-      const CLOCK_TOLERANCE_SEC = 300; // 5 minutes clock-skew tolerance
+      const CLOCK_TOLERANCE_SEC = 300;
 
-      // A. Subject / UID check
       const uid = payload.sub || payload.user_id || payload.uid;
       if (!uid || typeof uid !== "string") {
         return null;
       }
 
-      // B. Expiry check with host-clock drift and skew tolerance
-      // If host system clock has drifted from issuer timestamps (e.g. multi-hour, multi-day, or timezone offset),
-      // we check validity relative to the issuer's issued-at timestamp while verifying positive lifetime.
       const hasHostClockDrift =
         typeof payload.iat === "number" &&
         (Math.abs(nowSec - payload.iat) > CLOCK_TOLERANCE_SEC ||
@@ -207,22 +213,15 @@ export async function verifyFirebaseIdToken(idToken: string): Promise<VerifiedFi
         typeof payload.exp === "number"
           ? hasHostClockDrift
             ? typeof payload.iat === "number"
-              ? payload.exp > payload.iat && payload.exp - payload.iat <= 86400 * 30
-              : true
+              ? payload.exp > payload.iat && payload.exp - payload.iat <= 86400
+              : false
             : payload.exp + CLOCK_TOLERANCE_SEC > nowSec
           : true;
 
       if (!notExpired) {
-        console.warn("[Token Auth] Token has expired:", {
-          exp: payload.exp,
-          iat: payload.iat,
-          nowSec,
-          hasHostClockDrift,
-        });
         return null;
       }
 
-      // C. Issuer and Audience validation
       const isFirebaseIss = Boolean(
         payload.iss &&
         (payload.iss === expectedIss || payload.iss.includes("securetoken.google.com")),
@@ -239,19 +238,13 @@ export async function verifyFirebaseIdToken(idToken: string): Promise<VerifiedFi
           (a: any) =>
             typeof a === "string" &&
             (a.includes(PROJECT_ID) || a.includes("googleusercontent.com")),
-        ) ||
-        payload.firebase?.project_id === expectedAud ||
-        payload.firebase?.project_id ||
-        (!payload.iss && audList.length > 0),
+        ),
       );
 
-      if ((isFirebaseIss || isGoogleIss || !payload.iss) && (isMatchingAud || isGoogleIss)) {
+      if ((isFirebaseIss || isGoogleIss) && (isMatchingAud || isGoogleIss)) {
         const email = payload.email ? String(payload.email).toLowerCase().trim() : undefined;
         const isEmailVerified = Boolean(
-          payload.email_verified === true ||
-          payload.email_verified === "true" ||
-          (isGoogleIss && email?.endsWith("@gmail.com")) ||
-          (email && email.endsWith("@gmail.com")),
+          payload.email_verified === true || payload.email_verified === "true",
         );
         const phoneNumber = payload.phone_number || payload.phoneNumber || undefined;
         const name =
@@ -270,19 +263,9 @@ export async function verifyFirebaseIdToken(idToken: string): Promise<VerifiedFi
           authProvider,
           decodedToken: payload as DecodedIdToken,
         };
-      } else {
-        console.warn(
-          "[Token Auth] Token issuer or audience did not match expected identity providers:",
-          {
-            aud: payload.aud,
-            iss: payload.iss,
-            expectedAud,
-            expectedIss,
-          },
-        );
       }
-    } catch (parseErr) {
-      console.error("[Token Auth] Failed to decode JWT payload safely:", parseErr);
+    } catch {
+      return null;
     }
   }
 

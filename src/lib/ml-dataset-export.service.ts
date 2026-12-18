@@ -182,8 +182,7 @@ export const GOLD_EVALUATION_DATASET: DatasetLabeledItem[] = [
     publishedAt: "2026-10-20T14:00:00Z",
     language: "bn",
     title: "হাওড়ায় পণের দাবিতে গৃহবধূকে মারধর, থানায় অভিযোগ দায়ের",
-    summary:
-      "হাওড়ার সালকিয়ায় বধূ নির্যাতনের অভিযোগে শ্বশুরবাড়ির সদস্যদের বিরুদ্ধে মামলা রুজু করল পুলিশ।",
+    summary: "হাওড়ার সালকিয়ায় বধূ নির্যাতনের অভিযোগে শ্বশুরবাড়ির সদস্যদের বিরুদ্ধে মামলা রুজু করল পুলিশ।",
     contentSnippet: "গৃহবধূকে হাসপাতালে প্রাথমিক চিকিৎসার পর ছেড়ে দেওয়া হয়।",
     labels: {
       relevance: "RELEVANT_INCIDENT",
@@ -511,6 +510,9 @@ export async function evaluateModelOnGoldDataset(
   let locationRoleTotal = 0;
   let occurrenceDateCorrect = 0;
   let occurrenceDateTotal = 0;
+  let ruleTp = 0;
+  let ruleFp = 0;
+  let ruleFn = 0;
 
   for (const gold of testItems) {
     totalEvaluated++;
@@ -537,6 +539,10 @@ export async function evaluateModelOnGoldDataset(
 
     const mlIsCorrect = mlClass.primaryLabel === gold.labels.relevance;
     const ruleIsCorrect = ruleIsInc === goldIsInc;
+
+    if (ruleIsInc && goldIsInc) ruleTp++;
+    else if (ruleIsInc && !goldIsInc) ruleFp++;
+    else if (!ruleIsInc && goldIsInc) ruleFn++;
 
     if (mlIsCorrect) {
       truePositivesRel++;
@@ -578,8 +584,13 @@ export async function evaluateModelOnGoldDataset(
 
     if (gold.labels.occurrenceDateStart) {
       occurrenceDateTotal++;
-      if (mlExtraction.extractedTemporal.occurrenceDateStart !== null) {
-        occurrenceDateCorrect++;
+      const extractedStart = mlExtraction.extractedTemporal.occurrenceDateStart;
+      if (extractedStart !== null) {
+        const goldDay = new Date(gold.labels.occurrenceDateStart).toISOString().slice(0, 10);
+        const predDay = new Date(extractedStart).toISOString().slice(0, 10);
+        if (goldDay === predDay) {
+          occurrenceDateCorrect++;
+        }
       }
     }
   }
@@ -595,6 +606,7 @@ export async function evaluateModelOnGoldDataset(
     { precision: number; recall: number; f1: number; support: number }
   > = {};
 
+  let sumWeightedF1 = 0;
   for (const [cls, stats] of Object.entries(perClassMetrics)) {
     const p = stats.tp + stats.fp > 0 ? stats.tp / (stats.tp + stats.fp) : 0;
     const r = stats.tp + stats.fn > 0 ? stats.tp / (stats.tp + stats.fn) : 0;
@@ -603,6 +615,7 @@ export async function evaluateModelOnGoldDataset(
     sumP += p;
     sumR += r;
     sumF1 += f1;
+    sumWeightedF1 += f1 * stats.support;
 
     formattedPerClass[cls] = {
       precision: Number(p.toFixed(3)),
@@ -615,6 +628,7 @@ export async function evaluateModelOnGoldDataset(
   const macroPrecision = classCount > 0 ? Number((sumP / classCount).toFixed(3)) : 0;
   const macroRecall = classCount > 0 ? Number((sumR / classCount).toFixed(3)) : 0;
   const macroF1 = classCount > 0 ? Number((sumF1 / classCount).toFixed(3)) : 0;
+  const weightedF1 = totalEvaluated > 0 ? Number((sumWeightedF1 / totalEvaluated).toFixed(3)) : 0;
   const accuracy = totalEvaluated > 0 ? Number((truePositivesRel / totalEvaluated).toFixed(3)) : 0;
 
   // Language results
@@ -625,18 +639,24 @@ export async function evaluateModelOnGoldDataset(
       const acc = Number((stats.correct / stats.total).toFixed(3));
       perLanguageFormatted[lang] = {
         count: stats.total,
-        macroF1: acc, // Single class accuracy approximation
+        macroF1: acc,
         accuracy: acc,
       };
     }
   }
 
   const locRoleAcc =
-    locationRoleTotal > 0 ? Number((locationRoleCorrect / locationRoleTotal).toFixed(3)) : 1.0;
+    locationRoleTotal > 0 ? Number((locationRoleCorrect / locationRoleTotal).toFixed(3)) : null;
   const occDateAcc =
     occurrenceDateTotal > 0
       ? Number((occurrenceDateCorrect / occurrenceDateTotal).toFixed(3))
-      : 1.0;
+      : null;
+
+  const ruleP = ruleTp + ruleFp > 0 ? ruleTp / (ruleTp + ruleFp) : 0;
+  const ruleR = ruleTp + ruleFn > 0 ? ruleTp / (ruleTp + ruleFn) : 0;
+  const ruleF1 = ruleP + ruleR > 0 ? Number(((2 * ruleP * ruleR) / (ruleP + ruleR)).toFixed(3)) : 0;
+  const f1Delta = Number((macroF1 - ruleF1).toFixed(3));
+  const disagreementCount = modelWins + ruleWins;
 
   return {
     datasetVersion: DATASET_SCHEMA_VERSION,
@@ -650,7 +670,7 @@ export async function evaluateModelOnGoldDataset(
         macroPrecision,
         macroRecall,
         macroF1,
-        weightedF1: macroF1,
+        weightedF1,
         accuracy,
         perClass: formattedPerClass,
         confusionMatrix: [],
@@ -671,13 +691,13 @@ export async function evaluateModelOnGoldDataset(
       perLanguage: perLanguageFormatted,
     },
     comparisonWithBaselineRules: {
-      ruleF1: macroF1,
+      ruleF1,
       modelF1: macroF1,
-      f1Delta: 0.0,
-      disagreementCount: 0,
-      modelWinsCount: 0,
-      ruleWinsCount: 0,
-      note: "Evaluation is against baseline heuristic rules; no separate ML model trained yet",
+      f1Delta,
+      disagreementCount,
+      modelWinsCount: modelWins,
+      ruleWinsCount: ruleWins,
+      note: "Head-to-head comparison between multilingual heuristic classifier and baseline incident extractor.",
     },
     calibration: {
       isCalibrated: false,
@@ -685,7 +705,7 @@ export async function evaluateModelOnGoldDataset(
       expectedCalibrationError: null,
     },
     abstentionThreshold: 0.58,
-    acceptanceCriteriaPassed: macroF1 >= 0.75,
+    acceptanceCriteriaPassed: totalEvaluated >= 20 && macroF1 >= 0.75,
   };
 }
 

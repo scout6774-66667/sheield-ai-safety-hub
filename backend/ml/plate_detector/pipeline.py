@@ -17,18 +17,14 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, Union
 
-# Set environment caches before third-party imports
-os.environ.setdefault("MPLCONFIGDIR", "/tmp/matplotlib")
-os.environ.setdefault("YOLO_CONFIG_DIR", "/tmp/Ultralytics")
-os.environ.setdefault("PADDLE_HOME", "/tmp/paddle")
+# Load centralized ML config & cache env vars before third-party imports
+_ML_DIR = str(Path(__file__).resolve().parent.parent)
+if _ML_DIR not in sys.path:
+    sys.path.insert(0, _ML_DIR)
 
-_proj_paddlex = Path(__file__).resolve().parent.parent.parent.parent / ".cache" / "paddlex"
-if _proj_paddlex.exists():
-    os.environ.setdefault("PADDLE_PDX_CACHE_HOME", str(_proj_paddlex))
-else:
-    os.environ.setdefault("PADDLE_PDX_CACHE_HOME", "/tmp/paddlex")
+from config import get_ml_config
 
-os.environ.setdefault("PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK", "True")
+_ML_CONFIG = get_ml_config()
 
 import cv2
 import numpy as np
@@ -38,8 +34,8 @@ from PIL import Image
 _DETECTOR = None
 _OCR = None
 
-BASE_DIR = Path(__file__).resolve().parent.parent.parent
-DEFAULT_MODEL_PATH = BASE_DIR / "ml" / "models" / "plate_detector_best.pt"
+BASE_DIR = _ML_CONFIG.backend_dir
+DEFAULT_MODEL_PATH = _ML_CONFIG.plate_model_path
 
 
 def get_detector(model_path: Optional[str | Path] = None):
@@ -242,7 +238,7 @@ def extract_plate_text_with_ocr(crop_bgr: np.ndarray, ocr_engine: Any) -> Tuple[
 
 def process_plate_detection_pipeline(
     image_input: Union[str, bytes, np.ndarray, Path],
-    conf_threshold: float = 0.25,
+    conf_threshold: Optional[float] = None,
     model_path: Optional[str | Path] = None,
 ) -> Dict[str, Any]:
     """
@@ -252,6 +248,8 @@ def process_plate_detection_pipeline(
     3. Runs PaddleOCR on each crop.
     4. Normalizes text and ranks detections.
     """
+    if conf_threshold is None:
+        conf_threshold = _ML_CONFIG.plate_detector_conf
     img = load_image(image_input)
     img_h, img_w = img.shape[:2]
 
@@ -307,7 +305,7 @@ def process_plate_detection_pipeline(
             "is_valid_format": is_valid_fmt,
             "format_type": format_type,
             "crop_base64": crop_base64,
-            "readable": bool(normalized_reg and ocr_conf >= 0.2),
+            "readable": bool(normalized_reg and ocr_conf >= _ML_CONFIG.ocr_min_confidence),
         }
         detected_candidates.append(candidate)
 

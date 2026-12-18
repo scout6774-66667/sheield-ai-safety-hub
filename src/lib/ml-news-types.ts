@@ -189,9 +189,9 @@ export interface ModelEvaluationReport {
     };
     extraction: {
       locationSpanF1: number | null;
-      locationRoleAccuracy: number; // Disambiguation of crime scene vs police/court
-      occurrenceDateF1: number;
-      dateNormalizationAccuracy: number;
+      locationRoleAccuracy: number | null; // Disambiguation of crime scene vs police/court
+      occurrenceDateF1: number | null;
+      dateNormalizationAccuracy: number | null;
       note?: string;
     };
     perLanguage: Record<string, { count: number; macroF1: number; accuracy: number }>;

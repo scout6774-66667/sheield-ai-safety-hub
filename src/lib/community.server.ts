@@ -355,17 +355,20 @@ export const toggleVerifyCommunityReport = createServerFn({ method: "POST" })
           where: { report_id: data.reportId, user_id: userId },
         });
 
-        const newCount = report.verification_count + 1;
-        // If confirmations reach 5 or more, automatically update status to VERIFIED
-        const newStatus = newCount >= 5 && report.status === "PENDING" ? "VERIFIED" : report.status;
-
-        const updated = await tx.communityReport.update({
+        const incremented = await tx.communityReport.update({
           where: { id: data.reportId },
           data: {
-            verification_count: newCount,
-            status: newStatus,
+            verification_count: { increment: 1 },
           },
         });
+
+        const updated =
+          incremented.verification_count >= 5 && incremented.status === "PENDING"
+            ? await tx.communityReport.update({
+                where: { id: data.reportId },
+                data: { status: "VERIFIED" },
+              })
+            : incremented;
 
         // Notify report creator if different user
         if (report.user_id !== userId) {

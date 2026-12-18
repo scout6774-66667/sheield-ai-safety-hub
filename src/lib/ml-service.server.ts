@@ -3,6 +3,8 @@ import { getCookie } from "@tanstack/react-start/server";
 import { verifyJWT } from "./auth.server.ts";
 import { z } from "zod";
 
+import { getServerEnv, resolvePythonExecutable } from "./env.server.ts";
+
 const COOKIE_NAME = "sheield_session";
 
 async function getMlPaths() {
@@ -19,26 +21,20 @@ async function getMlPaths() {
 }
 
 async function getPythonBin(): Promise<string> {
-  const fs = await import("node:fs");
-  const path = await import("node:path");
-  const root = process.cwd();
-  if (process.env.PYTHON_BIN && fs.existsSync(process.env.PYTHON_BIN)) {
-    return process.env.PYTHON_BIN;
-  }
-  const venvPython = path.join(root, ".venv", "bin", "python");
-  if (fs.existsSync(venvPython)) return venvPython;
-  const venvPython3 = path.join(root, ".venv", "bin", "python3");
-  if (fs.existsSync(venvPython3)) return venvPython3;
-  return "python3";
+  return resolvePythonExecutable();
 }
 
-async function runPythonScript(scriptPath: string, args: string[] = [], timeout = 10000) {
+async function runPythonScript(scriptPath: string, args: string[] = [], timeout?: number) {
   const { execFile } = await import("node:child_process");
   const { promisify } = await import("node:util");
   const execFileAsync = promisify(execFile);
   const { rootDir } = await getMlPaths();
   const pythonBin = await getPythonBin();
-  return execFileAsync(pythonBin, [scriptPath, ...args], { timeout, cwd: rootDir });
+  const effectiveTimeout = timeout ?? getServerEnv().ML_SUBPROCESS_TIMEOUT_MS;
+  return execFileAsync(pythonBin, [scriptPath, ...args], {
+    timeout: effectiveTimeout,
+    cwd: rootDir,
+  });
 }
 
 export interface MLPredictionInput {
@@ -61,6 +57,9 @@ export interface MLPredictionInput {
   longitude?: number;
 }
 
+export type ModelLifecycleState =
+  "EXPERIMENTAL" | "VALIDATION_PENDING" | "VALIDATED" | "PRODUCTION_APPROVED" | "DISABLED";
+
 export interface MLPredictionResult {
   predicted_risk_level: "Low" | "Moderate" | "High" | "Critical";
   numerical_risk_score: number;
@@ -77,11 +76,121 @@ export interface MLPredictionResult {
   model_version: string;
   prediction_timestamp: string;
   is_genuine_ml: boolean;
+  prediction_mode?: "ML_INFERENCE" | "RULE_BASED_FALLBACK";
+  model_lifecycle_state?: ModelLifecycleState | "UNREGISTERED";
+  ml_blocked_reason?: string | null;
+  fallback_reason?: string | null;
+  can_trigger_automated_safety_action?: boolean;
   assessment_method?: "RULE_BASED_EVIDENCE_INDEX" | "ML_INFERENCE" | "UNAVAILABLE";
   inference_status?: "MODEL_INFERENCE_DISABLED" | "ACTIVE" | "INSUFFICIENT_DATA";
   governance_reason?: string;
   prediction_target?: string;
   geographic_resolution?: string;
+}
+
+export interface RiskLifecycleCheck {
+  allowedForProduction: boolean;
+  allowedForRuntime: boolean;
+  lifecycleState: ModelLifecycleState | "UNREGISTERED";
+  blockedReason: string | null;
+  checksumVerified: boolean;
+}
+
+export async function inspectRiskModelLifecycle(): Promise<RiskLifecycleCheck> {
+  const fs = await import("node:fs");
+  const crypto = await import("node:crypto");
+  const path = await import("node:path");
+  const { rootDir } = await getMlPaths();
+  const registryPath = path.join(rootDir, "backend", "ml", "models", "model_registry.json");
+  const artifactPath = path.join(rootDir, "backend", "ml", "models", "safety_risk_model.joblib");
+
+  if (!fs.existsSync(registryPath)) {
+    return {
+      allowedForProduction: false,
+      allowedForRuntime: false,
+      lifecycleState: "UNREGISTERED",
+      blockedReason: "Model registry metadata (model_registry.json) is missing.",
+      checksumVerified: false,
+    };
+  }
+
+  let entry: any;
+  try {
+    const reg = JSON.parse(fs.readFileSync(registryPath, "utf-8"));
+    entry = reg?.models?.safety_risk_ensemble;
+  } catch {
+    return {
+      allowedForProduction: false,
+      allowedForRuntime: false,
+      lifecycleState: "UNREGISTERED",
+      blockedReason: "Model registry metadata is malformed JSON.",
+      checksumVerified: false,
+    };
+  }
+
+  const state: ModelLifecycleState | "UNREGISTERED" = entry?.lifecycle_state || "UNREGISTERED";
+  const validStates = new Set([
+    "EXPERIMENTAL",
+    "VALIDATION_PENDING",
+    "VALIDATED",
+    "PRODUCTION_APPROVED",
+    "DISABLED",
+  ]);
+  if (!validStates.has(state)) {
+    return {
+      allowedForProduction: false,
+      allowedForRuntime: false,
+      lifecycleState: "UNREGISTERED",
+      blockedReason: `Invalid model lifecycle_state: ${String(state)}`,
+      checksumVerified: false,
+    };
+  }
+
+  if (!fs.existsSync(artifactPath)) {
+    return {
+      allowedForProduction: false,
+      allowedForRuntime: false,
+      lifecycleState: state,
+      blockedReason: "Risk model artifact (safety_risk_model.joblib) is missing on disk.",
+      checksumVerified: false,
+    };
+  }
+
+  const actualHash = crypto
+    .createHash("sha256")
+    .update(fs.readFileSync(artifactPath))
+    .digest("hex");
+  const expectedHash = String(entry?.artifact_sha256 || "").toLowerCase();
+  const checksumVerified = Boolean(expectedHash && actualHash === expectedHash);
+  if (!checksumVerified) {
+    return {
+      allowedForProduction: false,
+      allowedForRuntime: false,
+      lifecycleState: state,
+      blockedReason: "Artifact SHA-256 checksum does not match model_registry.json.",
+      checksumVerified: false,
+    };
+  }
+
+  const allowedForProduction =
+    state === "PRODUCTION_APPROVED" && Boolean(entry?.real_world_validated);
+  const isTestEnv =
+    process.env.NODE_ENV === "test" ||
+    process.env.TEST_MODE === "true" ||
+    Boolean(process.env.VITEST);
+  const allowExperimental = isTestEnv || process.env.ALLOW_EXPERIMENTAL_RISK_ML === "true";
+
+  const blockedReason = allowedForProduction
+    ? null
+    : `Risk model lifecycle_state=${state} (real_world_validated=${Boolean(entry?.real_world_validated)}) is blocked from production ML inference.`;
+
+  return {
+    allowedForProduction,
+    allowedForRuntime: allowedForProduction || (state !== "DISABLED" && allowExperimental),
+    lifecycleState: state,
+    blockedReason,
+    checksumVerified: true,
+  };
 }
 
 /**
@@ -93,12 +202,22 @@ export async function computeSafetyRiskML(
   userId?: string | null,
   options?: { forceFallback?: boolean },
 ): Promise<MLPredictionResult> {
-  // If not explicitly forced into rule-based fallback, attempt genuine Python ML inference
-  if (!options?.forceFallback && process.env.FORCE_ML_FALLBACK !== "true") {
+  const env = getServerEnv();
+  const lifecycle = await inspectRiskModelLifecycle();
+  let fallbackReason: string | null = options?.forceFallback
+    ? "Forced rule-based fallback requested."
+    : env.FORCE_ML_FALLBACK
+      ? "FORCE_ML_FALLBACK=true"
+      : lifecycle.allowedForRuntime
+        ? null
+        : lifecycle.blockedReason;
+
+  // Attempt Python ML inference only when lifecycle & checksum checks allow it
+  if (!options?.forceFallback && !env.FORCE_ML_FALLBACK && lifecycle.allowedForRuntime) {
     try {
       const inputStr = JSON.stringify(data);
       const { predictScript } = await getMlPaths();
-      const { stdout } = await runPythonScript(predictScript, [inputStr], 10000);
+      const { stdout } = await runPythonScript(predictScript, [inputStr]);
 
       const jsonStart = stdout.indexOf("{");
       const jsonEnd = stdout.lastIndexOf("}");
@@ -129,6 +248,11 @@ export async function computeSafetyRiskML(
 
         return {
           ...result,
+          prediction_mode: "ML_INFERENCE",
+          model_lifecycle_state: lifecycle.lifecycleState,
+          ml_blocked_reason: lifecycle.blockedReason,
+          fallback_reason: null,
+          can_trigger_automated_safety_action: lifecycle.allowedForProduction,
           assessment_method: "ML_INFERENCE",
           inference_status: "ACTIVE",
           prediction_target: "Contextual transit safety risk",
@@ -136,6 +260,7 @@ export async function computeSafetyRiskML(
         };
       }
     } catch (err) {
+      fallbackReason = err instanceof Error ? err.message : "Python ML inference error";
       console.warn("Python ML inference notice; using calibrated rule-based fallback:", err);
     }
   }
@@ -208,6 +333,11 @@ export async function computeSafetyRiskML(
     model_version: "rule-based-fallback-v2.2.0",
     prediction_timestamp: new Date().toISOString(),
     is_genuine_ml: false,
+    prediction_mode: "RULE_BASED_FALLBACK",
+    model_lifecycle_state: lifecycle.lifecycleState,
+    ml_blocked_reason: lifecycle.blockedReason,
+    fallback_reason: fallbackReason,
+    can_trigger_automated_safety_action: false,
     assessment_method: "RULE_BASED_EVIDENCE_INDEX",
     inference_status: "MODEL_INFERENCE_DISABLED",
     governance_reason:
