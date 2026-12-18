@@ -41,16 +41,13 @@ npx prisma generate
 npx prisma db push
 ```
 
-### 4. Code Standards & Formatting
+### 4. Code Standards
 
-Before committing changes, ensure your code adheres to ESLint and Prettier rules:
+Before committing changes, ensure your code adheres to ESLint rules:
 
 ```bash
 # Run ESLint validation
 npm run lint
-
-# Format codebase with Prettier
-npm run format
 
 # Verify production build compilation
 npm run build

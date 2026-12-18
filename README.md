@@ -362,7 +362,6 @@ The project provides npm scripts for code quality, testing, and production build
 | `npm run build`       | Compiles the client bundle and generates the Nitro server production output |
 | `npm run preview`     | Serves the production build locally for verification                        |
 | `npm run lint`        | Runs ESLint across the codebase                                             |
-| `npm run format`      | Formats all supported files using Prettier                                  |
 | `npm test`            | Runs the automated test suite (`node scripts/run-tests.mjs`)                |
 | `npx tsc --noEmit`    | Performs TypeScript static type checking                                    |
 | `npx prisma generate` | Regenerates the Prisma Client matching `prisma/schema.prisma`               |

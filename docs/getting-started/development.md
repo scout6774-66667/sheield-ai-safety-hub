@@ -11,7 +11,6 @@ This document describes the development environment, tooling, scripting standard
 - **Build Engine**: Vite `v8.x` with `@vitejs/plugin-react` and `@tailwindcss/vite`
 - **SSR Engine**: Nitro server module via TanStack Start
 - **Linter**: ESLint `v9.x` with `typescript-eslint` and React Hooks plugins
-- **Formatter**: Prettier `v3.x` with `eslint-config-prettier`
 
 ---
 
@@ -26,7 +25,6 @@ The `package.json` file provides the following scripts for day-to-day developmen
 | `npm run build:dev` | Compiles the production bundle in development mode                           |
 | `npm run preview`   | Previews the compiled build locally using Vite                               |
 | `npm run lint`      | Runs ESLint across all TypeScript and React files                            |
-| `npm run format`    | Executes Prettier across the repository to enforce formatting rules          |
 
 ---
 

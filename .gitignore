@@ -114,7 +114,6 @@ dumps/
 *.sql.dump
 *.tsbuildinfo
 .eslintcache
-.prettiercache
 playwright-report/
 test-results/
 

@@ -1,4 +1,4 @@
-# Enforce LF line endings for all text files to match Prettier & CI
+# Enforce LF line endings for all text files to match CI
 * text=auto eol=lf
 
 # Preserve binary ML artifacts, images, and fonts
