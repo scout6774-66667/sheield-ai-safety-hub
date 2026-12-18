@@ -12,4 +12,8 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  nitro: {
+    // Node.js server preset required for Prisma TCP connections, node:fs, and Python ML subprocesses
+    preset: "node-server",
+  },
 });

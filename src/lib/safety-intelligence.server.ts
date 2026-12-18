@@ -149,99 +149,107 @@ export const getSafetyIntelligenceData = createServerFn({ method: "GET" })
     const lng = data.lng ?? defaultLng;
     const locationName = data.areaName || "Salt Lake, Sector V, Kolkata";
 
-    // Step 1: Query historical crime records for the area with error isolation
-    let historicalCrime;
-    try {
-      historicalCrime = await getHistoricalCrimeContext({
+    // Steps 1-3: Query historical crime, community context, and live weather in parallel with error isolation
+    const [hcSettled, ccSettled, ecSettled] = await Promise.allSettled([
+      getHistoricalCrimeContext({
         locationName,
         lat,
         lng,
         district: data.district,
         city: data.city,
         state: data.state,
-      });
-    } catch (hcErr) {
-      console.warn("Notice: Historical crime context retrieval fallback:", hcErr);
-      historicalCrime = {
-        availability: "unavailable" as const,
-        geographicLevel: null,
-        matchedEntity: null,
-        stateUt: null,
-        reportingYear: null,
-        baselineScore: null,
-        violentCrimeCount: null,
-        crimesAgainstWomenCount: null,
-        ratePerLakh: null,
-        sourceAttribution: null,
-        explanation: "Historical crime telemetry currently unreachable.",
-        limitations: ["Historical records temporarily unavailable due to upstream connectivity."],
-      };
-    }
-
-    // Step 2: Query active community & intelligence context within geographic radius with error isolation
-    let communityContext;
-    try {
-      communityContext = await getCommunitySafetyContext({
+      }),
+      getCommunitySafetyContext({
         lat,
         lng,
         radiusKm: data.radiusKm ?? 1,
-      });
-    } catch (ccErr) {
-      console.warn("Notice: Community context retrieval fallback:", ccErr);
-      communityContext = {
-        availability: "unavailable" as const,
-        totalReportsInArea: 0,
-        activeHazardsCount: 0,
-        verifiedHazardsCount: 0,
-        unverifiedHazardsCount: 0,
-        resolvedCount: 0,
-        safeHavensCount: 0,
-        lightingIssuesCount: 0,
-        transitIssuesCount: 0,
-        communitySafetyIndex: 70,
-        evaluatedReports: [],
-        nearbyInsights: [],
-        mapMarkers: [],
-        explanation: "Community reporting feeds currently unreachable.",
-        limitations: ["Community telemetry temporarily unavailable due to upstream connectivity."],
-        sourceHealth: {
-          community: "unavailable" as const,
-          news: "unavailable" as const,
-          safeZones: "unavailable" as const,
-          transit: "unavailable" as const,
-        },
-        searchRadiusMeters: (data.radiusKm ?? 1) * 1000,
-      };
-    }
-
-    // Step 3: Query real-time weather & traffic conditions with error isolation
-    let environmentalConditions;
-    try {
-      environmentalConditions = await getLiveEnvironmentalConditions({
+      }),
+      getLiveEnvironmentalConditions({
         lat,
         lng,
-      });
-    } catch (ecErr) {
-      console.warn("Notice: Environmental conditions retrieval fallback:", ecErr);
-      environmentalConditions = {
-        temperature: null,
-        conditionText: "Sensor telemetry unavailable",
-        weatherCode: null,
-        iconName: "offline" as const,
-        rainChance: "Unavailable",
-        rainProbability: null,
-        visibility: "Unavailable",
-        visibilityMeters: null,
-        traffic: "Sensor telemetry unavailable",
-        trafficStatus: "unavailable" as const,
-        trafficProvider: "None",
-        updatedAgo: "Unavailable",
-        fetchedAt: null,
-        observedAt: null,
-        availability: "unavailable" as const,
-        provider: "None",
-      };
+      }),
+    ]);
+
+    if (hcSettled.status === "rejected") {
+      console.warn("Notice: Historical crime context retrieval fallback:", hcSettled.reason);
     }
+    const historicalCrime =
+      hcSettled.status === "fulfilled"
+        ? hcSettled.value
+        : {
+            availability: "unavailable" as const,
+            geographicLevel: null,
+            matchedEntity: null,
+            stateUt: null,
+            reportingYear: null,
+            baselineScore: null,
+            violentCrimeCount: null,
+            crimesAgainstWomenCount: null,
+            ratePerLakh: null,
+            sourceAttribution: null,
+            explanation: "Historical crime telemetry currently unreachable.",
+            limitations: [
+              "Historical records temporarily unavailable due to upstream connectivity.",
+            ],
+          };
+
+    if (ccSettled.status === "rejected") {
+      console.warn("Notice: Community context retrieval fallback:", ccSettled.reason);
+    }
+    const communityContext =
+      ccSettled.status === "fulfilled"
+        ? ccSettled.value
+        : {
+            availability: "unavailable" as const,
+            totalReportsInArea: 0,
+            activeHazardsCount: 0,
+            verifiedHazardsCount: 0,
+            unverifiedHazardsCount: 0,
+            resolvedCount: 0,
+            safeHavensCount: 0,
+            lightingIssuesCount: 0,
+            transitIssuesCount: 0,
+            communitySafetyIndex: 70,
+            evaluatedReports: [],
+            nearbyInsights: [],
+            mapMarkers: [],
+            explanation: "Community reporting feeds currently unreachable.",
+            limitations: [
+              "Community telemetry temporarily unavailable due to upstream connectivity.",
+            ],
+            sourceHealth: {
+              community: "unavailable" as const,
+              news: "unavailable" as const,
+              safeZones: "unavailable" as const,
+              transit: "unavailable" as const,
+            },
+            searchRadiusMeters: (data.radiusKm ?? 1) * 1000,
+          };
+
+    if (ecSettled.status === "rejected") {
+      console.warn("Notice: Environmental conditions retrieval fallback:", ecSettled.reason);
+    }
+    const environmentalConditions =
+      ecSettled.status === "fulfilled"
+        ? ecSettled.value
+        : {
+            temperature: null,
+            conditionText: "Sensor telemetry unavailable",
+            weatherCode: null,
+            iconName: "offline" as const,
+            rainChance: "Unavailable",
+            rainProbability: null,
+            visibility: "Unavailable",
+            visibilityMeters: null,
+            traffic: "Sensor telemetry unavailable",
+            trafficStatus: "unavailable" as const,
+            trafficProvider: "None",
+            updatedAgo: "Unavailable",
+            fetchedAt: null,
+            observedAt: null,
+            availability: "unavailable" as const,
+            provider: "None",
+          };
 
     // Step 4: Run pure scoring engine
     const scoringResult = calculateContextualSafetyScore({

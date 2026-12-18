@@ -36,12 +36,13 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error("Root Error Boundary caught:", error);
   const router = useRouter();
+  const normalized = error instanceof Error ? error : new Error(String(error));
   useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
+    reportLovableError(normalized, { boundary: "tanstack_root_error_component" });
+  }, [normalized]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-warm px-4">
@@ -52,9 +53,9 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
         <p className="mt-2 text-sm text-muted-foreground">
           Something went wrong on our end. You can try refreshing or head back home.
         </p>
-        {error?.message && (
+        {normalized.message && (
           <p className="mt-3 text-xs text-red-600/80 bg-red-50 p-2.5 rounded-xl border border-red-200/50 break-words font-mono text-left">
-            {error.message}
+            {normalized.message}
           </p>
         )}
         <div className="mt-6 flex flex-wrap justify-center gap-2">

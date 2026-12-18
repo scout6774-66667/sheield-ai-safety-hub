@@ -345,10 +345,7 @@ export class RuleBasedIncidentExtractor implements IncidentExtractorService {
     // 6. Homicide & Severe Violence
     const homicideRegex =
       /\b(murder|murdered|killed|acid attack|honour killing|honor killing|throat slit|stabbed|burned alive|beaten to death|homicide|dead body found)\b/i;
-    if (
-      homicideRegex.test(textLower) ||
-      /(हत्या|एसिड अटैक|जिंदा जलाया|चाकू मारकर)/i.test(textLower)
-    ) {
+    if (homicideRegex.test(textLower) || /(हत्या|एसिड अटैक|जिंदा जलाया|चाकू मारकर)/i.test(textLower)) {
       const excerpt = this.findMatchingExcerpt(fullText, homicideRegex) || title;
       return {
         category: "HOMICIDE_VIOLENCE",
