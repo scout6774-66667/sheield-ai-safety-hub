@@ -47,7 +47,7 @@ import { markNotificationRead, updateUserPreferences } from "@/lib/dashboard.ser
 import {
   useLocationWeather,
   formatLocationSourceLabel,
-} from "@/components/dashboard/LocationWeatherContext";
+} from "@/components/dashboard/location-weather-hooks";
 
 export interface HomeDashboardViewProps {
   dbUser: any;

@@ -1,12 +1,4 @@
-import React, {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { getCentralizedWeather } from "@/lib/dashboard.server";
 import { reverseGeocodePlace, searchPlaceCandidates } from "@/lib/safety-intelligence.server";
@@ -14,59 +6,13 @@ import {
   DEFAULT_ASSESSMENT_LOCATION,
   type CurrentConditionData,
 } from "@/lib/safety-intelligence-types";
-
-export type LocationSourceType = "gps" | "manual" | "default";
-
-export interface CentralizedLocation {
-  lat: number;
-  lng: number;
-  displayName: string;
-  source: LocationSourceType;
-  updatedAt: string;
-  accuracyMeters?: number | null;
-  district?: string;
-  city?: string;
-  state?: string;
-}
-
-interface LocationWeatherContextValue {
-  location: CentralizedLocation;
-  weather: CurrentConditionData | null;
-  weatherLoading: boolean;
-  gpsStatus: "idle" | "detecting" | "granted" | "denied" | "unavailable";
-  detectGpsLocation: () => Promise<CentralizedLocation | null>;
-  setManualLocation: (loc: {
-    lat: number;
-    lng: number;
-    displayName: string;
-    district?: string;
-    city?: string;
-    state?: string;
-  }) => void;
-  resetToDefaultLocation: () => void;
-  refreshWeather: (forceRefresh?: boolean) => Promise<void>;
-  syncWeatherFromSafetyIntelligence: (
-    conditions: CurrentConditionData,
-    lat: number,
-    lng: number,
-  ) => void;
-}
+import {
+  LocationWeatherContext,
+  type CentralizedLocation,
+  type LocationWeatherContextValue,
+} from "./location-weather-hooks";
 
 const WEATHER_POLL_INTERVAL_MS = 5 * 60 * 1000;
-
-const LocationWeatherContext = createContext<LocationWeatherContextValue | null>(null);
-
-export function formatLocationSourceLabel(source: LocationSourceType): string {
-  switch (source) {
-    case "gps":
-      return "Device GPS";
-    case "manual":
-      return "ACTIVE LOCATION";
-    case "default":
-    default:
-      return "DEFAULT LOCATION";
-  }
-}
 
 export const LocationWeatherProvider: React.FC<{
   initialWeather?: CurrentConditionData | null;
@@ -382,11 +328,3 @@ export const LocationWeatherProvider: React.FC<{
     <LocationWeatherContext.Provider value={value}>{children}</LocationWeatherContext.Provider>
   );
 };
-
-export function useLocationWeather(): LocationWeatherContextValue {
-  const ctx = useContext(LocationWeatherContext);
-  if (!ctx) {
-    throw new Error("useLocationWeather must be used inside LocationWeatherProvider.");
-  }
-  return ctx;
-}

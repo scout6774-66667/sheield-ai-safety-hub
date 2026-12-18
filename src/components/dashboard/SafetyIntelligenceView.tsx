@@ -29,7 +29,7 @@ import {
   type ActiveJourneyResult,
   type AssessmentLocation,
 } from "@/lib/safety-intelligence-types";
-import { useLocationWeather } from "./LocationWeatherContext";
+import { useLocationWeather } from "./location-weather-hooks";
 import { toast } from "sonner";
 import {
   MapPin,

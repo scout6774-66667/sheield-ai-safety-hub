@@ -48,11 +48,11 @@ import {
   Newspaper,
 } from "lucide-react";
 import { useEffect, useState, useMemo } from "react";
+import { LocationWeatherProvider } from "@/components/dashboard/LocationWeatherContext";
 import {
-  LocationWeatherProvider,
   useLocationWeather,
   formatLocationSourceLabel,
-} from "@/components/dashboard/LocationWeatherContext";
+} from "@/components/dashboard/location-weather-hooks";
 import logoImg from "@/assets/logo.png";
 import sidebarImg from "@/assets/sidebar_image.jpg";
 import avatar1 from "@/assets/avatar-1.jpg";
