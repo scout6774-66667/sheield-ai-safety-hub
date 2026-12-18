@@ -42,6 +42,7 @@ interface SafetyMapProps {
   userLocation?: {
     name: string;
     coordinates: { lat: number; lng: number };
+    isGps?: boolean;
   };
   reportedIncidents?: ReportedIncidentMapItem[];
   selectedReportedIncidentId?: string;
@@ -283,7 +284,9 @@ export const SafetyMap: React.FC<SafetyMapProps> = ({
         {/* Your Location */}
         <div className="flex items-center gap-1.5 shrink-0">
           <div className="h-2.5 w-2.5 rounded-full bg-[#2563EB] ring-2 ring-[#93C5FD]" />
-          <span className="whitespace-nowrap">Your Location</span>
+          <span className="whitespace-nowrap">
+            {userLocation?.isGps ? "Your GPS Location" : "Search Center"}
+          </span>
         </div>
 
         {/* Recommended Route */}

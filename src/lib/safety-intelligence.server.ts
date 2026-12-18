@@ -129,9 +129,11 @@ export const getSafetyIntelligenceData = createServerFn({ method: "GET" })
           try {
             const user = await db.user.findUnique({
               where: { id: payload.userId },
-              select: { full_name: true, safety_score: true },
+              select: { full_name: true, safety_score: true, is_suspended: true },
             });
-            if (user?.full_name) {
+            if (user?.is_suspended) {
+              dbUserId = null;
+            } else if (user?.full_name) {
               userName = user.full_name;
             }
           } catch {

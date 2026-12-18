@@ -195,7 +195,22 @@ export const LocationWeatherProvider: React.FC<{
         async (pos) => {
           const lat = pos.coords.latitude;
           const lng = pos.coords.longitude;
-          const accuracyMeters = Math.round(pos.coords.accuracy);
+          if (
+            !Number.isFinite(lat) ||
+            !Number.isFinite(lng) ||
+            lat < -90 ||
+            lat > 90 ||
+            lng < -180 ||
+            lng > 180
+          ) {
+            setGpsStatus("unavailable");
+            toast.error("Received invalid GPS coordinates from browser.");
+            resolve(null);
+            return;
+          }
+          const accuracyMeters = Number.isFinite(pos.coords.accuracy)
+            ? Math.round(pos.coords.accuracy)
+            : undefined;
           let displayName = `GPS (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
           let city: string | undefined;
           let district: string | undefined;
@@ -235,6 +250,9 @@ export const LocationWeatherProvider: React.FC<{
             toast.info(
               "Location permission denied. Continuing with current selected or default location.",
             );
+          } else if (err.code === err.TIMEOUT) {
+            setGpsStatus("unavailable");
+            toast.info("GPS request timed out. You can retry or select a location manually.");
           } else {
             setGpsStatus("unavailable");
             toast.info("Could not determine GPS position. Using current location.");

@@ -882,6 +882,10 @@ export const SafetyIntelligenceView: React.FC<SafetyIntelligenceViewProps> = () 
             userLocation={{
               name: assessmentLocation.name,
               coordinates: { lat: assessmentLocation.lat, lng: assessmentLocation.lng },
+              isGps:
+                sharedLocation.source === "gps" &&
+                Math.abs(sharedLocation.lat - assessmentLocation.lat) < 0.001 &&
+                Math.abs(sharedLocation.lng - assessmentLocation.lng) < 0.001,
             }}
             reportedIncidents={localityIncidents}
             selectedReportedIncidentId={selectedReportedIncidentId || undefined}

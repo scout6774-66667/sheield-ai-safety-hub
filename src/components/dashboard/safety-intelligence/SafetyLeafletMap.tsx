@@ -51,6 +51,7 @@ export interface SafetyLeafletMapProps {
   userLocation?: {
     name: string;
     coordinates: { lat: number; lng: number };
+    isGps?: boolean;
   };
   isFullscreen?: boolean;
   reportedIncidents?: ReportedIncidentMapItem[];
@@ -354,6 +355,34 @@ function MapController({
 }) {
   const map = useMap();
   const lastFittedSignature = useRef<string | null>(null);
+  const lastUserCenterRef = useRef<{ lat: number; lng: number } | null>(null);
+
+  // Pan map when userLocation / assessment center changes (e.g. GPS detected or place searched)
+  useEffect(() => {
+    if (
+      !userCoords ||
+      !Number.isFinite(userCoords.lat) ||
+      !Number.isFinite(userCoords.lng)
+    ) {
+      return;
+    }
+    if (activeRoute?.geometry && activeRoute.geometry.length > 1) {
+      return;
+    }
+    const prev = lastUserCenterRef.current;
+    if (
+      !prev ||
+      Math.abs(prev.lat - userCoords.lat) > 0.0005 ||
+      Math.abs(prev.lng - userCoords.lng) > 0.0005
+    ) {
+      lastUserCenterRef.current = { lat: userCoords.lat, lng: userCoords.lng };
+      if (prev) {
+        map.setView([userCoords.lat, userCoords.lng], Math.max(map.getZoom(), 13), {
+          animate: true,
+        });
+      }
+    }
+  }, [userCoords, activeRoute, map]);
 
   // Resize invalidation whenever mount, tab becomes visible, or fullscreen state shifts
   useEffect(() => {
@@ -591,18 +620,33 @@ export const SafetyLeafletMap: React.FC<SafetyLeafletMapProps> = ({
     if (mapInstance) mapInstance.zoomOut();
   };
 
-  // Filter markers based on active layer
+  // Filter & deduplicate markers based on active layer
   const filteredMarkers = useMemo(() => {
     if (!mapFeatures?.markers) return [];
-    if (activeLayer === "safety") return mapFeatures.markers;
-    if (activeLayer === "heatmap") return mapFeatures.markers.filter((m) => m.type === "incident");
-    if (activeLayer === "safezones")
-      return mapFeatures.markers.filter((m) => m.type === "safe_zone");
-    if (activeLayer === "transport")
-      return mapFeatures.markers.filter((m) => m.type === "transport");
-    if (activeLayer === "lighting") return mapFeatures.markers.filter((m) => m.type === "lighting");
-    if (activeLayer === "reported_incidents") return [];
-    return mapFeatures.markers;
+    let list = mapFeatures.markers;
+    if (activeLayer === "heatmap") list = list.filter((m) => m.type === "incident");
+    else if (activeLayer === "safezones") list = list.filter((m) => m.type === "safe_zone");
+    else if (activeLayer === "transport") list = list.filter((m) => m.type === "transport");
+    else if (activeLayer === "lighting") list = list.filter((m) => m.type === "lighting");
+    else if (activeLayer === "reported_incidents") return [];
+
+    const seen = new Set<string>();
+    return list.filter((m) => {
+      if (
+        !m.id ||
+        seen.has(m.id) ||
+        !Number.isFinite(m.lat) ||
+        !Number.isFinite(m.lng) ||
+        m.lat < -90 ||
+        m.lat > 90 ||
+        m.lng < -180 ||
+        m.lng > 180
+      ) {
+        return false;
+      }
+      seen.add(m.id);
+      return true;
+    });
   }, [mapFeatures?.markers, activeLayer]);
 
   // Filter eligible reported news incidents:
@@ -914,7 +958,11 @@ export const SafetyLeafletMap: React.FC<SafetyLeafletMapProps> = ({
             >
               <Popup>
                 <div className="p-1 text-xs">
-                  <span className="font-bold text-[#2563EB]">Search Center</span>
+                  <span className="font-bold text-[#2563EB]">
+                    {userLocation.isGps
+                      ? "Your Verified GPS Location"
+                      : "Assessment Search Center (Default / Selected)"}
+                  </span>
                   <p className="text-[11px] text-[#817180]">{userLocation.name}</p>
                   <p className="text-[10px] text-[#A69AA5]">
                     {userLocation.coordinates.lat.toFixed(4)},{" "}
