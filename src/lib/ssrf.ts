@@ -33,8 +33,11 @@ function isPrivateIp(ip: string): boolean {
     return false;
   }
 
-  // IPv6 checks
+  // IPv6 checks (including IPv4-mapped IPv6 ::ffff:x.x.x.x)
   const lower = ip.toLowerCase();
+  if (lower.startsWith("::ffff:")) {
+    return isPrivateIp(lower.slice(7));
+  }
   if (
     lower === "::1" ||
     lower === "::" ||
@@ -77,21 +80,24 @@ export async function validateSafeUrl(
     }
 
     // Resolve DNS to verify IP addresses if network is reachable
-    try {
-      const addresses = await resolveDnsAddresses(hostname);
-      for (const addr of addresses) {
-        if (isPrivateIp(addr.address)) {
-          return {
-            valid: false,
-            error: "Resolved domain points to a restricted internal network address.",
-          };
-        }
-      }
-    } catch {
-      // In offline / sandboxed test environments, allow standard public hostnames that aren't loopback/private
+    const addresses = await resolveDnsAddresses(hostname);
+    if (addresses.length === 0) {
+      const isTestEnv =
+        process.env.NODE_ENV === "test" ||
+        process.env.TEST_MODE === "true" ||
+        Boolean(process.env.VITEST);
       const validPublicTld = /\.(com|org|net|gov|edu|in|io|co|app|info)$/i.test(hostname);
-      if (!validPublicTld) {
-        return { valid: false, error: "Unable to verify the provided hostname." };
+      if (isTestEnv && validPublicTld) {
+        return { valid: true, url: parsed };
+      }
+      return { valid: false, error: "Unable to resolve hostname to a public IP address." };
+    }
+    for (const addr of addresses) {
+      if (isPrivateIp(addr.address)) {
+        return {
+          valid: false,
+          error: "Resolved domain points to a restricted internal network address.",
+        };
       }
     }
 
@@ -112,20 +118,39 @@ export async function fetchSafeMetadata(
   }
 
   try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), timeoutMs);
+    let currentUrl = check.url.toString();
+    let response: Response | null = null;
+    const maxRedirects = 3;
 
-    const response = await fetch(check.url.toString(), {
-      signal: controller.signal,
-      headers: {
-        "User-Agent": "SHEield-AI-NewsBot/1.0 (+https://sheield.ai)",
-        Accept: "text/html,application/xhtml+xml",
-      },
-    });
+    for (let hop = 0; hop <= maxRedirects; hop++) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), timeoutMs);
 
-    clearTimeout(timeout);
+      const res = await fetch(currentUrl, {
+        signal: controller.signal,
+        redirect: "manual",
+        headers: {
+          "User-Agent": "SHEield-AI-NewsBot/1.0 (+https://sheield.ai)",
+          Accept: "text/html,application/xhtml+xml",
+        },
+      });
+      clearTimeout(timeout);
 
-    if (!response.ok) return null;
+      if ([301, 302, 303, 307, 308].includes(res.status)) {
+        const location = res.headers.get("location");
+        if (!location || hop === maxRedirects) return null;
+        const nextUrl = new URL(location, currentUrl).toString();
+        const nextCheck = await validateSafeUrl(nextUrl);
+        if (!nextCheck.valid || !nextCheck.url) return null;
+        currentUrl = nextCheck.url.toString();
+        continue;
+      }
+
+      response = res;
+      break;
+    }
+
+    if (!response || !response.ok) return null;
 
     const contentType = response.headers.get("content-type") || "";
     if (!contentType.includes("text/html") && !contentType.includes("application/xhtml+xml")) {

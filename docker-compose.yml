@@ -1,0 +1,73 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-sheield_safety_db}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  plate_ocr:
+    build:
+      context: .
+      dockerfile: services/plate_ocr/Dockerfile
+    restart: unless-stopped
+    environment:
+      PLATE_OCR_ENV: production
+      PLATE_OCR_API_KEY: ${PLATE_OCR_API_KEY:?PLATE_OCR_API_KEY must be set}
+      YOLO_WEIGHTS_PATH: /app/backend/ml/models/plate_detector_best.pt
+      YOLO_WEIGHTS_SHA256: ${YOLO_WEIGHTS_SHA256:-}
+      PLATE_OCR_MAX_CONCURRENCY: "2"
+    volumes:
+      - ./backend/ml/models:/app/backend/ml/models:ro
+    ports:
+      - "8001:8001"
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: "2.0"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8001/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      PLATE_OCR_SERVICE_URL: http://plate_ocr:8001
+    volumes:
+      - ./backend/ml/models:/app/backend/ml/models:ro
+    ports:
+      - "3000:3000"
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+          cpus: "2.0"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  pgdata:

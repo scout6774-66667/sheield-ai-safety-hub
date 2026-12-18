@@ -365,14 +365,10 @@ export const firebaseAuthenticate = createServerFn({ method: "POST" })
     const { db } = await import("./db");
 
     const verifiedUid = verifiedUser.uid;
-    // Security Guard: Resolve identity claims. Google accounts have verified email.
-    const isGoogleAuth =
-      verifiedUser.authProvider === "google.com" || data.provider === "google.com";
-    const resolvedEmail =
-      (verifiedUser.email || (isGoogleAuth ? data.clientProfile?.email : null))
-        ?.toLowerCase()
-        .trim() || null;
-    const isEmailVerified = Boolean((verifiedUser.emailVerified || isGoogleAuth) && resolvedEmail);
+    // Security Guard: Resolve identity claims strictly from verified Firebase token claims.
+    const isGoogleAuth = verifiedUser.authProvider === "google.com";
+    const resolvedEmail = verifiedUser.email?.toLowerCase().trim() || null;
+    const isEmailVerified = Boolean(verifiedUser.emailVerified && resolvedEmail);
     const verifiedEmail = isEmailVerified ? resolvedEmail : null;
 
     // Phone linking strictly requires phone claim from the verified token
@@ -623,10 +619,9 @@ export const requestPasswordReset = createServerFn({ method: "POST" })
         },
       });
 
-      // Secure dispatch: In production with SendGrid / Resend, this sends an email.
-      // We log to secure audit logs and NEVER return the token in client HTTP responses.
+      // Never log raw reset tokens to stdout/logs
       console.info(
-        `[SECURITY AUDIT] Password reset link generated for ${email}: /forgot-password?token=${token} (Valid for 15 mins)`,
+        `[SECURITY AUDIT] Password reset link generated for ${email} (Valid for 15 mins)`,
       );
     }
 

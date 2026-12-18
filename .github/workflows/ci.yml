@@ -16,6 +16,7 @@ jobs:
       TEST_MODE: "true"
       DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/sheield_test?schema=public"
       JWT_SECRET: "sheield-ci-isolated-jwt-secret-min-32-chars-key"
+      ENCRYPTION_SECRET: "sheield-ci-isolated-encryption-secret-32-chars"
       VITE_CARTO_BASEMAP_API_KEY: ""
 
     steps:
@@ -34,7 +35,11 @@ jobs:
           python -m venv .venv
           .venv/bin/pip install --upgrade pip
           .venv/bin/pip install -r requirements.txt
-          .venv/bin/python backend/ml/predict.py
+      - name: Run Python Governance & ML Unit Tests
+        run: |
+          .venv/bin/python -m unittest discover -s backend/ml/tests -p "test_*.py" -v
+          .venv/bin/python -c "import sys; sys.path.insert(0, 'backend/ml'); from config import get_ml_config; get_ml_config()"
+          .venv/bin/python backend/ml/predict.py '{"hour_of_day": 22, "is_night": 1, "lighting_score": 40}'
 
       - name: Setup Node.js
         uses: actions/setup-node@v4

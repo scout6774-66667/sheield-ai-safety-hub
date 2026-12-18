@@ -125,6 +125,8 @@ __pycache__/
 *$py.class
 .venv/
 **/.venv/**
+.venv_*/
+**/.venv_*/**
 venv/
 **/venv/**
 env/
@@ -138,14 +140,23 @@ ENV/
 *.safetensors
 *.pkl
 *.joblib
+*.h5
+*.sqlite*
+tmp/
 runs/
 **/runs/**
 wandb/
 backend/ml/datasets/exports/
 backend/ml/checkpoints/
+backend/ml/models/anpr_ocr/
+backend/ml/plate_detector/experiments/yolo11n_indian_plate/
 backend/data/news_relevance_dataset.json
 backend/data/news_annotations.json
 backend/data/exports/
+backend/data/external/
+backend/data/plate_datasets/
+data/plate_eval/images/*
+!data/plate_eval/images/.gitkeep
 
 # Number Plate Dataset Preparation & Training Work
 IURS Number Plate Dataset/
