@@ -102,8 +102,8 @@ export const AdminConfigView: React.FC<AdminConfigViewProps> = ({ currentAdmin }
         <Lock className="h-4 w-4 text-[#6D2E5B] shrink-0" />
         <span>
           <strong>Credential Security:</strong> Sensitive provider API keys (JWT, encryption,
-          Firebase, Resend, Twilio) are managed exclusively via server environment variables and are
-          never exposed in plaintext to the browser.
+          Firebase, Resend) are managed exclusively via server environment variables and are never
+          exposed in plaintext to the browser.
         </span>
       </div>
 
@@ -129,7 +129,10 @@ export const AdminConfigView: React.FC<AdminConfigViewProps> = ({ currentAdmin }
             { label: "JWT Session Signing", ok: envStatus.jwtAuth },
             { label: "AES-256-GCM Encryption", ok: envStatus.encryption },
             { label: "Email Provider (Resend / SendGrid)", ok: envStatus.emailProvider },
-            { label: "SMS Gateway (Twilio)", ok: envStatus.smsProvider },
+            {
+              label: "Push Alerts (FCM)",
+              ok: Boolean(envStatus.fcmProvider ?? envStatus.firebaseAdmin),
+            },
             { label: "Firebase Admin SDK", ok: envStatus.firebaseAdmin },
             { label: "Weather Telemetry API", ok: envStatus.weatherApi },
             { label: "News API / GNews Feeds", ok: envStatus.newsApis },

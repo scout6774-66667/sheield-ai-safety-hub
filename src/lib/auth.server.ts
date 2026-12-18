@@ -569,7 +569,8 @@ export const getCurrentUser = createServerFn({ method: "GET" }).handler(async ()
       },
     });
 
-    return { user };
+    const { decryptUserSensitiveFields } = await import("./crypto.server");
+    return { user: decryptUserSensitiveFields(user) };
   } catch (err) {
     return { user: null };
   }

@@ -115,6 +115,12 @@ export async function withTransientRetry<T>(
 
 // Test-only isolated in-memory storage (strictly confined to offline test runs)
 const testIsolatedStores = new Map<string, Map<string, any>>();
+let testIdSeq = 0;
+
+function nextTestId(): string {
+  testIdSeq += 1;
+  return `test-id-${Date.now()}-${testIdSeq}`;
+}
 
 function getTestStore(modelName: string): Map<string, any> {
   const key = String(modelName).toLowerCase();
@@ -245,7 +251,7 @@ function executeTestStoreOperation(mName: string, fnName: string, args: any[]) {
 
   if (fnName === "create" || fnName === "upsert") {
     const data = args[0]?.data || args[0]?.create || {};
-    const id = data.id || "test-id-" + Date.now();
+    const id = data.id || nextTestId();
     const record = { ...data, id };
     store.set(id, record);
     if (record.primary_source_url) store.set("url:" + record.primary_source_url, record);
@@ -290,7 +296,7 @@ function executeTestStoreOperation(mName: string, fnName: string, args: any[]) {
       ...existing,
       ...data,
       count: countValue,
-      id: existing.id || where.id || "test-id-" + Date.now(),
+      id: existing.id || where.id || nextTestId(),
     };
     store.set(updated.id, updated);
     if (updated.primary_source_url) store.set("url:" + updated.primary_source_url, updated);
@@ -302,18 +308,21 @@ function executeTestStoreOperation(mName: string, fnName: string, args: any[]) {
 
   if (fnName === "findUnique" || fnName === "findFirst") {
     const where = args[0]?.where || {};
-    if (where.id && store.has(where.id)) return store.get(where.id);
-    if (where.primary_source_url && store.has("url:" + where.primary_source_url)) {
-      return store.get("url:" + where.primary_source_url);
-    }
-    if (where.source_url && store.has("url:" + where.source_url)) {
-      return store.get("url:" + where.source_url);
-    }
-    if (where.email && store.has("email:" + where.email)) {
-      return store.get("email:" + where.email);
-    }
-    if (where.key && store.has("key:" + where.key)) {
-      return store.get("key:" + where.key);
+    const whereKeys = Object.keys(where);
+    if (whereKeys.length === 1) {
+      if (where.id && store.has(where.id)) return store.get(where.id);
+      if (where.primary_source_url && store.has("url:" + where.primary_source_url)) {
+        return store.get("url:" + where.primary_source_url);
+      }
+      if (where.source_url && store.has("url:" + where.source_url)) {
+        return store.get("url:" + where.source_url);
+      }
+      if (where.email && store.has("email:" + where.email)) {
+        return store.get("email:" + where.email);
+      }
+      if (where.key && store.has("key:" + where.key)) {
+        return store.get("key:" + where.key);
+      }
     }
     for (const item of store.values()) {
       let match = true;
@@ -424,14 +433,14 @@ function executeTestStoreOperation(mName: string, fnName: string, args: any[]) {
 }
 
 function wrapPrismaWithResilience(actualClient: any): PrismaClient {
-  return new Proxy(actualClient, {
+  const wrappedClient: PrismaClient = new Proxy(actualClient, {
     get(target, modelName) {
       if (modelName === "$transaction") {
         return async (...args: any[]) => {
           if (isTestEnvironment && !process.env.TEST_USE_REAL_DB) {
             const firstArg = args[0];
             if (typeof firstArg === "function") {
-              return await firstArg(target);
+              return await firstArg(wrappedClient);
             }
             if (Array.isArray(firstArg)) {
               return await Promise.all(firstArg);
@@ -512,6 +521,8 @@ function wrapPrismaWithResilience(actualClient: any): PrismaClient {
       return originalModel;
     },
   }) as PrismaClient;
+
+  return wrappedClient;
 }
 
 export function getPrismaClient(): PrismaClient {

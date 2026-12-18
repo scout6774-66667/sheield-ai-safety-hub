@@ -49,7 +49,6 @@ export function RideVerificationView({ dbUser }: RideVerificationViewProps) {
   const [verificationResult, setVerificationResult] = useState<any>(null);
   const [history, setHistory] = useState<any[]>([]);
   const [activeTab, setActiveTab] = useState<"verify" | "history">("verify");
-  const [demoScenario, setDemoScenario] = useState<"match" | "mismatch">("match");
 
   // Evidence-Backed Verification Flow States
   const [verificationState, setVerificationState] =
@@ -71,12 +70,12 @@ export function RideVerificationView({ dbUser }: RideVerificationViewProps) {
   const [isScanningAI, setIsScanningAI] = useState(false);
   const [aiScanStatus, setAiScanStatus] = useState<string>("");
 
-  // Expected / Booked Ride Registration (Persisted in localStorage with fallback)
+  // Expected / Booked Ride Registration (Persisted in localStorage)
   const [bookedVehicleNumber, setBookedVehicleNumber] = useState<string>(() => {
     if (typeof window !== "undefined") {
-      return localStorage.getItem("sheield_booked_vehicle") ?? "WB06AB1234";
+      return localStorage.getItem("sheield_booked_vehicle") ?? "";
     }
-    return "WB06AB1234";
+    return "";
   });
   const [isEditingBooking, setIsEditingBooking] = useState(false);
   const [tempBookingInput, setTempBookingInput] = useState(bookedVehicleNumber);
@@ -335,33 +334,18 @@ export function RideVerificationView({ dbUser }: RideVerificationViewProps) {
     await runVerificationLogic(cleanPlate);
   };
 
-  // Simulate OCR Camera Scanner (Dev/Demo Mode only)
+  // Trigger real OCR Plate Image Upload / Camera Capture
   const startScanner = () => {
-    setIsScanning(true);
-    setScanStep("camera");
     setVerificationResult(null);
     setDetailedReport(null);
     setFailureError("");
-    setVerificationState("SCANNING_PLATE");
-
-    // Step 1: Camera Feed Active
-    setTimeout(() => {
-      setScanStep("processing");
-
-      // Step 2: AI Processing OCR
-      setTimeout(async () => {
-        setScanStep("done");
-
-        // Plate detected based on selected demo scenario
-        const detectedPlate =
-          demoScenario === "match" ? bookedVehicleNumber || "WB06AB1234" : "MH12AB5678";
-        setVehicleInput(detectedPlate);
-
-        await runVerificationLogic(detectedPlate);
-        setIsScanning(false);
-        setScanStep("idle");
-      }, 2500);
-    }, 2000);
+    if (fileInputRef.current) {
+      fileInputRef.current.click();
+    } else {
+      toast.error(
+        "Camera/file input is unavailable. Please enter the vehicle registration manually.",
+      );
+    }
   };
 
   const handleManualVerify = async (e: React.FormEvent) => {
@@ -651,28 +635,6 @@ export function RideVerificationView({ dbUser }: RideVerificationViewProps) {
                     validation images:
                   </p>
                   <div className="flex flex-wrap gap-2 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setDemoScenario("match");
-                        startScanner();
-                      }}
-                      disabled={isScanning || isScanningAI}
-                      className="px-3 py-1.5 rounded-xl bg-white text-green-700 border border-green-200 hover:bg-green-50 text-xs font-bold shadow-xs transition cursor-pointer"
-                    >
-                      Simulate Match
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setDemoScenario("mismatch");
-                        startScanner();
-                      }}
-                      disabled={isScanning || isScanningAI}
-                      className="px-3 py-1.5 rounded-xl bg-white text-red-600 border border-red-200 hover:bg-red-50 text-xs font-bold shadow-xs transition cursor-pointer"
-                    >
-                      Simulate Mismatch
-                    </button>
                     <button
                       type="button"
                       onClick={() => handleSampleScan("sample1")}

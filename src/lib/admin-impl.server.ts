@@ -730,7 +730,12 @@ export async function executeGetAdminOverview(
     (process.env.FIREBASE_PROJECT_ID && process.env.FIREBASE_CLIENT_EMAIL),
   );
   const emailConfigured = Boolean(process.env.RESEND_API_KEY || process.env.SENDGRID_API_KEY);
-  const smsConfigured = Boolean(process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN);
+  const fcmConfigured = Boolean(
+    process.env.FIREBASE_SERVICE_ACCOUNT_KEY ||
+    (process.env.FIREBASE_PROJECT_ID &&
+      process.env.FIREBASE_CLIENT_EMAIL &&
+      process.env.FIREBASE_PRIVATE_KEY),
+  );
 
   let dbHealthy = true;
   let dbLatencyMs = 0;
@@ -798,15 +803,17 @@ export async function executeGetAdminOverview(
       error: emailConfigured ? null : "RESEND_API_KEY / SENDGRID_API_KEY missing",
     },
     {
-      id: "sms-provider",
-      name: "SMS Notification Provider",
-      availability: smsConfigured ? ("HEALTHY" as const) : ("UNAVAILABLE" as const),
+      id: "fcm-provider",
+      name: "Emergency Push Alerts (FCM)",
+      availability: fcmConfigured ? ("HEALTHY" as const) : ("UNAVAILABLE" as const),
       lastCheckedAt: checkedAtIso,
       lastSuccessAt: null,
-      detail: smsConfigured
-        ? "Twilio SMS gateway configured"
-        : "External SMS gateway not configured",
-      error: smsConfigured ? null : "TWILIO_ACCOUNT_SID / TWILIO_AUTH_TOKEN missing",
+      detail: fcmConfigured
+        ? "Firebase Cloud Messaging (Admin SDK) configured"
+        : "Firebase Admin credentials not configured for FCM push dispatch",
+      error: fcmConfigured
+        ? null
+        : "FIREBASE_SERVICE_ACCOUNT_KEY or FIREBASE_CLIENT_EMAIL + FIREBASE_PRIVATE_KEY missing",
     },
     {
       id: "ml-inference",

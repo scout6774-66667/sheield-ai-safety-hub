@@ -23,14 +23,13 @@ The table below outlines the implementation state of each system module based on
 | **Safe Route Planning**       | Dynamic OSRM route geometry fetching, alternative route comparison, point-to-segment Haversine incident matching              | OSRM public demo server rate limits apply; absence of recorded incidents does not prove a route is safe                        |
 | **Nearby Insights**           | Search radius slider (1 km to 10 km), localized incident aggregation, safety facility lookup                                  | Facilities and incidents reflect database records within the selected radius; empty results indicate no indexed records        |
 | **Journey Guardian**          | Scheduled check-in intervals, departure/destination monitoring, corridor deviation alerts, simulated battery tracking         | Operates within the browser session; does not run as a persistent native background daemon when the tab is closed              |
-| **Silent SOS**                | Immediate distress alert dispatch, AES-GCM encrypted incident audit trail, emergency contact notification payload             | Automated external SMS dispatch requires third-party SMS gateway credentials (e.g. Twilio)                                     |
+| **Silent SOS**                | Immediate distress alert dispatch, AES-GCM encrypted incident audit trail, Firebase Cloud Messaging (FCM) push notifications     | FCM sends push notifications (not SMS) and requires registered contact devices plus Firebase Admin credentials                  |
 | **Ride Verification**         | Client-side OCR detection and Indian vehicle plate regex parsing (`DL01AB1234`), match comparison against booking records     | Optical recognition operates in-browser via Tesseract.js heuristics; performance depends on device camera clarity and lighting |
 | **Her Community**             | Women-only discussion feed, circles, direct messaging, read receipts, anonymous posting toggle, report flagging               | Photo uploads require cloud object storage credentials; private signed URLs are disabled when unconfigured                     |
 | **Safety News Portal**        | Ingestion from verified RSS/Atom feeds, contextual relevance filtering, entity extraction, moderator review panel             | External API providers (NewsAPI, GNews) require optional API keys; unconfigured keys fall back to RSS feeds                    |
 | **Newsletter Subscription**   | Double opt-in registration, 24-hour expiring confirmation tokens, secure one-click unsubscribe, resend rate limiting          | If no email provider (Resend/SendGrid) is configured, subscriptions record as pending without sending outbound messages        |
 | **Machine Learning**          | Random Forest / Gradient Boosting voting ensemble (`safety_risk_model.joblib`), Python subprocess inference bridge            | XGBoost regression pipeline is disabled for production inference due to limited empirical sample size ($N=5$)                  |
 | **Mobile Simulator**          | Interactive in-browser responsive view (`/mobile`) with tab navigation and state persistence                                  | Operates as a web simulation; not an installed native binary                                                                   |
-| **Native Android App**        | Kotlin and Jetpack Compose mobile application project located in `mobile-android/`                                            | Operates as an offline UI prototype; no active backend networking client configured                                            |
 
 ---
 
@@ -374,12 +373,12 @@ The project provides npm scripts for code quality, testing, and production build
 
 ### Server Architecture and Nitro Runtime
 
-SHEield AI compiles into a full-stack Nitro server bundle located in `.output/server/`. It can be hosted on Node.js container environments (Docker, AWS ECS, Google Cloud Run) or supported serverless platforms.
+SHEield AI compiles into a full-stack Nitro Node.js server bundle located in `.output/server/`. It can be hosted directly on Node.js 22+ servers (Linux/Windows VPS, PaaS, or managed cloud VMs).
 
 ### Runtime Considerations
 
-- **Python Subprocess Execution**: Online machine learning inference via `predict.py` executes as a child process. Standard container environments (e.g. Linux Docker containers with Python installed) support this workflow. Minimalist edge runtimes (such as Cloudflare Workers) do not support Python subprocess execution; on such platforms, the application automatically uses its built-in rule-based evaluation fallback.
-- **Database Migrations**: In production environments, apply migrations using `npx prisma migrate deploy` prior to launching the container. Do not use `npx prisma db push --force-reset` in production as it destroys existing data.
+- **Python Subprocess Execution**: Online machine learning inference via `predict.py` executes as a child process. Host environments with Node.js 22+ and Python 3.11+ (`.venv` with `requirements.txt`) support this workflow directly. Minimalist edge runtimes that disallow child processes automatically use the built-in calibrated rule-based fallback.
+- **Database Migrations**: In production environments, apply migrations using `npx prisma migrate deploy` prior to starting the server. Do not use `npx prisma db push --force-reset` in production as it destroys existing data.
 - **Media Storage**: Cloud object storage requires server credentials (`FIREBASE_SERVICE_ACCOUNT_KEY` or `FIREBASE_CLIENT_EMAIL` / `FIREBASE_PRIVATE_KEY`). When absent, the application gracefully disables photo uploads and informs the user rather than failing silently.
 
 ---
@@ -406,7 +405,6 @@ SHEield AI compiles into a full-stack Nitro server bundle located in `.output/se
 
 ### Roadmap
 
-- Transition native Android prototype (`mobile-android/`) into a connected production client with background location services.
 - Expand verified empirical NCRB dataset coverage across multi-year municipal compendiums (2018–2024) to satisfy ML governance criteria.
 - Integrate Web Push Notifications and WebRTC emergency audio streaming for active journeys.
 

@@ -3,9 +3,58 @@ export type DecodedIdToken = any;
 
 let adminApp: any = null;
 let adminAuth: any = null;
+let adminMessaging: any = null;
 
 const PROJECT_ID =
   process.env.FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID || "shield-ai-ddb05";
+
+export function getFirebaseMessagingStatus(): {
+  configured: boolean;
+  projectId: string;
+  missingVariables: string[];
+} {
+  const hasServiceAccountJson = Boolean(process.env.FIREBASE_SERVICE_ACCOUNT_KEY?.trim());
+  const hasClientEmail = Boolean(process.env.FIREBASE_CLIENT_EMAIL?.trim());
+  const hasPrivateKey = Boolean(process.env.FIREBASE_PRIVATE_KEY?.trim());
+
+  const missing: string[] = [];
+  if (!hasServiceAccountJson) {
+    if (!hasClientEmail) missing.push("FIREBASE_CLIENT_EMAIL");
+    if (!hasPrivateKey) missing.push("FIREBASE_PRIVATE_KEY");
+  }
+
+  return {
+    configured: hasServiceAccountJson || (hasClientEmail && hasPrivateKey),
+    projectId: PROJECT_ID,
+    missingVariables: missing,
+  };
+}
+
+export async function getFirebaseAdminApp(): Promise<any> {
+  if (adminApp) return adminApp;
+  await getFirebaseAdminAuth();
+  return adminApp;
+}
+
+export async function getFirebaseAdminMessaging(): Promise<any> {
+  const status = getFirebaseMessagingStatus();
+  if (!status.configured) {
+    return null;
+  }
+  if (adminMessaging) {
+    return adminMessaging;
+  }
+  try {
+    const app = await getFirebaseAdminApp();
+    if (!app) return null;
+    const { getMessaging } = await import("firebase-admin/messaging");
+    adminMessaging = getMessaging(app);
+    return adminMessaging;
+  } catch (err) {
+    console.error("Failed to initialize Firebase Admin Messaging:", err);
+    return null;
+  }
+}
 
 /**
  * Initialize Firebase Admin SDK singleton instance securely on the server.

@@ -239,8 +239,9 @@ export async function executeGetEmergencyOperations(
     }),
   ]);
 
-  const smsProviderConfigured = Boolean(
-    process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN,
+  const fcmProviderConfigured = Boolean(
+    process.env.FIREBASE_SERVICE_ACCOUNT_KEY ||
+    (process.env.FIREBASE_CLIENT_EMAIL && process.env.FIREBASE_PRIVATE_KEY),
   );
 
   return {
@@ -251,7 +252,8 @@ export async function executeGetEmergencyOperations(
       (acc, cur) => ({ ...acc, [cur.status]: cur._count.status }),
       {} as Record<string, number>,
     ),
-    smsProviderConfigured,
+    smsProviderConfigured: fcmProviderConfigured,
+    fcmProviderConfigured,
   };
 }
 
@@ -307,21 +309,24 @@ export async function executeUpdateEmergencyAlert(
 
   let deliveryStatus = existing.delivery_status;
   if (input.retryNotification) {
-    const smsConfigured = Boolean(process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN);
-    if (!smsConfigured) {
+    const fcmConfigured = Boolean(
+      process.env.FIREBASE_SERVICE_ACCOUNT_KEY ||
+      (process.env.FIREBASE_CLIENT_EMAIL && process.env.FIREBASE_PRIVATE_KEY),
+    );
+    if (!fcmConfigured) {
       notes.push({
         id: crypto.randomUUID(),
         operatorId: admin.id,
         operatorName: admin.full_name || admin.email,
         action: "RETRY_SKIPPED",
-        note: "External SMS gateway is not configured in server environment; cannot confirm external carrier delivery.",
+        note: "Firebase Admin credentials are not configured in server environment; cannot dispatch FCM push notifications.",
         timestamp: new Date().toISOString(),
       });
       throw new Error(
-        "External SMS gateway is not configured. Delivery cannot be confirmed without an active SMS provider.",
+        "Firebase Cloud Messaging credentials are not configured. Push notifications cannot be dispatched.",
       );
     }
-    deliveryStatus = "SENT";
+    deliveryStatus = "DISPATCHING";
   }
 
   const data: any = {
@@ -789,7 +794,11 @@ export async function executeGetSystemConfigs(adminId: string) {
       process.env.ENCRYPTION_SECRET && process.env.ENCRYPTION_SECRET.length >= 32,
     ),
     emailProvider: Boolean(process.env.RESEND_API_KEY || process.env.SENDGRID_API_KEY),
-    smsProvider: Boolean(process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN),
+    fcmProvider: Boolean(
+      process.env.FIREBASE_SERVICE_ACCOUNT_KEY ||
+      (process.env.FIREBASE_CLIENT_EMAIL && process.env.FIREBASE_PRIVATE_KEY),
+    ),
+    smsProvider: false,
     firebaseAdmin: Boolean(
       process.env.FIREBASE_SERVICE_ACCOUNT_KEY ||
       (process.env.FIREBASE_PROJECT_ID && process.env.FIREBASE_CLIENT_EMAIL),

@@ -160,18 +160,23 @@ export const updateEmergencyContacts = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const userId = await getAuthorizedUserId();
 
+    const { encryptEmergencyContacts, encryptField, decryptUserSensitiveFields } =
+      await import("./crypto.server");
+
     // Map the first contact to legacy fields for compatibility with automated SOS system
     const firstContact = data.emergency_contacts[0];
+    const encryptedContacts = encryptEmergencyContacts(data.emergency_contacts);
     const updated = await db.user.update({
       where: { id: userId },
       data: {
-        emergency_contacts: data.emergency_contacts as any,
-        emergency_contact_name: firstContact ? firstContact.name : null,
-        emergency_contact_number: firstContact ? firstContact.phone : null,
+        emergency_contacts: encryptedContacts as any,
+        emergency_contact_name: firstContact ? encryptField(firstContact.name) : null,
+        emergency_contact_number: firstContact ? encryptField(firstContact.phone) : null,
       },
     });
 
-    return { success: true, emergency_contacts: updated.emergency_contacts };
+    const safeUpdated = decryptUserSensitiveFields(updated);
+    return { success: true, emergency_contacts: safeUpdated.emergency_contacts };
   });
 
 // 4. Update Medical Info
@@ -193,18 +198,21 @@ export const updateMedicalInfo = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }) => {
     const userId = await getAuthorizedUserId();
+    const { encryptField, decryptUserSensitiveFields } = await import("./crypto.server");
 
     const updated = await db.user.update({
       where: { id: userId },
       data: {
-        medical_blood_group: data.medical_blood_group || null,
-        medical_allergies: data.medical_allergies || null,
-        medical_conditions: data.medical_conditions || null,
-        medical_notes: data.medical_notes || null,
+        medical_blood_group: data.medical_blood_group
+          ? encryptField(data.medical_blood_group)
+          : null,
+        medical_allergies: data.medical_allergies ? encryptField(data.medical_allergies) : null,
+        medical_conditions: data.medical_conditions ? encryptField(data.medical_conditions) : null,
+        medical_notes: data.medical_notes ? encryptField(data.medical_notes) : null,
       },
     });
 
-    return { success: true, user: updated };
+    return { success: true, user: decryptUserSensitiveFields(updated) };
   });
 
 // 5. Update Account Security (Change Password)

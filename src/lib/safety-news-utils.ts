@@ -576,7 +576,9 @@ export function isRelevantSafetyArticle(
     /\b(posh act|pocso|nirbhaya fund|one stop centre|national commission for women|\bncw\b|women helpline|1091 helpline|181 helpline|pink booth|pink bus|pink shuttle|domestic violence act|women safety|women's safety|violence against women|harassment of women|crimes against women|rape|gangrape|sexual assault|molestation|eve-teasing|acid attack|dowry death|dowry harassment|cyberstalking|anti-stalking)\b/i.test(
       combined,
     ) ||
-    /(महिला सुरक्षा|दुष्कर्म|बलात्कार|गैंगरेप|छेड़छाड़|यौन उत्पीड़न|घरेलू हिंसा|दहेज|एसिड अटैक|पॉक्सो)/i.test(combined);
+    /(महिला सुरक्षा|दुष्कर्म|बलात्कार|गैंगरेप|छेड़छाड़|यौन उत्पीड़न|घरेलू हिंसा|दहेज|एसिड अटैक|पॉक्सो)/i.test(
+      combined,
+    );
 
   if (isExcludedGeneral && !isDirectInitiativeOrCrime) {
     return false;
@@ -602,7 +604,9 @@ export function isRelevantSafetyArticle(
     /(दुष्कर्म|बलात्कार|गैंगरेप|छेड़छाड़|यौन उत्पीड़न|उत्पीड़न|घरेलू हिंसा|दहेज|एसिड अटैक|अपहरण|तस्करी|हत्या|सुरक्षा|पॉक्सो|चार्जशीट|सजा|गिरफ्तार|अदालत)/i.test(
       combined,
     ) ||
-    /(ধর্ষণ|নির্যাতন|শ্লীলতাহানি|যৌন হেনস্থা|গার্হস্থ্য হিংসা|পণ|অপহরণ|খুন|সুরক্ষা)/i.test(combined);
+    /(ধর্ষণ|নির্যাতন|শ্লীলতাহানি|যৌন হেনস্থা|গার্হস্থ্য হিংসা|পণ|অপহরণ|খুন|সুরক্ষা)/i.test(
+      combined,
+    );
 
   return hasGenderSubject && hasSafetyContext;
 }

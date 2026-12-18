@@ -364,3 +364,71 @@ export function mapFirebaseAuthError(error: any): string {
       return message || "Authentication failed. Please try again.";
   }
 }
+
+/**
+ * Request browser Notification permission and retrieve an FCM registration token.
+ * Requires a valid VAPID public key (VITE_FIREBASE_VAPID_KEY) and Service Worker (/sw.js).
+ */
+export async function requestFcmDeviceToken(): Promise<{
+  token: string | null;
+  error?: string;
+  permission?: NotificationPermission;
+}> {
+  if (typeof window === "undefined") {
+    return { token: null, error: "FCM registration is only supported in the browser." };
+  }
+  if (!("Notification" in window) || !("serviceWorker" in navigator)) {
+    return { token: null, error: "Browser does not support Web Push / Notification APIs." };
+  }
+
+  const vapidKey = import.meta.env.VITE_FIREBASE_VAPID_KEY || "";
+  if (!vapidKey) {
+    return {
+      token: null,
+      error: "VITE_FIREBASE_VAPID_KEY is not configured in environment variables.",
+    };
+  }
+
+  try {
+    const permission = await Notification.requestPermission();
+    if (permission !== "granted") {
+      return {
+        token: null,
+        permission,
+        error: "Notification permission was not granted by the user.",
+      };
+    }
+
+    const { getMessaging, getToken, isSupported } = await import("firebase/messaging");
+    const supported = await isSupported();
+    if (!supported) {
+      return {
+        token: null,
+        permission,
+        error: "Firebase Cloud Messaging is not supported in this browser.",
+      };
+    }
+
+    const swReg = await navigator.serviceWorker.register("/sw.js");
+    const messaging = getMessaging(getFirebaseApp());
+    const fcmToken = await getToken(messaging, {
+      vapidKey,
+      serviceWorkerRegistration: swReg,
+    });
+
+    if (!fcmToken) {
+      return {
+        token: null,
+        permission,
+        error: "Firebase Messaging did not return a registration token.",
+      };
+    }
+
+    return { token: fcmToken, permission };
+  } catch (err: any) {
+    return {
+      token: null,
+      error: err?.message || "Failed to obtain FCM registration token.",
+    };
+  }
+}

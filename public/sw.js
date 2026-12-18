@@ -43,3 +43,51 @@ self.addEventListener("fetch", (event) => {
     }),
   );
 });
+
+// Handle incoming FCM / Web Push emergency notifications
+self.addEventListener("push", (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch {
+    data = { notification: { title: "SHEield AI Emergency SOS", body: event.data?.text() || "" } };
+  }
+
+  const notif = data.notification || {};
+  const payloadData = data.data || {};
+  const title = notif.title || payloadData.title || "🚨 SHEield AI Emergency SOS";
+  const body =
+    notif.body || payloadData.body || "An emergency SOS alert requires your immediate attention.";
+
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body,
+      icon: "/favicon.png",
+      badge: "/favicon.png",
+      tag: payloadData.sosAlertId ? `sos-${payloadData.sosAlertId}` : "sheield-sos",
+      requireInteraction: true,
+      data: {
+        url: payloadData.alertUrl || "/dashboard?tab=SOS",
+        sosAlertId: payloadData.sosAlertId || null,
+      },
+    }),
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const targetUrl = event.notification?.data?.url || "/dashboard?tab=SOS";
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientList) => {
+      for (const client of clientList) {
+        if ("focus" in client) {
+          client.navigate(targetUrl);
+          return client.focus();
+        }
+      }
+      if (self.clients.openWindow) {
+        return self.clients.openWindow(targetUrl);
+      }
+    }),
+  );
+});

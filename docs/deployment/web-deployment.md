@@ -45,45 +45,19 @@ The Nitro build system automatically generates Cloudflare worker manifests (`.ou
 npx wrangler deploy
 ```
 
-### 3. Docker Container Deployment
+### 3. Direct Node.js + Python Runtime Deployment
 
-For production deployments requiring genuine machine learning inference, the container must provide both Node.js (v22) and Python (>=3.10) with the required inference packages (`requirements.txt`) and trained model artifacts (`backend/ml/models/`):
+For production deployments requiring genuine machine learning inference, the host must provide both Node.js (v22+) and Python (>=3.10) with the required inference packages (`requirements.txt`) and trained model artifacts (`backend/ml/models/`):
 
-```dockerfile
-# Multi-stage production container with Node.js 22 and Python ML runtime
-FROM node:22-bullseye-slim AS builder
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci
-COPY . .
-RUN npx prisma generate
-RUN npm run build
-
-FROM node:22-bullseye-slim AS runner
-WORKDIR /app
-ENV NODE_ENV=production
-
-# Install Python 3, venv, and build dependencies
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    python3 \
-    python3-venv \
-    python3-pip \
-    && rm -rf /var/lib/apt/lists/*
-
-# Copy built application, ML scripts, requirements, and trained model artifacts
-COPY --from=builder /app/.output ./.output
-COPY --from=builder /app/package*.json ./
-COPY --from=builder /app/backend/ml ./backend/ml
-COPY --from=builder /app/backend/data ./backend/data
-COPY --from=builder /app/requirements.txt ./requirements.txt
-
-# Create Python virtual environment and install ML inference dependencies
-RUN python3 -m venv .venv && \
-    .venv/bin/pip install --no-cache-dir --upgrade pip && \
-    .venv/bin/pip install --no-cache-dir -r requirements.txt
-
-EXPOSE 3000
-CMD ["node", ".output/server/index.mjs"]
+```bash
+python3 -m venv .venv
+.venv/bin/pip install --no-cache-dir --upgrade pip
+.venv/bin/pip install --no-cache-dir -r requirements.txt
+npm ci
+npx prisma generate
+npx prisma migrate deploy
+npm run build
+NODE_ENV=production node .output/server/index.mjs
 ```
 
 ### 4. Edge & Serverless Runtime Notes

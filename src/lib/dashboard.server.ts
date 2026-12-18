@@ -62,6 +62,9 @@ export const getDashboardData = createServerFn({ method: "GET" }).handler(async 
     throw new Error("User account not found.");
   }
 
+  const { decryptUserSensitiveFields } = await import("./crypto.server");
+  user = decryptUserSensitiveFields(user);
+
   // Ensure default arrays exist without dummy values
   if (!Array.isArray(user.journeys)) user.journeys = [];
   if (!Array.isArray(user.reports)) user.reports = [];
@@ -655,22 +658,39 @@ export const scanNumberPlate = createServerFn({ method: "POST" })
       const remoteServiceUrl = rawRemoteUrl.endsWith("/predict")
         ? rawRemoteUrl
         : `${rawRemoteUrl.replace(/\/$/, "")}/predict`;
+      activeInferences++;
       try {
         const headers: Record<string, string> = { "Content-Type": "application/json" };
         if (env.PLATE_OCR_API_KEY) {
           headers["Authorization"] = `Bearer ${env.PLATE_OCR_API_KEY}`;
           headers["X-API-Key"] = env.PLATE_OCR_API_KEY;
         }
-        const response = await fetch(remoteServiceUrl, {
-          method: "POST",
-          headers,
-          body: JSON.stringify({ image: data.image }),
-          signal: AbortSignal.timeout(env.ML_SUBPROCESS_TIMEOUT_MS),
-        });
-        if (!response.ok) {
-          throw new Error(`Remote plate detector returned HTTP ${response.status}`);
+        let lastErr: any = null;
+        for (let attempt = 1; attempt <= 2; attempt++) {
+          try {
+            const response = await fetch(remoteServiceUrl, {
+              method: "POST",
+              headers,
+              body: JSON.stringify({ image: data.image }),
+              signal: AbortSignal.timeout(env.ML_SUBPROCESS_TIMEOUT_MS),
+            });
+            if (response.status >= 500 && attempt < 2) {
+              await new Promise((r) => setTimeout(r, 300));
+              continue;
+            }
+            if (!response.ok) {
+              throw new Error(`Remote plate detector returned HTTP ${response.status}`);
+            }
+            return await response.json();
+          } catch (err: any) {
+            lastErr = err;
+            if (attempt < 2) {
+              await new Promise((r) => setTimeout(r, 300));
+              continue;
+            }
+          }
         }
-        return await response.json();
+        throw lastErr;
       } catch (err: any) {
         console.error("Remote plate detector service error:", err);
         return {
@@ -681,6 +701,8 @@ export const scanNumberPlate = createServerFn({ method: "POST" })
           primary_plate: null,
           all_plates: [],
         };
+      } finally {
+        activeInferences--;
       }
     }
 
@@ -774,17 +796,25 @@ export const scanNumberPlate = createServerFn({ method: "POST" })
       }
 
       const ext = mimeMatch[1].toLowerCase() === "jpeg" ? "jpg" : mimeMatch[1].toLowerCase();
+      const os = await import("node:os");
       const base64Data = data.image.split(",")[1];
       const buffer = Buffer.from(base64Data, "base64");
 
       tempImagePath = path.join(
-        "/tmp",
+        os.tmpdir(),
         `sheield_plate_upload_${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`,
       );
       await fs.writeFile(tempImagePath, buffer);
       targetImagePath = tempImagePath;
     } else {
-      targetImagePath = data.image;
+      return {
+        success: false,
+        status: "INVALID_IMAGE_INPUT",
+        message: "Invalid image payload. Expected a base64 data URI (JPEG, PNG, or WEBP).",
+        total_plates_detected: 0,
+        primary_plate: null,
+        all_plates: [],
+      };
     }
 
     // 4. Execute Inference with Isolated Caches and Timeout

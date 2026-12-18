@@ -128,10 +128,6 @@ const serverEnvSchema = z
       z.string().url(),
     ),
 
-    // SMS (Twilio)
-    TWILIO_ACCOUNT_SID: optionalTrimmedString,
-    TWILIO_AUTH_TOKEN: optionalTrimmedString,
-
     // Vehicle / Driver Registry (Optional)
     PARIVAHAN_API_URL: optionalUrl,
     VAHAN_API_KEY: optionalTrimmedString,

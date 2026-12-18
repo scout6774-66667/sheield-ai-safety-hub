@@ -634,7 +634,9 @@ exports.Prisma.SosAlertScalarFieldEnum = {
   latitude: 'latitude',
   longitude: 'longitude',
   location_address: 'location_address',
+  idempotency_key: 'idempotency_key',
   sms_dispatched_count: 'sms_dispatched_count',
+  fcm_accepted_count: 'fcm_accepted_count',
   contacts_notified: 'contacts_notified',
   delivery_status: 'delivery_status',
   response_status: 'response_status',
@@ -649,6 +651,47 @@ exports.Prisma.SosAlertScalarFieldEnum = {
   resolved_at: 'resolved_at',
   created_at: 'created_at',
   updated_at: 'updated_at'
+};
+
+exports.Prisma.FcmDeviceRegistrationScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  contact_id: 'contact_id',
+  contact_phone: 'contact_phone',
+  device_label: 'device_label',
+  platform: 'platform',
+  fcm_token: 'fcm_token',
+  is_active: 'is_active',
+  last_seen_at: 'last_seen_at',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+};
+
+exports.Prisma.SosNotificationAttemptScalarFieldEnum = {
+  id: 'id',
+  sos_alert_id: 'sos_alert_id',
+  device_id: 'device_id',
+  recipient_name: 'recipient_name',
+  recipient_phone: 'recipient_phone',
+  channel: 'channel',
+  status: 'status',
+  fcm_message_id: 'fcm_message_id',
+  error_code: 'error_code',
+  error_message: 'error_message',
+  attempt_count: 'attempt_count',
+  acknowledged_at: 'acknowledged_at',
+  dispatched_at: 'dispatched_at',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+};
+
+exports.Prisma.SosAuditLogScalarFieldEnum = {
+  id: 'id',
+  sos_alert_id: 'sos_alert_id',
+  actor_user_id: 'actor_user_id',
+  action: 'action',
+  details_json: 'details_json',
+  created_at: 'created_at'
 };
 
 exports.Prisma.SafetyFacilityScalarFieldEnum = {
@@ -992,6 +1035,9 @@ exports.Prisma.ModelName = {
   NewsIncident: 'NewsIncident',
   NewsIncidentArticle: 'NewsIncidentArticle',
   SosAlert: 'SosAlert',
+  FcmDeviceRegistration: 'FcmDeviceRegistration',
+  SosNotificationAttempt: 'SosNotificationAttempt',
+  SosAuditLog: 'SosAuditLog',
   SafetyFacility: 'SafetyFacility',
   DatasetMetadata: 'DatasetMetadata',
   MLTrainingRun: 'MLTrainingRun',

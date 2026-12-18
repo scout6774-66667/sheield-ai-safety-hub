@@ -33,6 +33,8 @@ model User {
   preferences              UserPreference?
   ride_verifications       RideVerification[]
   sos_alerts               SosAlert[]
+  fcm_devices              FcmDeviceRegistration[]
+  sos_audit_logs           SosAuditLog[]
   ml_predictions           MLPredictionLog[]
   admin_audit_logs         AdminAuditLog[]
 
@@ -909,27 +911,93 @@ model SosAlert {
   trigger_type         SosTriggerType @default(STANDARD)
   latitude             Float?
   longitude            Float?
-  location_address     String?
-  sms_dispatched_count Int            @default(0)
-  contacts_notified    Json?
-  delivery_status      String         @default("SENT") // PENDING, SENT, DELIVERED, FAILED
-  response_status      String         @default("CREATED") // CREATED, QUEUED, DISPATCHED, DELIVERED, FAILED, ACKNOWLEDGED, RESOLVED
-  assigned_operator_id String?
-  operator_notes       Json?
-  escalation_history   Json?
-  acknowledged_at      DateTime?
-  resolved_by_id       String?
-  resolution_notes     String?
-  cancellation_reason  String?
-  escalation_tier      Int            @default(1)
-  resolved_at          DateTime?
-  created_at           DateTime       @default(now())
-  updated_at           DateTime       @updatedAt
+  location_address      String?
+  idempotency_key       String?                   @unique
+  sms_dispatched_count  Int                       @default(0)
+  fcm_accepted_count    Int                       @default(0)
+  contacts_notified     Json?
+  delivery_status       String                    @default("PENDING") // PENDING, DISPATCHING, FCM_ACCEPTED, PARTIALLY_SENT, FAILED, AWAITING_CONFIGURATION, RESOLVED, CANCELLED
+  response_status       String                    @default("CREATED")
+  assigned_operator_id  String?
+  operator_notes        Json?
+  escalation_history    Json?
+  acknowledged_at       DateTime?
+  resolved_by_id        String?
+  resolution_notes      String?
+  cancellation_reason   String?
+  escalation_tier       Int                       @default(1)
+  resolved_at           DateTime?
+  created_at            DateTime                  @default(now())
+  updated_at            DateTime                  @updatedAt
 
-  user                 User           @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  user                  User                      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  notification_attempts SosNotificationAttempt[]
+  audit_logs            SosAuditLog[]
 
   @@index([user_id])
   @@index([status])
+  @@index([created_at])
+}
+
+model FcmDeviceRegistration {
+  id            String                   @id @default(uuid())
+  user_id       String
+  contact_id    String?
+  contact_phone String?
+  device_label  String?
+  platform      String                   @default("web")
+  fcm_token     String                   @unique
+  is_active     Boolean                  @default(true)
+  last_seen_at  DateTime                 @default(now())
+  created_at    DateTime                 @default(now())
+  updated_at    DateTime                 @updatedAt
+
+  user                  User                     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  notification_attempts SosNotificationAttempt[]
+
+  @@index([user_id])
+  @@index([contact_phone])
+  @@index([is_active])
+}
+
+model SosNotificationAttempt {
+  id              String                 @id @default(uuid())
+  sos_alert_id    String
+  device_id       String?
+  recipient_name  String
+  recipient_phone String?
+  channel         String                 @default("FCM")
+  status          String                 @default("PENDING") // PENDING, DISPATCHING, FCM_ACCEPTED, FAILED, AWAITING_CONFIGURATION, NO_REGISTERED_DEVICE, ACKNOWLEDGED
+  fcm_message_id  String?
+  error_code      String?
+  error_message   String?
+  attempt_count   Int                    @default(1)
+  acknowledged_at DateTime?
+  dispatched_at   DateTime?
+  created_at      DateTime               @default(now())
+  updated_at      DateTime               @updatedAt
+
+  sos_alert SosAlert               @relation(fields: [sos_alert_id], references: [id], onDelete: Cascade)
+  device    FcmDeviceRegistration? @relation(fields: [device_id], references: [id], onDelete: SetNull)
+
+  @@index([sos_alert_id])
+  @@index([device_id])
+  @@index([status])
+}
+
+model SosAuditLog {
+  id            String   @id @default(uuid())
+  sos_alert_id  String
+  actor_user_id String?
+  action        String
+  details_json  Json?
+  created_at    DateTime @default(now())
+
+  sos_alert  SosAlert @relation(fields: [sos_alert_id], references: [id], onDelete: Cascade)
+  actor_user User?    @relation(fields: [actor_user_id], references: [id], onDelete: SetNull)
+
+  @@index([sos_alert_id])
+  @@index([actor_user_id])
   @@index([created_at])
 }
 

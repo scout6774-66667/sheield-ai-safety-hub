@@ -7,7 +7,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { registerSafetyServiceWorker } from "../lib/offline-emergency";
 
 import appCss from "../styles.css?url";
@@ -39,7 +39,10 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error("Root Error Boundary caught:", error);
   const router = useRouter();
-  const normalized = error instanceof Error ? error : new Error(String(error));
+  const normalized = useMemo(
+    () => (error instanceof Error ? error : new Error(String(error))),
+    [error],
+  );
   useEffect(() => {
     reportLovableError(normalized, { boundary: "tanstack_root_error_component" });
   }, [normalized]);

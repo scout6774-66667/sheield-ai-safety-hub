@@ -149,7 +149,7 @@ const APP_FEATURES: FeatureDetail[] = [
     ],
     limitations: [
       "Mobile web browsers may throttle timers and GPS polling when the phone screen is locked or battery-saver mode is active.",
-      "Automated cellular SMS dispatch to emergency contacts requires configured carrier/Twilio gateway credentials in the hosting environment.",
+      "Emergency push notifications use Firebase Cloud Messaging (FCM) rather than SMS and require registered contact devices plus server Firebase Admin credentials.",
       "Does not contact emergency dispatch (112/police) automatically upon missed check-in; escalates to your private emergency contacts.",
     ],
     actionLabel: "Open Journey Guardian",

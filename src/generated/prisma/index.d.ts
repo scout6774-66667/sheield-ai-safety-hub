@@ -199,6 +199,21 @@ export type NewsIncidentArticle = $Result.DefaultSelection<Prisma.$NewsIncidentA
  */
 export type SosAlert = $Result.DefaultSelection<Prisma.$SosAlertPayload>
 /**
+ * Model FcmDeviceRegistration
+ * 
+ */
+export type FcmDeviceRegistration = $Result.DefaultSelection<Prisma.$FcmDeviceRegistrationPayload>
+/**
+ * Model SosNotificationAttempt
+ * 
+ */
+export type SosNotificationAttempt = $Result.DefaultSelection<Prisma.$SosNotificationAttemptPayload>
+/**
+ * Model SosAuditLog
+ * 
+ */
+export type SosAuditLog = $Result.DefaultSelection<Prisma.$SosAuditLogPayload>
+/**
  * Model SafetyFacility
  * 
  */
@@ -1001,6 +1016,36 @@ export class PrismaClient<
   get sosAlert(): Prisma.SosAlertDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.fcmDeviceRegistration`: Exposes CRUD operations for the **FcmDeviceRegistration** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more FcmDeviceRegistrations
+    * const fcmDeviceRegistrations = await prisma.fcmDeviceRegistration.findMany()
+    * ```
+    */
+  get fcmDeviceRegistration(): Prisma.FcmDeviceRegistrationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.sosNotificationAttempt`: Exposes CRUD operations for the **SosNotificationAttempt** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SosNotificationAttempts
+    * const sosNotificationAttempts = await prisma.sosNotificationAttempt.findMany()
+    * ```
+    */
+  get sosNotificationAttempt(): Prisma.SosNotificationAttemptDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.sosAuditLog`: Exposes CRUD operations for the **SosAuditLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SosAuditLogs
+    * const sosAuditLogs = await prisma.sosAuditLog.findMany()
+    * ```
+    */
+  get sosAuditLog(): Prisma.SosAuditLogDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.safetyFacility`: Exposes CRUD operations for the **SafetyFacility** model.
     * Example usage:
     * ```ts
@@ -1577,6 +1622,9 @@ export namespace Prisma {
     NewsIncident: 'NewsIncident',
     NewsIncidentArticle: 'NewsIncidentArticle',
     SosAlert: 'SosAlert',
+    FcmDeviceRegistration: 'FcmDeviceRegistration',
+    SosNotificationAttempt: 'SosNotificationAttempt',
+    SosAuditLog: 'SosAuditLog',
     SafetyFacility: 'SafetyFacility',
     DatasetMetadata: 'DatasetMetadata',
     MLTrainingRun: 'MLTrainingRun',
@@ -1605,7 +1653,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "communityReport" | "communityVerification" | "communityMembershipAuditLog" | "communityDispute" | "communityFlag" | "session" | "loginHistory" | "passwordReset" | "journey" | "journeyEvent" | "report" | "notification" | "userPreference" | "rideVerification" | "historicalCrimeRecord" | "safetyAssessmentSnapshot" | "communityMemberProfile" | "communityGroup" | "communityGroupMember" | "communityPost" | "communityPostAttachment" | "communityPendingMedia" | "communityPostComment" | "communityPostReaction" | "communityPostBookmark" | "communityFollow" | "communityChatMessage" | "communityChatReadState" | "communityBlock" | "communityContentReport" | "safetyNewsArticle" | "safetyNewsSyncState" | "safetyNewsBookmark" | "newsIncident" | "newsIncidentArticle" | "sosAlert" | "safetyFacility" | "datasetMetadata" | "mLTrainingRun" | "mLPredictionLog" | "adminAuditLog" | "systemConfig" | "securityEvent" | "supportInquiry" | "newsletterSubscriber" | "newsletterRateLimit"
+      modelProps: "user" | "communityReport" | "communityVerification" | "communityMembershipAuditLog" | "communityDispute" | "communityFlag" | "session" | "loginHistory" | "passwordReset" | "journey" | "journeyEvent" | "report" | "notification" | "userPreference" | "rideVerification" | "historicalCrimeRecord" | "safetyAssessmentSnapshot" | "communityMemberProfile" | "communityGroup" | "communityGroupMember" | "communityPost" | "communityPostAttachment" | "communityPendingMedia" | "communityPostComment" | "communityPostReaction" | "communityPostBookmark" | "communityFollow" | "communityChatMessage" | "communityChatReadState" | "communityBlock" | "communityContentReport" | "safetyNewsArticle" | "safetyNewsSyncState" | "safetyNewsBookmark" | "newsIncident" | "newsIncidentArticle" | "sosAlert" | "fcmDeviceRegistration" | "sosNotificationAttempt" | "sosAuditLog" | "safetyFacility" | "datasetMetadata" | "mLTrainingRun" | "mLPredictionLog" | "adminAuditLog" | "systemConfig" | "securityEvent" | "supportInquiry" | "newsletterSubscriber" | "newsletterRateLimit"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4347,6 +4395,228 @@ export namespace Prisma {
           }
         }
       }
+      FcmDeviceRegistration: {
+        payload: Prisma.$FcmDeviceRegistrationPayload<ExtArgs>
+        fields: Prisma.FcmDeviceRegistrationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.FcmDeviceRegistrationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FcmDeviceRegistrationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.FcmDeviceRegistrationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FcmDeviceRegistrationPayload>
+          }
+          findFirst: {
+            args: Prisma.FcmDeviceRegistrationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FcmDeviceRegistrationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.FcmDeviceRegistrationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FcmDeviceRegistrationPayload>
+          }
+          findMany: {
+            args: Prisma.FcmDeviceRegistrationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FcmDeviceRegistrationPayload>[]
+          }
+          create: {
+            args: Prisma.FcmDeviceRegistrationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FcmDeviceRegistrationPayload>
+          }
+          createMany: {
+            args: Prisma.FcmDeviceRegistrationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.FcmDeviceRegistrationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FcmDeviceRegistrationPayload>[]
+          }
+          delete: {
+            args: Prisma.FcmDeviceRegistrationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FcmDeviceRegistrationPayload>
+          }
+          update: {
+            args: Prisma.FcmDeviceRegistrationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FcmDeviceRegistrationPayload>
+          }
+          deleteMany: {
+            args: Prisma.FcmDeviceRegistrationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.FcmDeviceRegistrationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.FcmDeviceRegistrationUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FcmDeviceRegistrationPayload>[]
+          }
+          upsert: {
+            args: Prisma.FcmDeviceRegistrationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FcmDeviceRegistrationPayload>
+          }
+          aggregate: {
+            args: Prisma.FcmDeviceRegistrationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateFcmDeviceRegistration>
+          }
+          groupBy: {
+            args: Prisma.FcmDeviceRegistrationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<FcmDeviceRegistrationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.FcmDeviceRegistrationCountArgs<ExtArgs>
+            result: $Utils.Optional<FcmDeviceRegistrationCountAggregateOutputType> | number
+          }
+        }
+      }
+      SosNotificationAttempt: {
+        payload: Prisma.$SosNotificationAttemptPayload<ExtArgs>
+        fields: Prisma.SosNotificationAttemptFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SosNotificationAttemptFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SosNotificationAttemptPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SosNotificationAttemptFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SosNotificationAttemptPayload>
+          }
+          findFirst: {
+            args: Prisma.SosNotificationAttemptFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SosNotificationAttemptPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SosNotificationAttemptFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SosNotificationAttemptPayload>
+          }
+          findMany: {
+            args: Prisma.SosNotificationAttemptFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SosNotificationAttemptPayload>[]
+          }
+          create: {
+            args: Prisma.SosNotificationAttemptCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SosNotificationAttemptPayload>
+          }
+          createMany: {
+            args: Prisma.SosNotificationAttemptCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SosNotificationAttemptCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SosNotificationAttemptPayload>[]
+          }
+          delete: {
+            args: Prisma.SosNotificationAttemptDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SosNotificationAttemptPayload>
+          }
+          update: {
+            args: Prisma.SosNotificationAttemptUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SosNotificationAttemptPayload>
+          }
+          deleteMany: {
+            args: Prisma.SosNotificationAttemptDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SosNotificationAttemptUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SosNotificationAttemptUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SosNotificationAttemptPayload>[]
+          }
+          upsert: {
+            args: Prisma.SosNotificationAttemptUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SosNotificationAttemptPayload>
+          }
+          aggregate: {
+            args: Prisma.SosNotificationAttemptAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSosNotificationAttempt>
+          }
+          groupBy: {
+            args: Prisma.SosNotificationAttemptGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SosNotificationAttemptGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SosNotificationAttemptCountArgs<ExtArgs>
+            result: $Utils.Optional<SosNotificationAttemptCountAggregateOutputType> | number
+          }
+        }
+      }
+      SosAuditLog: {
+        payload: Prisma.$SosAuditLogPayload<ExtArgs>
+        fields: Prisma.SosAuditLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SosAuditLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SosAuditLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SosAuditLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SosAuditLogPayload>
+          }
+          findFirst: {
+            args: Prisma.SosAuditLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SosAuditLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SosAuditLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SosAuditLogPayload>
+          }
+          findMany: {
+            args: Prisma.SosAuditLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SosAuditLogPayload>[]
+          }
+          create: {
+            args: Prisma.SosAuditLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SosAuditLogPayload>
+          }
+          createMany: {
+            args: Prisma.SosAuditLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SosAuditLogCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SosAuditLogPayload>[]
+          }
+          delete: {
+            args: Prisma.SosAuditLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SosAuditLogPayload>
+          }
+          update: {
+            args: Prisma.SosAuditLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SosAuditLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.SosAuditLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SosAuditLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SosAuditLogUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SosAuditLogPayload>[]
+          }
+          upsert: {
+            args: Prisma.SosAuditLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SosAuditLogPayload>
+          }
+          aggregate: {
+            args: Prisma.SosAuditLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSosAuditLog>
+          }
+          groupBy: {
+            args: Prisma.SosAuditLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SosAuditLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SosAuditLogCountArgs<ExtArgs>
+            result: $Utils.Optional<SosAuditLogCountAggregateOutputType> | number
+          }
+        }
+      }
       SafetyFacility: {
         payload: Prisma.$SafetyFacilityPayload<ExtArgs>
         fields: Prisma.SafetyFacilityFieldRefs
@@ -5220,6 +5490,9 @@ export namespace Prisma {
     newsIncident?: NewsIncidentOmit
     newsIncidentArticle?: NewsIncidentArticleOmit
     sosAlert?: SosAlertOmit
+    fcmDeviceRegistration?: FcmDeviceRegistrationOmit
+    sosNotificationAttempt?: SosNotificationAttemptOmit
+    sosAuditLog?: SosAuditLogOmit
     safetyFacility?: SafetyFacilityOmit
     datasetMetadata?: DatasetMetadataOmit
     mLTrainingRun?: MLTrainingRunOmit
@@ -5316,6 +5589,8 @@ export namespace Prisma {
     notifications: number
     ride_verifications: number
     sos_alerts: number
+    fcm_devices: number
+    sos_audit_logs: number
     ml_predictions: number
     admin_audit_logs: number
     community_reports: number
@@ -5349,6 +5624,8 @@ export namespace Prisma {
     notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
     ride_verifications?: boolean | UserCountOutputTypeCountRide_verificationsArgs
     sos_alerts?: boolean | UserCountOutputTypeCountSos_alertsArgs
+    fcm_devices?: boolean | UserCountOutputTypeCountFcm_devicesArgs
+    sos_audit_logs?: boolean | UserCountOutputTypeCountSos_audit_logsArgs
     ml_predictions?: boolean | UserCountOutputTypeCountMl_predictionsArgs
     admin_audit_logs?: boolean | UserCountOutputTypeCountAdmin_audit_logsArgs
     community_reports?: boolean | UserCountOutputTypeCountCommunity_reportsArgs
@@ -5426,6 +5703,20 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountSos_alertsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SosAlertWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountFcm_devicesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FcmDeviceRegistrationWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountSos_audit_logsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SosAuditLogWhereInput
   }
 
   /**
@@ -5861,6 +6152,77 @@ export namespace Prisma {
    */
   export type NewsIncidentCountOutputTypeCountLinked_sourcesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: NewsIncidentArticleWhereInput
+  }
+
+
+  /**
+   * Count Type SosAlertCountOutputType
+   */
+
+  export type SosAlertCountOutputType = {
+    notification_attempts: number
+    audit_logs: number
+  }
+
+  export type SosAlertCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    notification_attempts?: boolean | SosAlertCountOutputTypeCountNotification_attemptsArgs
+    audit_logs?: boolean | SosAlertCountOutputTypeCountAudit_logsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * SosAlertCountOutputType without action
+   */
+  export type SosAlertCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosAlertCountOutputType
+     */
+    select?: SosAlertCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * SosAlertCountOutputType without action
+   */
+  export type SosAlertCountOutputTypeCountNotification_attemptsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SosNotificationAttemptWhereInput
+  }
+
+  /**
+   * SosAlertCountOutputType without action
+   */
+  export type SosAlertCountOutputTypeCountAudit_logsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SosAuditLogWhereInput
+  }
+
+
+  /**
+   * Count Type FcmDeviceRegistrationCountOutputType
+   */
+
+  export type FcmDeviceRegistrationCountOutputType = {
+    notification_attempts: number
+  }
+
+  export type FcmDeviceRegistrationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    notification_attempts?: boolean | FcmDeviceRegistrationCountOutputTypeCountNotification_attemptsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * FcmDeviceRegistrationCountOutputType without action
+   */
+  export type FcmDeviceRegistrationCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FcmDeviceRegistrationCountOutputType
+     */
+    select?: FcmDeviceRegistrationCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * FcmDeviceRegistrationCountOutputType without action
+   */
+  export type FcmDeviceRegistrationCountOutputTypeCountNotification_attemptsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SosNotificationAttemptWhereInput
   }
 
 
@@ -6393,6 +6755,8 @@ export namespace Prisma {
     preferences?: boolean | User$preferencesArgs<ExtArgs>
     ride_verifications?: boolean | User$ride_verificationsArgs<ExtArgs>
     sos_alerts?: boolean | User$sos_alertsArgs<ExtArgs>
+    fcm_devices?: boolean | User$fcm_devicesArgs<ExtArgs>
+    sos_audit_logs?: boolean | User$sos_audit_logsArgs<ExtArgs>
     ml_predictions?: boolean | User$ml_predictionsArgs<ExtArgs>
     admin_audit_logs?: boolean | User$admin_audit_logsArgs<ExtArgs>
     community_reports?: boolean | User$community_reportsArgs<ExtArgs>
@@ -6577,6 +6941,8 @@ export namespace Prisma {
     preferences?: boolean | User$preferencesArgs<ExtArgs>
     ride_verifications?: boolean | User$ride_verificationsArgs<ExtArgs>
     sos_alerts?: boolean | User$sos_alertsArgs<ExtArgs>
+    fcm_devices?: boolean | User$fcm_devicesArgs<ExtArgs>
+    sos_audit_logs?: boolean | User$sos_audit_logsArgs<ExtArgs>
     ml_predictions?: boolean | User$ml_predictionsArgs<ExtArgs>
     admin_audit_logs?: boolean | User$admin_audit_logsArgs<ExtArgs>
     community_reports?: boolean | User$community_reportsArgs<ExtArgs>
@@ -6617,6 +6983,8 @@ export namespace Prisma {
       preferences: Prisma.$UserPreferencePayload<ExtArgs> | null
       ride_verifications: Prisma.$RideVerificationPayload<ExtArgs>[]
       sos_alerts: Prisma.$SosAlertPayload<ExtArgs>[]
+      fcm_devices: Prisma.$FcmDeviceRegistrationPayload<ExtArgs>[]
+      sos_audit_logs: Prisma.$SosAuditLogPayload<ExtArgs>[]
       ml_predictions: Prisma.$MLPredictionLogPayload<ExtArgs>[]
       admin_audit_logs: Prisma.$AdminAuditLogPayload<ExtArgs>[]
       community_reports: Prisma.$CommunityReportPayload<ExtArgs>[]
@@ -7091,6 +7459,8 @@ export namespace Prisma {
     preferences<T extends User$preferencesArgs<ExtArgs> = {}>(args?: Subset<T, User$preferencesArgs<ExtArgs>>): Prisma__UserPreferenceClient<$Result.GetResult<Prisma.$UserPreferencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     ride_verifications<T extends User$ride_verificationsArgs<ExtArgs> = {}>(args?: Subset<T, User$ride_verificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RideVerificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     sos_alerts<T extends User$sos_alertsArgs<ExtArgs> = {}>(args?: Subset<T, User$sos_alertsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SosAlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    fcm_devices<T extends User$fcm_devicesArgs<ExtArgs> = {}>(args?: Subset<T, User$fcm_devicesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FcmDeviceRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    sos_audit_logs<T extends User$sos_audit_logsArgs<ExtArgs> = {}>(args?: Subset<T, User$sos_audit_logsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SosAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     ml_predictions<T extends User$ml_predictionsArgs<ExtArgs> = {}>(args?: Subset<T, User$ml_predictionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MLPredictionLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     admin_audit_logs<T extends User$admin_audit_logsArgs<ExtArgs> = {}>(args?: Subset<T, User$admin_audit_logsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdminAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     community_reports<T extends User$community_reportsArgs<ExtArgs> = {}>(args?: Subset<T, User$community_reportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunityReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -7739,6 +8109,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: SosAlertScalarFieldEnum | SosAlertScalarFieldEnum[]
+  }
+
+  /**
+   * User.fcm_devices
+   */
+  export type User$fcm_devicesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FcmDeviceRegistration
+     */
+    select?: FcmDeviceRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FcmDeviceRegistration
+     */
+    omit?: FcmDeviceRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FcmDeviceRegistrationInclude<ExtArgs> | null
+    where?: FcmDeviceRegistrationWhereInput
+    orderBy?: FcmDeviceRegistrationOrderByWithRelationInput | FcmDeviceRegistrationOrderByWithRelationInput[]
+    cursor?: FcmDeviceRegistrationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FcmDeviceRegistrationScalarFieldEnum | FcmDeviceRegistrationScalarFieldEnum[]
+  }
+
+  /**
+   * User.sos_audit_logs
+   */
+  export type User$sos_audit_logsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosAuditLog
+     */
+    select?: SosAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosAuditLog
+     */
+    omit?: SosAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosAuditLogInclude<ExtArgs> | null
+    where?: SosAuditLogWhereInput
+    orderBy?: SosAuditLogOrderByWithRelationInput | SosAuditLogOrderByWithRelationInput[]
+    cursor?: SosAuditLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SosAuditLogScalarFieldEnum | SosAuditLogScalarFieldEnum[]
   }
 
   /**
@@ -48409,6 +48827,7 @@ export namespace Prisma {
     latitude: number | null
     longitude: number | null
     sms_dispatched_count: number | null
+    fcm_accepted_count: number | null
     escalation_tier: number | null
   }
 
@@ -48416,6 +48835,7 @@ export namespace Prisma {
     latitude: number | null
     longitude: number | null
     sms_dispatched_count: number | null
+    fcm_accepted_count: number | null
     escalation_tier: number | null
   }
 
@@ -48427,7 +48847,9 @@ export namespace Prisma {
     latitude: number | null
     longitude: number | null
     location_address: string | null
+    idempotency_key: string | null
     sms_dispatched_count: number | null
+    fcm_accepted_count: number | null
     delivery_status: string | null
     response_status: string | null
     assigned_operator_id: string | null
@@ -48449,7 +48871,9 @@ export namespace Prisma {
     latitude: number | null
     longitude: number | null
     location_address: string | null
+    idempotency_key: string | null
     sms_dispatched_count: number | null
+    fcm_accepted_count: number | null
     delivery_status: string | null
     response_status: string | null
     assigned_operator_id: string | null
@@ -48471,7 +48895,9 @@ export namespace Prisma {
     latitude: number
     longitude: number
     location_address: number
+    idempotency_key: number
     sms_dispatched_count: number
+    fcm_accepted_count: number
     contacts_notified: number
     delivery_status: number
     response_status: number
@@ -48494,6 +48920,7 @@ export namespace Prisma {
     latitude?: true
     longitude?: true
     sms_dispatched_count?: true
+    fcm_accepted_count?: true
     escalation_tier?: true
   }
 
@@ -48501,6 +48928,7 @@ export namespace Prisma {
     latitude?: true
     longitude?: true
     sms_dispatched_count?: true
+    fcm_accepted_count?: true
     escalation_tier?: true
   }
 
@@ -48512,7 +48940,9 @@ export namespace Prisma {
     latitude?: true
     longitude?: true
     location_address?: true
+    idempotency_key?: true
     sms_dispatched_count?: true
+    fcm_accepted_count?: true
     delivery_status?: true
     response_status?: true
     assigned_operator_id?: true
@@ -48534,7 +48964,9 @@ export namespace Prisma {
     latitude?: true
     longitude?: true
     location_address?: true
+    idempotency_key?: true
     sms_dispatched_count?: true
+    fcm_accepted_count?: true
     delivery_status?: true
     response_status?: true
     assigned_operator_id?: true
@@ -48556,7 +48988,9 @@ export namespace Prisma {
     latitude?: true
     longitude?: true
     location_address?: true
+    idempotency_key?: true
     sms_dispatched_count?: true
+    fcm_accepted_count?: true
     contacts_notified?: true
     delivery_status?: true
     response_status?: true
@@ -48668,7 +49102,9 @@ export namespace Prisma {
     latitude: number | null
     longitude: number | null
     location_address: string | null
+    idempotency_key: string | null
     sms_dispatched_count: number
+    fcm_accepted_count: number
     contacts_notified: JsonValue | null
     delivery_status: string
     response_status: string
@@ -48712,7 +49148,9 @@ export namespace Prisma {
     latitude?: boolean
     longitude?: boolean
     location_address?: boolean
+    idempotency_key?: boolean
     sms_dispatched_count?: boolean
+    fcm_accepted_count?: boolean
     contacts_notified?: boolean
     delivery_status?: boolean
     response_status?: boolean
@@ -48728,6 +49166,9 @@ export namespace Prisma {
     created_at?: boolean
     updated_at?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
+    notification_attempts?: boolean | SosAlert$notification_attemptsArgs<ExtArgs>
+    audit_logs?: boolean | SosAlert$audit_logsArgs<ExtArgs>
+    _count?: boolean | SosAlertCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["sosAlert"]>
 
   export type SosAlertSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -48738,7 +49179,9 @@ export namespace Prisma {
     latitude?: boolean
     longitude?: boolean
     location_address?: boolean
+    idempotency_key?: boolean
     sms_dispatched_count?: boolean
+    fcm_accepted_count?: boolean
     contacts_notified?: boolean
     delivery_status?: boolean
     response_status?: boolean
@@ -48764,7 +49207,9 @@ export namespace Prisma {
     latitude?: boolean
     longitude?: boolean
     location_address?: boolean
+    idempotency_key?: boolean
     sms_dispatched_count?: boolean
+    fcm_accepted_count?: boolean
     contacts_notified?: boolean
     delivery_status?: boolean
     response_status?: boolean
@@ -48790,7 +49235,9 @@ export namespace Prisma {
     latitude?: boolean
     longitude?: boolean
     location_address?: boolean
+    idempotency_key?: boolean
     sms_dispatched_count?: boolean
+    fcm_accepted_count?: boolean
     contacts_notified?: boolean
     delivery_status?: boolean
     response_status?: boolean
@@ -48807,9 +49254,12 @@ export namespace Prisma {
     updated_at?: boolean
   }
 
-  export type SosAlertOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "user_id" | "status" | "trigger_type" | "latitude" | "longitude" | "location_address" | "sms_dispatched_count" | "contacts_notified" | "delivery_status" | "response_status" | "assigned_operator_id" | "operator_notes" | "escalation_history" | "acknowledged_at" | "resolved_by_id" | "resolution_notes" | "cancellation_reason" | "escalation_tier" | "resolved_at" | "created_at" | "updated_at", ExtArgs["result"]["sosAlert"]>
+  export type SosAlertOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "user_id" | "status" | "trigger_type" | "latitude" | "longitude" | "location_address" | "idempotency_key" | "sms_dispatched_count" | "fcm_accepted_count" | "contacts_notified" | "delivery_status" | "response_status" | "assigned_operator_id" | "operator_notes" | "escalation_history" | "acknowledged_at" | "resolved_by_id" | "resolution_notes" | "cancellation_reason" | "escalation_tier" | "resolved_at" | "created_at" | "updated_at", ExtArgs["result"]["sosAlert"]>
   export type SosAlertInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
+    notification_attempts?: boolean | SosAlert$notification_attemptsArgs<ExtArgs>
+    audit_logs?: boolean | SosAlert$audit_logsArgs<ExtArgs>
+    _count?: boolean | SosAlertCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type SosAlertIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -48822,6 +49272,8 @@ export namespace Prisma {
     name: "SosAlert"
     objects: {
       user: Prisma.$UserPayload<ExtArgs>
+      notification_attempts: Prisma.$SosNotificationAttemptPayload<ExtArgs>[]
+      audit_logs: Prisma.$SosAuditLogPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -48831,7 +49283,9 @@ export namespace Prisma {
       latitude: number | null
       longitude: number | null
       location_address: string | null
+      idempotency_key: string | null
       sms_dispatched_count: number
+      fcm_accepted_count: number
       contacts_notified: Prisma.JsonValue | null
       delivery_status: string
       response_status: string
@@ -49241,6 +49695,8 @@ export namespace Prisma {
   export interface Prisma__SosAlertClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    notification_attempts<T extends SosAlert$notification_attemptsArgs<ExtArgs> = {}>(args?: Subset<T, SosAlert$notification_attemptsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SosNotificationAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    audit_logs<T extends SosAlert$audit_logsArgs<ExtArgs> = {}>(args?: Subset<T, SosAlert$audit_logsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SosAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -49277,7 +49733,9 @@ export namespace Prisma {
     readonly latitude: FieldRef<"SosAlert", 'Float'>
     readonly longitude: FieldRef<"SosAlert", 'Float'>
     readonly location_address: FieldRef<"SosAlert", 'String'>
+    readonly idempotency_key: FieldRef<"SosAlert", 'String'>
     readonly sms_dispatched_count: FieldRef<"SosAlert", 'Int'>
+    readonly fcm_accepted_count: FieldRef<"SosAlert", 'Int'>
     readonly contacts_notified: FieldRef<"SosAlert", 'Json'>
     readonly delivery_status: FieldRef<"SosAlert", 'String'>
     readonly response_status: FieldRef<"SosAlert", 'String'>
@@ -49688,6 +50146,54 @@ export namespace Prisma {
   }
 
   /**
+   * SosAlert.notification_attempts
+   */
+  export type SosAlert$notification_attemptsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosNotificationAttempt
+     */
+    select?: SosNotificationAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosNotificationAttempt
+     */
+    omit?: SosNotificationAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosNotificationAttemptInclude<ExtArgs> | null
+    where?: SosNotificationAttemptWhereInput
+    orderBy?: SosNotificationAttemptOrderByWithRelationInput | SosNotificationAttemptOrderByWithRelationInput[]
+    cursor?: SosNotificationAttemptWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SosNotificationAttemptScalarFieldEnum | SosNotificationAttemptScalarFieldEnum[]
+  }
+
+  /**
+   * SosAlert.audit_logs
+   */
+  export type SosAlert$audit_logsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosAuditLog
+     */
+    select?: SosAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosAuditLog
+     */
+    omit?: SosAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosAuditLogInclude<ExtArgs> | null
+    where?: SosAuditLogWhereInput
+    orderBy?: SosAuditLogOrderByWithRelationInput | SosAuditLogOrderByWithRelationInput[]
+    cursor?: SosAuditLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SosAuditLogScalarFieldEnum | SosAuditLogScalarFieldEnum[]
+  }
+
+  /**
    * SosAlert without action
    */
   export type SosAlertDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -49703,6 +50209,3515 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: SosAlertInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model FcmDeviceRegistration
+   */
+
+  export type AggregateFcmDeviceRegistration = {
+    _count: FcmDeviceRegistrationCountAggregateOutputType | null
+    _min: FcmDeviceRegistrationMinAggregateOutputType | null
+    _max: FcmDeviceRegistrationMaxAggregateOutputType | null
+  }
+
+  export type FcmDeviceRegistrationMinAggregateOutputType = {
+    id: string | null
+    user_id: string | null
+    contact_id: string | null
+    contact_phone: string | null
+    device_label: string | null
+    platform: string | null
+    fcm_token: string | null
+    is_active: boolean | null
+    last_seen_at: Date | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type FcmDeviceRegistrationMaxAggregateOutputType = {
+    id: string | null
+    user_id: string | null
+    contact_id: string | null
+    contact_phone: string | null
+    device_label: string | null
+    platform: string | null
+    fcm_token: string | null
+    is_active: boolean | null
+    last_seen_at: Date | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type FcmDeviceRegistrationCountAggregateOutputType = {
+    id: number
+    user_id: number
+    contact_id: number
+    contact_phone: number
+    device_label: number
+    platform: number
+    fcm_token: number
+    is_active: number
+    last_seen_at: number
+    created_at: number
+    updated_at: number
+    _all: number
+  }
+
+
+  export type FcmDeviceRegistrationMinAggregateInputType = {
+    id?: true
+    user_id?: true
+    contact_id?: true
+    contact_phone?: true
+    device_label?: true
+    platform?: true
+    fcm_token?: true
+    is_active?: true
+    last_seen_at?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type FcmDeviceRegistrationMaxAggregateInputType = {
+    id?: true
+    user_id?: true
+    contact_id?: true
+    contact_phone?: true
+    device_label?: true
+    platform?: true
+    fcm_token?: true
+    is_active?: true
+    last_seen_at?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type FcmDeviceRegistrationCountAggregateInputType = {
+    id?: true
+    user_id?: true
+    contact_id?: true
+    contact_phone?: true
+    device_label?: true
+    platform?: true
+    fcm_token?: true
+    is_active?: true
+    last_seen_at?: true
+    created_at?: true
+    updated_at?: true
+    _all?: true
+  }
+
+  export type FcmDeviceRegistrationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which FcmDeviceRegistration to aggregate.
+     */
+    where?: FcmDeviceRegistrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FcmDeviceRegistrations to fetch.
+     */
+    orderBy?: FcmDeviceRegistrationOrderByWithRelationInput | FcmDeviceRegistrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: FcmDeviceRegistrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FcmDeviceRegistrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FcmDeviceRegistrations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned FcmDeviceRegistrations
+    **/
+    _count?: true | FcmDeviceRegistrationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: FcmDeviceRegistrationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: FcmDeviceRegistrationMaxAggregateInputType
+  }
+
+  export type GetFcmDeviceRegistrationAggregateType<T extends FcmDeviceRegistrationAggregateArgs> = {
+        [P in keyof T & keyof AggregateFcmDeviceRegistration]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateFcmDeviceRegistration[P]>
+      : GetScalarType<T[P], AggregateFcmDeviceRegistration[P]>
+  }
+
+
+
+
+  export type FcmDeviceRegistrationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FcmDeviceRegistrationWhereInput
+    orderBy?: FcmDeviceRegistrationOrderByWithAggregationInput | FcmDeviceRegistrationOrderByWithAggregationInput[]
+    by: FcmDeviceRegistrationScalarFieldEnum[] | FcmDeviceRegistrationScalarFieldEnum
+    having?: FcmDeviceRegistrationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: FcmDeviceRegistrationCountAggregateInputType | true
+    _min?: FcmDeviceRegistrationMinAggregateInputType
+    _max?: FcmDeviceRegistrationMaxAggregateInputType
+  }
+
+  export type FcmDeviceRegistrationGroupByOutputType = {
+    id: string
+    user_id: string
+    contact_id: string | null
+    contact_phone: string | null
+    device_label: string | null
+    platform: string
+    fcm_token: string
+    is_active: boolean
+    last_seen_at: Date
+    created_at: Date
+    updated_at: Date
+    _count: FcmDeviceRegistrationCountAggregateOutputType | null
+    _min: FcmDeviceRegistrationMinAggregateOutputType | null
+    _max: FcmDeviceRegistrationMaxAggregateOutputType | null
+  }
+
+  type GetFcmDeviceRegistrationGroupByPayload<T extends FcmDeviceRegistrationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<FcmDeviceRegistrationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof FcmDeviceRegistrationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], FcmDeviceRegistrationGroupByOutputType[P]>
+            : GetScalarType<T[P], FcmDeviceRegistrationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type FcmDeviceRegistrationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    user_id?: boolean
+    contact_id?: boolean
+    contact_phone?: boolean
+    device_label?: boolean
+    platform?: boolean
+    fcm_token?: boolean
+    is_active?: boolean
+    last_seen_at?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    notification_attempts?: boolean | FcmDeviceRegistration$notification_attemptsArgs<ExtArgs>
+    _count?: boolean | FcmDeviceRegistrationCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["fcmDeviceRegistration"]>
+
+  export type FcmDeviceRegistrationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    user_id?: boolean
+    contact_id?: boolean
+    contact_phone?: boolean
+    device_label?: boolean
+    platform?: boolean
+    fcm_token?: boolean
+    is_active?: boolean
+    last_seen_at?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["fcmDeviceRegistration"]>
+
+  export type FcmDeviceRegistrationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    user_id?: boolean
+    contact_id?: boolean
+    contact_phone?: boolean
+    device_label?: boolean
+    platform?: boolean
+    fcm_token?: boolean
+    is_active?: boolean
+    last_seen_at?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["fcmDeviceRegistration"]>
+
+  export type FcmDeviceRegistrationSelectScalar = {
+    id?: boolean
+    user_id?: boolean
+    contact_id?: boolean
+    contact_phone?: boolean
+    device_label?: boolean
+    platform?: boolean
+    fcm_token?: boolean
+    is_active?: boolean
+    last_seen_at?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+  }
+
+  export type FcmDeviceRegistrationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "user_id" | "contact_id" | "contact_phone" | "device_label" | "platform" | "fcm_token" | "is_active" | "last_seen_at" | "created_at" | "updated_at", ExtArgs["result"]["fcmDeviceRegistration"]>
+  export type FcmDeviceRegistrationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    notification_attempts?: boolean | FcmDeviceRegistration$notification_attemptsArgs<ExtArgs>
+    _count?: boolean | FcmDeviceRegistrationCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type FcmDeviceRegistrationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type FcmDeviceRegistrationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $FcmDeviceRegistrationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "FcmDeviceRegistration"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      notification_attempts: Prisma.$SosNotificationAttemptPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      user_id: string
+      contact_id: string | null
+      contact_phone: string | null
+      device_label: string | null
+      platform: string
+      fcm_token: string
+      is_active: boolean
+      last_seen_at: Date
+      created_at: Date
+      updated_at: Date
+    }, ExtArgs["result"]["fcmDeviceRegistration"]>
+    composites: {}
+  }
+
+  type FcmDeviceRegistrationGetPayload<S extends boolean | null | undefined | FcmDeviceRegistrationDefaultArgs> = $Result.GetResult<Prisma.$FcmDeviceRegistrationPayload, S>
+
+  type FcmDeviceRegistrationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<FcmDeviceRegistrationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: FcmDeviceRegistrationCountAggregateInputType | true
+    }
+
+  export interface FcmDeviceRegistrationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['FcmDeviceRegistration'], meta: { name: 'FcmDeviceRegistration' } }
+    /**
+     * Find zero or one FcmDeviceRegistration that matches the filter.
+     * @param {FcmDeviceRegistrationFindUniqueArgs} args - Arguments to find a FcmDeviceRegistration
+     * @example
+     * // Get one FcmDeviceRegistration
+     * const fcmDeviceRegistration = await prisma.fcmDeviceRegistration.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends FcmDeviceRegistrationFindUniqueArgs>(args: SelectSubset<T, FcmDeviceRegistrationFindUniqueArgs<ExtArgs>>): Prisma__FcmDeviceRegistrationClient<$Result.GetResult<Prisma.$FcmDeviceRegistrationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one FcmDeviceRegistration that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {FcmDeviceRegistrationFindUniqueOrThrowArgs} args - Arguments to find a FcmDeviceRegistration
+     * @example
+     * // Get one FcmDeviceRegistration
+     * const fcmDeviceRegistration = await prisma.fcmDeviceRegistration.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends FcmDeviceRegistrationFindUniqueOrThrowArgs>(args: SelectSubset<T, FcmDeviceRegistrationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__FcmDeviceRegistrationClient<$Result.GetResult<Prisma.$FcmDeviceRegistrationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first FcmDeviceRegistration that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FcmDeviceRegistrationFindFirstArgs} args - Arguments to find a FcmDeviceRegistration
+     * @example
+     * // Get one FcmDeviceRegistration
+     * const fcmDeviceRegistration = await prisma.fcmDeviceRegistration.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends FcmDeviceRegistrationFindFirstArgs>(args?: SelectSubset<T, FcmDeviceRegistrationFindFirstArgs<ExtArgs>>): Prisma__FcmDeviceRegistrationClient<$Result.GetResult<Prisma.$FcmDeviceRegistrationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first FcmDeviceRegistration that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FcmDeviceRegistrationFindFirstOrThrowArgs} args - Arguments to find a FcmDeviceRegistration
+     * @example
+     * // Get one FcmDeviceRegistration
+     * const fcmDeviceRegistration = await prisma.fcmDeviceRegistration.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends FcmDeviceRegistrationFindFirstOrThrowArgs>(args?: SelectSubset<T, FcmDeviceRegistrationFindFirstOrThrowArgs<ExtArgs>>): Prisma__FcmDeviceRegistrationClient<$Result.GetResult<Prisma.$FcmDeviceRegistrationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more FcmDeviceRegistrations that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FcmDeviceRegistrationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all FcmDeviceRegistrations
+     * const fcmDeviceRegistrations = await prisma.fcmDeviceRegistration.findMany()
+     * 
+     * // Get first 10 FcmDeviceRegistrations
+     * const fcmDeviceRegistrations = await prisma.fcmDeviceRegistration.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const fcmDeviceRegistrationWithIdOnly = await prisma.fcmDeviceRegistration.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends FcmDeviceRegistrationFindManyArgs>(args?: SelectSubset<T, FcmDeviceRegistrationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FcmDeviceRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a FcmDeviceRegistration.
+     * @param {FcmDeviceRegistrationCreateArgs} args - Arguments to create a FcmDeviceRegistration.
+     * @example
+     * // Create one FcmDeviceRegistration
+     * const FcmDeviceRegistration = await prisma.fcmDeviceRegistration.create({
+     *   data: {
+     *     // ... data to create a FcmDeviceRegistration
+     *   }
+     * })
+     * 
+     */
+    create<T extends FcmDeviceRegistrationCreateArgs>(args: SelectSubset<T, FcmDeviceRegistrationCreateArgs<ExtArgs>>): Prisma__FcmDeviceRegistrationClient<$Result.GetResult<Prisma.$FcmDeviceRegistrationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many FcmDeviceRegistrations.
+     * @param {FcmDeviceRegistrationCreateManyArgs} args - Arguments to create many FcmDeviceRegistrations.
+     * @example
+     * // Create many FcmDeviceRegistrations
+     * const fcmDeviceRegistration = await prisma.fcmDeviceRegistration.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends FcmDeviceRegistrationCreateManyArgs>(args?: SelectSubset<T, FcmDeviceRegistrationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many FcmDeviceRegistrations and returns the data saved in the database.
+     * @param {FcmDeviceRegistrationCreateManyAndReturnArgs} args - Arguments to create many FcmDeviceRegistrations.
+     * @example
+     * // Create many FcmDeviceRegistrations
+     * const fcmDeviceRegistration = await prisma.fcmDeviceRegistration.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many FcmDeviceRegistrations and only return the `id`
+     * const fcmDeviceRegistrationWithIdOnly = await prisma.fcmDeviceRegistration.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends FcmDeviceRegistrationCreateManyAndReturnArgs>(args?: SelectSubset<T, FcmDeviceRegistrationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FcmDeviceRegistrationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a FcmDeviceRegistration.
+     * @param {FcmDeviceRegistrationDeleteArgs} args - Arguments to delete one FcmDeviceRegistration.
+     * @example
+     * // Delete one FcmDeviceRegistration
+     * const FcmDeviceRegistration = await prisma.fcmDeviceRegistration.delete({
+     *   where: {
+     *     // ... filter to delete one FcmDeviceRegistration
+     *   }
+     * })
+     * 
+     */
+    delete<T extends FcmDeviceRegistrationDeleteArgs>(args: SelectSubset<T, FcmDeviceRegistrationDeleteArgs<ExtArgs>>): Prisma__FcmDeviceRegistrationClient<$Result.GetResult<Prisma.$FcmDeviceRegistrationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one FcmDeviceRegistration.
+     * @param {FcmDeviceRegistrationUpdateArgs} args - Arguments to update one FcmDeviceRegistration.
+     * @example
+     * // Update one FcmDeviceRegistration
+     * const fcmDeviceRegistration = await prisma.fcmDeviceRegistration.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends FcmDeviceRegistrationUpdateArgs>(args: SelectSubset<T, FcmDeviceRegistrationUpdateArgs<ExtArgs>>): Prisma__FcmDeviceRegistrationClient<$Result.GetResult<Prisma.$FcmDeviceRegistrationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more FcmDeviceRegistrations.
+     * @param {FcmDeviceRegistrationDeleteManyArgs} args - Arguments to filter FcmDeviceRegistrations to delete.
+     * @example
+     * // Delete a few FcmDeviceRegistrations
+     * const { count } = await prisma.fcmDeviceRegistration.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends FcmDeviceRegistrationDeleteManyArgs>(args?: SelectSubset<T, FcmDeviceRegistrationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more FcmDeviceRegistrations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FcmDeviceRegistrationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many FcmDeviceRegistrations
+     * const fcmDeviceRegistration = await prisma.fcmDeviceRegistration.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends FcmDeviceRegistrationUpdateManyArgs>(args: SelectSubset<T, FcmDeviceRegistrationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more FcmDeviceRegistrations and returns the data updated in the database.
+     * @param {FcmDeviceRegistrationUpdateManyAndReturnArgs} args - Arguments to update many FcmDeviceRegistrations.
+     * @example
+     * // Update many FcmDeviceRegistrations
+     * const fcmDeviceRegistration = await prisma.fcmDeviceRegistration.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more FcmDeviceRegistrations and only return the `id`
+     * const fcmDeviceRegistrationWithIdOnly = await prisma.fcmDeviceRegistration.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends FcmDeviceRegistrationUpdateManyAndReturnArgs>(args: SelectSubset<T, FcmDeviceRegistrationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FcmDeviceRegistrationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one FcmDeviceRegistration.
+     * @param {FcmDeviceRegistrationUpsertArgs} args - Arguments to update or create a FcmDeviceRegistration.
+     * @example
+     * // Update or create a FcmDeviceRegistration
+     * const fcmDeviceRegistration = await prisma.fcmDeviceRegistration.upsert({
+     *   create: {
+     *     // ... data to create a FcmDeviceRegistration
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the FcmDeviceRegistration we want to update
+     *   }
+     * })
+     */
+    upsert<T extends FcmDeviceRegistrationUpsertArgs>(args: SelectSubset<T, FcmDeviceRegistrationUpsertArgs<ExtArgs>>): Prisma__FcmDeviceRegistrationClient<$Result.GetResult<Prisma.$FcmDeviceRegistrationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of FcmDeviceRegistrations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FcmDeviceRegistrationCountArgs} args - Arguments to filter FcmDeviceRegistrations to count.
+     * @example
+     * // Count the number of FcmDeviceRegistrations
+     * const count = await prisma.fcmDeviceRegistration.count({
+     *   where: {
+     *     // ... the filter for the FcmDeviceRegistrations we want to count
+     *   }
+     * })
+    **/
+    count<T extends FcmDeviceRegistrationCountArgs>(
+      args?: Subset<T, FcmDeviceRegistrationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], FcmDeviceRegistrationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a FcmDeviceRegistration.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FcmDeviceRegistrationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends FcmDeviceRegistrationAggregateArgs>(args: Subset<T, FcmDeviceRegistrationAggregateArgs>): Prisma.PrismaPromise<GetFcmDeviceRegistrationAggregateType<T>>
+
+    /**
+     * Group by FcmDeviceRegistration.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FcmDeviceRegistrationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends FcmDeviceRegistrationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: FcmDeviceRegistrationGroupByArgs['orderBy'] }
+        : { orderBy?: FcmDeviceRegistrationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, FcmDeviceRegistrationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetFcmDeviceRegistrationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the FcmDeviceRegistration model
+   */
+  readonly fields: FcmDeviceRegistrationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for FcmDeviceRegistration.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__FcmDeviceRegistrationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    notification_attempts<T extends FcmDeviceRegistration$notification_attemptsArgs<ExtArgs> = {}>(args?: Subset<T, FcmDeviceRegistration$notification_attemptsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SosNotificationAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the FcmDeviceRegistration model
+   */
+  interface FcmDeviceRegistrationFieldRefs {
+    readonly id: FieldRef<"FcmDeviceRegistration", 'String'>
+    readonly user_id: FieldRef<"FcmDeviceRegistration", 'String'>
+    readonly contact_id: FieldRef<"FcmDeviceRegistration", 'String'>
+    readonly contact_phone: FieldRef<"FcmDeviceRegistration", 'String'>
+    readonly device_label: FieldRef<"FcmDeviceRegistration", 'String'>
+    readonly platform: FieldRef<"FcmDeviceRegistration", 'String'>
+    readonly fcm_token: FieldRef<"FcmDeviceRegistration", 'String'>
+    readonly is_active: FieldRef<"FcmDeviceRegistration", 'Boolean'>
+    readonly last_seen_at: FieldRef<"FcmDeviceRegistration", 'DateTime'>
+    readonly created_at: FieldRef<"FcmDeviceRegistration", 'DateTime'>
+    readonly updated_at: FieldRef<"FcmDeviceRegistration", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * FcmDeviceRegistration findUnique
+   */
+  export type FcmDeviceRegistrationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FcmDeviceRegistration
+     */
+    select?: FcmDeviceRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FcmDeviceRegistration
+     */
+    omit?: FcmDeviceRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FcmDeviceRegistrationInclude<ExtArgs> | null
+    /**
+     * Filter, which FcmDeviceRegistration to fetch.
+     */
+    where: FcmDeviceRegistrationWhereUniqueInput
+  }
+
+  /**
+   * FcmDeviceRegistration findUniqueOrThrow
+   */
+  export type FcmDeviceRegistrationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FcmDeviceRegistration
+     */
+    select?: FcmDeviceRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FcmDeviceRegistration
+     */
+    omit?: FcmDeviceRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FcmDeviceRegistrationInclude<ExtArgs> | null
+    /**
+     * Filter, which FcmDeviceRegistration to fetch.
+     */
+    where: FcmDeviceRegistrationWhereUniqueInput
+  }
+
+  /**
+   * FcmDeviceRegistration findFirst
+   */
+  export type FcmDeviceRegistrationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FcmDeviceRegistration
+     */
+    select?: FcmDeviceRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FcmDeviceRegistration
+     */
+    omit?: FcmDeviceRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FcmDeviceRegistrationInclude<ExtArgs> | null
+    /**
+     * Filter, which FcmDeviceRegistration to fetch.
+     */
+    where?: FcmDeviceRegistrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FcmDeviceRegistrations to fetch.
+     */
+    orderBy?: FcmDeviceRegistrationOrderByWithRelationInput | FcmDeviceRegistrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for FcmDeviceRegistrations.
+     */
+    cursor?: FcmDeviceRegistrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FcmDeviceRegistrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FcmDeviceRegistrations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FcmDeviceRegistrations.
+     */
+    distinct?: FcmDeviceRegistrationScalarFieldEnum | FcmDeviceRegistrationScalarFieldEnum[]
+  }
+
+  /**
+   * FcmDeviceRegistration findFirstOrThrow
+   */
+  export type FcmDeviceRegistrationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FcmDeviceRegistration
+     */
+    select?: FcmDeviceRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FcmDeviceRegistration
+     */
+    omit?: FcmDeviceRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FcmDeviceRegistrationInclude<ExtArgs> | null
+    /**
+     * Filter, which FcmDeviceRegistration to fetch.
+     */
+    where?: FcmDeviceRegistrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FcmDeviceRegistrations to fetch.
+     */
+    orderBy?: FcmDeviceRegistrationOrderByWithRelationInput | FcmDeviceRegistrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for FcmDeviceRegistrations.
+     */
+    cursor?: FcmDeviceRegistrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FcmDeviceRegistrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FcmDeviceRegistrations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FcmDeviceRegistrations.
+     */
+    distinct?: FcmDeviceRegistrationScalarFieldEnum | FcmDeviceRegistrationScalarFieldEnum[]
+  }
+
+  /**
+   * FcmDeviceRegistration findMany
+   */
+  export type FcmDeviceRegistrationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FcmDeviceRegistration
+     */
+    select?: FcmDeviceRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FcmDeviceRegistration
+     */
+    omit?: FcmDeviceRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FcmDeviceRegistrationInclude<ExtArgs> | null
+    /**
+     * Filter, which FcmDeviceRegistrations to fetch.
+     */
+    where?: FcmDeviceRegistrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FcmDeviceRegistrations to fetch.
+     */
+    orderBy?: FcmDeviceRegistrationOrderByWithRelationInput | FcmDeviceRegistrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing FcmDeviceRegistrations.
+     */
+    cursor?: FcmDeviceRegistrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FcmDeviceRegistrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FcmDeviceRegistrations.
+     */
+    skip?: number
+    distinct?: FcmDeviceRegistrationScalarFieldEnum | FcmDeviceRegistrationScalarFieldEnum[]
+  }
+
+  /**
+   * FcmDeviceRegistration create
+   */
+  export type FcmDeviceRegistrationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FcmDeviceRegistration
+     */
+    select?: FcmDeviceRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FcmDeviceRegistration
+     */
+    omit?: FcmDeviceRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FcmDeviceRegistrationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a FcmDeviceRegistration.
+     */
+    data: XOR<FcmDeviceRegistrationCreateInput, FcmDeviceRegistrationUncheckedCreateInput>
+  }
+
+  /**
+   * FcmDeviceRegistration createMany
+   */
+  export type FcmDeviceRegistrationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many FcmDeviceRegistrations.
+     */
+    data: FcmDeviceRegistrationCreateManyInput | FcmDeviceRegistrationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * FcmDeviceRegistration createManyAndReturn
+   */
+  export type FcmDeviceRegistrationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FcmDeviceRegistration
+     */
+    select?: FcmDeviceRegistrationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the FcmDeviceRegistration
+     */
+    omit?: FcmDeviceRegistrationOmit<ExtArgs> | null
+    /**
+     * The data used to create many FcmDeviceRegistrations.
+     */
+    data: FcmDeviceRegistrationCreateManyInput | FcmDeviceRegistrationCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FcmDeviceRegistrationIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * FcmDeviceRegistration update
+   */
+  export type FcmDeviceRegistrationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FcmDeviceRegistration
+     */
+    select?: FcmDeviceRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FcmDeviceRegistration
+     */
+    omit?: FcmDeviceRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FcmDeviceRegistrationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a FcmDeviceRegistration.
+     */
+    data: XOR<FcmDeviceRegistrationUpdateInput, FcmDeviceRegistrationUncheckedUpdateInput>
+    /**
+     * Choose, which FcmDeviceRegistration to update.
+     */
+    where: FcmDeviceRegistrationWhereUniqueInput
+  }
+
+  /**
+   * FcmDeviceRegistration updateMany
+   */
+  export type FcmDeviceRegistrationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update FcmDeviceRegistrations.
+     */
+    data: XOR<FcmDeviceRegistrationUpdateManyMutationInput, FcmDeviceRegistrationUncheckedUpdateManyInput>
+    /**
+     * Filter which FcmDeviceRegistrations to update
+     */
+    where?: FcmDeviceRegistrationWhereInput
+    /**
+     * Limit how many FcmDeviceRegistrations to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * FcmDeviceRegistration updateManyAndReturn
+   */
+  export type FcmDeviceRegistrationUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FcmDeviceRegistration
+     */
+    select?: FcmDeviceRegistrationSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the FcmDeviceRegistration
+     */
+    omit?: FcmDeviceRegistrationOmit<ExtArgs> | null
+    /**
+     * The data used to update FcmDeviceRegistrations.
+     */
+    data: XOR<FcmDeviceRegistrationUpdateManyMutationInput, FcmDeviceRegistrationUncheckedUpdateManyInput>
+    /**
+     * Filter which FcmDeviceRegistrations to update
+     */
+    where?: FcmDeviceRegistrationWhereInput
+    /**
+     * Limit how many FcmDeviceRegistrations to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FcmDeviceRegistrationIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * FcmDeviceRegistration upsert
+   */
+  export type FcmDeviceRegistrationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FcmDeviceRegistration
+     */
+    select?: FcmDeviceRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FcmDeviceRegistration
+     */
+    omit?: FcmDeviceRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FcmDeviceRegistrationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the FcmDeviceRegistration to update in case it exists.
+     */
+    where: FcmDeviceRegistrationWhereUniqueInput
+    /**
+     * In case the FcmDeviceRegistration found by the `where` argument doesn't exist, create a new FcmDeviceRegistration with this data.
+     */
+    create: XOR<FcmDeviceRegistrationCreateInput, FcmDeviceRegistrationUncheckedCreateInput>
+    /**
+     * In case the FcmDeviceRegistration was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<FcmDeviceRegistrationUpdateInput, FcmDeviceRegistrationUncheckedUpdateInput>
+  }
+
+  /**
+   * FcmDeviceRegistration delete
+   */
+  export type FcmDeviceRegistrationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FcmDeviceRegistration
+     */
+    select?: FcmDeviceRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FcmDeviceRegistration
+     */
+    omit?: FcmDeviceRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FcmDeviceRegistrationInclude<ExtArgs> | null
+    /**
+     * Filter which FcmDeviceRegistration to delete.
+     */
+    where: FcmDeviceRegistrationWhereUniqueInput
+  }
+
+  /**
+   * FcmDeviceRegistration deleteMany
+   */
+  export type FcmDeviceRegistrationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which FcmDeviceRegistrations to delete
+     */
+    where?: FcmDeviceRegistrationWhereInput
+    /**
+     * Limit how many FcmDeviceRegistrations to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * FcmDeviceRegistration.notification_attempts
+   */
+  export type FcmDeviceRegistration$notification_attemptsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosNotificationAttempt
+     */
+    select?: SosNotificationAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosNotificationAttempt
+     */
+    omit?: SosNotificationAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosNotificationAttemptInclude<ExtArgs> | null
+    where?: SosNotificationAttemptWhereInput
+    orderBy?: SosNotificationAttemptOrderByWithRelationInput | SosNotificationAttemptOrderByWithRelationInput[]
+    cursor?: SosNotificationAttemptWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SosNotificationAttemptScalarFieldEnum | SosNotificationAttemptScalarFieldEnum[]
+  }
+
+  /**
+   * FcmDeviceRegistration without action
+   */
+  export type FcmDeviceRegistrationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FcmDeviceRegistration
+     */
+    select?: FcmDeviceRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FcmDeviceRegistration
+     */
+    omit?: FcmDeviceRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FcmDeviceRegistrationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SosNotificationAttempt
+   */
+
+  export type AggregateSosNotificationAttempt = {
+    _count: SosNotificationAttemptCountAggregateOutputType | null
+    _avg: SosNotificationAttemptAvgAggregateOutputType | null
+    _sum: SosNotificationAttemptSumAggregateOutputType | null
+    _min: SosNotificationAttemptMinAggregateOutputType | null
+    _max: SosNotificationAttemptMaxAggregateOutputType | null
+  }
+
+  export type SosNotificationAttemptAvgAggregateOutputType = {
+    attempt_count: number | null
+  }
+
+  export type SosNotificationAttemptSumAggregateOutputType = {
+    attempt_count: number | null
+  }
+
+  export type SosNotificationAttemptMinAggregateOutputType = {
+    id: string | null
+    sos_alert_id: string | null
+    device_id: string | null
+    recipient_name: string | null
+    recipient_phone: string | null
+    channel: string | null
+    status: string | null
+    fcm_message_id: string | null
+    error_code: string | null
+    error_message: string | null
+    attempt_count: number | null
+    acknowledged_at: Date | null
+    dispatched_at: Date | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type SosNotificationAttemptMaxAggregateOutputType = {
+    id: string | null
+    sos_alert_id: string | null
+    device_id: string | null
+    recipient_name: string | null
+    recipient_phone: string | null
+    channel: string | null
+    status: string | null
+    fcm_message_id: string | null
+    error_code: string | null
+    error_message: string | null
+    attempt_count: number | null
+    acknowledged_at: Date | null
+    dispatched_at: Date | null
+    created_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type SosNotificationAttemptCountAggregateOutputType = {
+    id: number
+    sos_alert_id: number
+    device_id: number
+    recipient_name: number
+    recipient_phone: number
+    channel: number
+    status: number
+    fcm_message_id: number
+    error_code: number
+    error_message: number
+    attempt_count: number
+    acknowledged_at: number
+    dispatched_at: number
+    created_at: number
+    updated_at: number
+    _all: number
+  }
+
+
+  export type SosNotificationAttemptAvgAggregateInputType = {
+    attempt_count?: true
+  }
+
+  export type SosNotificationAttemptSumAggregateInputType = {
+    attempt_count?: true
+  }
+
+  export type SosNotificationAttemptMinAggregateInputType = {
+    id?: true
+    sos_alert_id?: true
+    device_id?: true
+    recipient_name?: true
+    recipient_phone?: true
+    channel?: true
+    status?: true
+    fcm_message_id?: true
+    error_code?: true
+    error_message?: true
+    attempt_count?: true
+    acknowledged_at?: true
+    dispatched_at?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type SosNotificationAttemptMaxAggregateInputType = {
+    id?: true
+    sos_alert_id?: true
+    device_id?: true
+    recipient_name?: true
+    recipient_phone?: true
+    channel?: true
+    status?: true
+    fcm_message_id?: true
+    error_code?: true
+    error_message?: true
+    attempt_count?: true
+    acknowledged_at?: true
+    dispatched_at?: true
+    created_at?: true
+    updated_at?: true
+  }
+
+  export type SosNotificationAttemptCountAggregateInputType = {
+    id?: true
+    sos_alert_id?: true
+    device_id?: true
+    recipient_name?: true
+    recipient_phone?: true
+    channel?: true
+    status?: true
+    fcm_message_id?: true
+    error_code?: true
+    error_message?: true
+    attempt_count?: true
+    acknowledged_at?: true
+    dispatched_at?: true
+    created_at?: true
+    updated_at?: true
+    _all?: true
+  }
+
+  export type SosNotificationAttemptAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SosNotificationAttempt to aggregate.
+     */
+    where?: SosNotificationAttemptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SosNotificationAttempts to fetch.
+     */
+    orderBy?: SosNotificationAttemptOrderByWithRelationInput | SosNotificationAttemptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SosNotificationAttemptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SosNotificationAttempts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SosNotificationAttempts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SosNotificationAttempts
+    **/
+    _count?: true | SosNotificationAttemptCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SosNotificationAttemptAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SosNotificationAttemptSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SosNotificationAttemptMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SosNotificationAttemptMaxAggregateInputType
+  }
+
+  export type GetSosNotificationAttemptAggregateType<T extends SosNotificationAttemptAggregateArgs> = {
+        [P in keyof T & keyof AggregateSosNotificationAttempt]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSosNotificationAttempt[P]>
+      : GetScalarType<T[P], AggregateSosNotificationAttempt[P]>
+  }
+
+
+
+
+  export type SosNotificationAttemptGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SosNotificationAttemptWhereInput
+    orderBy?: SosNotificationAttemptOrderByWithAggregationInput | SosNotificationAttemptOrderByWithAggregationInput[]
+    by: SosNotificationAttemptScalarFieldEnum[] | SosNotificationAttemptScalarFieldEnum
+    having?: SosNotificationAttemptScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SosNotificationAttemptCountAggregateInputType | true
+    _avg?: SosNotificationAttemptAvgAggregateInputType
+    _sum?: SosNotificationAttemptSumAggregateInputType
+    _min?: SosNotificationAttemptMinAggregateInputType
+    _max?: SosNotificationAttemptMaxAggregateInputType
+  }
+
+  export type SosNotificationAttemptGroupByOutputType = {
+    id: string
+    sos_alert_id: string
+    device_id: string | null
+    recipient_name: string
+    recipient_phone: string | null
+    channel: string
+    status: string
+    fcm_message_id: string | null
+    error_code: string | null
+    error_message: string | null
+    attempt_count: number
+    acknowledged_at: Date | null
+    dispatched_at: Date | null
+    created_at: Date
+    updated_at: Date
+    _count: SosNotificationAttemptCountAggregateOutputType | null
+    _avg: SosNotificationAttemptAvgAggregateOutputType | null
+    _sum: SosNotificationAttemptSumAggregateOutputType | null
+    _min: SosNotificationAttemptMinAggregateOutputType | null
+    _max: SosNotificationAttemptMaxAggregateOutputType | null
+  }
+
+  type GetSosNotificationAttemptGroupByPayload<T extends SosNotificationAttemptGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SosNotificationAttemptGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SosNotificationAttemptGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SosNotificationAttemptGroupByOutputType[P]>
+            : GetScalarType<T[P], SosNotificationAttemptGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SosNotificationAttemptSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    sos_alert_id?: boolean
+    device_id?: boolean
+    recipient_name?: boolean
+    recipient_phone?: boolean
+    channel?: boolean
+    status?: boolean
+    fcm_message_id?: boolean
+    error_code?: boolean
+    error_message?: boolean
+    attempt_count?: boolean
+    acknowledged_at?: boolean
+    dispatched_at?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    sos_alert?: boolean | SosAlertDefaultArgs<ExtArgs>
+    device?: boolean | SosNotificationAttempt$deviceArgs<ExtArgs>
+  }, ExtArgs["result"]["sosNotificationAttempt"]>
+
+  export type SosNotificationAttemptSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    sos_alert_id?: boolean
+    device_id?: boolean
+    recipient_name?: boolean
+    recipient_phone?: boolean
+    channel?: boolean
+    status?: boolean
+    fcm_message_id?: boolean
+    error_code?: boolean
+    error_message?: boolean
+    attempt_count?: boolean
+    acknowledged_at?: boolean
+    dispatched_at?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    sos_alert?: boolean | SosAlertDefaultArgs<ExtArgs>
+    device?: boolean | SosNotificationAttempt$deviceArgs<ExtArgs>
+  }, ExtArgs["result"]["sosNotificationAttempt"]>
+
+  export type SosNotificationAttemptSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    sos_alert_id?: boolean
+    device_id?: boolean
+    recipient_name?: boolean
+    recipient_phone?: boolean
+    channel?: boolean
+    status?: boolean
+    fcm_message_id?: boolean
+    error_code?: boolean
+    error_message?: boolean
+    attempt_count?: boolean
+    acknowledged_at?: boolean
+    dispatched_at?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+    sos_alert?: boolean | SosAlertDefaultArgs<ExtArgs>
+    device?: boolean | SosNotificationAttempt$deviceArgs<ExtArgs>
+  }, ExtArgs["result"]["sosNotificationAttempt"]>
+
+  export type SosNotificationAttemptSelectScalar = {
+    id?: boolean
+    sos_alert_id?: boolean
+    device_id?: boolean
+    recipient_name?: boolean
+    recipient_phone?: boolean
+    channel?: boolean
+    status?: boolean
+    fcm_message_id?: boolean
+    error_code?: boolean
+    error_message?: boolean
+    attempt_count?: boolean
+    acknowledged_at?: boolean
+    dispatched_at?: boolean
+    created_at?: boolean
+    updated_at?: boolean
+  }
+
+  export type SosNotificationAttemptOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "sos_alert_id" | "device_id" | "recipient_name" | "recipient_phone" | "channel" | "status" | "fcm_message_id" | "error_code" | "error_message" | "attempt_count" | "acknowledged_at" | "dispatched_at" | "created_at" | "updated_at", ExtArgs["result"]["sosNotificationAttempt"]>
+  export type SosNotificationAttemptInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    sos_alert?: boolean | SosAlertDefaultArgs<ExtArgs>
+    device?: boolean | SosNotificationAttempt$deviceArgs<ExtArgs>
+  }
+  export type SosNotificationAttemptIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    sos_alert?: boolean | SosAlertDefaultArgs<ExtArgs>
+    device?: boolean | SosNotificationAttempt$deviceArgs<ExtArgs>
+  }
+  export type SosNotificationAttemptIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    sos_alert?: boolean | SosAlertDefaultArgs<ExtArgs>
+    device?: boolean | SosNotificationAttempt$deviceArgs<ExtArgs>
+  }
+
+  export type $SosNotificationAttemptPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SosNotificationAttempt"
+    objects: {
+      sos_alert: Prisma.$SosAlertPayload<ExtArgs>
+      device: Prisma.$FcmDeviceRegistrationPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      sos_alert_id: string
+      device_id: string | null
+      recipient_name: string
+      recipient_phone: string | null
+      channel: string
+      status: string
+      fcm_message_id: string | null
+      error_code: string | null
+      error_message: string | null
+      attempt_count: number
+      acknowledged_at: Date | null
+      dispatched_at: Date | null
+      created_at: Date
+      updated_at: Date
+    }, ExtArgs["result"]["sosNotificationAttempt"]>
+    composites: {}
+  }
+
+  type SosNotificationAttemptGetPayload<S extends boolean | null | undefined | SosNotificationAttemptDefaultArgs> = $Result.GetResult<Prisma.$SosNotificationAttemptPayload, S>
+
+  type SosNotificationAttemptCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SosNotificationAttemptFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SosNotificationAttemptCountAggregateInputType | true
+    }
+
+  export interface SosNotificationAttemptDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SosNotificationAttempt'], meta: { name: 'SosNotificationAttempt' } }
+    /**
+     * Find zero or one SosNotificationAttempt that matches the filter.
+     * @param {SosNotificationAttemptFindUniqueArgs} args - Arguments to find a SosNotificationAttempt
+     * @example
+     * // Get one SosNotificationAttempt
+     * const sosNotificationAttempt = await prisma.sosNotificationAttempt.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SosNotificationAttemptFindUniqueArgs>(args: SelectSubset<T, SosNotificationAttemptFindUniqueArgs<ExtArgs>>): Prisma__SosNotificationAttemptClient<$Result.GetResult<Prisma.$SosNotificationAttemptPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SosNotificationAttempt that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SosNotificationAttemptFindUniqueOrThrowArgs} args - Arguments to find a SosNotificationAttempt
+     * @example
+     * // Get one SosNotificationAttempt
+     * const sosNotificationAttempt = await prisma.sosNotificationAttempt.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SosNotificationAttemptFindUniqueOrThrowArgs>(args: SelectSubset<T, SosNotificationAttemptFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SosNotificationAttemptClient<$Result.GetResult<Prisma.$SosNotificationAttemptPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SosNotificationAttempt that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SosNotificationAttemptFindFirstArgs} args - Arguments to find a SosNotificationAttempt
+     * @example
+     * // Get one SosNotificationAttempt
+     * const sosNotificationAttempt = await prisma.sosNotificationAttempt.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SosNotificationAttemptFindFirstArgs>(args?: SelectSubset<T, SosNotificationAttemptFindFirstArgs<ExtArgs>>): Prisma__SosNotificationAttemptClient<$Result.GetResult<Prisma.$SosNotificationAttemptPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SosNotificationAttempt that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SosNotificationAttemptFindFirstOrThrowArgs} args - Arguments to find a SosNotificationAttempt
+     * @example
+     * // Get one SosNotificationAttempt
+     * const sosNotificationAttempt = await prisma.sosNotificationAttempt.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SosNotificationAttemptFindFirstOrThrowArgs>(args?: SelectSubset<T, SosNotificationAttemptFindFirstOrThrowArgs<ExtArgs>>): Prisma__SosNotificationAttemptClient<$Result.GetResult<Prisma.$SosNotificationAttemptPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SosNotificationAttempts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SosNotificationAttemptFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SosNotificationAttempts
+     * const sosNotificationAttempts = await prisma.sosNotificationAttempt.findMany()
+     * 
+     * // Get first 10 SosNotificationAttempts
+     * const sosNotificationAttempts = await prisma.sosNotificationAttempt.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const sosNotificationAttemptWithIdOnly = await prisma.sosNotificationAttempt.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SosNotificationAttemptFindManyArgs>(args?: SelectSubset<T, SosNotificationAttemptFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SosNotificationAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SosNotificationAttempt.
+     * @param {SosNotificationAttemptCreateArgs} args - Arguments to create a SosNotificationAttempt.
+     * @example
+     * // Create one SosNotificationAttempt
+     * const SosNotificationAttempt = await prisma.sosNotificationAttempt.create({
+     *   data: {
+     *     // ... data to create a SosNotificationAttempt
+     *   }
+     * })
+     * 
+     */
+    create<T extends SosNotificationAttemptCreateArgs>(args: SelectSubset<T, SosNotificationAttemptCreateArgs<ExtArgs>>): Prisma__SosNotificationAttemptClient<$Result.GetResult<Prisma.$SosNotificationAttemptPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SosNotificationAttempts.
+     * @param {SosNotificationAttemptCreateManyArgs} args - Arguments to create many SosNotificationAttempts.
+     * @example
+     * // Create many SosNotificationAttempts
+     * const sosNotificationAttempt = await prisma.sosNotificationAttempt.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SosNotificationAttemptCreateManyArgs>(args?: SelectSubset<T, SosNotificationAttemptCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SosNotificationAttempts and returns the data saved in the database.
+     * @param {SosNotificationAttemptCreateManyAndReturnArgs} args - Arguments to create many SosNotificationAttempts.
+     * @example
+     * // Create many SosNotificationAttempts
+     * const sosNotificationAttempt = await prisma.sosNotificationAttempt.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SosNotificationAttempts and only return the `id`
+     * const sosNotificationAttemptWithIdOnly = await prisma.sosNotificationAttempt.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SosNotificationAttemptCreateManyAndReturnArgs>(args?: SelectSubset<T, SosNotificationAttemptCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SosNotificationAttemptPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SosNotificationAttempt.
+     * @param {SosNotificationAttemptDeleteArgs} args - Arguments to delete one SosNotificationAttempt.
+     * @example
+     * // Delete one SosNotificationAttempt
+     * const SosNotificationAttempt = await prisma.sosNotificationAttempt.delete({
+     *   where: {
+     *     // ... filter to delete one SosNotificationAttempt
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SosNotificationAttemptDeleteArgs>(args: SelectSubset<T, SosNotificationAttemptDeleteArgs<ExtArgs>>): Prisma__SosNotificationAttemptClient<$Result.GetResult<Prisma.$SosNotificationAttemptPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SosNotificationAttempt.
+     * @param {SosNotificationAttemptUpdateArgs} args - Arguments to update one SosNotificationAttempt.
+     * @example
+     * // Update one SosNotificationAttempt
+     * const sosNotificationAttempt = await prisma.sosNotificationAttempt.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SosNotificationAttemptUpdateArgs>(args: SelectSubset<T, SosNotificationAttemptUpdateArgs<ExtArgs>>): Prisma__SosNotificationAttemptClient<$Result.GetResult<Prisma.$SosNotificationAttemptPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SosNotificationAttempts.
+     * @param {SosNotificationAttemptDeleteManyArgs} args - Arguments to filter SosNotificationAttempts to delete.
+     * @example
+     * // Delete a few SosNotificationAttempts
+     * const { count } = await prisma.sosNotificationAttempt.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SosNotificationAttemptDeleteManyArgs>(args?: SelectSubset<T, SosNotificationAttemptDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SosNotificationAttempts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SosNotificationAttemptUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SosNotificationAttempts
+     * const sosNotificationAttempt = await prisma.sosNotificationAttempt.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SosNotificationAttemptUpdateManyArgs>(args: SelectSubset<T, SosNotificationAttemptUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SosNotificationAttempts and returns the data updated in the database.
+     * @param {SosNotificationAttemptUpdateManyAndReturnArgs} args - Arguments to update many SosNotificationAttempts.
+     * @example
+     * // Update many SosNotificationAttempts
+     * const sosNotificationAttempt = await prisma.sosNotificationAttempt.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SosNotificationAttempts and only return the `id`
+     * const sosNotificationAttemptWithIdOnly = await prisma.sosNotificationAttempt.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SosNotificationAttemptUpdateManyAndReturnArgs>(args: SelectSubset<T, SosNotificationAttemptUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SosNotificationAttemptPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SosNotificationAttempt.
+     * @param {SosNotificationAttemptUpsertArgs} args - Arguments to update or create a SosNotificationAttempt.
+     * @example
+     * // Update or create a SosNotificationAttempt
+     * const sosNotificationAttempt = await prisma.sosNotificationAttempt.upsert({
+     *   create: {
+     *     // ... data to create a SosNotificationAttempt
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SosNotificationAttempt we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SosNotificationAttemptUpsertArgs>(args: SelectSubset<T, SosNotificationAttemptUpsertArgs<ExtArgs>>): Prisma__SosNotificationAttemptClient<$Result.GetResult<Prisma.$SosNotificationAttemptPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SosNotificationAttempts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SosNotificationAttemptCountArgs} args - Arguments to filter SosNotificationAttempts to count.
+     * @example
+     * // Count the number of SosNotificationAttempts
+     * const count = await prisma.sosNotificationAttempt.count({
+     *   where: {
+     *     // ... the filter for the SosNotificationAttempts we want to count
+     *   }
+     * })
+    **/
+    count<T extends SosNotificationAttemptCountArgs>(
+      args?: Subset<T, SosNotificationAttemptCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SosNotificationAttemptCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SosNotificationAttempt.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SosNotificationAttemptAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SosNotificationAttemptAggregateArgs>(args: Subset<T, SosNotificationAttemptAggregateArgs>): Prisma.PrismaPromise<GetSosNotificationAttemptAggregateType<T>>
+
+    /**
+     * Group by SosNotificationAttempt.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SosNotificationAttemptGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SosNotificationAttemptGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SosNotificationAttemptGroupByArgs['orderBy'] }
+        : { orderBy?: SosNotificationAttemptGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SosNotificationAttemptGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSosNotificationAttemptGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SosNotificationAttempt model
+   */
+  readonly fields: SosNotificationAttemptFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SosNotificationAttempt.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SosNotificationAttemptClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    sos_alert<T extends SosAlertDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SosAlertDefaultArgs<ExtArgs>>): Prisma__SosAlertClient<$Result.GetResult<Prisma.$SosAlertPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    device<T extends SosNotificationAttempt$deviceArgs<ExtArgs> = {}>(args?: Subset<T, SosNotificationAttempt$deviceArgs<ExtArgs>>): Prisma__FcmDeviceRegistrationClient<$Result.GetResult<Prisma.$FcmDeviceRegistrationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SosNotificationAttempt model
+   */
+  interface SosNotificationAttemptFieldRefs {
+    readonly id: FieldRef<"SosNotificationAttempt", 'String'>
+    readonly sos_alert_id: FieldRef<"SosNotificationAttempt", 'String'>
+    readonly device_id: FieldRef<"SosNotificationAttempt", 'String'>
+    readonly recipient_name: FieldRef<"SosNotificationAttempt", 'String'>
+    readonly recipient_phone: FieldRef<"SosNotificationAttempt", 'String'>
+    readonly channel: FieldRef<"SosNotificationAttempt", 'String'>
+    readonly status: FieldRef<"SosNotificationAttempt", 'String'>
+    readonly fcm_message_id: FieldRef<"SosNotificationAttempt", 'String'>
+    readonly error_code: FieldRef<"SosNotificationAttempt", 'String'>
+    readonly error_message: FieldRef<"SosNotificationAttempt", 'String'>
+    readonly attempt_count: FieldRef<"SosNotificationAttempt", 'Int'>
+    readonly acknowledged_at: FieldRef<"SosNotificationAttempt", 'DateTime'>
+    readonly dispatched_at: FieldRef<"SosNotificationAttempt", 'DateTime'>
+    readonly created_at: FieldRef<"SosNotificationAttempt", 'DateTime'>
+    readonly updated_at: FieldRef<"SosNotificationAttempt", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SosNotificationAttempt findUnique
+   */
+  export type SosNotificationAttemptFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosNotificationAttempt
+     */
+    select?: SosNotificationAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosNotificationAttempt
+     */
+    omit?: SosNotificationAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosNotificationAttemptInclude<ExtArgs> | null
+    /**
+     * Filter, which SosNotificationAttempt to fetch.
+     */
+    where: SosNotificationAttemptWhereUniqueInput
+  }
+
+  /**
+   * SosNotificationAttempt findUniqueOrThrow
+   */
+  export type SosNotificationAttemptFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosNotificationAttempt
+     */
+    select?: SosNotificationAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosNotificationAttempt
+     */
+    omit?: SosNotificationAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosNotificationAttemptInclude<ExtArgs> | null
+    /**
+     * Filter, which SosNotificationAttempt to fetch.
+     */
+    where: SosNotificationAttemptWhereUniqueInput
+  }
+
+  /**
+   * SosNotificationAttempt findFirst
+   */
+  export type SosNotificationAttemptFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosNotificationAttempt
+     */
+    select?: SosNotificationAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosNotificationAttempt
+     */
+    omit?: SosNotificationAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosNotificationAttemptInclude<ExtArgs> | null
+    /**
+     * Filter, which SosNotificationAttempt to fetch.
+     */
+    where?: SosNotificationAttemptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SosNotificationAttempts to fetch.
+     */
+    orderBy?: SosNotificationAttemptOrderByWithRelationInput | SosNotificationAttemptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SosNotificationAttempts.
+     */
+    cursor?: SosNotificationAttemptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SosNotificationAttempts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SosNotificationAttempts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SosNotificationAttempts.
+     */
+    distinct?: SosNotificationAttemptScalarFieldEnum | SosNotificationAttemptScalarFieldEnum[]
+  }
+
+  /**
+   * SosNotificationAttempt findFirstOrThrow
+   */
+  export type SosNotificationAttemptFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosNotificationAttempt
+     */
+    select?: SosNotificationAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosNotificationAttempt
+     */
+    omit?: SosNotificationAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosNotificationAttemptInclude<ExtArgs> | null
+    /**
+     * Filter, which SosNotificationAttempt to fetch.
+     */
+    where?: SosNotificationAttemptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SosNotificationAttempts to fetch.
+     */
+    orderBy?: SosNotificationAttemptOrderByWithRelationInput | SosNotificationAttemptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SosNotificationAttempts.
+     */
+    cursor?: SosNotificationAttemptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SosNotificationAttempts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SosNotificationAttempts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SosNotificationAttempts.
+     */
+    distinct?: SosNotificationAttemptScalarFieldEnum | SosNotificationAttemptScalarFieldEnum[]
+  }
+
+  /**
+   * SosNotificationAttempt findMany
+   */
+  export type SosNotificationAttemptFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosNotificationAttempt
+     */
+    select?: SosNotificationAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosNotificationAttempt
+     */
+    omit?: SosNotificationAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosNotificationAttemptInclude<ExtArgs> | null
+    /**
+     * Filter, which SosNotificationAttempts to fetch.
+     */
+    where?: SosNotificationAttemptWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SosNotificationAttempts to fetch.
+     */
+    orderBy?: SosNotificationAttemptOrderByWithRelationInput | SosNotificationAttemptOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SosNotificationAttempts.
+     */
+    cursor?: SosNotificationAttemptWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SosNotificationAttempts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SosNotificationAttempts.
+     */
+    skip?: number
+    distinct?: SosNotificationAttemptScalarFieldEnum | SosNotificationAttemptScalarFieldEnum[]
+  }
+
+  /**
+   * SosNotificationAttempt create
+   */
+  export type SosNotificationAttemptCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosNotificationAttempt
+     */
+    select?: SosNotificationAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosNotificationAttempt
+     */
+    omit?: SosNotificationAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosNotificationAttemptInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SosNotificationAttempt.
+     */
+    data: XOR<SosNotificationAttemptCreateInput, SosNotificationAttemptUncheckedCreateInput>
+  }
+
+  /**
+   * SosNotificationAttempt createMany
+   */
+  export type SosNotificationAttemptCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SosNotificationAttempts.
+     */
+    data: SosNotificationAttemptCreateManyInput | SosNotificationAttemptCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SosNotificationAttempt createManyAndReturn
+   */
+  export type SosNotificationAttemptCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosNotificationAttempt
+     */
+    select?: SosNotificationAttemptSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosNotificationAttempt
+     */
+    omit?: SosNotificationAttemptOmit<ExtArgs> | null
+    /**
+     * The data used to create many SosNotificationAttempts.
+     */
+    data: SosNotificationAttemptCreateManyInput | SosNotificationAttemptCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosNotificationAttemptIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SosNotificationAttempt update
+   */
+  export type SosNotificationAttemptUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosNotificationAttempt
+     */
+    select?: SosNotificationAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosNotificationAttempt
+     */
+    omit?: SosNotificationAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosNotificationAttemptInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SosNotificationAttempt.
+     */
+    data: XOR<SosNotificationAttemptUpdateInput, SosNotificationAttemptUncheckedUpdateInput>
+    /**
+     * Choose, which SosNotificationAttempt to update.
+     */
+    where: SosNotificationAttemptWhereUniqueInput
+  }
+
+  /**
+   * SosNotificationAttempt updateMany
+   */
+  export type SosNotificationAttemptUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SosNotificationAttempts.
+     */
+    data: XOR<SosNotificationAttemptUpdateManyMutationInput, SosNotificationAttemptUncheckedUpdateManyInput>
+    /**
+     * Filter which SosNotificationAttempts to update
+     */
+    where?: SosNotificationAttemptWhereInput
+    /**
+     * Limit how many SosNotificationAttempts to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SosNotificationAttempt updateManyAndReturn
+   */
+  export type SosNotificationAttemptUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosNotificationAttempt
+     */
+    select?: SosNotificationAttemptSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosNotificationAttempt
+     */
+    omit?: SosNotificationAttemptOmit<ExtArgs> | null
+    /**
+     * The data used to update SosNotificationAttempts.
+     */
+    data: XOR<SosNotificationAttemptUpdateManyMutationInput, SosNotificationAttemptUncheckedUpdateManyInput>
+    /**
+     * Filter which SosNotificationAttempts to update
+     */
+    where?: SosNotificationAttemptWhereInput
+    /**
+     * Limit how many SosNotificationAttempts to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosNotificationAttemptIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SosNotificationAttempt upsert
+   */
+  export type SosNotificationAttemptUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosNotificationAttempt
+     */
+    select?: SosNotificationAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosNotificationAttempt
+     */
+    omit?: SosNotificationAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosNotificationAttemptInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SosNotificationAttempt to update in case it exists.
+     */
+    where: SosNotificationAttemptWhereUniqueInput
+    /**
+     * In case the SosNotificationAttempt found by the `where` argument doesn't exist, create a new SosNotificationAttempt with this data.
+     */
+    create: XOR<SosNotificationAttemptCreateInput, SosNotificationAttemptUncheckedCreateInput>
+    /**
+     * In case the SosNotificationAttempt was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SosNotificationAttemptUpdateInput, SosNotificationAttemptUncheckedUpdateInput>
+  }
+
+  /**
+   * SosNotificationAttempt delete
+   */
+  export type SosNotificationAttemptDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosNotificationAttempt
+     */
+    select?: SosNotificationAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosNotificationAttempt
+     */
+    omit?: SosNotificationAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosNotificationAttemptInclude<ExtArgs> | null
+    /**
+     * Filter which SosNotificationAttempt to delete.
+     */
+    where: SosNotificationAttemptWhereUniqueInput
+  }
+
+  /**
+   * SosNotificationAttempt deleteMany
+   */
+  export type SosNotificationAttemptDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SosNotificationAttempts to delete
+     */
+    where?: SosNotificationAttemptWhereInput
+    /**
+     * Limit how many SosNotificationAttempts to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SosNotificationAttempt.device
+   */
+  export type SosNotificationAttempt$deviceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FcmDeviceRegistration
+     */
+    select?: FcmDeviceRegistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FcmDeviceRegistration
+     */
+    omit?: FcmDeviceRegistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FcmDeviceRegistrationInclude<ExtArgs> | null
+    where?: FcmDeviceRegistrationWhereInput
+  }
+
+  /**
+   * SosNotificationAttempt without action
+   */
+  export type SosNotificationAttemptDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosNotificationAttempt
+     */
+    select?: SosNotificationAttemptSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosNotificationAttempt
+     */
+    omit?: SosNotificationAttemptOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosNotificationAttemptInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SosAuditLog
+   */
+
+  export type AggregateSosAuditLog = {
+    _count: SosAuditLogCountAggregateOutputType | null
+    _min: SosAuditLogMinAggregateOutputType | null
+    _max: SosAuditLogMaxAggregateOutputType | null
+  }
+
+  export type SosAuditLogMinAggregateOutputType = {
+    id: string | null
+    sos_alert_id: string | null
+    actor_user_id: string | null
+    action: string | null
+    created_at: Date | null
+  }
+
+  export type SosAuditLogMaxAggregateOutputType = {
+    id: string | null
+    sos_alert_id: string | null
+    actor_user_id: string | null
+    action: string | null
+    created_at: Date | null
+  }
+
+  export type SosAuditLogCountAggregateOutputType = {
+    id: number
+    sos_alert_id: number
+    actor_user_id: number
+    action: number
+    details_json: number
+    created_at: number
+    _all: number
+  }
+
+
+  export type SosAuditLogMinAggregateInputType = {
+    id?: true
+    sos_alert_id?: true
+    actor_user_id?: true
+    action?: true
+    created_at?: true
+  }
+
+  export type SosAuditLogMaxAggregateInputType = {
+    id?: true
+    sos_alert_id?: true
+    actor_user_id?: true
+    action?: true
+    created_at?: true
+  }
+
+  export type SosAuditLogCountAggregateInputType = {
+    id?: true
+    sos_alert_id?: true
+    actor_user_id?: true
+    action?: true
+    details_json?: true
+    created_at?: true
+    _all?: true
+  }
+
+  export type SosAuditLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SosAuditLog to aggregate.
+     */
+    where?: SosAuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SosAuditLogs to fetch.
+     */
+    orderBy?: SosAuditLogOrderByWithRelationInput | SosAuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SosAuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SosAuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SosAuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SosAuditLogs
+    **/
+    _count?: true | SosAuditLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SosAuditLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SosAuditLogMaxAggregateInputType
+  }
+
+  export type GetSosAuditLogAggregateType<T extends SosAuditLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateSosAuditLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSosAuditLog[P]>
+      : GetScalarType<T[P], AggregateSosAuditLog[P]>
+  }
+
+
+
+
+  export type SosAuditLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SosAuditLogWhereInput
+    orderBy?: SosAuditLogOrderByWithAggregationInput | SosAuditLogOrderByWithAggregationInput[]
+    by: SosAuditLogScalarFieldEnum[] | SosAuditLogScalarFieldEnum
+    having?: SosAuditLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SosAuditLogCountAggregateInputType | true
+    _min?: SosAuditLogMinAggregateInputType
+    _max?: SosAuditLogMaxAggregateInputType
+  }
+
+  export type SosAuditLogGroupByOutputType = {
+    id: string
+    sos_alert_id: string
+    actor_user_id: string | null
+    action: string
+    details_json: JsonValue | null
+    created_at: Date
+    _count: SosAuditLogCountAggregateOutputType | null
+    _min: SosAuditLogMinAggregateOutputType | null
+    _max: SosAuditLogMaxAggregateOutputType | null
+  }
+
+  type GetSosAuditLogGroupByPayload<T extends SosAuditLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SosAuditLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SosAuditLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SosAuditLogGroupByOutputType[P]>
+            : GetScalarType<T[P], SosAuditLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SosAuditLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    sos_alert_id?: boolean
+    actor_user_id?: boolean
+    action?: boolean
+    details_json?: boolean
+    created_at?: boolean
+    sos_alert?: boolean | SosAlertDefaultArgs<ExtArgs>
+    actor_user?: boolean | SosAuditLog$actor_userArgs<ExtArgs>
+  }, ExtArgs["result"]["sosAuditLog"]>
+
+  export type SosAuditLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    sos_alert_id?: boolean
+    actor_user_id?: boolean
+    action?: boolean
+    details_json?: boolean
+    created_at?: boolean
+    sos_alert?: boolean | SosAlertDefaultArgs<ExtArgs>
+    actor_user?: boolean | SosAuditLog$actor_userArgs<ExtArgs>
+  }, ExtArgs["result"]["sosAuditLog"]>
+
+  export type SosAuditLogSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    sos_alert_id?: boolean
+    actor_user_id?: boolean
+    action?: boolean
+    details_json?: boolean
+    created_at?: boolean
+    sos_alert?: boolean | SosAlertDefaultArgs<ExtArgs>
+    actor_user?: boolean | SosAuditLog$actor_userArgs<ExtArgs>
+  }, ExtArgs["result"]["sosAuditLog"]>
+
+  export type SosAuditLogSelectScalar = {
+    id?: boolean
+    sos_alert_id?: boolean
+    actor_user_id?: boolean
+    action?: boolean
+    details_json?: boolean
+    created_at?: boolean
+  }
+
+  export type SosAuditLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "sos_alert_id" | "actor_user_id" | "action" | "details_json" | "created_at", ExtArgs["result"]["sosAuditLog"]>
+  export type SosAuditLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    sos_alert?: boolean | SosAlertDefaultArgs<ExtArgs>
+    actor_user?: boolean | SosAuditLog$actor_userArgs<ExtArgs>
+  }
+  export type SosAuditLogIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    sos_alert?: boolean | SosAlertDefaultArgs<ExtArgs>
+    actor_user?: boolean | SosAuditLog$actor_userArgs<ExtArgs>
+  }
+  export type SosAuditLogIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    sos_alert?: boolean | SosAlertDefaultArgs<ExtArgs>
+    actor_user?: boolean | SosAuditLog$actor_userArgs<ExtArgs>
+  }
+
+  export type $SosAuditLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SosAuditLog"
+    objects: {
+      sos_alert: Prisma.$SosAlertPayload<ExtArgs>
+      actor_user: Prisma.$UserPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      sos_alert_id: string
+      actor_user_id: string | null
+      action: string
+      details_json: Prisma.JsonValue | null
+      created_at: Date
+    }, ExtArgs["result"]["sosAuditLog"]>
+    composites: {}
+  }
+
+  type SosAuditLogGetPayload<S extends boolean | null | undefined | SosAuditLogDefaultArgs> = $Result.GetResult<Prisma.$SosAuditLogPayload, S>
+
+  type SosAuditLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SosAuditLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SosAuditLogCountAggregateInputType | true
+    }
+
+  export interface SosAuditLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SosAuditLog'], meta: { name: 'SosAuditLog' } }
+    /**
+     * Find zero or one SosAuditLog that matches the filter.
+     * @param {SosAuditLogFindUniqueArgs} args - Arguments to find a SosAuditLog
+     * @example
+     * // Get one SosAuditLog
+     * const sosAuditLog = await prisma.sosAuditLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SosAuditLogFindUniqueArgs>(args: SelectSubset<T, SosAuditLogFindUniqueArgs<ExtArgs>>): Prisma__SosAuditLogClient<$Result.GetResult<Prisma.$SosAuditLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SosAuditLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SosAuditLogFindUniqueOrThrowArgs} args - Arguments to find a SosAuditLog
+     * @example
+     * // Get one SosAuditLog
+     * const sosAuditLog = await prisma.sosAuditLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SosAuditLogFindUniqueOrThrowArgs>(args: SelectSubset<T, SosAuditLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SosAuditLogClient<$Result.GetResult<Prisma.$SosAuditLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SosAuditLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SosAuditLogFindFirstArgs} args - Arguments to find a SosAuditLog
+     * @example
+     * // Get one SosAuditLog
+     * const sosAuditLog = await prisma.sosAuditLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SosAuditLogFindFirstArgs>(args?: SelectSubset<T, SosAuditLogFindFirstArgs<ExtArgs>>): Prisma__SosAuditLogClient<$Result.GetResult<Prisma.$SosAuditLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SosAuditLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SosAuditLogFindFirstOrThrowArgs} args - Arguments to find a SosAuditLog
+     * @example
+     * // Get one SosAuditLog
+     * const sosAuditLog = await prisma.sosAuditLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SosAuditLogFindFirstOrThrowArgs>(args?: SelectSubset<T, SosAuditLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__SosAuditLogClient<$Result.GetResult<Prisma.$SosAuditLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SosAuditLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SosAuditLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SosAuditLogs
+     * const sosAuditLogs = await prisma.sosAuditLog.findMany()
+     * 
+     * // Get first 10 SosAuditLogs
+     * const sosAuditLogs = await prisma.sosAuditLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const sosAuditLogWithIdOnly = await prisma.sosAuditLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SosAuditLogFindManyArgs>(args?: SelectSubset<T, SosAuditLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SosAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SosAuditLog.
+     * @param {SosAuditLogCreateArgs} args - Arguments to create a SosAuditLog.
+     * @example
+     * // Create one SosAuditLog
+     * const SosAuditLog = await prisma.sosAuditLog.create({
+     *   data: {
+     *     // ... data to create a SosAuditLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends SosAuditLogCreateArgs>(args: SelectSubset<T, SosAuditLogCreateArgs<ExtArgs>>): Prisma__SosAuditLogClient<$Result.GetResult<Prisma.$SosAuditLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SosAuditLogs.
+     * @param {SosAuditLogCreateManyArgs} args - Arguments to create many SosAuditLogs.
+     * @example
+     * // Create many SosAuditLogs
+     * const sosAuditLog = await prisma.sosAuditLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SosAuditLogCreateManyArgs>(args?: SelectSubset<T, SosAuditLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SosAuditLogs and returns the data saved in the database.
+     * @param {SosAuditLogCreateManyAndReturnArgs} args - Arguments to create many SosAuditLogs.
+     * @example
+     * // Create many SosAuditLogs
+     * const sosAuditLog = await prisma.sosAuditLog.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SosAuditLogs and only return the `id`
+     * const sosAuditLogWithIdOnly = await prisma.sosAuditLog.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SosAuditLogCreateManyAndReturnArgs>(args?: SelectSubset<T, SosAuditLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SosAuditLogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SosAuditLog.
+     * @param {SosAuditLogDeleteArgs} args - Arguments to delete one SosAuditLog.
+     * @example
+     * // Delete one SosAuditLog
+     * const SosAuditLog = await prisma.sosAuditLog.delete({
+     *   where: {
+     *     // ... filter to delete one SosAuditLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SosAuditLogDeleteArgs>(args: SelectSubset<T, SosAuditLogDeleteArgs<ExtArgs>>): Prisma__SosAuditLogClient<$Result.GetResult<Prisma.$SosAuditLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SosAuditLog.
+     * @param {SosAuditLogUpdateArgs} args - Arguments to update one SosAuditLog.
+     * @example
+     * // Update one SosAuditLog
+     * const sosAuditLog = await prisma.sosAuditLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SosAuditLogUpdateArgs>(args: SelectSubset<T, SosAuditLogUpdateArgs<ExtArgs>>): Prisma__SosAuditLogClient<$Result.GetResult<Prisma.$SosAuditLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SosAuditLogs.
+     * @param {SosAuditLogDeleteManyArgs} args - Arguments to filter SosAuditLogs to delete.
+     * @example
+     * // Delete a few SosAuditLogs
+     * const { count } = await prisma.sosAuditLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SosAuditLogDeleteManyArgs>(args?: SelectSubset<T, SosAuditLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SosAuditLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SosAuditLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SosAuditLogs
+     * const sosAuditLog = await prisma.sosAuditLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SosAuditLogUpdateManyArgs>(args: SelectSubset<T, SosAuditLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SosAuditLogs and returns the data updated in the database.
+     * @param {SosAuditLogUpdateManyAndReturnArgs} args - Arguments to update many SosAuditLogs.
+     * @example
+     * // Update many SosAuditLogs
+     * const sosAuditLog = await prisma.sosAuditLog.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SosAuditLogs and only return the `id`
+     * const sosAuditLogWithIdOnly = await prisma.sosAuditLog.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SosAuditLogUpdateManyAndReturnArgs>(args: SelectSubset<T, SosAuditLogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SosAuditLogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SosAuditLog.
+     * @param {SosAuditLogUpsertArgs} args - Arguments to update or create a SosAuditLog.
+     * @example
+     * // Update or create a SosAuditLog
+     * const sosAuditLog = await prisma.sosAuditLog.upsert({
+     *   create: {
+     *     // ... data to create a SosAuditLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SosAuditLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SosAuditLogUpsertArgs>(args: SelectSubset<T, SosAuditLogUpsertArgs<ExtArgs>>): Prisma__SosAuditLogClient<$Result.GetResult<Prisma.$SosAuditLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SosAuditLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SosAuditLogCountArgs} args - Arguments to filter SosAuditLogs to count.
+     * @example
+     * // Count the number of SosAuditLogs
+     * const count = await prisma.sosAuditLog.count({
+     *   where: {
+     *     // ... the filter for the SosAuditLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends SosAuditLogCountArgs>(
+      args?: Subset<T, SosAuditLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SosAuditLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SosAuditLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SosAuditLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SosAuditLogAggregateArgs>(args: Subset<T, SosAuditLogAggregateArgs>): Prisma.PrismaPromise<GetSosAuditLogAggregateType<T>>
+
+    /**
+     * Group by SosAuditLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SosAuditLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SosAuditLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SosAuditLogGroupByArgs['orderBy'] }
+        : { orderBy?: SosAuditLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SosAuditLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSosAuditLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SosAuditLog model
+   */
+  readonly fields: SosAuditLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SosAuditLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SosAuditLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    sos_alert<T extends SosAlertDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SosAlertDefaultArgs<ExtArgs>>): Prisma__SosAlertClient<$Result.GetResult<Prisma.$SosAlertPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    actor_user<T extends SosAuditLog$actor_userArgs<ExtArgs> = {}>(args?: Subset<T, SosAuditLog$actor_userArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SosAuditLog model
+   */
+  interface SosAuditLogFieldRefs {
+    readonly id: FieldRef<"SosAuditLog", 'String'>
+    readonly sos_alert_id: FieldRef<"SosAuditLog", 'String'>
+    readonly actor_user_id: FieldRef<"SosAuditLog", 'String'>
+    readonly action: FieldRef<"SosAuditLog", 'String'>
+    readonly details_json: FieldRef<"SosAuditLog", 'Json'>
+    readonly created_at: FieldRef<"SosAuditLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SosAuditLog findUnique
+   */
+  export type SosAuditLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosAuditLog
+     */
+    select?: SosAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosAuditLog
+     */
+    omit?: SosAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which SosAuditLog to fetch.
+     */
+    where: SosAuditLogWhereUniqueInput
+  }
+
+  /**
+   * SosAuditLog findUniqueOrThrow
+   */
+  export type SosAuditLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosAuditLog
+     */
+    select?: SosAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosAuditLog
+     */
+    omit?: SosAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which SosAuditLog to fetch.
+     */
+    where: SosAuditLogWhereUniqueInput
+  }
+
+  /**
+   * SosAuditLog findFirst
+   */
+  export type SosAuditLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosAuditLog
+     */
+    select?: SosAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosAuditLog
+     */
+    omit?: SosAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which SosAuditLog to fetch.
+     */
+    where?: SosAuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SosAuditLogs to fetch.
+     */
+    orderBy?: SosAuditLogOrderByWithRelationInput | SosAuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SosAuditLogs.
+     */
+    cursor?: SosAuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SosAuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SosAuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SosAuditLogs.
+     */
+    distinct?: SosAuditLogScalarFieldEnum | SosAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * SosAuditLog findFirstOrThrow
+   */
+  export type SosAuditLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosAuditLog
+     */
+    select?: SosAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosAuditLog
+     */
+    omit?: SosAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which SosAuditLog to fetch.
+     */
+    where?: SosAuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SosAuditLogs to fetch.
+     */
+    orderBy?: SosAuditLogOrderByWithRelationInput | SosAuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SosAuditLogs.
+     */
+    cursor?: SosAuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SosAuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SosAuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SosAuditLogs.
+     */
+    distinct?: SosAuditLogScalarFieldEnum | SosAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * SosAuditLog findMany
+   */
+  export type SosAuditLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosAuditLog
+     */
+    select?: SosAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosAuditLog
+     */
+    omit?: SosAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which SosAuditLogs to fetch.
+     */
+    where?: SosAuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SosAuditLogs to fetch.
+     */
+    orderBy?: SosAuditLogOrderByWithRelationInput | SosAuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SosAuditLogs.
+     */
+    cursor?: SosAuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SosAuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SosAuditLogs.
+     */
+    skip?: number
+    distinct?: SosAuditLogScalarFieldEnum | SosAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * SosAuditLog create
+   */
+  export type SosAuditLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosAuditLog
+     */
+    select?: SosAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosAuditLog
+     */
+    omit?: SosAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosAuditLogInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SosAuditLog.
+     */
+    data: XOR<SosAuditLogCreateInput, SosAuditLogUncheckedCreateInput>
+  }
+
+  /**
+   * SosAuditLog createMany
+   */
+  export type SosAuditLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SosAuditLogs.
+     */
+    data: SosAuditLogCreateManyInput | SosAuditLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SosAuditLog createManyAndReturn
+   */
+  export type SosAuditLogCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosAuditLog
+     */
+    select?: SosAuditLogSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosAuditLog
+     */
+    omit?: SosAuditLogOmit<ExtArgs> | null
+    /**
+     * The data used to create many SosAuditLogs.
+     */
+    data: SosAuditLogCreateManyInput | SosAuditLogCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosAuditLogIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SosAuditLog update
+   */
+  export type SosAuditLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosAuditLog
+     */
+    select?: SosAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosAuditLog
+     */
+    omit?: SosAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosAuditLogInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SosAuditLog.
+     */
+    data: XOR<SosAuditLogUpdateInput, SosAuditLogUncheckedUpdateInput>
+    /**
+     * Choose, which SosAuditLog to update.
+     */
+    where: SosAuditLogWhereUniqueInput
+  }
+
+  /**
+   * SosAuditLog updateMany
+   */
+  export type SosAuditLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SosAuditLogs.
+     */
+    data: XOR<SosAuditLogUpdateManyMutationInput, SosAuditLogUncheckedUpdateManyInput>
+    /**
+     * Filter which SosAuditLogs to update
+     */
+    where?: SosAuditLogWhereInput
+    /**
+     * Limit how many SosAuditLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SosAuditLog updateManyAndReturn
+   */
+  export type SosAuditLogUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosAuditLog
+     */
+    select?: SosAuditLogSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosAuditLog
+     */
+    omit?: SosAuditLogOmit<ExtArgs> | null
+    /**
+     * The data used to update SosAuditLogs.
+     */
+    data: XOR<SosAuditLogUpdateManyMutationInput, SosAuditLogUncheckedUpdateManyInput>
+    /**
+     * Filter which SosAuditLogs to update
+     */
+    where?: SosAuditLogWhereInput
+    /**
+     * Limit how many SosAuditLogs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosAuditLogIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SosAuditLog upsert
+   */
+  export type SosAuditLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosAuditLog
+     */
+    select?: SosAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosAuditLog
+     */
+    omit?: SosAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosAuditLogInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SosAuditLog to update in case it exists.
+     */
+    where: SosAuditLogWhereUniqueInput
+    /**
+     * In case the SosAuditLog found by the `where` argument doesn't exist, create a new SosAuditLog with this data.
+     */
+    create: XOR<SosAuditLogCreateInput, SosAuditLogUncheckedCreateInput>
+    /**
+     * In case the SosAuditLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SosAuditLogUpdateInput, SosAuditLogUncheckedUpdateInput>
+  }
+
+  /**
+   * SosAuditLog delete
+   */
+  export type SosAuditLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosAuditLog
+     */
+    select?: SosAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosAuditLog
+     */
+    omit?: SosAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosAuditLogInclude<ExtArgs> | null
+    /**
+     * Filter which SosAuditLog to delete.
+     */
+    where: SosAuditLogWhereUniqueInput
+  }
+
+  /**
+   * SosAuditLog deleteMany
+   */
+  export type SosAuditLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SosAuditLogs to delete
+     */
+    where?: SosAuditLogWhereInput
+    /**
+     * Limit how many SosAuditLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SosAuditLog.actor_user
+   */
+  export type SosAuditLog$actor_userArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * SosAuditLog without action
+   */
+  export type SosAuditLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SosAuditLog
+     */
+    select?: SosAuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SosAuditLog
+     */
+    omit?: SosAuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SosAuditLogInclude<ExtArgs> | null
   }
 
 
@@ -61279,7 +65294,9 @@ export namespace Prisma {
     latitude: 'latitude',
     longitude: 'longitude',
     location_address: 'location_address',
+    idempotency_key: 'idempotency_key',
     sms_dispatched_count: 'sms_dispatched_count',
+    fcm_accepted_count: 'fcm_accepted_count',
     contacts_notified: 'contacts_notified',
     delivery_status: 'delivery_status',
     response_status: 'response_status',
@@ -61297,6 +65314,56 @@ export namespace Prisma {
   };
 
   export type SosAlertScalarFieldEnum = (typeof SosAlertScalarFieldEnum)[keyof typeof SosAlertScalarFieldEnum]
+
+
+  export const FcmDeviceRegistrationScalarFieldEnum: {
+    id: 'id',
+    user_id: 'user_id',
+    contact_id: 'contact_id',
+    contact_phone: 'contact_phone',
+    device_label: 'device_label',
+    platform: 'platform',
+    fcm_token: 'fcm_token',
+    is_active: 'is_active',
+    last_seen_at: 'last_seen_at',
+    created_at: 'created_at',
+    updated_at: 'updated_at'
+  };
+
+  export type FcmDeviceRegistrationScalarFieldEnum = (typeof FcmDeviceRegistrationScalarFieldEnum)[keyof typeof FcmDeviceRegistrationScalarFieldEnum]
+
+
+  export const SosNotificationAttemptScalarFieldEnum: {
+    id: 'id',
+    sos_alert_id: 'sos_alert_id',
+    device_id: 'device_id',
+    recipient_name: 'recipient_name',
+    recipient_phone: 'recipient_phone',
+    channel: 'channel',
+    status: 'status',
+    fcm_message_id: 'fcm_message_id',
+    error_code: 'error_code',
+    error_message: 'error_message',
+    attempt_count: 'attempt_count',
+    acknowledged_at: 'acknowledged_at',
+    dispatched_at: 'dispatched_at',
+    created_at: 'created_at',
+    updated_at: 'updated_at'
+  };
+
+  export type SosNotificationAttemptScalarFieldEnum = (typeof SosNotificationAttemptScalarFieldEnum)[keyof typeof SosNotificationAttemptScalarFieldEnum]
+
+
+  export const SosAuditLogScalarFieldEnum: {
+    id: 'id',
+    sos_alert_id: 'sos_alert_id',
+    actor_user_id: 'actor_user_id',
+    action: 'action',
+    details_json: 'details_json',
+    created_at: 'created_at'
+  };
+
+  export type SosAuditLogScalarFieldEnum = (typeof SosAuditLogScalarFieldEnum)[keyof typeof SosAuditLogScalarFieldEnum]
 
 
   export const SafetyFacilityScalarFieldEnum: {
@@ -61892,6 +65959,8 @@ export namespace Prisma {
     preferences?: XOR<UserPreferenceNullableScalarRelationFilter, UserPreferenceWhereInput> | null
     ride_verifications?: RideVerificationListRelationFilter
     sos_alerts?: SosAlertListRelationFilter
+    fcm_devices?: FcmDeviceRegistrationListRelationFilter
+    sos_audit_logs?: SosAuditLogListRelationFilter
     ml_predictions?: MLPredictionLogListRelationFilter
     admin_audit_logs?: AdminAuditLogListRelationFilter
     community_reports?: CommunityReportListRelationFilter
@@ -61973,6 +66042,8 @@ export namespace Prisma {
     preferences?: UserPreferenceOrderByWithRelationInput
     ride_verifications?: RideVerificationOrderByRelationAggregateInput
     sos_alerts?: SosAlertOrderByRelationAggregateInput
+    fcm_devices?: FcmDeviceRegistrationOrderByRelationAggregateInput
+    sos_audit_logs?: SosAuditLogOrderByRelationAggregateInput
     ml_predictions?: MLPredictionLogOrderByRelationAggregateInput
     admin_audit_logs?: AdminAuditLogOrderByRelationAggregateInput
     community_reports?: CommunityReportOrderByRelationAggregateInput
@@ -62057,6 +66128,8 @@ export namespace Prisma {
     preferences?: XOR<UserPreferenceNullableScalarRelationFilter, UserPreferenceWhereInput> | null
     ride_verifications?: RideVerificationListRelationFilter
     sos_alerts?: SosAlertListRelationFilter
+    fcm_devices?: FcmDeviceRegistrationListRelationFilter
+    sos_audit_logs?: SosAuditLogListRelationFilter
     ml_predictions?: MLPredictionLogListRelationFilter
     admin_audit_logs?: AdminAuditLogListRelationFilter
     community_reports?: CommunityReportListRelationFilter
@@ -65112,7 +69185,9 @@ export namespace Prisma {
     latitude?: FloatNullableFilter<"SosAlert"> | number | null
     longitude?: FloatNullableFilter<"SosAlert"> | number | null
     location_address?: StringNullableFilter<"SosAlert"> | string | null
+    idempotency_key?: StringNullableFilter<"SosAlert"> | string | null
     sms_dispatched_count?: IntFilter<"SosAlert"> | number
+    fcm_accepted_count?: IntFilter<"SosAlert"> | number
     contacts_notified?: JsonNullableFilter<"SosAlert">
     delivery_status?: StringFilter<"SosAlert"> | string
     response_status?: StringFilter<"SosAlert"> | string
@@ -65128,6 +69203,8 @@ export namespace Prisma {
     created_at?: DateTimeFilter<"SosAlert"> | Date | string
     updated_at?: DateTimeFilter<"SosAlert"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    notification_attempts?: SosNotificationAttemptListRelationFilter
+    audit_logs?: SosAuditLogListRelationFilter
   }
 
   export type SosAlertOrderByWithRelationInput = {
@@ -65138,7 +69215,9 @@ export namespace Prisma {
     latitude?: SortOrderInput | SortOrder
     longitude?: SortOrderInput | SortOrder
     location_address?: SortOrderInput | SortOrder
+    idempotency_key?: SortOrderInput | SortOrder
     sms_dispatched_count?: SortOrder
+    fcm_accepted_count?: SortOrder
     contacts_notified?: SortOrderInput | SortOrder
     delivery_status?: SortOrder
     response_status?: SortOrder
@@ -65154,10 +69233,13 @@ export namespace Prisma {
     created_at?: SortOrder
     updated_at?: SortOrder
     user?: UserOrderByWithRelationInput
+    notification_attempts?: SosNotificationAttemptOrderByRelationAggregateInput
+    audit_logs?: SosAuditLogOrderByRelationAggregateInput
   }
 
   export type SosAlertWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    idempotency_key?: string
     AND?: SosAlertWhereInput | SosAlertWhereInput[]
     OR?: SosAlertWhereInput[]
     NOT?: SosAlertWhereInput | SosAlertWhereInput[]
@@ -65168,6 +69250,7 @@ export namespace Prisma {
     longitude?: FloatNullableFilter<"SosAlert"> | number | null
     location_address?: StringNullableFilter<"SosAlert"> | string | null
     sms_dispatched_count?: IntFilter<"SosAlert"> | number
+    fcm_accepted_count?: IntFilter<"SosAlert"> | number
     contacts_notified?: JsonNullableFilter<"SosAlert">
     delivery_status?: StringFilter<"SosAlert"> | string
     response_status?: StringFilter<"SosAlert"> | string
@@ -65183,7 +69266,9 @@ export namespace Prisma {
     created_at?: DateTimeFilter<"SosAlert"> | Date | string
     updated_at?: DateTimeFilter<"SosAlert"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
-  }, "id">
+    notification_attempts?: SosNotificationAttemptListRelationFilter
+    audit_logs?: SosAuditLogListRelationFilter
+  }, "id" | "idempotency_key">
 
   export type SosAlertOrderByWithAggregationInput = {
     id?: SortOrder
@@ -65193,7 +69278,9 @@ export namespace Prisma {
     latitude?: SortOrderInput | SortOrder
     longitude?: SortOrderInput | SortOrder
     location_address?: SortOrderInput | SortOrder
+    idempotency_key?: SortOrderInput | SortOrder
     sms_dispatched_count?: SortOrder
+    fcm_accepted_count?: SortOrder
     contacts_notified?: SortOrderInput | SortOrder
     delivery_status?: SortOrder
     response_status?: SortOrder
@@ -65226,7 +69313,9 @@ export namespace Prisma {
     latitude?: FloatNullableWithAggregatesFilter<"SosAlert"> | number | null
     longitude?: FloatNullableWithAggregatesFilter<"SosAlert"> | number | null
     location_address?: StringNullableWithAggregatesFilter<"SosAlert"> | string | null
+    idempotency_key?: StringNullableWithAggregatesFilter<"SosAlert"> | string | null
     sms_dispatched_count?: IntWithAggregatesFilter<"SosAlert"> | number
+    fcm_accepted_count?: IntWithAggregatesFilter<"SosAlert"> | number
     contacts_notified?: JsonNullableWithAggregatesFilter<"SosAlert">
     delivery_status?: StringWithAggregatesFilter<"SosAlert"> | string
     response_status?: StringWithAggregatesFilter<"SosAlert"> | string
@@ -65241,6 +69330,267 @@ export namespace Prisma {
     resolved_at?: DateTimeNullableWithAggregatesFilter<"SosAlert"> | Date | string | null
     created_at?: DateTimeWithAggregatesFilter<"SosAlert"> | Date | string
     updated_at?: DateTimeWithAggregatesFilter<"SosAlert"> | Date | string
+  }
+
+  export type FcmDeviceRegistrationWhereInput = {
+    AND?: FcmDeviceRegistrationWhereInput | FcmDeviceRegistrationWhereInput[]
+    OR?: FcmDeviceRegistrationWhereInput[]
+    NOT?: FcmDeviceRegistrationWhereInput | FcmDeviceRegistrationWhereInput[]
+    id?: StringFilter<"FcmDeviceRegistration"> | string
+    user_id?: StringFilter<"FcmDeviceRegistration"> | string
+    contact_id?: StringNullableFilter<"FcmDeviceRegistration"> | string | null
+    contact_phone?: StringNullableFilter<"FcmDeviceRegistration"> | string | null
+    device_label?: StringNullableFilter<"FcmDeviceRegistration"> | string | null
+    platform?: StringFilter<"FcmDeviceRegistration"> | string
+    fcm_token?: StringFilter<"FcmDeviceRegistration"> | string
+    is_active?: BoolFilter<"FcmDeviceRegistration"> | boolean
+    last_seen_at?: DateTimeFilter<"FcmDeviceRegistration"> | Date | string
+    created_at?: DateTimeFilter<"FcmDeviceRegistration"> | Date | string
+    updated_at?: DateTimeFilter<"FcmDeviceRegistration"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    notification_attempts?: SosNotificationAttemptListRelationFilter
+  }
+
+  export type FcmDeviceRegistrationOrderByWithRelationInput = {
+    id?: SortOrder
+    user_id?: SortOrder
+    contact_id?: SortOrderInput | SortOrder
+    contact_phone?: SortOrderInput | SortOrder
+    device_label?: SortOrderInput | SortOrder
+    platform?: SortOrder
+    fcm_token?: SortOrder
+    is_active?: SortOrder
+    last_seen_at?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    user?: UserOrderByWithRelationInput
+    notification_attempts?: SosNotificationAttemptOrderByRelationAggregateInput
+  }
+
+  export type FcmDeviceRegistrationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    fcm_token?: string
+    AND?: FcmDeviceRegistrationWhereInput | FcmDeviceRegistrationWhereInput[]
+    OR?: FcmDeviceRegistrationWhereInput[]
+    NOT?: FcmDeviceRegistrationWhereInput | FcmDeviceRegistrationWhereInput[]
+    user_id?: StringFilter<"FcmDeviceRegistration"> | string
+    contact_id?: StringNullableFilter<"FcmDeviceRegistration"> | string | null
+    contact_phone?: StringNullableFilter<"FcmDeviceRegistration"> | string | null
+    device_label?: StringNullableFilter<"FcmDeviceRegistration"> | string | null
+    platform?: StringFilter<"FcmDeviceRegistration"> | string
+    is_active?: BoolFilter<"FcmDeviceRegistration"> | boolean
+    last_seen_at?: DateTimeFilter<"FcmDeviceRegistration"> | Date | string
+    created_at?: DateTimeFilter<"FcmDeviceRegistration"> | Date | string
+    updated_at?: DateTimeFilter<"FcmDeviceRegistration"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    notification_attempts?: SosNotificationAttemptListRelationFilter
+  }, "id" | "fcm_token">
+
+  export type FcmDeviceRegistrationOrderByWithAggregationInput = {
+    id?: SortOrder
+    user_id?: SortOrder
+    contact_id?: SortOrderInput | SortOrder
+    contact_phone?: SortOrderInput | SortOrder
+    device_label?: SortOrderInput | SortOrder
+    platform?: SortOrder
+    fcm_token?: SortOrder
+    is_active?: SortOrder
+    last_seen_at?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    _count?: FcmDeviceRegistrationCountOrderByAggregateInput
+    _max?: FcmDeviceRegistrationMaxOrderByAggregateInput
+    _min?: FcmDeviceRegistrationMinOrderByAggregateInput
+  }
+
+  export type FcmDeviceRegistrationScalarWhereWithAggregatesInput = {
+    AND?: FcmDeviceRegistrationScalarWhereWithAggregatesInput | FcmDeviceRegistrationScalarWhereWithAggregatesInput[]
+    OR?: FcmDeviceRegistrationScalarWhereWithAggregatesInput[]
+    NOT?: FcmDeviceRegistrationScalarWhereWithAggregatesInput | FcmDeviceRegistrationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"FcmDeviceRegistration"> | string
+    user_id?: StringWithAggregatesFilter<"FcmDeviceRegistration"> | string
+    contact_id?: StringNullableWithAggregatesFilter<"FcmDeviceRegistration"> | string | null
+    contact_phone?: StringNullableWithAggregatesFilter<"FcmDeviceRegistration"> | string | null
+    device_label?: StringNullableWithAggregatesFilter<"FcmDeviceRegistration"> | string | null
+    platform?: StringWithAggregatesFilter<"FcmDeviceRegistration"> | string
+    fcm_token?: StringWithAggregatesFilter<"FcmDeviceRegistration"> | string
+    is_active?: BoolWithAggregatesFilter<"FcmDeviceRegistration"> | boolean
+    last_seen_at?: DateTimeWithAggregatesFilter<"FcmDeviceRegistration"> | Date | string
+    created_at?: DateTimeWithAggregatesFilter<"FcmDeviceRegistration"> | Date | string
+    updated_at?: DateTimeWithAggregatesFilter<"FcmDeviceRegistration"> | Date | string
+  }
+
+  export type SosNotificationAttemptWhereInput = {
+    AND?: SosNotificationAttemptWhereInput | SosNotificationAttemptWhereInput[]
+    OR?: SosNotificationAttemptWhereInput[]
+    NOT?: SosNotificationAttemptWhereInput | SosNotificationAttemptWhereInput[]
+    id?: StringFilter<"SosNotificationAttempt"> | string
+    sos_alert_id?: StringFilter<"SosNotificationAttempt"> | string
+    device_id?: StringNullableFilter<"SosNotificationAttempt"> | string | null
+    recipient_name?: StringFilter<"SosNotificationAttempt"> | string
+    recipient_phone?: StringNullableFilter<"SosNotificationAttempt"> | string | null
+    channel?: StringFilter<"SosNotificationAttempt"> | string
+    status?: StringFilter<"SosNotificationAttempt"> | string
+    fcm_message_id?: StringNullableFilter<"SosNotificationAttempt"> | string | null
+    error_code?: StringNullableFilter<"SosNotificationAttempt"> | string | null
+    error_message?: StringNullableFilter<"SosNotificationAttempt"> | string | null
+    attempt_count?: IntFilter<"SosNotificationAttempt"> | number
+    acknowledged_at?: DateTimeNullableFilter<"SosNotificationAttempt"> | Date | string | null
+    dispatched_at?: DateTimeNullableFilter<"SosNotificationAttempt"> | Date | string | null
+    created_at?: DateTimeFilter<"SosNotificationAttempt"> | Date | string
+    updated_at?: DateTimeFilter<"SosNotificationAttempt"> | Date | string
+    sos_alert?: XOR<SosAlertScalarRelationFilter, SosAlertWhereInput>
+    device?: XOR<FcmDeviceRegistrationNullableScalarRelationFilter, FcmDeviceRegistrationWhereInput> | null
+  }
+
+  export type SosNotificationAttemptOrderByWithRelationInput = {
+    id?: SortOrder
+    sos_alert_id?: SortOrder
+    device_id?: SortOrderInput | SortOrder
+    recipient_name?: SortOrder
+    recipient_phone?: SortOrderInput | SortOrder
+    channel?: SortOrder
+    status?: SortOrder
+    fcm_message_id?: SortOrderInput | SortOrder
+    error_code?: SortOrderInput | SortOrder
+    error_message?: SortOrderInput | SortOrder
+    attempt_count?: SortOrder
+    acknowledged_at?: SortOrderInput | SortOrder
+    dispatched_at?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    sos_alert?: SosAlertOrderByWithRelationInput
+    device?: FcmDeviceRegistrationOrderByWithRelationInput
+  }
+
+  export type SosNotificationAttemptWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SosNotificationAttemptWhereInput | SosNotificationAttemptWhereInput[]
+    OR?: SosNotificationAttemptWhereInput[]
+    NOT?: SosNotificationAttemptWhereInput | SosNotificationAttemptWhereInput[]
+    sos_alert_id?: StringFilter<"SosNotificationAttempt"> | string
+    device_id?: StringNullableFilter<"SosNotificationAttempt"> | string | null
+    recipient_name?: StringFilter<"SosNotificationAttempt"> | string
+    recipient_phone?: StringNullableFilter<"SosNotificationAttempt"> | string | null
+    channel?: StringFilter<"SosNotificationAttempt"> | string
+    status?: StringFilter<"SosNotificationAttempt"> | string
+    fcm_message_id?: StringNullableFilter<"SosNotificationAttempt"> | string | null
+    error_code?: StringNullableFilter<"SosNotificationAttempt"> | string | null
+    error_message?: StringNullableFilter<"SosNotificationAttempt"> | string | null
+    attempt_count?: IntFilter<"SosNotificationAttempt"> | number
+    acknowledged_at?: DateTimeNullableFilter<"SosNotificationAttempt"> | Date | string | null
+    dispatched_at?: DateTimeNullableFilter<"SosNotificationAttempt"> | Date | string | null
+    created_at?: DateTimeFilter<"SosNotificationAttempt"> | Date | string
+    updated_at?: DateTimeFilter<"SosNotificationAttempt"> | Date | string
+    sos_alert?: XOR<SosAlertScalarRelationFilter, SosAlertWhereInput>
+    device?: XOR<FcmDeviceRegistrationNullableScalarRelationFilter, FcmDeviceRegistrationWhereInput> | null
+  }, "id">
+
+  export type SosNotificationAttemptOrderByWithAggregationInput = {
+    id?: SortOrder
+    sos_alert_id?: SortOrder
+    device_id?: SortOrderInput | SortOrder
+    recipient_name?: SortOrder
+    recipient_phone?: SortOrderInput | SortOrder
+    channel?: SortOrder
+    status?: SortOrder
+    fcm_message_id?: SortOrderInput | SortOrder
+    error_code?: SortOrderInput | SortOrder
+    error_message?: SortOrderInput | SortOrder
+    attempt_count?: SortOrder
+    acknowledged_at?: SortOrderInput | SortOrder
+    dispatched_at?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+    _count?: SosNotificationAttemptCountOrderByAggregateInput
+    _avg?: SosNotificationAttemptAvgOrderByAggregateInput
+    _max?: SosNotificationAttemptMaxOrderByAggregateInput
+    _min?: SosNotificationAttemptMinOrderByAggregateInput
+    _sum?: SosNotificationAttemptSumOrderByAggregateInput
+  }
+
+  export type SosNotificationAttemptScalarWhereWithAggregatesInput = {
+    AND?: SosNotificationAttemptScalarWhereWithAggregatesInput | SosNotificationAttemptScalarWhereWithAggregatesInput[]
+    OR?: SosNotificationAttemptScalarWhereWithAggregatesInput[]
+    NOT?: SosNotificationAttemptScalarWhereWithAggregatesInput | SosNotificationAttemptScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SosNotificationAttempt"> | string
+    sos_alert_id?: StringWithAggregatesFilter<"SosNotificationAttempt"> | string
+    device_id?: StringNullableWithAggregatesFilter<"SosNotificationAttempt"> | string | null
+    recipient_name?: StringWithAggregatesFilter<"SosNotificationAttempt"> | string
+    recipient_phone?: StringNullableWithAggregatesFilter<"SosNotificationAttempt"> | string | null
+    channel?: StringWithAggregatesFilter<"SosNotificationAttempt"> | string
+    status?: StringWithAggregatesFilter<"SosNotificationAttempt"> | string
+    fcm_message_id?: StringNullableWithAggregatesFilter<"SosNotificationAttempt"> | string | null
+    error_code?: StringNullableWithAggregatesFilter<"SosNotificationAttempt"> | string | null
+    error_message?: StringNullableWithAggregatesFilter<"SosNotificationAttempt"> | string | null
+    attempt_count?: IntWithAggregatesFilter<"SosNotificationAttempt"> | number
+    acknowledged_at?: DateTimeNullableWithAggregatesFilter<"SosNotificationAttempt"> | Date | string | null
+    dispatched_at?: DateTimeNullableWithAggregatesFilter<"SosNotificationAttempt"> | Date | string | null
+    created_at?: DateTimeWithAggregatesFilter<"SosNotificationAttempt"> | Date | string
+    updated_at?: DateTimeWithAggregatesFilter<"SosNotificationAttempt"> | Date | string
+  }
+
+  export type SosAuditLogWhereInput = {
+    AND?: SosAuditLogWhereInput | SosAuditLogWhereInput[]
+    OR?: SosAuditLogWhereInput[]
+    NOT?: SosAuditLogWhereInput | SosAuditLogWhereInput[]
+    id?: StringFilter<"SosAuditLog"> | string
+    sos_alert_id?: StringFilter<"SosAuditLog"> | string
+    actor_user_id?: StringNullableFilter<"SosAuditLog"> | string | null
+    action?: StringFilter<"SosAuditLog"> | string
+    details_json?: JsonNullableFilter<"SosAuditLog">
+    created_at?: DateTimeFilter<"SosAuditLog"> | Date | string
+    sos_alert?: XOR<SosAlertScalarRelationFilter, SosAlertWhereInput>
+    actor_user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }
+
+  export type SosAuditLogOrderByWithRelationInput = {
+    id?: SortOrder
+    sos_alert_id?: SortOrder
+    actor_user_id?: SortOrderInput | SortOrder
+    action?: SortOrder
+    details_json?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    sos_alert?: SosAlertOrderByWithRelationInput
+    actor_user?: UserOrderByWithRelationInput
+  }
+
+  export type SosAuditLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SosAuditLogWhereInput | SosAuditLogWhereInput[]
+    OR?: SosAuditLogWhereInput[]
+    NOT?: SosAuditLogWhereInput | SosAuditLogWhereInput[]
+    sos_alert_id?: StringFilter<"SosAuditLog"> | string
+    actor_user_id?: StringNullableFilter<"SosAuditLog"> | string | null
+    action?: StringFilter<"SosAuditLog"> | string
+    details_json?: JsonNullableFilter<"SosAuditLog">
+    created_at?: DateTimeFilter<"SosAuditLog"> | Date | string
+    sos_alert?: XOR<SosAlertScalarRelationFilter, SosAlertWhereInput>
+    actor_user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }, "id">
+
+  export type SosAuditLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    sos_alert_id?: SortOrder
+    actor_user_id?: SortOrderInput | SortOrder
+    action?: SortOrder
+    details_json?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    _count?: SosAuditLogCountOrderByAggregateInput
+    _max?: SosAuditLogMaxOrderByAggregateInput
+    _min?: SosAuditLogMinOrderByAggregateInput
+  }
+
+  export type SosAuditLogScalarWhereWithAggregatesInput = {
+    AND?: SosAuditLogScalarWhereWithAggregatesInput | SosAuditLogScalarWhereWithAggregatesInput[]
+    OR?: SosAuditLogScalarWhereWithAggregatesInput[]
+    NOT?: SosAuditLogScalarWhereWithAggregatesInput | SosAuditLogScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SosAuditLog"> | string
+    sos_alert_id?: StringWithAggregatesFilter<"SosAuditLog"> | string
+    actor_user_id?: StringNullableWithAggregatesFilter<"SosAuditLog"> | string | null
+    action?: StringWithAggregatesFilter<"SosAuditLog"> | string
+    details_json?: JsonNullableWithAggregatesFilter<"SosAuditLog">
+    created_at?: DateTimeWithAggregatesFilter<"SosAuditLog"> | Date | string
   }
 
   export type SafetyFacilityWhereInput = {
@@ -66106,6 +70456,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -66187,6 +70539,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -66268,6 +70622,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -66349,6 +70705,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -69738,7 +74096,9 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     location_address?: string | null
+    idempotency_key?: string | null
     sms_dispatched_count?: number
+    fcm_accepted_count?: number
     contacts_notified?: NullableJsonNullValueInput | InputJsonValue
     delivery_status?: string
     response_status?: string
@@ -69754,6 +74114,8 @@ export namespace Prisma {
     created_at?: Date | string
     updated_at?: Date | string
     user: UserCreateNestedOneWithoutSos_alertsInput
+    notification_attempts?: SosNotificationAttemptCreateNestedManyWithoutSos_alertInput
+    audit_logs?: SosAuditLogCreateNestedManyWithoutSos_alertInput
   }
 
   export type SosAlertUncheckedCreateInput = {
@@ -69764,7 +74126,9 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     location_address?: string | null
+    idempotency_key?: string | null
     sms_dispatched_count?: number
+    fcm_accepted_count?: number
     contacts_notified?: NullableJsonNullValueInput | InputJsonValue
     delivery_status?: string
     response_status?: string
@@ -69779,6 +74143,8 @@ export namespace Prisma {
     resolved_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
+    notification_attempts?: SosNotificationAttemptUncheckedCreateNestedManyWithoutSos_alertInput
+    audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutSos_alertInput
   }
 
   export type SosAlertUpdateInput = {
@@ -69788,7 +74154,9 @@ export namespace Prisma {
     latitude?: NullableFloatFieldUpdateOperationsInput | number | null
     longitude?: NullableFloatFieldUpdateOperationsInput | number | null
     location_address?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotency_key?: NullableStringFieldUpdateOperationsInput | string | null
     sms_dispatched_count?: IntFieldUpdateOperationsInput | number
+    fcm_accepted_count?: IntFieldUpdateOperationsInput | number
     contacts_notified?: NullableJsonNullValueInput | InputJsonValue
     delivery_status?: StringFieldUpdateOperationsInput | string
     response_status?: StringFieldUpdateOperationsInput | string
@@ -69804,6 +74172,8 @@ export namespace Prisma {
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutSos_alertsNestedInput
+    notification_attempts?: SosNotificationAttemptUpdateManyWithoutSos_alertNestedInput
+    audit_logs?: SosAuditLogUpdateManyWithoutSos_alertNestedInput
   }
 
   export type SosAlertUncheckedUpdateInput = {
@@ -69814,7 +74184,9 @@ export namespace Prisma {
     latitude?: NullableFloatFieldUpdateOperationsInput | number | null
     longitude?: NullableFloatFieldUpdateOperationsInput | number | null
     location_address?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotency_key?: NullableStringFieldUpdateOperationsInput | string | null
     sms_dispatched_count?: IntFieldUpdateOperationsInput | number
+    fcm_accepted_count?: IntFieldUpdateOperationsInput | number
     contacts_notified?: NullableJsonNullValueInput | InputJsonValue
     delivery_status?: StringFieldUpdateOperationsInput | string
     response_status?: StringFieldUpdateOperationsInput | string
@@ -69829,6 +74201,8 @@ export namespace Prisma {
     resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    notification_attempts?: SosNotificationAttemptUncheckedUpdateManyWithoutSos_alertNestedInput
+    audit_logs?: SosAuditLogUncheckedUpdateManyWithoutSos_alertNestedInput
   }
 
   export type SosAlertCreateManyInput = {
@@ -69839,7 +74213,9 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     location_address?: string | null
+    idempotency_key?: string | null
     sms_dispatched_count?: number
+    fcm_accepted_count?: number
     contacts_notified?: NullableJsonNullValueInput | InputJsonValue
     delivery_status?: string
     response_status?: string
@@ -69863,7 +74239,9 @@ export namespace Prisma {
     latitude?: NullableFloatFieldUpdateOperationsInput | number | null
     longitude?: NullableFloatFieldUpdateOperationsInput | number | null
     location_address?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotency_key?: NullableStringFieldUpdateOperationsInput | string | null
     sms_dispatched_count?: IntFieldUpdateOperationsInput | number
+    fcm_accepted_count?: IntFieldUpdateOperationsInput | number
     contacts_notified?: NullableJsonNullValueInput | InputJsonValue
     delivery_status?: StringFieldUpdateOperationsInput | string
     response_status?: StringFieldUpdateOperationsInput | string
@@ -69888,7 +74266,9 @@ export namespace Prisma {
     latitude?: NullableFloatFieldUpdateOperationsInput | number | null
     longitude?: NullableFloatFieldUpdateOperationsInput | number | null
     location_address?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotency_key?: NullableStringFieldUpdateOperationsInput | string | null
     sms_dispatched_count?: IntFieldUpdateOperationsInput | number
+    fcm_accepted_count?: IntFieldUpdateOperationsInput | number
     contacts_notified?: NullableJsonNullValueInput | InputJsonValue
     delivery_status?: StringFieldUpdateOperationsInput | string
     response_status?: StringFieldUpdateOperationsInput | string
@@ -69903,6 +74283,292 @@ export namespace Prisma {
     resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FcmDeviceRegistrationCreateInput = {
+    id?: string
+    contact_id?: string | null
+    contact_phone?: string | null
+    device_label?: string | null
+    platform?: string
+    fcm_token: string
+    is_active?: boolean
+    last_seen_at?: Date | string
+    created_at?: Date | string
+    updated_at?: Date | string
+    user: UserCreateNestedOneWithoutFcm_devicesInput
+    notification_attempts?: SosNotificationAttemptCreateNestedManyWithoutDeviceInput
+  }
+
+  export type FcmDeviceRegistrationUncheckedCreateInput = {
+    id?: string
+    user_id: string
+    contact_id?: string | null
+    contact_phone?: string | null
+    device_label?: string | null
+    platform?: string
+    fcm_token: string
+    is_active?: boolean
+    last_seen_at?: Date | string
+    created_at?: Date | string
+    updated_at?: Date | string
+    notification_attempts?: SosNotificationAttemptUncheckedCreateNestedManyWithoutDeviceInput
+  }
+
+  export type FcmDeviceRegistrationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    contact_id?: NullableStringFieldUpdateOperationsInput | string | null
+    contact_phone?: NullableStringFieldUpdateOperationsInput | string | null
+    device_label?: NullableStringFieldUpdateOperationsInput | string | null
+    platform?: StringFieldUpdateOperationsInput | string
+    fcm_token?: StringFieldUpdateOperationsInput | string
+    is_active?: BoolFieldUpdateOperationsInput | boolean
+    last_seen_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutFcm_devicesNestedInput
+    notification_attempts?: SosNotificationAttemptUpdateManyWithoutDeviceNestedInput
+  }
+
+  export type FcmDeviceRegistrationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    contact_id?: NullableStringFieldUpdateOperationsInput | string | null
+    contact_phone?: NullableStringFieldUpdateOperationsInput | string | null
+    device_label?: NullableStringFieldUpdateOperationsInput | string | null
+    platform?: StringFieldUpdateOperationsInput | string
+    fcm_token?: StringFieldUpdateOperationsInput | string
+    is_active?: BoolFieldUpdateOperationsInput | boolean
+    last_seen_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    notification_attempts?: SosNotificationAttemptUncheckedUpdateManyWithoutDeviceNestedInput
+  }
+
+  export type FcmDeviceRegistrationCreateManyInput = {
+    id?: string
+    user_id: string
+    contact_id?: string | null
+    contact_phone?: string | null
+    device_label?: string | null
+    platform?: string
+    fcm_token: string
+    is_active?: boolean
+    last_seen_at?: Date | string
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type FcmDeviceRegistrationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    contact_id?: NullableStringFieldUpdateOperationsInput | string | null
+    contact_phone?: NullableStringFieldUpdateOperationsInput | string | null
+    device_label?: NullableStringFieldUpdateOperationsInput | string | null
+    platform?: StringFieldUpdateOperationsInput | string
+    fcm_token?: StringFieldUpdateOperationsInput | string
+    is_active?: BoolFieldUpdateOperationsInput | boolean
+    last_seen_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FcmDeviceRegistrationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    contact_id?: NullableStringFieldUpdateOperationsInput | string | null
+    contact_phone?: NullableStringFieldUpdateOperationsInput | string | null
+    device_label?: NullableStringFieldUpdateOperationsInput | string | null
+    platform?: StringFieldUpdateOperationsInput | string
+    fcm_token?: StringFieldUpdateOperationsInput | string
+    is_active?: BoolFieldUpdateOperationsInput | boolean
+    last_seen_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SosNotificationAttemptCreateInput = {
+    id?: string
+    recipient_name: string
+    recipient_phone?: string | null
+    channel?: string
+    status?: string
+    fcm_message_id?: string | null
+    error_code?: string | null
+    error_message?: string | null
+    attempt_count?: number
+    acknowledged_at?: Date | string | null
+    dispatched_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    sos_alert: SosAlertCreateNestedOneWithoutNotification_attemptsInput
+    device?: FcmDeviceRegistrationCreateNestedOneWithoutNotification_attemptsInput
+  }
+
+  export type SosNotificationAttemptUncheckedCreateInput = {
+    id?: string
+    sos_alert_id: string
+    device_id?: string | null
+    recipient_name: string
+    recipient_phone?: string | null
+    channel?: string
+    status?: string
+    fcm_message_id?: string | null
+    error_code?: string | null
+    error_message?: string | null
+    attempt_count?: number
+    acknowledged_at?: Date | string | null
+    dispatched_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type SosNotificationAttemptUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    recipient_name?: StringFieldUpdateOperationsInput | string
+    recipient_phone?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    fcm_message_id?: NullableStringFieldUpdateOperationsInput | string | null
+    error_code?: NullableStringFieldUpdateOperationsInput | string | null
+    error_message?: NullableStringFieldUpdateOperationsInput | string | null
+    attempt_count?: IntFieldUpdateOperationsInput | number
+    acknowledged_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dispatched_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    sos_alert?: SosAlertUpdateOneRequiredWithoutNotification_attemptsNestedInput
+    device?: FcmDeviceRegistrationUpdateOneWithoutNotification_attemptsNestedInput
+  }
+
+  export type SosNotificationAttemptUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sos_alert_id?: StringFieldUpdateOperationsInput | string
+    device_id?: NullableStringFieldUpdateOperationsInput | string | null
+    recipient_name?: StringFieldUpdateOperationsInput | string
+    recipient_phone?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    fcm_message_id?: NullableStringFieldUpdateOperationsInput | string | null
+    error_code?: NullableStringFieldUpdateOperationsInput | string | null
+    error_message?: NullableStringFieldUpdateOperationsInput | string | null
+    attempt_count?: IntFieldUpdateOperationsInput | number
+    acknowledged_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dispatched_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SosNotificationAttemptCreateManyInput = {
+    id?: string
+    sos_alert_id: string
+    device_id?: string | null
+    recipient_name: string
+    recipient_phone?: string | null
+    channel?: string
+    status?: string
+    fcm_message_id?: string | null
+    error_code?: string | null
+    error_message?: string | null
+    attempt_count?: number
+    acknowledged_at?: Date | string | null
+    dispatched_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type SosNotificationAttemptUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    recipient_name?: StringFieldUpdateOperationsInput | string
+    recipient_phone?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    fcm_message_id?: NullableStringFieldUpdateOperationsInput | string | null
+    error_code?: NullableStringFieldUpdateOperationsInput | string | null
+    error_message?: NullableStringFieldUpdateOperationsInput | string | null
+    attempt_count?: IntFieldUpdateOperationsInput | number
+    acknowledged_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dispatched_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SosNotificationAttemptUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sos_alert_id?: StringFieldUpdateOperationsInput | string
+    device_id?: NullableStringFieldUpdateOperationsInput | string | null
+    recipient_name?: StringFieldUpdateOperationsInput | string
+    recipient_phone?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    fcm_message_id?: NullableStringFieldUpdateOperationsInput | string | null
+    error_code?: NullableStringFieldUpdateOperationsInput | string | null
+    error_message?: NullableStringFieldUpdateOperationsInput | string | null
+    attempt_count?: IntFieldUpdateOperationsInput | number
+    acknowledged_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dispatched_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SosAuditLogCreateInput = {
+    id?: string
+    action: string
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    sos_alert: SosAlertCreateNestedOneWithoutAudit_logsInput
+    actor_user?: UserCreateNestedOneWithoutSos_audit_logsInput
+  }
+
+  export type SosAuditLogUncheckedCreateInput = {
+    id?: string
+    sos_alert_id: string
+    actor_user_id?: string | null
+    action: string
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+  }
+
+  export type SosAuditLogUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    sos_alert?: SosAlertUpdateOneRequiredWithoutAudit_logsNestedInput
+    actor_user?: UserUpdateOneWithoutSos_audit_logsNestedInput
+  }
+
+  export type SosAuditLogUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sos_alert_id?: StringFieldUpdateOperationsInput | string
+    actor_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SosAuditLogCreateManyInput = {
+    id?: string
+    sos_alert_id: string
+    actor_user_id?: string | null
+    action: string
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+  }
+
+  export type SosAuditLogUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SosAuditLogUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sos_alert_id?: StringFieldUpdateOperationsInput | string
+    actor_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SafetyFacilityCreateInput = {
@@ -70980,6 +75646,18 @@ export namespace Prisma {
     none?: SosAlertWhereInput
   }
 
+  export type FcmDeviceRegistrationListRelationFilter = {
+    every?: FcmDeviceRegistrationWhereInput
+    some?: FcmDeviceRegistrationWhereInput
+    none?: FcmDeviceRegistrationWhereInput
+  }
+
+  export type SosAuditLogListRelationFilter = {
+    every?: SosAuditLogWhereInput
+    some?: SosAuditLogWhereInput
+    none?: SosAuditLogWhereInput
+  }
+
   export type MLPredictionLogListRelationFilter = {
     every?: MLPredictionLogWhereInput
     some?: MLPredictionLogWhereInput
@@ -71131,6 +75809,14 @@ export namespace Prisma {
   }
 
   export type SosAlertOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type FcmDeviceRegistrationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SosAuditLogOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -73484,6 +78170,16 @@ export namespace Prisma {
     not?: NestedEnumSosTriggerTypeFilter<$PrismaModel> | $Enums.SosTriggerType
   }
 
+  export type SosNotificationAttemptListRelationFilter = {
+    every?: SosNotificationAttemptWhereInput
+    some?: SosNotificationAttemptWhereInput
+    none?: SosNotificationAttemptWhereInput
+  }
+
+  export type SosNotificationAttemptOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type SosAlertCountOrderByAggregateInput = {
     id?: SortOrder
     user_id?: SortOrder
@@ -73492,7 +78188,9 @@ export namespace Prisma {
     latitude?: SortOrder
     longitude?: SortOrder
     location_address?: SortOrder
+    idempotency_key?: SortOrder
     sms_dispatched_count?: SortOrder
+    fcm_accepted_count?: SortOrder
     contacts_notified?: SortOrder
     delivery_status?: SortOrder
     response_status?: SortOrder
@@ -73513,6 +78211,7 @@ export namespace Prisma {
     latitude?: SortOrder
     longitude?: SortOrder
     sms_dispatched_count?: SortOrder
+    fcm_accepted_count?: SortOrder
     escalation_tier?: SortOrder
   }
 
@@ -73524,7 +78223,9 @@ export namespace Prisma {
     latitude?: SortOrder
     longitude?: SortOrder
     location_address?: SortOrder
+    idempotency_key?: SortOrder
     sms_dispatched_count?: SortOrder
+    fcm_accepted_count?: SortOrder
     delivery_status?: SortOrder
     response_status?: SortOrder
     assigned_operator_id?: SortOrder
@@ -73546,7 +78247,9 @@ export namespace Prisma {
     latitude?: SortOrder
     longitude?: SortOrder
     location_address?: SortOrder
+    idempotency_key?: SortOrder
     sms_dispatched_count?: SortOrder
+    fcm_accepted_count?: SortOrder
     delivery_status?: SortOrder
     response_status?: SortOrder
     assigned_operator_id?: SortOrder
@@ -73564,6 +78267,7 @@ export namespace Prisma {
     latitude?: SortOrder
     longitude?: SortOrder
     sms_dispatched_count?: SortOrder
+    fcm_accepted_count?: SortOrder
     escalation_tier?: SortOrder
   }
 
@@ -73585,6 +78289,145 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumSosTriggerTypeFilter<$PrismaModel>
     _max?: NestedEnumSosTriggerTypeFilter<$PrismaModel>
+  }
+
+  export type FcmDeviceRegistrationCountOrderByAggregateInput = {
+    id?: SortOrder
+    user_id?: SortOrder
+    contact_id?: SortOrder
+    contact_phone?: SortOrder
+    device_label?: SortOrder
+    platform?: SortOrder
+    fcm_token?: SortOrder
+    is_active?: SortOrder
+    last_seen_at?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type FcmDeviceRegistrationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    user_id?: SortOrder
+    contact_id?: SortOrder
+    contact_phone?: SortOrder
+    device_label?: SortOrder
+    platform?: SortOrder
+    fcm_token?: SortOrder
+    is_active?: SortOrder
+    last_seen_at?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type FcmDeviceRegistrationMinOrderByAggregateInput = {
+    id?: SortOrder
+    user_id?: SortOrder
+    contact_id?: SortOrder
+    contact_phone?: SortOrder
+    device_label?: SortOrder
+    platform?: SortOrder
+    fcm_token?: SortOrder
+    is_active?: SortOrder
+    last_seen_at?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type SosAlertScalarRelationFilter = {
+    is?: SosAlertWhereInput
+    isNot?: SosAlertWhereInput
+  }
+
+  export type FcmDeviceRegistrationNullableScalarRelationFilter = {
+    is?: FcmDeviceRegistrationWhereInput | null
+    isNot?: FcmDeviceRegistrationWhereInput | null
+  }
+
+  export type SosNotificationAttemptCountOrderByAggregateInput = {
+    id?: SortOrder
+    sos_alert_id?: SortOrder
+    device_id?: SortOrder
+    recipient_name?: SortOrder
+    recipient_phone?: SortOrder
+    channel?: SortOrder
+    status?: SortOrder
+    fcm_message_id?: SortOrder
+    error_code?: SortOrder
+    error_message?: SortOrder
+    attempt_count?: SortOrder
+    acknowledged_at?: SortOrder
+    dispatched_at?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type SosNotificationAttemptAvgOrderByAggregateInput = {
+    attempt_count?: SortOrder
+  }
+
+  export type SosNotificationAttemptMaxOrderByAggregateInput = {
+    id?: SortOrder
+    sos_alert_id?: SortOrder
+    device_id?: SortOrder
+    recipient_name?: SortOrder
+    recipient_phone?: SortOrder
+    channel?: SortOrder
+    status?: SortOrder
+    fcm_message_id?: SortOrder
+    error_code?: SortOrder
+    error_message?: SortOrder
+    attempt_count?: SortOrder
+    acknowledged_at?: SortOrder
+    dispatched_at?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type SosNotificationAttemptMinOrderByAggregateInput = {
+    id?: SortOrder
+    sos_alert_id?: SortOrder
+    device_id?: SortOrder
+    recipient_name?: SortOrder
+    recipient_phone?: SortOrder
+    channel?: SortOrder
+    status?: SortOrder
+    fcm_message_id?: SortOrder
+    error_code?: SortOrder
+    error_message?: SortOrder
+    attempt_count?: SortOrder
+    acknowledged_at?: SortOrder
+    dispatched_at?: SortOrder
+    created_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type SosNotificationAttemptSumOrderByAggregateInput = {
+    attempt_count?: SortOrder
+  }
+
+  export type SosAuditLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    sos_alert_id?: SortOrder
+    actor_user_id?: SortOrder
+    action?: SortOrder
+    details_json?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type SosAuditLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    sos_alert_id?: SortOrder
+    actor_user_id?: SortOrder
+    action?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type SosAuditLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    sos_alert_id?: SortOrder
+    actor_user_id?: SortOrder
+    action?: SortOrder
+    created_at?: SortOrder
   }
 
   export type EnumFacilityCategoryFilter<$PrismaModel = never> = {
@@ -74134,6 +78977,20 @@ export namespace Prisma {
     connect?: SosAlertWhereUniqueInput | SosAlertWhereUniqueInput[]
   }
 
+  export type FcmDeviceRegistrationCreateNestedManyWithoutUserInput = {
+    create?: XOR<FcmDeviceRegistrationCreateWithoutUserInput, FcmDeviceRegistrationUncheckedCreateWithoutUserInput> | FcmDeviceRegistrationCreateWithoutUserInput[] | FcmDeviceRegistrationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: FcmDeviceRegistrationCreateOrConnectWithoutUserInput | FcmDeviceRegistrationCreateOrConnectWithoutUserInput[]
+    createMany?: FcmDeviceRegistrationCreateManyUserInputEnvelope
+    connect?: FcmDeviceRegistrationWhereUniqueInput | FcmDeviceRegistrationWhereUniqueInput[]
+  }
+
+  export type SosAuditLogCreateNestedManyWithoutActor_userInput = {
+    create?: XOR<SosAuditLogCreateWithoutActor_userInput, SosAuditLogUncheckedCreateWithoutActor_userInput> | SosAuditLogCreateWithoutActor_userInput[] | SosAuditLogUncheckedCreateWithoutActor_userInput[]
+    connectOrCreate?: SosAuditLogCreateOrConnectWithoutActor_userInput | SosAuditLogCreateOrConnectWithoutActor_userInput[]
+    createMany?: SosAuditLogCreateManyActor_userInputEnvelope
+    connect?: SosAuditLogWhereUniqueInput | SosAuditLogWhereUniqueInput[]
+  }
+
   export type MLPredictionLogCreateNestedManyWithoutUserInput = {
     create?: XOR<MLPredictionLogCreateWithoutUserInput, MLPredictionLogUncheckedCreateWithoutUserInput> | MLPredictionLogCreateWithoutUserInput[] | MLPredictionLogUncheckedCreateWithoutUserInput[]
     connectOrCreate?: MLPredictionLogCreateOrConnectWithoutUserInput | MLPredictionLogCreateOrConnectWithoutUserInput[]
@@ -74354,6 +79211,20 @@ export namespace Prisma {
     connectOrCreate?: SosAlertCreateOrConnectWithoutUserInput | SosAlertCreateOrConnectWithoutUserInput[]
     createMany?: SosAlertCreateManyUserInputEnvelope
     connect?: SosAlertWhereUniqueInput | SosAlertWhereUniqueInput[]
+  }
+
+  export type FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<FcmDeviceRegistrationCreateWithoutUserInput, FcmDeviceRegistrationUncheckedCreateWithoutUserInput> | FcmDeviceRegistrationCreateWithoutUserInput[] | FcmDeviceRegistrationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: FcmDeviceRegistrationCreateOrConnectWithoutUserInput | FcmDeviceRegistrationCreateOrConnectWithoutUserInput[]
+    createMany?: FcmDeviceRegistrationCreateManyUserInputEnvelope
+    connect?: FcmDeviceRegistrationWhereUniqueInput | FcmDeviceRegistrationWhereUniqueInput[]
+  }
+
+  export type SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput = {
+    create?: XOR<SosAuditLogCreateWithoutActor_userInput, SosAuditLogUncheckedCreateWithoutActor_userInput> | SosAuditLogCreateWithoutActor_userInput[] | SosAuditLogUncheckedCreateWithoutActor_userInput[]
+    connectOrCreate?: SosAuditLogCreateOrConnectWithoutActor_userInput | SosAuditLogCreateOrConnectWithoutActor_userInput[]
+    createMany?: SosAuditLogCreateManyActor_userInputEnvelope
+    connect?: SosAuditLogWhereUniqueInput | SosAuditLogWhereUniqueInput[]
   }
 
   export type MLPredictionLogUncheckedCreateNestedManyWithoutUserInput = {
@@ -74650,6 +79521,34 @@ export namespace Prisma {
     update?: SosAlertUpdateWithWhereUniqueWithoutUserInput | SosAlertUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: SosAlertUpdateManyWithWhereWithoutUserInput | SosAlertUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: SosAlertScalarWhereInput | SosAlertScalarWhereInput[]
+  }
+
+  export type FcmDeviceRegistrationUpdateManyWithoutUserNestedInput = {
+    create?: XOR<FcmDeviceRegistrationCreateWithoutUserInput, FcmDeviceRegistrationUncheckedCreateWithoutUserInput> | FcmDeviceRegistrationCreateWithoutUserInput[] | FcmDeviceRegistrationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: FcmDeviceRegistrationCreateOrConnectWithoutUserInput | FcmDeviceRegistrationCreateOrConnectWithoutUserInput[]
+    upsert?: FcmDeviceRegistrationUpsertWithWhereUniqueWithoutUserInput | FcmDeviceRegistrationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: FcmDeviceRegistrationCreateManyUserInputEnvelope
+    set?: FcmDeviceRegistrationWhereUniqueInput | FcmDeviceRegistrationWhereUniqueInput[]
+    disconnect?: FcmDeviceRegistrationWhereUniqueInput | FcmDeviceRegistrationWhereUniqueInput[]
+    delete?: FcmDeviceRegistrationWhereUniqueInput | FcmDeviceRegistrationWhereUniqueInput[]
+    connect?: FcmDeviceRegistrationWhereUniqueInput | FcmDeviceRegistrationWhereUniqueInput[]
+    update?: FcmDeviceRegistrationUpdateWithWhereUniqueWithoutUserInput | FcmDeviceRegistrationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: FcmDeviceRegistrationUpdateManyWithWhereWithoutUserInput | FcmDeviceRegistrationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: FcmDeviceRegistrationScalarWhereInput | FcmDeviceRegistrationScalarWhereInput[]
+  }
+
+  export type SosAuditLogUpdateManyWithoutActor_userNestedInput = {
+    create?: XOR<SosAuditLogCreateWithoutActor_userInput, SosAuditLogUncheckedCreateWithoutActor_userInput> | SosAuditLogCreateWithoutActor_userInput[] | SosAuditLogUncheckedCreateWithoutActor_userInput[]
+    connectOrCreate?: SosAuditLogCreateOrConnectWithoutActor_userInput | SosAuditLogCreateOrConnectWithoutActor_userInput[]
+    upsert?: SosAuditLogUpsertWithWhereUniqueWithoutActor_userInput | SosAuditLogUpsertWithWhereUniqueWithoutActor_userInput[]
+    createMany?: SosAuditLogCreateManyActor_userInputEnvelope
+    set?: SosAuditLogWhereUniqueInput | SosAuditLogWhereUniqueInput[]
+    disconnect?: SosAuditLogWhereUniqueInput | SosAuditLogWhereUniqueInput[]
+    delete?: SosAuditLogWhereUniqueInput | SosAuditLogWhereUniqueInput[]
+    connect?: SosAuditLogWhereUniqueInput | SosAuditLogWhereUniqueInput[]
+    update?: SosAuditLogUpdateWithWhereUniqueWithoutActor_userInput | SosAuditLogUpdateWithWhereUniqueWithoutActor_userInput[]
+    updateMany?: SosAuditLogUpdateManyWithWhereWithoutActor_userInput | SosAuditLogUpdateManyWithWhereWithoutActor_userInput[]
+    deleteMany?: SosAuditLogScalarWhereInput | SosAuditLogScalarWhereInput[]
   }
 
   export type MLPredictionLogUpdateManyWithoutUserNestedInput = {
@@ -75090,6 +79989,34 @@ export namespace Prisma {
     update?: SosAlertUpdateWithWhereUniqueWithoutUserInput | SosAlertUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: SosAlertUpdateManyWithWhereWithoutUserInput | SosAlertUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: SosAlertScalarWhereInput | SosAlertScalarWhereInput[]
+  }
+
+  export type FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<FcmDeviceRegistrationCreateWithoutUserInput, FcmDeviceRegistrationUncheckedCreateWithoutUserInput> | FcmDeviceRegistrationCreateWithoutUserInput[] | FcmDeviceRegistrationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: FcmDeviceRegistrationCreateOrConnectWithoutUserInput | FcmDeviceRegistrationCreateOrConnectWithoutUserInput[]
+    upsert?: FcmDeviceRegistrationUpsertWithWhereUniqueWithoutUserInput | FcmDeviceRegistrationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: FcmDeviceRegistrationCreateManyUserInputEnvelope
+    set?: FcmDeviceRegistrationWhereUniqueInput | FcmDeviceRegistrationWhereUniqueInput[]
+    disconnect?: FcmDeviceRegistrationWhereUniqueInput | FcmDeviceRegistrationWhereUniqueInput[]
+    delete?: FcmDeviceRegistrationWhereUniqueInput | FcmDeviceRegistrationWhereUniqueInput[]
+    connect?: FcmDeviceRegistrationWhereUniqueInput | FcmDeviceRegistrationWhereUniqueInput[]
+    update?: FcmDeviceRegistrationUpdateWithWhereUniqueWithoutUserInput | FcmDeviceRegistrationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: FcmDeviceRegistrationUpdateManyWithWhereWithoutUserInput | FcmDeviceRegistrationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: FcmDeviceRegistrationScalarWhereInput | FcmDeviceRegistrationScalarWhereInput[]
+  }
+
+  export type SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput = {
+    create?: XOR<SosAuditLogCreateWithoutActor_userInput, SosAuditLogUncheckedCreateWithoutActor_userInput> | SosAuditLogCreateWithoutActor_userInput[] | SosAuditLogUncheckedCreateWithoutActor_userInput[]
+    connectOrCreate?: SosAuditLogCreateOrConnectWithoutActor_userInput | SosAuditLogCreateOrConnectWithoutActor_userInput[]
+    upsert?: SosAuditLogUpsertWithWhereUniqueWithoutActor_userInput | SosAuditLogUpsertWithWhereUniqueWithoutActor_userInput[]
+    createMany?: SosAuditLogCreateManyActor_userInputEnvelope
+    set?: SosAuditLogWhereUniqueInput | SosAuditLogWhereUniqueInput[]
+    disconnect?: SosAuditLogWhereUniqueInput | SosAuditLogWhereUniqueInput[]
+    delete?: SosAuditLogWhereUniqueInput | SosAuditLogWhereUniqueInput[]
+    connect?: SosAuditLogWhereUniqueInput | SosAuditLogWhereUniqueInput[]
+    update?: SosAuditLogUpdateWithWhereUniqueWithoutActor_userInput | SosAuditLogUpdateWithWhereUniqueWithoutActor_userInput[]
+    updateMany?: SosAuditLogUpdateManyWithWhereWithoutActor_userInput | SosAuditLogUpdateManyWithWhereWithoutActor_userInput[]
+    deleteMany?: SosAuditLogScalarWhereInput | SosAuditLogScalarWhereInput[]
   }
 
   export type MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput = {
@@ -76796,6 +81723,34 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type SosNotificationAttemptCreateNestedManyWithoutSos_alertInput = {
+    create?: XOR<SosNotificationAttemptCreateWithoutSos_alertInput, SosNotificationAttemptUncheckedCreateWithoutSos_alertInput> | SosNotificationAttemptCreateWithoutSos_alertInput[] | SosNotificationAttemptUncheckedCreateWithoutSos_alertInput[]
+    connectOrCreate?: SosNotificationAttemptCreateOrConnectWithoutSos_alertInput | SosNotificationAttemptCreateOrConnectWithoutSos_alertInput[]
+    createMany?: SosNotificationAttemptCreateManySos_alertInputEnvelope
+    connect?: SosNotificationAttemptWhereUniqueInput | SosNotificationAttemptWhereUniqueInput[]
+  }
+
+  export type SosAuditLogCreateNestedManyWithoutSos_alertInput = {
+    create?: XOR<SosAuditLogCreateWithoutSos_alertInput, SosAuditLogUncheckedCreateWithoutSos_alertInput> | SosAuditLogCreateWithoutSos_alertInput[] | SosAuditLogUncheckedCreateWithoutSos_alertInput[]
+    connectOrCreate?: SosAuditLogCreateOrConnectWithoutSos_alertInput | SosAuditLogCreateOrConnectWithoutSos_alertInput[]
+    createMany?: SosAuditLogCreateManySos_alertInputEnvelope
+    connect?: SosAuditLogWhereUniqueInput | SosAuditLogWhereUniqueInput[]
+  }
+
+  export type SosNotificationAttemptUncheckedCreateNestedManyWithoutSos_alertInput = {
+    create?: XOR<SosNotificationAttemptCreateWithoutSos_alertInput, SosNotificationAttemptUncheckedCreateWithoutSos_alertInput> | SosNotificationAttemptCreateWithoutSos_alertInput[] | SosNotificationAttemptUncheckedCreateWithoutSos_alertInput[]
+    connectOrCreate?: SosNotificationAttemptCreateOrConnectWithoutSos_alertInput | SosNotificationAttemptCreateOrConnectWithoutSos_alertInput[]
+    createMany?: SosNotificationAttemptCreateManySos_alertInputEnvelope
+    connect?: SosNotificationAttemptWhereUniqueInput | SosNotificationAttemptWhereUniqueInput[]
+  }
+
+  export type SosAuditLogUncheckedCreateNestedManyWithoutSos_alertInput = {
+    create?: XOR<SosAuditLogCreateWithoutSos_alertInput, SosAuditLogUncheckedCreateWithoutSos_alertInput> | SosAuditLogCreateWithoutSos_alertInput[] | SosAuditLogUncheckedCreateWithoutSos_alertInput[]
+    connectOrCreate?: SosAuditLogCreateOrConnectWithoutSos_alertInput | SosAuditLogCreateOrConnectWithoutSos_alertInput[]
+    createMany?: SosAuditLogCreateManySos_alertInputEnvelope
+    connect?: SosAuditLogWhereUniqueInput | SosAuditLogWhereUniqueInput[]
+  }
+
   export type EnumSosStatusFieldUpdateOperationsInput = {
     set?: $Enums.SosStatus
   }
@@ -76810,6 +81765,178 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutSos_alertsInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSos_alertsInput, UserUpdateWithoutSos_alertsInput>, UserUncheckedUpdateWithoutSos_alertsInput>
+  }
+
+  export type SosNotificationAttemptUpdateManyWithoutSos_alertNestedInput = {
+    create?: XOR<SosNotificationAttemptCreateWithoutSos_alertInput, SosNotificationAttemptUncheckedCreateWithoutSos_alertInput> | SosNotificationAttemptCreateWithoutSos_alertInput[] | SosNotificationAttemptUncheckedCreateWithoutSos_alertInput[]
+    connectOrCreate?: SosNotificationAttemptCreateOrConnectWithoutSos_alertInput | SosNotificationAttemptCreateOrConnectWithoutSos_alertInput[]
+    upsert?: SosNotificationAttemptUpsertWithWhereUniqueWithoutSos_alertInput | SosNotificationAttemptUpsertWithWhereUniqueWithoutSos_alertInput[]
+    createMany?: SosNotificationAttemptCreateManySos_alertInputEnvelope
+    set?: SosNotificationAttemptWhereUniqueInput | SosNotificationAttemptWhereUniqueInput[]
+    disconnect?: SosNotificationAttemptWhereUniqueInput | SosNotificationAttemptWhereUniqueInput[]
+    delete?: SosNotificationAttemptWhereUniqueInput | SosNotificationAttemptWhereUniqueInput[]
+    connect?: SosNotificationAttemptWhereUniqueInput | SosNotificationAttemptWhereUniqueInput[]
+    update?: SosNotificationAttemptUpdateWithWhereUniqueWithoutSos_alertInput | SosNotificationAttemptUpdateWithWhereUniqueWithoutSos_alertInput[]
+    updateMany?: SosNotificationAttemptUpdateManyWithWhereWithoutSos_alertInput | SosNotificationAttemptUpdateManyWithWhereWithoutSos_alertInput[]
+    deleteMany?: SosNotificationAttemptScalarWhereInput | SosNotificationAttemptScalarWhereInput[]
+  }
+
+  export type SosAuditLogUpdateManyWithoutSos_alertNestedInput = {
+    create?: XOR<SosAuditLogCreateWithoutSos_alertInput, SosAuditLogUncheckedCreateWithoutSos_alertInput> | SosAuditLogCreateWithoutSos_alertInput[] | SosAuditLogUncheckedCreateWithoutSos_alertInput[]
+    connectOrCreate?: SosAuditLogCreateOrConnectWithoutSos_alertInput | SosAuditLogCreateOrConnectWithoutSos_alertInput[]
+    upsert?: SosAuditLogUpsertWithWhereUniqueWithoutSos_alertInput | SosAuditLogUpsertWithWhereUniqueWithoutSos_alertInput[]
+    createMany?: SosAuditLogCreateManySos_alertInputEnvelope
+    set?: SosAuditLogWhereUniqueInput | SosAuditLogWhereUniqueInput[]
+    disconnect?: SosAuditLogWhereUniqueInput | SosAuditLogWhereUniqueInput[]
+    delete?: SosAuditLogWhereUniqueInput | SosAuditLogWhereUniqueInput[]
+    connect?: SosAuditLogWhereUniqueInput | SosAuditLogWhereUniqueInput[]
+    update?: SosAuditLogUpdateWithWhereUniqueWithoutSos_alertInput | SosAuditLogUpdateWithWhereUniqueWithoutSos_alertInput[]
+    updateMany?: SosAuditLogUpdateManyWithWhereWithoutSos_alertInput | SosAuditLogUpdateManyWithWhereWithoutSos_alertInput[]
+    deleteMany?: SosAuditLogScalarWhereInput | SosAuditLogScalarWhereInput[]
+  }
+
+  export type SosNotificationAttemptUncheckedUpdateManyWithoutSos_alertNestedInput = {
+    create?: XOR<SosNotificationAttemptCreateWithoutSos_alertInput, SosNotificationAttemptUncheckedCreateWithoutSos_alertInput> | SosNotificationAttemptCreateWithoutSos_alertInput[] | SosNotificationAttemptUncheckedCreateWithoutSos_alertInput[]
+    connectOrCreate?: SosNotificationAttemptCreateOrConnectWithoutSos_alertInput | SosNotificationAttemptCreateOrConnectWithoutSos_alertInput[]
+    upsert?: SosNotificationAttemptUpsertWithWhereUniqueWithoutSos_alertInput | SosNotificationAttemptUpsertWithWhereUniqueWithoutSos_alertInput[]
+    createMany?: SosNotificationAttemptCreateManySos_alertInputEnvelope
+    set?: SosNotificationAttemptWhereUniqueInput | SosNotificationAttemptWhereUniqueInput[]
+    disconnect?: SosNotificationAttemptWhereUniqueInput | SosNotificationAttemptWhereUniqueInput[]
+    delete?: SosNotificationAttemptWhereUniqueInput | SosNotificationAttemptWhereUniqueInput[]
+    connect?: SosNotificationAttemptWhereUniqueInput | SosNotificationAttemptWhereUniqueInput[]
+    update?: SosNotificationAttemptUpdateWithWhereUniqueWithoutSos_alertInput | SosNotificationAttemptUpdateWithWhereUniqueWithoutSos_alertInput[]
+    updateMany?: SosNotificationAttemptUpdateManyWithWhereWithoutSos_alertInput | SosNotificationAttemptUpdateManyWithWhereWithoutSos_alertInput[]
+    deleteMany?: SosNotificationAttemptScalarWhereInput | SosNotificationAttemptScalarWhereInput[]
+  }
+
+  export type SosAuditLogUncheckedUpdateManyWithoutSos_alertNestedInput = {
+    create?: XOR<SosAuditLogCreateWithoutSos_alertInput, SosAuditLogUncheckedCreateWithoutSos_alertInput> | SosAuditLogCreateWithoutSos_alertInput[] | SosAuditLogUncheckedCreateWithoutSos_alertInput[]
+    connectOrCreate?: SosAuditLogCreateOrConnectWithoutSos_alertInput | SosAuditLogCreateOrConnectWithoutSos_alertInput[]
+    upsert?: SosAuditLogUpsertWithWhereUniqueWithoutSos_alertInput | SosAuditLogUpsertWithWhereUniqueWithoutSos_alertInput[]
+    createMany?: SosAuditLogCreateManySos_alertInputEnvelope
+    set?: SosAuditLogWhereUniqueInput | SosAuditLogWhereUniqueInput[]
+    disconnect?: SosAuditLogWhereUniqueInput | SosAuditLogWhereUniqueInput[]
+    delete?: SosAuditLogWhereUniqueInput | SosAuditLogWhereUniqueInput[]
+    connect?: SosAuditLogWhereUniqueInput | SosAuditLogWhereUniqueInput[]
+    update?: SosAuditLogUpdateWithWhereUniqueWithoutSos_alertInput | SosAuditLogUpdateWithWhereUniqueWithoutSos_alertInput[]
+    updateMany?: SosAuditLogUpdateManyWithWhereWithoutSos_alertInput | SosAuditLogUpdateManyWithWhereWithoutSos_alertInput[]
+    deleteMany?: SosAuditLogScalarWhereInput | SosAuditLogScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutFcm_devicesInput = {
+    create?: XOR<UserCreateWithoutFcm_devicesInput, UserUncheckedCreateWithoutFcm_devicesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutFcm_devicesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type SosNotificationAttemptCreateNestedManyWithoutDeviceInput = {
+    create?: XOR<SosNotificationAttemptCreateWithoutDeviceInput, SosNotificationAttemptUncheckedCreateWithoutDeviceInput> | SosNotificationAttemptCreateWithoutDeviceInput[] | SosNotificationAttemptUncheckedCreateWithoutDeviceInput[]
+    connectOrCreate?: SosNotificationAttemptCreateOrConnectWithoutDeviceInput | SosNotificationAttemptCreateOrConnectWithoutDeviceInput[]
+    createMany?: SosNotificationAttemptCreateManyDeviceInputEnvelope
+    connect?: SosNotificationAttemptWhereUniqueInput | SosNotificationAttemptWhereUniqueInput[]
+  }
+
+  export type SosNotificationAttemptUncheckedCreateNestedManyWithoutDeviceInput = {
+    create?: XOR<SosNotificationAttemptCreateWithoutDeviceInput, SosNotificationAttemptUncheckedCreateWithoutDeviceInput> | SosNotificationAttemptCreateWithoutDeviceInput[] | SosNotificationAttemptUncheckedCreateWithoutDeviceInput[]
+    connectOrCreate?: SosNotificationAttemptCreateOrConnectWithoutDeviceInput | SosNotificationAttemptCreateOrConnectWithoutDeviceInput[]
+    createMany?: SosNotificationAttemptCreateManyDeviceInputEnvelope
+    connect?: SosNotificationAttemptWhereUniqueInput | SosNotificationAttemptWhereUniqueInput[]
+  }
+
+  export type UserUpdateOneRequiredWithoutFcm_devicesNestedInput = {
+    create?: XOR<UserCreateWithoutFcm_devicesInput, UserUncheckedCreateWithoutFcm_devicesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutFcm_devicesInput
+    upsert?: UserUpsertWithoutFcm_devicesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutFcm_devicesInput, UserUpdateWithoutFcm_devicesInput>, UserUncheckedUpdateWithoutFcm_devicesInput>
+  }
+
+  export type SosNotificationAttemptUpdateManyWithoutDeviceNestedInput = {
+    create?: XOR<SosNotificationAttemptCreateWithoutDeviceInput, SosNotificationAttemptUncheckedCreateWithoutDeviceInput> | SosNotificationAttemptCreateWithoutDeviceInput[] | SosNotificationAttemptUncheckedCreateWithoutDeviceInput[]
+    connectOrCreate?: SosNotificationAttemptCreateOrConnectWithoutDeviceInput | SosNotificationAttemptCreateOrConnectWithoutDeviceInput[]
+    upsert?: SosNotificationAttemptUpsertWithWhereUniqueWithoutDeviceInput | SosNotificationAttemptUpsertWithWhereUniqueWithoutDeviceInput[]
+    createMany?: SosNotificationAttemptCreateManyDeviceInputEnvelope
+    set?: SosNotificationAttemptWhereUniqueInput | SosNotificationAttemptWhereUniqueInput[]
+    disconnect?: SosNotificationAttemptWhereUniqueInput | SosNotificationAttemptWhereUniqueInput[]
+    delete?: SosNotificationAttemptWhereUniqueInput | SosNotificationAttemptWhereUniqueInput[]
+    connect?: SosNotificationAttemptWhereUniqueInput | SosNotificationAttemptWhereUniqueInput[]
+    update?: SosNotificationAttemptUpdateWithWhereUniqueWithoutDeviceInput | SosNotificationAttemptUpdateWithWhereUniqueWithoutDeviceInput[]
+    updateMany?: SosNotificationAttemptUpdateManyWithWhereWithoutDeviceInput | SosNotificationAttemptUpdateManyWithWhereWithoutDeviceInput[]
+    deleteMany?: SosNotificationAttemptScalarWhereInput | SosNotificationAttemptScalarWhereInput[]
+  }
+
+  export type SosNotificationAttemptUncheckedUpdateManyWithoutDeviceNestedInput = {
+    create?: XOR<SosNotificationAttemptCreateWithoutDeviceInput, SosNotificationAttemptUncheckedCreateWithoutDeviceInput> | SosNotificationAttemptCreateWithoutDeviceInput[] | SosNotificationAttemptUncheckedCreateWithoutDeviceInput[]
+    connectOrCreate?: SosNotificationAttemptCreateOrConnectWithoutDeviceInput | SosNotificationAttemptCreateOrConnectWithoutDeviceInput[]
+    upsert?: SosNotificationAttemptUpsertWithWhereUniqueWithoutDeviceInput | SosNotificationAttemptUpsertWithWhereUniqueWithoutDeviceInput[]
+    createMany?: SosNotificationAttemptCreateManyDeviceInputEnvelope
+    set?: SosNotificationAttemptWhereUniqueInput | SosNotificationAttemptWhereUniqueInput[]
+    disconnect?: SosNotificationAttemptWhereUniqueInput | SosNotificationAttemptWhereUniqueInput[]
+    delete?: SosNotificationAttemptWhereUniqueInput | SosNotificationAttemptWhereUniqueInput[]
+    connect?: SosNotificationAttemptWhereUniqueInput | SosNotificationAttemptWhereUniqueInput[]
+    update?: SosNotificationAttemptUpdateWithWhereUniqueWithoutDeviceInput | SosNotificationAttemptUpdateWithWhereUniqueWithoutDeviceInput[]
+    updateMany?: SosNotificationAttemptUpdateManyWithWhereWithoutDeviceInput | SosNotificationAttemptUpdateManyWithWhereWithoutDeviceInput[]
+    deleteMany?: SosNotificationAttemptScalarWhereInput | SosNotificationAttemptScalarWhereInput[]
+  }
+
+  export type SosAlertCreateNestedOneWithoutNotification_attemptsInput = {
+    create?: XOR<SosAlertCreateWithoutNotification_attemptsInput, SosAlertUncheckedCreateWithoutNotification_attemptsInput>
+    connectOrCreate?: SosAlertCreateOrConnectWithoutNotification_attemptsInput
+    connect?: SosAlertWhereUniqueInput
+  }
+
+  export type FcmDeviceRegistrationCreateNestedOneWithoutNotification_attemptsInput = {
+    create?: XOR<FcmDeviceRegistrationCreateWithoutNotification_attemptsInput, FcmDeviceRegistrationUncheckedCreateWithoutNotification_attemptsInput>
+    connectOrCreate?: FcmDeviceRegistrationCreateOrConnectWithoutNotification_attemptsInput
+    connect?: FcmDeviceRegistrationWhereUniqueInput
+  }
+
+  export type SosAlertUpdateOneRequiredWithoutNotification_attemptsNestedInput = {
+    create?: XOR<SosAlertCreateWithoutNotification_attemptsInput, SosAlertUncheckedCreateWithoutNotification_attemptsInput>
+    connectOrCreate?: SosAlertCreateOrConnectWithoutNotification_attemptsInput
+    upsert?: SosAlertUpsertWithoutNotification_attemptsInput
+    connect?: SosAlertWhereUniqueInput
+    update?: XOR<XOR<SosAlertUpdateToOneWithWhereWithoutNotification_attemptsInput, SosAlertUpdateWithoutNotification_attemptsInput>, SosAlertUncheckedUpdateWithoutNotification_attemptsInput>
+  }
+
+  export type FcmDeviceRegistrationUpdateOneWithoutNotification_attemptsNestedInput = {
+    create?: XOR<FcmDeviceRegistrationCreateWithoutNotification_attemptsInput, FcmDeviceRegistrationUncheckedCreateWithoutNotification_attemptsInput>
+    connectOrCreate?: FcmDeviceRegistrationCreateOrConnectWithoutNotification_attemptsInput
+    upsert?: FcmDeviceRegistrationUpsertWithoutNotification_attemptsInput
+    disconnect?: FcmDeviceRegistrationWhereInput | boolean
+    delete?: FcmDeviceRegistrationWhereInput | boolean
+    connect?: FcmDeviceRegistrationWhereUniqueInput
+    update?: XOR<XOR<FcmDeviceRegistrationUpdateToOneWithWhereWithoutNotification_attemptsInput, FcmDeviceRegistrationUpdateWithoutNotification_attemptsInput>, FcmDeviceRegistrationUncheckedUpdateWithoutNotification_attemptsInput>
+  }
+
+  export type SosAlertCreateNestedOneWithoutAudit_logsInput = {
+    create?: XOR<SosAlertCreateWithoutAudit_logsInput, SosAlertUncheckedCreateWithoutAudit_logsInput>
+    connectOrCreate?: SosAlertCreateOrConnectWithoutAudit_logsInput
+    connect?: SosAlertWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutSos_audit_logsInput = {
+    create?: XOR<UserCreateWithoutSos_audit_logsInput, UserUncheckedCreateWithoutSos_audit_logsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSos_audit_logsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type SosAlertUpdateOneRequiredWithoutAudit_logsNestedInput = {
+    create?: XOR<SosAlertCreateWithoutAudit_logsInput, SosAlertUncheckedCreateWithoutAudit_logsInput>
+    connectOrCreate?: SosAlertCreateOrConnectWithoutAudit_logsInput
+    upsert?: SosAlertUpsertWithoutAudit_logsInput
+    connect?: SosAlertWhereUniqueInput
+    update?: XOR<XOR<SosAlertUpdateToOneWithWhereWithoutAudit_logsInput, SosAlertUpdateWithoutAudit_logsInput>, SosAlertUncheckedUpdateWithoutAudit_logsInput>
+  }
+
+  export type UserUpdateOneWithoutSos_audit_logsNestedInput = {
+    create?: XOR<UserCreateWithoutSos_audit_logsInput, UserUncheckedCreateWithoutSos_audit_logsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSos_audit_logsInput
+    upsert?: UserUpsertWithoutSos_audit_logsInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSos_audit_logsInput, UserUpdateWithoutSos_audit_logsInput>, UserUncheckedUpdateWithoutSos_audit_logsInput>
   }
 
   export type EnumFacilityCategoryFieldUpdateOperationsInput = {
@@ -77616,7 +82743,9 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     location_address?: string | null
+    idempotency_key?: string | null
     sms_dispatched_count?: number
+    fcm_accepted_count?: number
     contacts_notified?: NullableJsonNullValueInput | InputJsonValue
     delivery_status?: string
     response_status?: string
@@ -77631,6 +82760,8 @@ export namespace Prisma {
     resolved_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
+    notification_attempts?: SosNotificationAttemptCreateNestedManyWithoutSos_alertInput
+    audit_logs?: SosAuditLogCreateNestedManyWithoutSos_alertInput
   }
 
   export type SosAlertUncheckedCreateWithoutUserInput = {
@@ -77640,7 +82771,9 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     location_address?: string | null
+    idempotency_key?: string | null
     sms_dispatched_count?: number
+    fcm_accepted_count?: number
     contacts_notified?: NullableJsonNullValueInput | InputJsonValue
     delivery_status?: string
     response_status?: string
@@ -77655,6 +82788,8 @@ export namespace Prisma {
     resolved_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
+    notification_attempts?: SosNotificationAttemptUncheckedCreateNestedManyWithoutSos_alertInput
+    audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutSos_alertInput
   }
 
   export type SosAlertCreateOrConnectWithoutUserInput = {
@@ -77664,6 +82799,70 @@ export namespace Prisma {
 
   export type SosAlertCreateManyUserInputEnvelope = {
     data: SosAlertCreateManyUserInput | SosAlertCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type FcmDeviceRegistrationCreateWithoutUserInput = {
+    id?: string
+    contact_id?: string | null
+    contact_phone?: string | null
+    device_label?: string | null
+    platform?: string
+    fcm_token: string
+    is_active?: boolean
+    last_seen_at?: Date | string
+    created_at?: Date | string
+    updated_at?: Date | string
+    notification_attempts?: SosNotificationAttemptCreateNestedManyWithoutDeviceInput
+  }
+
+  export type FcmDeviceRegistrationUncheckedCreateWithoutUserInput = {
+    id?: string
+    contact_id?: string | null
+    contact_phone?: string | null
+    device_label?: string | null
+    platform?: string
+    fcm_token: string
+    is_active?: boolean
+    last_seen_at?: Date | string
+    created_at?: Date | string
+    updated_at?: Date | string
+    notification_attempts?: SosNotificationAttemptUncheckedCreateNestedManyWithoutDeviceInput
+  }
+
+  export type FcmDeviceRegistrationCreateOrConnectWithoutUserInput = {
+    where: FcmDeviceRegistrationWhereUniqueInput
+    create: XOR<FcmDeviceRegistrationCreateWithoutUserInput, FcmDeviceRegistrationUncheckedCreateWithoutUserInput>
+  }
+
+  export type FcmDeviceRegistrationCreateManyUserInputEnvelope = {
+    data: FcmDeviceRegistrationCreateManyUserInput | FcmDeviceRegistrationCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SosAuditLogCreateWithoutActor_userInput = {
+    id?: string
+    action: string
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    sos_alert: SosAlertCreateNestedOneWithoutAudit_logsInput
+  }
+
+  export type SosAuditLogUncheckedCreateWithoutActor_userInput = {
+    id?: string
+    sos_alert_id: string
+    action: string
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+  }
+
+  export type SosAuditLogCreateOrConnectWithoutActor_userInput = {
+    where: SosAuditLogWhereUniqueInput
+    create: XOR<SosAuditLogCreateWithoutActor_userInput, SosAuditLogUncheckedCreateWithoutActor_userInput>
+  }
+
+  export type SosAuditLogCreateManyActor_userInputEnvelope = {
+    data: SosAuditLogCreateManyActor_userInput | SosAuditLogCreateManyActor_userInput[]
     skipDuplicates?: boolean
   }
 
@@ -78826,7 +84025,9 @@ export namespace Prisma {
     latitude?: FloatNullableFilter<"SosAlert"> | number | null
     longitude?: FloatNullableFilter<"SosAlert"> | number | null
     location_address?: StringNullableFilter<"SosAlert"> | string | null
+    idempotency_key?: StringNullableFilter<"SosAlert"> | string | null
     sms_dispatched_count?: IntFilter<"SosAlert"> | number
+    fcm_accepted_count?: IntFilter<"SosAlert"> | number
     contacts_notified?: JsonNullableFilter<"SosAlert">
     delivery_status?: StringFilter<"SosAlert"> | string
     response_status?: StringFilter<"SosAlert"> | string
@@ -78841,6 +84042,67 @@ export namespace Prisma {
     resolved_at?: DateTimeNullableFilter<"SosAlert"> | Date | string | null
     created_at?: DateTimeFilter<"SosAlert"> | Date | string
     updated_at?: DateTimeFilter<"SosAlert"> | Date | string
+  }
+
+  export type FcmDeviceRegistrationUpsertWithWhereUniqueWithoutUserInput = {
+    where: FcmDeviceRegistrationWhereUniqueInput
+    update: XOR<FcmDeviceRegistrationUpdateWithoutUserInput, FcmDeviceRegistrationUncheckedUpdateWithoutUserInput>
+    create: XOR<FcmDeviceRegistrationCreateWithoutUserInput, FcmDeviceRegistrationUncheckedCreateWithoutUserInput>
+  }
+
+  export type FcmDeviceRegistrationUpdateWithWhereUniqueWithoutUserInput = {
+    where: FcmDeviceRegistrationWhereUniqueInput
+    data: XOR<FcmDeviceRegistrationUpdateWithoutUserInput, FcmDeviceRegistrationUncheckedUpdateWithoutUserInput>
+  }
+
+  export type FcmDeviceRegistrationUpdateManyWithWhereWithoutUserInput = {
+    where: FcmDeviceRegistrationScalarWhereInput
+    data: XOR<FcmDeviceRegistrationUpdateManyMutationInput, FcmDeviceRegistrationUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type FcmDeviceRegistrationScalarWhereInput = {
+    AND?: FcmDeviceRegistrationScalarWhereInput | FcmDeviceRegistrationScalarWhereInput[]
+    OR?: FcmDeviceRegistrationScalarWhereInput[]
+    NOT?: FcmDeviceRegistrationScalarWhereInput | FcmDeviceRegistrationScalarWhereInput[]
+    id?: StringFilter<"FcmDeviceRegistration"> | string
+    user_id?: StringFilter<"FcmDeviceRegistration"> | string
+    contact_id?: StringNullableFilter<"FcmDeviceRegistration"> | string | null
+    contact_phone?: StringNullableFilter<"FcmDeviceRegistration"> | string | null
+    device_label?: StringNullableFilter<"FcmDeviceRegistration"> | string | null
+    platform?: StringFilter<"FcmDeviceRegistration"> | string
+    fcm_token?: StringFilter<"FcmDeviceRegistration"> | string
+    is_active?: BoolFilter<"FcmDeviceRegistration"> | boolean
+    last_seen_at?: DateTimeFilter<"FcmDeviceRegistration"> | Date | string
+    created_at?: DateTimeFilter<"FcmDeviceRegistration"> | Date | string
+    updated_at?: DateTimeFilter<"FcmDeviceRegistration"> | Date | string
+  }
+
+  export type SosAuditLogUpsertWithWhereUniqueWithoutActor_userInput = {
+    where: SosAuditLogWhereUniqueInput
+    update: XOR<SosAuditLogUpdateWithoutActor_userInput, SosAuditLogUncheckedUpdateWithoutActor_userInput>
+    create: XOR<SosAuditLogCreateWithoutActor_userInput, SosAuditLogUncheckedCreateWithoutActor_userInput>
+  }
+
+  export type SosAuditLogUpdateWithWhereUniqueWithoutActor_userInput = {
+    where: SosAuditLogWhereUniqueInput
+    data: XOR<SosAuditLogUpdateWithoutActor_userInput, SosAuditLogUncheckedUpdateWithoutActor_userInput>
+  }
+
+  export type SosAuditLogUpdateManyWithWhereWithoutActor_userInput = {
+    where: SosAuditLogScalarWhereInput
+    data: XOR<SosAuditLogUpdateManyMutationInput, SosAuditLogUncheckedUpdateManyWithoutActor_userInput>
+  }
+
+  export type SosAuditLogScalarWhereInput = {
+    AND?: SosAuditLogScalarWhereInput | SosAuditLogScalarWhereInput[]
+    OR?: SosAuditLogScalarWhereInput[]
+    NOT?: SosAuditLogScalarWhereInput | SosAuditLogScalarWhereInput[]
+    id?: StringFilter<"SosAuditLog"> | string
+    sos_alert_id?: StringFilter<"SosAuditLog"> | string
+    actor_user_id?: StringNullableFilter<"SosAuditLog"> | string | null
+    action?: StringFilter<"SosAuditLog"> | string
+    details_json?: JsonNullableFilter<"SosAuditLog">
+    created_at?: DateTimeFilter<"SosAuditLog"> | Date | string
   }
 
   export type MLPredictionLogUpsertWithWhereUniqueWithoutUserInput = {
@@ -79650,6 +84912,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_verifications?: CommunityVerificationCreateNestedManyWithoutUserInput
@@ -79730,6 +84994,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_verifications?: CommunityVerificationUncheckedCreateNestedManyWithoutUserInput
@@ -79898,6 +85164,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_verifications?: CommunityVerificationUpdateManyWithoutUserNestedInput
@@ -79978,6 +85246,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_verifications?: CommunityVerificationUncheckedUpdateManyWithoutUserNestedInput
@@ -80163,6 +85433,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -80243,6 +85515,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -80402,6 +85676,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -80482,6 +85758,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -80562,6 +85840,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -80642,6 +85922,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -80727,6 +86009,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -80807,6 +86091,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -80903,6 +86189,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -80983,6 +86271,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -81074,6 +86364,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -81154,6 +86446,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -81291,6 +86585,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -81371,6 +86667,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -81530,6 +86828,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -81610,6 +86910,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -81747,6 +87049,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -81827,6 +87131,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -81986,6 +87292,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -82066,6 +87374,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -82145,6 +87455,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -82225,6 +87537,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -82321,6 +87635,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -82401,6 +87717,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -82481,6 +87799,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -82561,6 +87881,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -82685,6 +88007,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -82765,6 +88089,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -82982,6 +88308,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -83062,6 +88390,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -83158,6 +88488,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -83238,6 +88570,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -83318,6 +88652,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -83398,6 +88734,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -83494,6 +88832,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -83574,6 +88914,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -83654,6 +88996,8 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -83734,6 +89078,8 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -83830,6 +89176,8 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -83910,6 +89258,8 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -83990,6 +89340,8 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -84070,6 +89422,8 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -84166,6 +89520,8 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -84246,6 +89602,8 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -84327,6 +89685,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -84407,6 +89767,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -84503,6 +89865,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -84583,6 +89947,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -84663,6 +90029,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -84743,6 +90111,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -84989,6 +90359,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -85069,6 +90441,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -85248,6 +90622,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -85328,6 +90704,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -85465,6 +90843,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -85545,6 +90925,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -85625,6 +91007,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -85705,6 +91089,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -85948,6 +91334,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -86028,6 +91416,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -86449,6 +91839,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -86529,6 +91921,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -86702,6 +92096,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -86782,6 +92178,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -86933,6 +92331,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -87013,6 +92413,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -87186,6 +92588,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -87266,6 +92670,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -87417,6 +92823,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -87497,6 +92905,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -87670,6 +93080,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -87750,6 +93162,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -87830,6 +93244,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -87910,6 +93326,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -87995,6 +93413,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -88075,6 +93495,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -88171,6 +93593,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -88251,6 +93675,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -88342,6 +93768,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -88422,6 +93850,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -88537,6 +93967,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -88617,6 +94049,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -88754,6 +94188,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -88834,6 +94270,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -88949,6 +94387,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -89029,6 +94469,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -89166,6 +94608,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -89246,6 +94690,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -89326,6 +94772,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -89406,6 +94854,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -89491,6 +94941,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -89571,6 +95023,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -89667,6 +95121,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -89747,6 +95203,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -89838,6 +95296,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -89918,6 +95378,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -89998,6 +95460,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -90078,6 +95542,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -90174,6 +95640,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -90254,6 +95722,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -90641,6 +96111,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -90721,6 +96193,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -90868,6 +96342,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -90948,6 +96424,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -91028,6 +96506,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -91108,6 +96588,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -91193,6 +96675,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -91273,6 +96757,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -91451,6 +96937,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -91531,6 +97019,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -91622,6 +97112,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -91702,6 +97194,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -92075,6 +97569,8 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
@@ -92155,6 +97651,8 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
@@ -92185,6 +97683,76 @@ export namespace Prisma {
   export type UserCreateOrConnectWithoutSos_alertsInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutSos_alertsInput, UserUncheckedCreateWithoutSos_alertsInput>
+  }
+
+  export type SosNotificationAttemptCreateWithoutSos_alertInput = {
+    id?: string
+    recipient_name: string
+    recipient_phone?: string | null
+    channel?: string
+    status?: string
+    fcm_message_id?: string | null
+    error_code?: string | null
+    error_message?: string | null
+    attempt_count?: number
+    acknowledged_at?: Date | string | null
+    dispatched_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    device?: FcmDeviceRegistrationCreateNestedOneWithoutNotification_attemptsInput
+  }
+
+  export type SosNotificationAttemptUncheckedCreateWithoutSos_alertInput = {
+    id?: string
+    device_id?: string | null
+    recipient_name: string
+    recipient_phone?: string | null
+    channel?: string
+    status?: string
+    fcm_message_id?: string | null
+    error_code?: string | null
+    error_message?: string | null
+    attempt_count?: number
+    acknowledged_at?: Date | string | null
+    dispatched_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type SosNotificationAttemptCreateOrConnectWithoutSos_alertInput = {
+    where: SosNotificationAttemptWhereUniqueInput
+    create: XOR<SosNotificationAttemptCreateWithoutSos_alertInput, SosNotificationAttemptUncheckedCreateWithoutSos_alertInput>
+  }
+
+  export type SosNotificationAttemptCreateManySos_alertInputEnvelope = {
+    data: SosNotificationAttemptCreateManySos_alertInput | SosNotificationAttemptCreateManySos_alertInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SosAuditLogCreateWithoutSos_alertInput = {
+    id?: string
+    action: string
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    actor_user?: UserCreateNestedOneWithoutSos_audit_logsInput
+  }
+
+  export type SosAuditLogUncheckedCreateWithoutSos_alertInput = {
+    id?: string
+    actor_user_id?: string | null
+    action: string
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+  }
+
+  export type SosAuditLogCreateOrConnectWithoutSos_alertInput = {
+    where: SosAuditLogWhereUniqueInput
+    create: XOR<SosAuditLogCreateWithoutSos_alertInput, SosAuditLogUncheckedCreateWithoutSos_alertInput>
+  }
+
+  export type SosAuditLogCreateManySos_alertInputEnvelope = {
+    data: SosAuditLogCreateManySos_alertInput | SosAuditLogCreateManySos_alertInput[]
+    skipDuplicates?: boolean
   }
 
   export type UserUpsertWithoutSos_alertsInput = {
@@ -92251,6 +97819,8 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
@@ -92331,6 +97901,1137 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
+    ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
+    admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
+    community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUncheckedUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUncheckedUpdateManyWithoutUserNestedInput
+    community_profile?: CommunityMemberProfileUncheckedUpdateOneWithoutUserNestedInput
+    created_community_groups?: CommunityGroupUncheckedUpdateManyWithoutCreatorNestedInput
+    group_memberships?: CommunityGroupMemberUncheckedUpdateManyWithoutUserNestedInput
+    community_posts?: CommunityPostUncheckedUpdateManyWithoutUserNestedInput
+    post_comments?: CommunityPostCommentUncheckedUpdateManyWithoutUserNestedInput
+    post_reactions?: CommunityPostReactionUncheckedUpdateManyWithoutUserNestedInput
+    post_bookmarks?: CommunityPostBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    following_relations?: CommunityFollowUncheckedUpdateManyWithoutFollowingNestedInput
+    follower_relations?: CommunityFollowUncheckedUpdateManyWithoutFollowerNestedInput
+    sent_chat_messages?: CommunityChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+    chat_read_states?: CommunityChatReadStateUncheckedUpdateManyWithoutUserNestedInput
+    blocked_users?: CommunityBlockUncheckedUpdateManyWithoutBlockerNestedInput
+    blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
+    filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
+    news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
+  }
+
+  export type SosNotificationAttemptUpsertWithWhereUniqueWithoutSos_alertInput = {
+    where: SosNotificationAttemptWhereUniqueInput
+    update: XOR<SosNotificationAttemptUpdateWithoutSos_alertInput, SosNotificationAttemptUncheckedUpdateWithoutSos_alertInput>
+    create: XOR<SosNotificationAttemptCreateWithoutSos_alertInput, SosNotificationAttemptUncheckedCreateWithoutSos_alertInput>
+  }
+
+  export type SosNotificationAttemptUpdateWithWhereUniqueWithoutSos_alertInput = {
+    where: SosNotificationAttemptWhereUniqueInput
+    data: XOR<SosNotificationAttemptUpdateWithoutSos_alertInput, SosNotificationAttemptUncheckedUpdateWithoutSos_alertInput>
+  }
+
+  export type SosNotificationAttemptUpdateManyWithWhereWithoutSos_alertInput = {
+    where: SosNotificationAttemptScalarWhereInput
+    data: XOR<SosNotificationAttemptUpdateManyMutationInput, SosNotificationAttemptUncheckedUpdateManyWithoutSos_alertInput>
+  }
+
+  export type SosNotificationAttemptScalarWhereInput = {
+    AND?: SosNotificationAttemptScalarWhereInput | SosNotificationAttemptScalarWhereInput[]
+    OR?: SosNotificationAttemptScalarWhereInput[]
+    NOT?: SosNotificationAttemptScalarWhereInput | SosNotificationAttemptScalarWhereInput[]
+    id?: StringFilter<"SosNotificationAttempt"> | string
+    sos_alert_id?: StringFilter<"SosNotificationAttempt"> | string
+    device_id?: StringNullableFilter<"SosNotificationAttempt"> | string | null
+    recipient_name?: StringFilter<"SosNotificationAttempt"> | string
+    recipient_phone?: StringNullableFilter<"SosNotificationAttempt"> | string | null
+    channel?: StringFilter<"SosNotificationAttempt"> | string
+    status?: StringFilter<"SosNotificationAttempt"> | string
+    fcm_message_id?: StringNullableFilter<"SosNotificationAttempt"> | string | null
+    error_code?: StringNullableFilter<"SosNotificationAttempt"> | string | null
+    error_message?: StringNullableFilter<"SosNotificationAttempt"> | string | null
+    attempt_count?: IntFilter<"SosNotificationAttempt"> | number
+    acknowledged_at?: DateTimeNullableFilter<"SosNotificationAttempt"> | Date | string | null
+    dispatched_at?: DateTimeNullableFilter<"SosNotificationAttempt"> | Date | string | null
+    created_at?: DateTimeFilter<"SosNotificationAttempt"> | Date | string
+    updated_at?: DateTimeFilter<"SosNotificationAttempt"> | Date | string
+  }
+
+  export type SosAuditLogUpsertWithWhereUniqueWithoutSos_alertInput = {
+    where: SosAuditLogWhereUniqueInput
+    update: XOR<SosAuditLogUpdateWithoutSos_alertInput, SosAuditLogUncheckedUpdateWithoutSos_alertInput>
+    create: XOR<SosAuditLogCreateWithoutSos_alertInput, SosAuditLogUncheckedCreateWithoutSos_alertInput>
+  }
+
+  export type SosAuditLogUpdateWithWhereUniqueWithoutSos_alertInput = {
+    where: SosAuditLogWhereUniqueInput
+    data: XOR<SosAuditLogUpdateWithoutSos_alertInput, SosAuditLogUncheckedUpdateWithoutSos_alertInput>
+  }
+
+  export type SosAuditLogUpdateManyWithWhereWithoutSos_alertInput = {
+    where: SosAuditLogScalarWhereInput
+    data: XOR<SosAuditLogUpdateManyMutationInput, SosAuditLogUncheckedUpdateManyWithoutSos_alertInput>
+  }
+
+  export type UserCreateWithoutFcm_devicesInput = {
+    id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
+    full_name: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
+    emergency_contact_name?: string | null
+    emergency_contact_number?: string | null
+    profile_image?: string | null
+    safety_score?: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
+    last_password_change?: Date | string | null
+    login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
+    journeys?: JourneyCreateNestedManyWithoutUserInput
+    reports?: ReportCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    preferences?: UserPreferenceCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
+    sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
+    ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
+    admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
+    community_reports?: CommunityReportCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagCreateNestedManyWithoutUserInput
+    community_profile?: CommunityMemberProfileCreateNestedOneWithoutUserInput
+    created_community_groups?: CommunityGroupCreateNestedManyWithoutCreatorInput
+    group_memberships?: CommunityGroupMemberCreateNestedManyWithoutUserInput
+    community_posts?: CommunityPostCreateNestedManyWithoutUserInput
+    post_comments?: CommunityPostCommentCreateNestedManyWithoutUserInput
+    post_reactions?: CommunityPostReactionCreateNestedManyWithoutUserInput
+    post_bookmarks?: CommunityPostBookmarkCreateNestedManyWithoutUserInput
+    following_relations?: CommunityFollowCreateNestedManyWithoutFollowingInput
+    follower_relations?: CommunityFollowCreateNestedManyWithoutFollowerInput
+    sent_chat_messages?: CommunityChatMessageCreateNestedManyWithoutSenderInput
+    chat_read_states?: CommunityChatReadStateCreateNestedManyWithoutUserInput
+    blocked_users?: CommunityBlockCreateNestedManyWithoutBlockerInput
+    blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
+    filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
+    news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
+  }
+
+  export type UserUncheckedCreateWithoutFcm_devicesInput = {
+    id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
+    full_name: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
+    emergency_contact_name?: string | null
+    emergency_contact_number?: string | null
+    profile_image?: string | null
+    safety_score?: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
+    last_password_change?: Date | string | null
+    login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
+    journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
+    reports?: ReportUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
+    sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
+    ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
+    admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
+    community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeUncheckedCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagUncheckedCreateNestedManyWithoutUserInput
+    community_profile?: CommunityMemberProfileUncheckedCreateNestedOneWithoutUserInput
+    created_community_groups?: CommunityGroupUncheckedCreateNestedManyWithoutCreatorInput
+    group_memberships?: CommunityGroupMemberUncheckedCreateNestedManyWithoutUserInput
+    community_posts?: CommunityPostUncheckedCreateNestedManyWithoutUserInput
+    post_comments?: CommunityPostCommentUncheckedCreateNestedManyWithoutUserInput
+    post_reactions?: CommunityPostReactionUncheckedCreateNestedManyWithoutUserInput
+    post_bookmarks?: CommunityPostBookmarkUncheckedCreateNestedManyWithoutUserInput
+    following_relations?: CommunityFollowUncheckedCreateNestedManyWithoutFollowingInput
+    follower_relations?: CommunityFollowUncheckedCreateNestedManyWithoutFollowerInput
+    sent_chat_messages?: CommunityChatMessageUncheckedCreateNestedManyWithoutSenderInput
+    chat_read_states?: CommunityChatReadStateUncheckedCreateNestedManyWithoutUserInput
+    blocked_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockerInput
+    blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
+    filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
+    news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
+  }
+
+  export type UserCreateOrConnectWithoutFcm_devicesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutFcm_devicesInput, UserUncheckedCreateWithoutFcm_devicesInput>
+  }
+
+  export type SosNotificationAttemptCreateWithoutDeviceInput = {
+    id?: string
+    recipient_name: string
+    recipient_phone?: string | null
+    channel?: string
+    status?: string
+    fcm_message_id?: string | null
+    error_code?: string | null
+    error_message?: string | null
+    attempt_count?: number
+    acknowledged_at?: Date | string | null
+    dispatched_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    sos_alert: SosAlertCreateNestedOneWithoutNotification_attemptsInput
+  }
+
+  export type SosNotificationAttemptUncheckedCreateWithoutDeviceInput = {
+    id?: string
+    sos_alert_id: string
+    recipient_name: string
+    recipient_phone?: string | null
+    channel?: string
+    status?: string
+    fcm_message_id?: string | null
+    error_code?: string | null
+    error_message?: string | null
+    attempt_count?: number
+    acknowledged_at?: Date | string | null
+    dispatched_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type SosNotificationAttemptCreateOrConnectWithoutDeviceInput = {
+    where: SosNotificationAttemptWhereUniqueInput
+    create: XOR<SosNotificationAttemptCreateWithoutDeviceInput, SosNotificationAttemptUncheckedCreateWithoutDeviceInput>
+  }
+
+  export type SosNotificationAttemptCreateManyDeviceInputEnvelope = {
+    data: SosNotificationAttemptCreateManyDeviceInput | SosNotificationAttemptCreateManyDeviceInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserUpsertWithoutFcm_devicesInput = {
+    update: XOR<UserUpdateWithoutFcm_devicesInput, UserUncheckedUpdateWithoutFcm_devicesInput>
+    create: XOR<UserCreateWithoutFcm_devicesInput, UserUncheckedCreateWithoutFcm_devicesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutFcm_devicesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutFcm_devicesInput, UserUncheckedUpdateWithoutFcm_devicesInput>
+  }
+
+  export type UserUpdateWithoutFcm_devicesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    full_name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_image?: NullableStringFieldUpdateOperationsInput | string | null
+    safety_score?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
+    journeys?: JourneyUpdateManyWithoutUserNestedInput
+    reports?: ReportUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
+    sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
+    ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
+    admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
+    community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUpdateManyWithoutUserNestedInput
+    community_profile?: CommunityMemberProfileUpdateOneWithoutUserNestedInput
+    created_community_groups?: CommunityGroupUpdateManyWithoutCreatorNestedInput
+    group_memberships?: CommunityGroupMemberUpdateManyWithoutUserNestedInput
+    community_posts?: CommunityPostUpdateManyWithoutUserNestedInput
+    post_comments?: CommunityPostCommentUpdateManyWithoutUserNestedInput
+    post_reactions?: CommunityPostReactionUpdateManyWithoutUserNestedInput
+    post_bookmarks?: CommunityPostBookmarkUpdateManyWithoutUserNestedInput
+    following_relations?: CommunityFollowUpdateManyWithoutFollowingNestedInput
+    follower_relations?: CommunityFollowUpdateManyWithoutFollowerNestedInput
+    sent_chat_messages?: CommunityChatMessageUpdateManyWithoutSenderNestedInput
+    chat_read_states?: CommunityChatReadStateUpdateManyWithoutUserNestedInput
+    blocked_users?: CommunityBlockUpdateManyWithoutBlockerNestedInput
+    blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
+    filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
+    news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutFcm_devicesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    full_name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_image?: NullableStringFieldUpdateOperationsInput | string | null
+    safety_score?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
+    journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
+    reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
+    sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
+    ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
+    admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
+    community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUncheckedUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUncheckedUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUncheckedUpdateManyWithoutUserNestedInput
+    community_profile?: CommunityMemberProfileUncheckedUpdateOneWithoutUserNestedInput
+    created_community_groups?: CommunityGroupUncheckedUpdateManyWithoutCreatorNestedInput
+    group_memberships?: CommunityGroupMemberUncheckedUpdateManyWithoutUserNestedInput
+    community_posts?: CommunityPostUncheckedUpdateManyWithoutUserNestedInput
+    post_comments?: CommunityPostCommentUncheckedUpdateManyWithoutUserNestedInput
+    post_reactions?: CommunityPostReactionUncheckedUpdateManyWithoutUserNestedInput
+    post_bookmarks?: CommunityPostBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    following_relations?: CommunityFollowUncheckedUpdateManyWithoutFollowingNestedInput
+    follower_relations?: CommunityFollowUncheckedUpdateManyWithoutFollowerNestedInput
+    sent_chat_messages?: CommunityChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+    chat_read_states?: CommunityChatReadStateUncheckedUpdateManyWithoutUserNestedInput
+    blocked_users?: CommunityBlockUncheckedUpdateManyWithoutBlockerNestedInput
+    blocked_by_users?: CommunityBlockUncheckedUpdateManyWithoutBlockedNestedInput
+    filed_content_reports?: CommunityContentReportUncheckedUpdateManyWithoutReporterNestedInput
+    news_bookmarks?: SafetyNewsBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUncheckedUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUncheckedUpdateManyWithoutLocation_confirmed_byNestedInput
+  }
+
+  export type SosNotificationAttemptUpsertWithWhereUniqueWithoutDeviceInput = {
+    where: SosNotificationAttemptWhereUniqueInput
+    update: XOR<SosNotificationAttemptUpdateWithoutDeviceInput, SosNotificationAttemptUncheckedUpdateWithoutDeviceInput>
+    create: XOR<SosNotificationAttemptCreateWithoutDeviceInput, SosNotificationAttemptUncheckedCreateWithoutDeviceInput>
+  }
+
+  export type SosNotificationAttemptUpdateWithWhereUniqueWithoutDeviceInput = {
+    where: SosNotificationAttemptWhereUniqueInput
+    data: XOR<SosNotificationAttemptUpdateWithoutDeviceInput, SosNotificationAttemptUncheckedUpdateWithoutDeviceInput>
+  }
+
+  export type SosNotificationAttemptUpdateManyWithWhereWithoutDeviceInput = {
+    where: SosNotificationAttemptScalarWhereInput
+    data: XOR<SosNotificationAttemptUpdateManyMutationInput, SosNotificationAttemptUncheckedUpdateManyWithoutDeviceInput>
+  }
+
+  export type SosAlertCreateWithoutNotification_attemptsInput = {
+    id?: string
+    status?: $Enums.SosStatus
+    trigger_type?: $Enums.SosTriggerType
+    latitude?: number | null
+    longitude?: number | null
+    location_address?: string | null
+    idempotency_key?: string | null
+    sms_dispatched_count?: number
+    fcm_accepted_count?: number
+    contacts_notified?: NullableJsonNullValueInput | InputJsonValue
+    delivery_status?: string
+    response_status?: string
+    assigned_operator_id?: string | null
+    operator_notes?: NullableJsonNullValueInput | InputJsonValue
+    escalation_history?: NullableJsonNullValueInput | InputJsonValue
+    acknowledged_at?: Date | string | null
+    resolved_by_id?: string | null
+    resolution_notes?: string | null
+    cancellation_reason?: string | null
+    escalation_tier?: number
+    resolved_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    user: UserCreateNestedOneWithoutSos_alertsInput
+    audit_logs?: SosAuditLogCreateNestedManyWithoutSos_alertInput
+  }
+
+  export type SosAlertUncheckedCreateWithoutNotification_attemptsInput = {
+    id?: string
+    user_id: string
+    status?: $Enums.SosStatus
+    trigger_type?: $Enums.SosTriggerType
+    latitude?: number | null
+    longitude?: number | null
+    location_address?: string | null
+    idempotency_key?: string | null
+    sms_dispatched_count?: number
+    fcm_accepted_count?: number
+    contacts_notified?: NullableJsonNullValueInput | InputJsonValue
+    delivery_status?: string
+    response_status?: string
+    assigned_operator_id?: string | null
+    operator_notes?: NullableJsonNullValueInput | InputJsonValue
+    escalation_history?: NullableJsonNullValueInput | InputJsonValue
+    acknowledged_at?: Date | string | null
+    resolved_by_id?: string | null
+    resolution_notes?: string | null
+    cancellation_reason?: string | null
+    escalation_tier?: number
+    resolved_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutSos_alertInput
+  }
+
+  export type SosAlertCreateOrConnectWithoutNotification_attemptsInput = {
+    where: SosAlertWhereUniqueInput
+    create: XOR<SosAlertCreateWithoutNotification_attemptsInput, SosAlertUncheckedCreateWithoutNotification_attemptsInput>
+  }
+
+  export type FcmDeviceRegistrationCreateWithoutNotification_attemptsInput = {
+    id?: string
+    contact_id?: string | null
+    contact_phone?: string | null
+    device_label?: string | null
+    platform?: string
+    fcm_token: string
+    is_active?: boolean
+    last_seen_at?: Date | string
+    created_at?: Date | string
+    updated_at?: Date | string
+    user: UserCreateNestedOneWithoutFcm_devicesInput
+  }
+
+  export type FcmDeviceRegistrationUncheckedCreateWithoutNotification_attemptsInput = {
+    id?: string
+    user_id: string
+    contact_id?: string | null
+    contact_phone?: string | null
+    device_label?: string | null
+    platform?: string
+    fcm_token: string
+    is_active?: boolean
+    last_seen_at?: Date | string
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type FcmDeviceRegistrationCreateOrConnectWithoutNotification_attemptsInput = {
+    where: FcmDeviceRegistrationWhereUniqueInput
+    create: XOR<FcmDeviceRegistrationCreateWithoutNotification_attemptsInput, FcmDeviceRegistrationUncheckedCreateWithoutNotification_attemptsInput>
+  }
+
+  export type SosAlertUpsertWithoutNotification_attemptsInput = {
+    update: XOR<SosAlertUpdateWithoutNotification_attemptsInput, SosAlertUncheckedUpdateWithoutNotification_attemptsInput>
+    create: XOR<SosAlertCreateWithoutNotification_attemptsInput, SosAlertUncheckedCreateWithoutNotification_attemptsInput>
+    where?: SosAlertWhereInput
+  }
+
+  export type SosAlertUpdateToOneWithWhereWithoutNotification_attemptsInput = {
+    where?: SosAlertWhereInput
+    data: XOR<SosAlertUpdateWithoutNotification_attemptsInput, SosAlertUncheckedUpdateWithoutNotification_attemptsInput>
+  }
+
+  export type SosAlertUpdateWithoutNotification_attemptsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumSosStatusFieldUpdateOperationsInput | $Enums.SosStatus
+    trigger_type?: EnumSosTriggerTypeFieldUpdateOperationsInput | $Enums.SosTriggerType
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    location_address?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotency_key?: NullableStringFieldUpdateOperationsInput | string | null
+    sms_dispatched_count?: IntFieldUpdateOperationsInput | number
+    fcm_accepted_count?: IntFieldUpdateOperationsInput | number
+    contacts_notified?: NullableJsonNullValueInput | InputJsonValue
+    delivery_status?: StringFieldUpdateOperationsInput | string
+    response_status?: StringFieldUpdateOperationsInput | string
+    assigned_operator_id?: NullableStringFieldUpdateOperationsInput | string | null
+    operator_notes?: NullableJsonNullValueInput | InputJsonValue
+    escalation_history?: NullableJsonNullValueInput | InputJsonValue
+    acknowledged_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolved_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    resolution_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    cancellation_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    escalation_tier?: IntFieldUpdateOperationsInput | number
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutSos_alertsNestedInput
+    audit_logs?: SosAuditLogUpdateManyWithoutSos_alertNestedInput
+  }
+
+  export type SosAlertUncheckedUpdateWithoutNotification_attemptsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    status?: EnumSosStatusFieldUpdateOperationsInput | $Enums.SosStatus
+    trigger_type?: EnumSosTriggerTypeFieldUpdateOperationsInput | $Enums.SosTriggerType
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    location_address?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotency_key?: NullableStringFieldUpdateOperationsInput | string | null
+    sms_dispatched_count?: IntFieldUpdateOperationsInput | number
+    fcm_accepted_count?: IntFieldUpdateOperationsInput | number
+    contacts_notified?: NullableJsonNullValueInput | InputJsonValue
+    delivery_status?: StringFieldUpdateOperationsInput | string
+    response_status?: StringFieldUpdateOperationsInput | string
+    assigned_operator_id?: NullableStringFieldUpdateOperationsInput | string | null
+    operator_notes?: NullableJsonNullValueInput | InputJsonValue
+    escalation_history?: NullableJsonNullValueInput | InputJsonValue
+    acknowledged_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolved_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    resolution_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    cancellation_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    escalation_tier?: IntFieldUpdateOperationsInput | number
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    audit_logs?: SosAuditLogUncheckedUpdateManyWithoutSos_alertNestedInput
+  }
+
+  export type FcmDeviceRegistrationUpsertWithoutNotification_attemptsInput = {
+    update: XOR<FcmDeviceRegistrationUpdateWithoutNotification_attemptsInput, FcmDeviceRegistrationUncheckedUpdateWithoutNotification_attemptsInput>
+    create: XOR<FcmDeviceRegistrationCreateWithoutNotification_attemptsInput, FcmDeviceRegistrationUncheckedCreateWithoutNotification_attemptsInput>
+    where?: FcmDeviceRegistrationWhereInput
+  }
+
+  export type FcmDeviceRegistrationUpdateToOneWithWhereWithoutNotification_attemptsInput = {
+    where?: FcmDeviceRegistrationWhereInput
+    data: XOR<FcmDeviceRegistrationUpdateWithoutNotification_attemptsInput, FcmDeviceRegistrationUncheckedUpdateWithoutNotification_attemptsInput>
+  }
+
+  export type FcmDeviceRegistrationUpdateWithoutNotification_attemptsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    contact_id?: NullableStringFieldUpdateOperationsInput | string | null
+    contact_phone?: NullableStringFieldUpdateOperationsInput | string | null
+    device_label?: NullableStringFieldUpdateOperationsInput | string | null
+    platform?: StringFieldUpdateOperationsInput | string
+    fcm_token?: StringFieldUpdateOperationsInput | string
+    is_active?: BoolFieldUpdateOperationsInput | boolean
+    last_seen_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutFcm_devicesNestedInput
+  }
+
+  export type FcmDeviceRegistrationUncheckedUpdateWithoutNotification_attemptsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    contact_id?: NullableStringFieldUpdateOperationsInput | string | null
+    contact_phone?: NullableStringFieldUpdateOperationsInput | string | null
+    device_label?: NullableStringFieldUpdateOperationsInput | string | null
+    platform?: StringFieldUpdateOperationsInput | string
+    fcm_token?: StringFieldUpdateOperationsInput | string
+    is_active?: BoolFieldUpdateOperationsInput | boolean
+    last_seen_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SosAlertCreateWithoutAudit_logsInput = {
+    id?: string
+    status?: $Enums.SosStatus
+    trigger_type?: $Enums.SosTriggerType
+    latitude?: number | null
+    longitude?: number | null
+    location_address?: string | null
+    idempotency_key?: string | null
+    sms_dispatched_count?: number
+    fcm_accepted_count?: number
+    contacts_notified?: NullableJsonNullValueInput | InputJsonValue
+    delivery_status?: string
+    response_status?: string
+    assigned_operator_id?: string | null
+    operator_notes?: NullableJsonNullValueInput | InputJsonValue
+    escalation_history?: NullableJsonNullValueInput | InputJsonValue
+    acknowledged_at?: Date | string | null
+    resolved_by_id?: string | null
+    resolution_notes?: string | null
+    cancellation_reason?: string | null
+    escalation_tier?: number
+    resolved_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    user: UserCreateNestedOneWithoutSos_alertsInput
+    notification_attempts?: SosNotificationAttemptCreateNestedManyWithoutSos_alertInput
+  }
+
+  export type SosAlertUncheckedCreateWithoutAudit_logsInput = {
+    id?: string
+    user_id: string
+    status?: $Enums.SosStatus
+    trigger_type?: $Enums.SosTriggerType
+    latitude?: number | null
+    longitude?: number | null
+    location_address?: string | null
+    idempotency_key?: string | null
+    sms_dispatched_count?: number
+    fcm_accepted_count?: number
+    contacts_notified?: NullableJsonNullValueInput | InputJsonValue
+    delivery_status?: string
+    response_status?: string
+    assigned_operator_id?: string | null
+    operator_notes?: NullableJsonNullValueInput | InputJsonValue
+    escalation_history?: NullableJsonNullValueInput | InputJsonValue
+    acknowledged_at?: Date | string | null
+    resolved_by_id?: string | null
+    resolution_notes?: string | null
+    cancellation_reason?: string | null
+    escalation_tier?: number
+    resolved_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    notification_attempts?: SosNotificationAttemptUncheckedCreateNestedManyWithoutSos_alertInput
+  }
+
+  export type SosAlertCreateOrConnectWithoutAudit_logsInput = {
+    where: SosAlertWhereUniqueInput
+    create: XOR<SosAlertCreateWithoutAudit_logsInput, SosAlertUncheckedCreateWithoutAudit_logsInput>
+  }
+
+  export type UserCreateWithoutSos_audit_logsInput = {
+    id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
+    full_name: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
+    emergency_contact_name?: string | null
+    emergency_contact_number?: string | null
+    profile_image?: string | null
+    safety_score?: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
+    last_password_change?: Date | string | null
+    login_histories?: LoginHistoryCreateNestedManyWithoutUserInput
+    journeys?: JourneyCreateNestedManyWithoutUserInput
+    reports?: ReportCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    preferences?: UserPreferenceCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
+    sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
+    admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
+    community_reports?: CommunityReportCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagCreateNestedManyWithoutUserInput
+    community_profile?: CommunityMemberProfileCreateNestedOneWithoutUserInput
+    created_community_groups?: CommunityGroupCreateNestedManyWithoutCreatorInput
+    group_memberships?: CommunityGroupMemberCreateNestedManyWithoutUserInput
+    community_posts?: CommunityPostCreateNestedManyWithoutUserInput
+    post_comments?: CommunityPostCommentCreateNestedManyWithoutUserInput
+    post_reactions?: CommunityPostReactionCreateNestedManyWithoutUserInput
+    post_bookmarks?: CommunityPostBookmarkCreateNestedManyWithoutUserInput
+    following_relations?: CommunityFollowCreateNestedManyWithoutFollowingInput
+    follower_relations?: CommunityFollowCreateNestedManyWithoutFollowerInput
+    sent_chat_messages?: CommunityChatMessageCreateNestedManyWithoutSenderInput
+    chat_read_states?: CommunityChatReadStateCreateNestedManyWithoutUserInput
+    blocked_users?: CommunityBlockCreateNestedManyWithoutBlockerInput
+    blocked_by_users?: CommunityBlockCreateNestedManyWithoutBlockedInput
+    filed_content_reports?: CommunityContentReportCreateNestedManyWithoutReporterInput
+    news_bookmarks?: SafetyNewsBookmarkCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentCreateNestedManyWithoutLocation_confirmed_byInput
+  }
+
+  export type UserUncheckedCreateWithoutSos_audit_logsInput = {
+    id?: string
+    firebase_uid?: string | null
+    auth_provider?: string | null
+    full_name: string
+    email?: string | null
+    phone?: string | null
+    password_hash?: string | null
+    emergency_contact_name?: string | null
+    emergency_contact_number?: string | null
+    profile_image?: string | null
+    safety_score?: number
+    created_at?: Date | string
+    updated_at?: Date | string
+    username?: string | null
+    dob?: string | null
+    gender?: string | null
+    address_location?: string | null
+    address_city?: string | null
+    address_state?: string | null
+    address_country?: string | null
+    address_pincode?: string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: string | null
+    medical_allergies?: string | null
+    medical_conditions?: string | null
+    medical_notes?: string | null
+    notif_journey_alerts?: boolean
+    notif_emergency_notifs?: boolean
+    notif_community_updates?: boolean
+    notif_email_notifications?: boolean
+    notif_sms_alerts?: boolean
+    notif_push_notifications?: boolean
+    priv_location_sharing?: boolean
+    priv_trusted_contacts?: boolean
+    priv_journey_history?: boolean
+    priv_anonymous_reports?: boolean
+    priv_profile_visibility?: boolean
+    membership?: string
+    role?: string
+    is_verified?: boolean
+    is_suspended?: boolean
+    suspended_reason?: string | null
+    suspended_at?: Date | string | null
+    last_login_at?: Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
+    last_password_change?: Date | string | null
+    login_histories?: LoginHistoryUncheckedCreateNestedManyWithoutUserInput
+    journeys?: JourneyUncheckedCreateNestedManyWithoutUserInput
+    reports?: ReportUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
+    ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
+    sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
+    admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
+    community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
+    community_verifications?: CommunityVerificationUncheckedCreateNestedManyWithoutUserInput
+    community_disputes?: CommunityDisputeUncheckedCreateNestedManyWithoutUserInput
+    community_flags?: CommunityFlagUncheckedCreateNestedManyWithoutUserInput
+    community_profile?: CommunityMemberProfileUncheckedCreateNestedOneWithoutUserInput
+    created_community_groups?: CommunityGroupUncheckedCreateNestedManyWithoutCreatorInput
+    group_memberships?: CommunityGroupMemberUncheckedCreateNestedManyWithoutUserInput
+    community_posts?: CommunityPostUncheckedCreateNestedManyWithoutUserInput
+    post_comments?: CommunityPostCommentUncheckedCreateNestedManyWithoutUserInput
+    post_reactions?: CommunityPostReactionUncheckedCreateNestedManyWithoutUserInput
+    post_bookmarks?: CommunityPostBookmarkUncheckedCreateNestedManyWithoutUserInput
+    following_relations?: CommunityFollowUncheckedCreateNestedManyWithoutFollowingInput
+    follower_relations?: CommunityFollowUncheckedCreateNestedManyWithoutFollowerInput
+    sent_chat_messages?: CommunityChatMessageUncheckedCreateNestedManyWithoutSenderInput
+    chat_read_states?: CommunityChatReadStateUncheckedCreateNestedManyWithoutUserInput
+    blocked_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockerInput
+    blocked_by_users?: CommunityBlockUncheckedCreateNestedManyWithoutBlockedInput
+    filed_content_reports?: CommunityContentReportUncheckedCreateNestedManyWithoutReporterInput
+    news_bookmarks?: SafetyNewsBookmarkUncheckedCreateNestedManyWithoutUserInput
+    membership_audits_performed?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutReviewerInput
+    membership_audits_received?: CommunityMembershipAuditLogUncheckedCreateNestedManyWithoutUserInput
+    reviewed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutReviewed_byInput
+    location_confirmed_incidents?: NewsIncidentUncheckedCreateNestedManyWithoutLocation_confirmed_byInput
+  }
+
+  export type UserCreateOrConnectWithoutSos_audit_logsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutSos_audit_logsInput, UserUncheckedCreateWithoutSos_audit_logsInput>
+  }
+
+  export type SosAlertUpsertWithoutAudit_logsInput = {
+    update: XOR<SosAlertUpdateWithoutAudit_logsInput, SosAlertUncheckedUpdateWithoutAudit_logsInput>
+    create: XOR<SosAlertCreateWithoutAudit_logsInput, SosAlertUncheckedCreateWithoutAudit_logsInput>
+    where?: SosAlertWhereInput
+  }
+
+  export type SosAlertUpdateToOneWithWhereWithoutAudit_logsInput = {
+    where?: SosAlertWhereInput
+    data: XOR<SosAlertUpdateWithoutAudit_logsInput, SosAlertUncheckedUpdateWithoutAudit_logsInput>
+  }
+
+  export type SosAlertUpdateWithoutAudit_logsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumSosStatusFieldUpdateOperationsInput | $Enums.SosStatus
+    trigger_type?: EnumSosTriggerTypeFieldUpdateOperationsInput | $Enums.SosTriggerType
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    location_address?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotency_key?: NullableStringFieldUpdateOperationsInput | string | null
+    sms_dispatched_count?: IntFieldUpdateOperationsInput | number
+    fcm_accepted_count?: IntFieldUpdateOperationsInput | number
+    contacts_notified?: NullableJsonNullValueInput | InputJsonValue
+    delivery_status?: StringFieldUpdateOperationsInput | string
+    response_status?: StringFieldUpdateOperationsInput | string
+    assigned_operator_id?: NullableStringFieldUpdateOperationsInput | string | null
+    operator_notes?: NullableJsonNullValueInput | InputJsonValue
+    escalation_history?: NullableJsonNullValueInput | InputJsonValue
+    acknowledged_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolved_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    resolution_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    cancellation_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    escalation_tier?: IntFieldUpdateOperationsInput | number
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutSos_alertsNestedInput
+    notification_attempts?: SosNotificationAttemptUpdateManyWithoutSos_alertNestedInput
+  }
+
+  export type SosAlertUncheckedUpdateWithoutAudit_logsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    user_id?: StringFieldUpdateOperationsInput | string
+    status?: EnumSosStatusFieldUpdateOperationsInput | $Enums.SosStatus
+    trigger_type?: EnumSosTriggerTypeFieldUpdateOperationsInput | $Enums.SosTriggerType
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    location_address?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotency_key?: NullableStringFieldUpdateOperationsInput | string | null
+    sms_dispatched_count?: IntFieldUpdateOperationsInput | number
+    fcm_accepted_count?: IntFieldUpdateOperationsInput | number
+    contacts_notified?: NullableJsonNullValueInput | InputJsonValue
+    delivery_status?: StringFieldUpdateOperationsInput | string
+    response_status?: StringFieldUpdateOperationsInput | string
+    assigned_operator_id?: NullableStringFieldUpdateOperationsInput | string | null
+    operator_notes?: NullableJsonNullValueInput | InputJsonValue
+    escalation_history?: NullableJsonNullValueInput | InputJsonValue
+    acknowledged_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolved_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    resolution_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    cancellation_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    escalation_tier?: IntFieldUpdateOperationsInput | number
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    notification_attempts?: SosNotificationAttemptUncheckedUpdateManyWithoutSos_alertNestedInput
+  }
+
+  export type UserUpsertWithoutSos_audit_logsInput = {
+    update: XOR<UserUpdateWithoutSos_audit_logsInput, UserUncheckedUpdateWithoutSos_audit_logsInput>
+    create: XOR<UserCreateWithoutSos_audit_logsInput, UserUncheckedCreateWithoutSos_audit_logsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutSos_audit_logsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutSos_audit_logsInput, UserUncheckedUpdateWithoutSos_audit_logsInput>
+  }
+
+  export type UserUpdateWithoutSos_audit_logsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    full_name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_image?: NullableStringFieldUpdateOperationsInput | string | null
+    safety_score?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_histories?: LoginHistoryUpdateManyWithoutUserNestedInput
+    journeys?: JourneyUpdateManyWithoutUserNestedInput
+    reports?: ReportUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
+    sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
+    admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
+    community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
+    community_verifications?: CommunityVerificationUpdateManyWithoutUserNestedInput
+    community_disputes?: CommunityDisputeUpdateManyWithoutUserNestedInput
+    community_flags?: CommunityFlagUpdateManyWithoutUserNestedInput
+    community_profile?: CommunityMemberProfileUpdateOneWithoutUserNestedInput
+    created_community_groups?: CommunityGroupUpdateManyWithoutCreatorNestedInput
+    group_memberships?: CommunityGroupMemberUpdateManyWithoutUserNestedInput
+    community_posts?: CommunityPostUpdateManyWithoutUserNestedInput
+    post_comments?: CommunityPostCommentUpdateManyWithoutUserNestedInput
+    post_reactions?: CommunityPostReactionUpdateManyWithoutUserNestedInput
+    post_bookmarks?: CommunityPostBookmarkUpdateManyWithoutUserNestedInput
+    following_relations?: CommunityFollowUpdateManyWithoutFollowingNestedInput
+    follower_relations?: CommunityFollowUpdateManyWithoutFollowerNestedInput
+    sent_chat_messages?: CommunityChatMessageUpdateManyWithoutSenderNestedInput
+    chat_read_states?: CommunityChatReadStateUpdateManyWithoutUserNestedInput
+    blocked_users?: CommunityBlockUpdateManyWithoutBlockerNestedInput
+    blocked_by_users?: CommunityBlockUpdateManyWithoutBlockedNestedInput
+    filed_content_reports?: CommunityContentReportUpdateManyWithoutReporterNestedInput
+    news_bookmarks?: SafetyNewsBookmarkUpdateManyWithoutUserNestedInput
+    membership_audits_performed?: CommunityMembershipAuditLogUpdateManyWithoutReviewerNestedInput
+    membership_audits_received?: CommunityMembershipAuditLogUpdateManyWithoutUserNestedInput
+    reviewed_incidents?: NewsIncidentUpdateManyWithoutReviewed_byNestedInput
+    location_confirmed_incidents?: NewsIncidentUpdateManyWithoutLocation_confirmed_byNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutSos_audit_logsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firebase_uid?: NullableStringFieldUpdateOperationsInput | string | null
+    auth_provider?: NullableStringFieldUpdateOperationsInput | string | null
+    full_name?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password_hash?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_name?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contact_number?: NullableStringFieldUpdateOperationsInput | string | null
+    profile_image?: NullableStringFieldUpdateOperationsInput | string | null
+    safety_score?: IntFieldUpdateOperationsInput | number
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    address_location?: NullableStringFieldUpdateOperationsInput | string | null
+    address_city?: NullableStringFieldUpdateOperationsInput | string | null
+    address_state?: NullableStringFieldUpdateOperationsInput | string | null
+    address_country?: NullableStringFieldUpdateOperationsInput | string | null
+    address_pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergency_contacts?: NullableJsonNullValueInput | InputJsonValue
+    medical_blood_group?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_conditions?: NullableStringFieldUpdateOperationsInput | string | null
+    medical_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    notif_journey_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_emergency_notifs?: BoolFieldUpdateOperationsInput | boolean
+    notif_community_updates?: BoolFieldUpdateOperationsInput | boolean
+    notif_email_notifications?: BoolFieldUpdateOperationsInput | boolean
+    notif_sms_alerts?: BoolFieldUpdateOperationsInput | boolean
+    notif_push_notifications?: BoolFieldUpdateOperationsInput | boolean
+    priv_location_sharing?: BoolFieldUpdateOperationsInput | boolean
+    priv_trusted_contacts?: BoolFieldUpdateOperationsInput | boolean
+    priv_journey_history?: BoolFieldUpdateOperationsInput | boolean
+    priv_anonymous_reports?: BoolFieldUpdateOperationsInput | boolean
+    priv_profile_visibility?: BoolFieldUpdateOperationsInput | boolean
+    membership?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    is_verified?: BoolFieldUpdateOperationsInput | boolean
+    is_suspended?: BoolFieldUpdateOperationsInput | boolean
+    suspended_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    suspended_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    last_login_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admin_permissions?: NullableJsonNullValueInput | InputJsonValue
+    last_password_change?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    login_histories?: LoginHistoryUncheckedUpdateManyWithoutUserNestedInput
+    journeys?: JourneyUncheckedUpdateManyWithoutUserNestedInput
+    reports?: ReportUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+    ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
+    sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
@@ -92412,6 +99113,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     admin_audit_logs?: AdminAuditLogCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
     community_verifications?: CommunityVerificationCreateNestedManyWithoutUserInput
@@ -92492,6 +99195,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     admin_audit_logs?: AdminAuditLogUncheckedCreateNestedManyWithoutAdmin_userInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
     community_verifications?: CommunityVerificationUncheckedCreateNestedManyWithoutUserInput
@@ -92588,6 +99293,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     admin_audit_logs?: AdminAuditLogUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
     community_verifications?: CommunityVerificationUpdateManyWithoutUserNestedInput
@@ -92668,6 +99375,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     admin_audit_logs?: AdminAuditLogUncheckedUpdateManyWithoutAdmin_userNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
     community_verifications?: CommunityVerificationUncheckedUpdateManyWithoutUserNestedInput
@@ -92748,6 +99457,8 @@ export namespace Prisma {
     preferences?: UserPreferenceCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogCreateNestedManyWithoutUserInput
     community_reports?: CommunityReportCreateNestedManyWithoutUserInput
     community_verifications?: CommunityVerificationCreateNestedManyWithoutUserInput
@@ -92828,6 +99539,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedCreateNestedOneWithoutUserInput
     ride_verifications?: RideVerificationUncheckedCreateNestedManyWithoutUserInput
     sos_alerts?: SosAlertUncheckedCreateNestedManyWithoutUserInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedCreateNestedManyWithoutUserInput
+    sos_audit_logs?: SosAuditLogUncheckedCreateNestedManyWithoutActor_userInput
     ml_predictions?: MLPredictionLogUncheckedCreateNestedManyWithoutUserInput
     community_reports?: CommunityReportUncheckedCreateNestedManyWithoutUserInput
     community_verifications?: CommunityVerificationUncheckedCreateNestedManyWithoutUserInput
@@ -92924,6 +99637,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUpdateManyWithoutUserNestedInput
     community_reports?: CommunityReportUpdateManyWithoutUserNestedInput
     community_verifications?: CommunityVerificationUpdateManyWithoutUserNestedInput
@@ -93004,6 +99719,8 @@ export namespace Prisma {
     preferences?: UserPreferenceUncheckedUpdateOneWithoutUserNestedInput
     ride_verifications?: RideVerificationUncheckedUpdateManyWithoutUserNestedInput
     sos_alerts?: SosAlertUncheckedUpdateManyWithoutUserNestedInput
+    fcm_devices?: FcmDeviceRegistrationUncheckedUpdateManyWithoutUserNestedInput
+    sos_audit_logs?: SosAuditLogUncheckedUpdateManyWithoutActor_userNestedInput
     ml_predictions?: MLPredictionLogUncheckedUpdateManyWithoutUserNestedInput
     community_reports?: CommunityReportUncheckedUpdateManyWithoutUserNestedInput
     community_verifications?: CommunityVerificationUncheckedUpdateManyWithoutUserNestedInput
@@ -93099,7 +99816,9 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     location_address?: string | null
+    idempotency_key?: string | null
     sms_dispatched_count?: number
+    fcm_accepted_count?: number
     contacts_notified?: NullableJsonNullValueInput | InputJsonValue
     delivery_status?: string
     response_status?: string
@@ -93114,6 +99833,27 @@ export namespace Prisma {
     resolved_at?: Date | string | null
     created_at?: Date | string
     updated_at?: Date | string
+  }
+
+  export type FcmDeviceRegistrationCreateManyUserInput = {
+    id?: string
+    contact_id?: string | null
+    contact_phone?: string | null
+    device_label?: string | null
+    platform?: string
+    fcm_token: string
+    is_active?: boolean
+    last_seen_at?: Date | string
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type SosAuditLogCreateManyActor_userInput = {
+    id?: string
+    sos_alert_id: string
+    action: string
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: Date | string
   }
 
   export type MLPredictionLogCreateManyUserInput = {
@@ -93630,7 +100370,9 @@ export namespace Prisma {
     latitude?: NullableFloatFieldUpdateOperationsInput | number | null
     longitude?: NullableFloatFieldUpdateOperationsInput | number | null
     location_address?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotency_key?: NullableStringFieldUpdateOperationsInput | string | null
     sms_dispatched_count?: IntFieldUpdateOperationsInput | number
+    fcm_accepted_count?: IntFieldUpdateOperationsInput | number
     contacts_notified?: NullableJsonNullValueInput | InputJsonValue
     delivery_status?: StringFieldUpdateOperationsInput | string
     response_status?: StringFieldUpdateOperationsInput | string
@@ -93645,6 +100387,8 @@ export namespace Prisma {
     resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    notification_attempts?: SosNotificationAttemptUpdateManyWithoutSos_alertNestedInput
+    audit_logs?: SosAuditLogUpdateManyWithoutSos_alertNestedInput
   }
 
   export type SosAlertUncheckedUpdateWithoutUserInput = {
@@ -93654,7 +100398,37 @@ export namespace Prisma {
     latitude?: NullableFloatFieldUpdateOperationsInput | number | null
     longitude?: NullableFloatFieldUpdateOperationsInput | number | null
     location_address?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotency_key?: NullableStringFieldUpdateOperationsInput | string | null
     sms_dispatched_count?: IntFieldUpdateOperationsInput | number
+    fcm_accepted_count?: IntFieldUpdateOperationsInput | number
+    contacts_notified?: NullableJsonNullValueInput | InputJsonValue
+    delivery_status?: StringFieldUpdateOperationsInput | string
+    response_status?: StringFieldUpdateOperationsInput | string
+    assigned_operator_id?: NullableStringFieldUpdateOperationsInput | string | null
+    operator_notes?: NullableJsonNullValueInput | InputJsonValue
+    escalation_history?: NullableJsonNullValueInput | InputJsonValue
+    acknowledged_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolved_by_id?: NullableStringFieldUpdateOperationsInput | string | null
+    resolution_notes?: NullableStringFieldUpdateOperationsInput | string | null
+    cancellation_reason?: NullableStringFieldUpdateOperationsInput | string | null
+    escalation_tier?: IntFieldUpdateOperationsInput | number
+    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    notification_attempts?: SosNotificationAttemptUncheckedUpdateManyWithoutSos_alertNestedInput
+    audit_logs?: SosAuditLogUncheckedUpdateManyWithoutSos_alertNestedInput
+  }
+
+  export type SosAlertUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumSosStatusFieldUpdateOperationsInput | $Enums.SosStatus
+    trigger_type?: EnumSosTriggerTypeFieldUpdateOperationsInput | $Enums.SosTriggerType
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    location_address?: NullableStringFieldUpdateOperationsInput | string | null
+    idempotency_key?: NullableStringFieldUpdateOperationsInput | string | null
+    sms_dispatched_count?: IntFieldUpdateOperationsInput | number
+    fcm_accepted_count?: IntFieldUpdateOperationsInput | number
     contacts_notified?: NullableJsonNullValueInput | InputJsonValue
     delivery_status?: StringFieldUpdateOperationsInput | string
     response_status?: StringFieldUpdateOperationsInput | string
@@ -93671,28 +100445,69 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type SosAlertUncheckedUpdateManyWithoutUserInput = {
+  export type FcmDeviceRegistrationUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
-    status?: EnumSosStatusFieldUpdateOperationsInput | $Enums.SosStatus
-    trigger_type?: EnumSosTriggerTypeFieldUpdateOperationsInput | $Enums.SosTriggerType
-    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
-    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
-    location_address?: NullableStringFieldUpdateOperationsInput | string | null
-    sms_dispatched_count?: IntFieldUpdateOperationsInput | number
-    contacts_notified?: NullableJsonNullValueInput | InputJsonValue
-    delivery_status?: StringFieldUpdateOperationsInput | string
-    response_status?: StringFieldUpdateOperationsInput | string
-    assigned_operator_id?: NullableStringFieldUpdateOperationsInput | string | null
-    operator_notes?: NullableJsonNullValueInput | InputJsonValue
-    escalation_history?: NullableJsonNullValueInput | InputJsonValue
-    acknowledged_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    resolved_by_id?: NullableStringFieldUpdateOperationsInput | string | null
-    resolution_notes?: NullableStringFieldUpdateOperationsInput | string | null
-    cancellation_reason?: NullableStringFieldUpdateOperationsInput | string | null
-    escalation_tier?: IntFieldUpdateOperationsInput | number
-    resolved_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contact_id?: NullableStringFieldUpdateOperationsInput | string | null
+    contact_phone?: NullableStringFieldUpdateOperationsInput | string | null
+    device_label?: NullableStringFieldUpdateOperationsInput | string | null
+    platform?: StringFieldUpdateOperationsInput | string
+    fcm_token?: StringFieldUpdateOperationsInput | string
+    is_active?: BoolFieldUpdateOperationsInput | boolean
+    last_seen_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    notification_attempts?: SosNotificationAttemptUpdateManyWithoutDeviceNestedInput
+  }
+
+  export type FcmDeviceRegistrationUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    contact_id?: NullableStringFieldUpdateOperationsInput | string | null
+    contact_phone?: NullableStringFieldUpdateOperationsInput | string | null
+    device_label?: NullableStringFieldUpdateOperationsInput | string | null
+    platform?: StringFieldUpdateOperationsInput | string
+    fcm_token?: StringFieldUpdateOperationsInput | string
+    is_active?: BoolFieldUpdateOperationsInput | boolean
+    last_seen_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    notification_attempts?: SosNotificationAttemptUncheckedUpdateManyWithoutDeviceNestedInput
+  }
+
+  export type FcmDeviceRegistrationUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    contact_id?: NullableStringFieldUpdateOperationsInput | string | null
+    contact_phone?: NullableStringFieldUpdateOperationsInput | string | null
+    device_label?: NullableStringFieldUpdateOperationsInput | string | null
+    platform?: StringFieldUpdateOperationsInput | string
+    fcm_token?: StringFieldUpdateOperationsInput | string
+    is_active?: BoolFieldUpdateOperationsInput | boolean
+    last_seen_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SosAuditLogUpdateWithoutActor_userInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    sos_alert?: SosAlertUpdateOneRequiredWithoutAudit_logsNestedInput
+  }
+
+  export type SosAuditLogUncheckedUpdateWithoutActor_userInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sos_alert_id?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SosAuditLogUncheckedUpdateManyWithoutActor_userInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sos_alert_id?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type MLPredictionLogUpdateWithoutUserInput = {
@@ -95302,6 +102117,174 @@ export namespace Prisma {
     published_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     linked_at?: DateTimeFieldUpdateOperationsInput | Date | string
     linked_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type SosNotificationAttemptCreateManySos_alertInput = {
+    id?: string
+    device_id?: string | null
+    recipient_name: string
+    recipient_phone?: string | null
+    channel?: string
+    status?: string
+    fcm_message_id?: string | null
+    error_code?: string | null
+    error_message?: string | null
+    attempt_count?: number
+    acknowledged_at?: Date | string | null
+    dispatched_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type SosAuditLogCreateManySos_alertInput = {
+    id?: string
+    actor_user_id?: string | null
+    action: string
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+  }
+
+  export type SosNotificationAttemptUpdateWithoutSos_alertInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    recipient_name?: StringFieldUpdateOperationsInput | string
+    recipient_phone?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    fcm_message_id?: NullableStringFieldUpdateOperationsInput | string | null
+    error_code?: NullableStringFieldUpdateOperationsInput | string | null
+    error_message?: NullableStringFieldUpdateOperationsInput | string | null
+    attempt_count?: IntFieldUpdateOperationsInput | number
+    acknowledged_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dispatched_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    device?: FcmDeviceRegistrationUpdateOneWithoutNotification_attemptsNestedInput
+  }
+
+  export type SosNotificationAttemptUncheckedUpdateWithoutSos_alertInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    device_id?: NullableStringFieldUpdateOperationsInput | string | null
+    recipient_name?: StringFieldUpdateOperationsInput | string
+    recipient_phone?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    fcm_message_id?: NullableStringFieldUpdateOperationsInput | string | null
+    error_code?: NullableStringFieldUpdateOperationsInput | string | null
+    error_message?: NullableStringFieldUpdateOperationsInput | string | null
+    attempt_count?: IntFieldUpdateOperationsInput | number
+    acknowledged_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dispatched_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SosNotificationAttemptUncheckedUpdateManyWithoutSos_alertInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    device_id?: NullableStringFieldUpdateOperationsInput | string | null
+    recipient_name?: StringFieldUpdateOperationsInput | string
+    recipient_phone?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    fcm_message_id?: NullableStringFieldUpdateOperationsInput | string | null
+    error_code?: NullableStringFieldUpdateOperationsInput | string | null
+    error_message?: NullableStringFieldUpdateOperationsInput | string | null
+    attempt_count?: IntFieldUpdateOperationsInput | number
+    acknowledged_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dispatched_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SosAuditLogUpdateWithoutSos_alertInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    actor_user?: UserUpdateOneWithoutSos_audit_logsNestedInput
+  }
+
+  export type SosAuditLogUncheckedUpdateWithoutSos_alertInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    actor_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SosAuditLogUncheckedUpdateManyWithoutSos_alertInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    actor_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    details_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SosNotificationAttemptCreateManyDeviceInput = {
+    id?: string
+    sos_alert_id: string
+    recipient_name: string
+    recipient_phone?: string | null
+    channel?: string
+    status?: string
+    fcm_message_id?: string | null
+    error_code?: string | null
+    error_message?: string | null
+    attempt_count?: number
+    acknowledged_at?: Date | string | null
+    dispatched_at?: Date | string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+  }
+
+  export type SosNotificationAttemptUpdateWithoutDeviceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    recipient_name?: StringFieldUpdateOperationsInput | string
+    recipient_phone?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    fcm_message_id?: NullableStringFieldUpdateOperationsInput | string | null
+    error_code?: NullableStringFieldUpdateOperationsInput | string | null
+    error_message?: NullableStringFieldUpdateOperationsInput | string | null
+    attempt_count?: IntFieldUpdateOperationsInput | number
+    acknowledged_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dispatched_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    sos_alert?: SosAlertUpdateOneRequiredWithoutNotification_attemptsNestedInput
+  }
+
+  export type SosNotificationAttemptUncheckedUpdateWithoutDeviceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sos_alert_id?: StringFieldUpdateOperationsInput | string
+    recipient_name?: StringFieldUpdateOperationsInput | string
+    recipient_phone?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    fcm_message_id?: NullableStringFieldUpdateOperationsInput | string | null
+    error_code?: NullableStringFieldUpdateOperationsInput | string | null
+    error_message?: NullableStringFieldUpdateOperationsInput | string | null
+    attempt_count?: IntFieldUpdateOperationsInput | number
+    acknowledged_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dispatched_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SosNotificationAttemptUncheckedUpdateManyWithoutDeviceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sos_alert_id?: StringFieldUpdateOperationsInput | string
+    recipient_name?: StringFieldUpdateOperationsInput | string
+    recipient_phone?: NullableStringFieldUpdateOperationsInput | string | null
+    channel?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    fcm_message_id?: NullableStringFieldUpdateOperationsInput | string | null
+    error_code?: NullableStringFieldUpdateOperationsInput | string | null
+    error_message?: NullableStringFieldUpdateOperationsInput | string | null
+    attempt_count?: IntFieldUpdateOperationsInput | number
+    acknowledged_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dispatched_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 
